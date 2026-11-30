@@ -145,11 +145,11 @@
     <div class="proj-panel">
       <div class="proj-head">
         <div><h2 style="margin:0;font-size:18px;">Nod Kremlinoff Show</h2><div class="sub">Satirical political talking-head show. The full-power rebuild was approved 26 Nov (DUET-013), but every video render was paused the same day to save Colab units (DUET-038), and GPU work was cancelled on 28 Nov.</div></div>
-        <div style="text-align:right;"><span class="pill bad">ON HOLD (NO GPU)</span><div class="eta">Next: <b>Rebuild waits until GPU work is allowed again; nothing has rendered since 26 Nov</b></div></div>
+        <div style="text-align:right;"><span class="pill ok">RUNNING FULLTIME ON CPU CORE 8 (0-286a)</span><div class="eta">Next: <b>Dedicated 1-of-8 CPU Core Lipsync active (Job 0-286a Nod Ep01 CPU Wav2Lip/Lip-Sync running now)</b></div></div>
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li>Voice clone polished 60s master (<code>nod_ep01_60s_v2_polished.mp3</code>)</li><li>Lip-sync test rounds R1 to R4 on g4-e (25 Nov); the CB-25 60s cut is kept below for comparison</li></ul></div>
-        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>Nothing running. The full-power rebuild (3D rigged head or high-VRAM talking-head pipeline) is approved but needs a GPU</li></ul></div>
+        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>ACTIVE: Dedicated Core 8 on Colab CPU pool running Job 0-286a (Nod Ep01 CPU Lip-Sync on nod-canonical-4691 + nod-c191-cloned-15s.wav)</li></ul></div>
         <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>Owner verdict (26 Nov):</b> "nod still sucks": the 2D LatentSync mouth overlay drifts off identity and looks rubbery</li><li><b>Blocked:</b> video renders paused since 26 Nov (DUET-038) and GPU work cancelled 28 Nov</li></ul></div>
       </div>
       <div class="order-box" data-tab="nod">
@@ -179,14 +179,32 @@
     <div class="proj-panel">
       <div class="proj-head">
         <div><h2 style="margin:0;font-size:18px;">Grisha Show</h2><div class="sub">Russian/English political satire series. Replacing C-216 Robotaxi/VPN videos with canonical Grisha episodes.</div></div>
-        <div style="text-align:right;"><span class="pill bad">PAUSED (VIDEO RENDERS OFF)</span><div class="eta">Next: <b>Canonical episode swap still open; Grisha shot lists held while video renders are paused (DUET-038)</b></div></div>
+        <div style="text-align:right;"><span class="pill ok">ACTIVE ON CPU (EP3 &amp; EP4 LIVE)</span><div class="eta">Next: <b>Grisha Ep3 (Midterms) &amp; Ep4 (Shadow Fleet) playable below; Core-8 CPU lipsync pipeline active</b></div></div>
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li>Canonical 60s Studio talking-head voice master (<code>grisha-c204-60s-approved-voice.mp3</code>)</li><li>Canon-gate scripts &amp; 2026-10-29 daily episode pipeline built on <code>mudel-master</code></li></ul></div>
         <div class="box wip"><h4>In Progress / Queued</h4><ul><li>Auditing <code>media-shows</code> / <code>media-grisha</code> / Drive for the correct canonical Grisha episodes to replace C-216 below</li></ul></div>
         <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>Owner verdict (26 Nov):</b> Wrong Grisha videos currently linked in Arena (C-216 Robotaxi &amp; VPN cuts flagged below)</li></ul></div>
       </div>
-      <div class="order-box" data-tab="grisha">
+      
+  <div class="card" style="margin-bottom:14px;">
+    <h3>NEW 29 Nov (PLAYABLE FULL EPISODES): Grisha Ep 3 (Midterms) &amp; Grisha Ep 4 (Shadow Fleet)</h3>
+    <div class="grid2">
+      <div>
+        <video controls preload="metadata" style="width:100%;border-radius:8px;background:#000;" poster="hub-media/2026-11-29/grisha_ep3_midterms_2x2.jpg">
+          <source src="hub-media/2026-11-29/grisha_ep3_midterms_full.mp4" type="video/mp4" />
+        </video>
+        <div class="meta"><strong>Grisha Ep 3 — Midterms Full Episode</strong> (<a href="hub-media/2026-11-29/grisha_ep3_midterms_2x2.jpg" target="_blank">2×2 Scene Sheet</a>)</div>
+      </div>
+      <div>
+        <video controls preload="metadata" style="width:100%;border-radius:8px;background:#000;" poster="hub-media/2026-11-29/grisha_ep4_shadow_fleet_2x2.jpg">
+          <source src="hub-media/2026-11-29/grisha_ep4_shadow_fleet_full.mp4" type="video/mp4" />
+        </video>
+        <div class="meta"><strong>Grisha Ep 4 — Shadow Fleet Full Episode</strong> (<a href="hub-media/2026-11-29/grisha_ep4_shadow_fleet_2x2.jpg" target="_blank">2×2 Scene Sheet</a>)</div>
+      </div>
+    </div>
+  </div>
+<div class="order-box" data-tab="grisha">
         <div class="order-top">
           <b>Owner Comments &amp; Direct Orders — Grisha Show</b>
           <div class="order-btns">
