@@ -77,22 +77,30 @@
   .approved-toggle-btn:hover { background:#1c3326; }
   .approved-section { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #294063; }
   .approved-section.open { display:block; }
+
+  .proj-select-wrap { display:flex; align-items:center; gap:8px; flex:1; min-width:220px; max-width:420px; }
+  .proj-select-wrap label { font-size:12px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap; }
+  #project-select { flex:1; background:#182234; color:#f8fafc; border:1.5px solid #38bdf8; border-radius:8px; padding:7px 12px; font-size:13.5px; font-weight:700; cursor:pointer; outline:none; }
+  #project-select:focus { box-shadow:0 0 0 2px rgba(56,189,248,.35); }
 </style>
 </head>
 <body>
 <header>
   <div class="brand">PHOTONBOUNCE ARENA HUB v2</div>
-  <div class="tabs">
-    <button class="tab active" onclick="openTab('range',this)">3D Shooting Range</button>
-    <button class="tab" onclick="openTab('nod',this)">Nod Kremlinoff</button>
-    <button class="tab" onclick="openTab('grisha',this)">Grisha</button>
-    <button class="tab" onclick="openTab('cinema',this)">4K Weapon Cinema</button>
-    <button class="tab" onclick="openTab('occupant',this)">Occupant Killer</button>
-    <button class="tab" onclick="openTab('taleloom',this)">Books, TaleLoom &amp; Audio</button>
-    <button class="tab" onclick="openTab('kalshi',this)">Kalshi Sentinel (PAPER)</button>
-    <button class="tab" onclick="openTab('patents',this)">Patent Vehicles</button>
-    <button class="tab" onclick="openTab('kdp',this)">Calendars &amp; CPU Fleet</button>
-    <button class="tab" onclick="openTab('fleet',this)">&#128373; FLEET MEMBERS</button>
+  <div class="proj-select-wrap">
+    <label for="project-select">Project:</label>
+    <select id="project-select" aria-label="Select project" onchange="openTab(this.value)">
+      <option value="range" selected>3D Shooting Range</option>
+      <option value="nod">Nod Kremlinoff</option>
+      <option value="grisha">Grisha</option>
+      <option value="cinema">4K Weapon Cinema</option>
+      <option value="occupant">Occupant Killer</option>
+      <option value="taleloom">Books, TaleLoom &amp; Audio</option>
+      <option value="kalshi">Kalshi Sentinel (PAPER)</option>
+      <option value="patents">Patent Vehicles</option>
+      <option value="kdp">Calendars &amp; CPU Fleet</option>
+      <option value="fleet">&#128373; FLEET MEMBERS (Live Wall)</option>
+    </select>
   </div>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
   <span class="ts">Updated 2026-11-29 18:24 CST · Approved items hidden behind buttons</span>
@@ -583,10 +591,12 @@ function toggleApproved(id, btn) {
 }
 
 function openTab(id, btn) {
+  const pane = document.getElementById('pane-' + id);
+  if (!pane) return;
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  document.getElementById('pane-' + id).classList.add('active');
-  if (btn) btn.classList.add('active');
+  pane.classList.add('active');
+  const sel = document.getElementById('project-select');
+  if (sel && sel.value !== id) sel.value = id;
   if (id === 'occupant') {
     const f = document.getElementById('ok-frame');
     if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
@@ -594,10 +604,7 @@ function openTab(id, btn) {
   if (id === 'fleet') { renderFleetWall(); syncFleetWall(); }
   history.replaceState(null, '', '#' + id);
 }
-function openTabById(id) {
-  const btn = Array.from(document.querySelectorAll('.tab')).find(b => b.getAttribute('onclick')?.includes("'" + id + "'"));
-  openTab(id, btn);
-}
+function openTabById(id) { openTab(id); }
 const STORE_KEY = 'pb_arena_owner_orders_v1';
 const FLEET_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/fleet-comment' : 'http://localhost:8765/api/fleet-comment';
 function loadOrders() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } }
