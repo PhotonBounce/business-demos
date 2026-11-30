@@ -235,6 +235,8 @@ button.fire.safe{filter:grayscale(.7)}
         <select id="modelPicker" aria-label="Select Model">
         <optgroup label="Live Firing Small Arms (Working Internals + Cutaway + Skins + AI Audio)">
           <option value="gun:AK">AK-47 Claude (+ Cutaway) [1.12M tris · LIVE]</option>
+          <option value="gun:FORT12">&#9733; NEW 29 Nov: Fort-12 v4.1 (4K PBR Rigged · LIVE FIRE + AI AUDIO)</option>
+          <option value="gun:SVD">&#9733; NEW 29 Nov: SVD Dragunov (c147 Glass PSO-1 · 47.9 MB · LIVE FIRE + AI AUDIO)</option>
           <option value="gun:MAK">Makarov PM Claude (+ Cutaway) [901K tris · LIVE]</option>
           <option value="gun:GAT6">Tempest-6 Gatling (+ Cutaway) [171K tris · LIVE]</option>
           <option value="gun:GAT7">Tempest-7 Gatling (+ Cutaway + Skins) [43K tris · LIVE]</option>
@@ -313,7 +315,7 @@ button.fire.safe{filter:grayscale(.7)}
           <option value="veh:gepard-cutaway">Gepard Cutaway (WIP)</option>
         </optgroup>
         </select>
-        <span class="mp-badge" id="modelCountBadge">26 audited models · Zero prototypes</span>
+        <span class="mp-badge" id="modelCountBadge">28+ models · 29 Nov Fort-12 4K Rigged & SVD c147 Glass PSO-1 LIVE</span>
       </div>
       <div class="seg mp-hidden" id="gunSeg" role="group" aria-label="Gun">
         <button type="button" data-gun="AK" data-sub="" aria-pressed="true">AK Claude</button>
@@ -3383,6 +3385,8 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
   function syncPicker() {
     if (S.vehicle) mp.value = "veh:" + S.vehicle;
     else if (S.gun === "GAT") mp.value = S.gat7 ? "gun:GAT7" : "gun:GAT6";
+    else if (S.gun === "MAK" && S.sub === "fort12") mp.value = "gun:FORT12";
+    else if (S.gun === "AK" && S.sub === "svd") mp.value = "gun:SVD";
     else mp.value = "gun:" + S.gun;
   }
   mp.addEventListener("change", async () => {
@@ -3390,10 +3394,23 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
     if (val.startsWith("gun:")) {
       const g = val.slice(4);
       if (g === "GAT6" || g === "GAT7") {
+        S.sub = "";
         selectGat(g === "GAT7");
         if (S.vehicle) leaveVehicle("GAT"); else setGun("GAT");
+      } else if (g === "FORT12" || g === "SVD") {
+        const baseGun = g === "FORT12" ? "MAK" : "AK";
+        const wantSub = g === "FORT12" ? "fort12" : "svd";
+        const sameGun = (S.gun === baseGun && !S.vehicle);
+        S.sub = wantSub;
+        if (sameGun) { releaseFire(); clearFloor(); newSession(); showModel(); updateAgeWarn(); }
+        else if (S.vehicle) leaveVehicle(baseGun);
+        else setGun(baseGun);
       } else {
-        if (S.vehicle) leaveVehicle(g); else setGun(g);
+        const hadSub = !!S.sub;
+        S.sub = "";
+        if (hadSub && S.gun === g && !S.vehicle) { releaseFire(); clearFloor(); newSession(); showModel(); updateAgeWarn(); }
+        else if (S.vehicle) leaveVehicle(g);
+        else setGun(g);
       }
     } else if (val.startsWith("veh:")) {
       const v = val.slice(4);
