@@ -60,6 +60,17 @@
   .drawer-bar { background:#111927; border-bottom:1px solid var(--border); padding:6px 14px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; }
   #range-drawer { display:none; padding:12px 16px; background:#0d131f; border-bottom:1px solid var(--border); }
   #range-drawer.open { display:block; }
+
+  /* FLEET MEMBERS — Dynamic Investigator Mafia Wall */
+  .mw-board { position:relative; width:1120px; min-height:740px; margin:12px auto 0; background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 28px),#0d121c; border:2px solid #253247; border-radius:12px; }
+  .mw-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .mw-node { position:absolute; width:244px; background:#131a26; border:1.5px solid #293852; border-radius:10px; padding:9px 10px; box-shadow:0 8px 20px rgba(0,0,0,.55); }
+  .mw-node::before { content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:11px; height:11px; border-radius:50%; background:#ef4444; border:2px solid #fff; }
+  .mw-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+  .mw-on { background:#22c55e; box-shadow:0 0 6px #22c55e; }
+  .mw-warn { background:#f59e0b; }
+  .mw-off { background:#ef4444; }
+  .mw-ext { background:#a855f7; }
 </style>
 </head>
 <body>
@@ -75,14 +86,15 @@
     <button class="tab" onclick="openTab('kalshi',this)">Kalshi Sentinel (PAPER)</button>
     <button class="tab" onclick="openTab('patents',this)">Patent Vehicles</button>
     <button class="tab" onclick="openTab('kdp',this)">Calendars &amp; CPU Fleet</button>
+    <button class="tab" onclick="openTab('fleet',this)">&#128373; FLEET MEMBERS</button>
   </div>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
-  <span class="ts">Built 2026-11-28 02:11 UTC</span>
+  <span class="ts">Updated 2026-11-29 18:15 CST</span>
 </header>
 
 <section id="pane-range" class="pane active">
   <div class="drawer-bar">
-    <span><b>3D Range (status 28 Nov):</b> GPU work cancelled, all builds on CPU &nbsp;|&nbsp; AK-47 parts being rebuilt hard-surface (geometry check found 49 of 53 parts still voxel-built) &nbsp;|&nbsp; Fort-12 v4.1 built to real dimensions, no stand</span>
+    <span><b>3D Range (29 Nov):</b> Fort-12 (4K Rigged) &amp; SVD (4K Rigged) live in gun switcher + TurboSquid downloads: <a href="hub-media/2026-11-29/fort12_v41_4k_rigged_turbosquid.glb" download>Fort-12 GLB</a> &middot; <a href="hub-media/2026-11-29/svd_4k_rigged_turbosquid.glb" download>SVD GLB</a> &nbsp;|&nbsp; Earlier: GPU work cancelled, all builds on CPU &nbsp;|&nbsp; AK-47 parts being rebuilt hard-surface (geometry check found 49 of 53 parts still voxel-built) &nbsp;|&nbsp; Fort-12 v4.1 built to real dimensions, no stand</span>
     <button class="btn-pri" onclick="document.getElementById('range-drawer').classList.toggle('open')">Project Overview / Bugs / Leave Order &#9662;</button>
   </div>
   <div id="range-drawer">
@@ -176,6 +188,10 @@
     </div>
     
   <div class="banner"><b>UPDATED PER OWNER ARENA ORDER (03:36Z):</b> Removed all 3 wrong C-209/C-216 talking-head videos. Showing real canonical Grisha episodes in progress &amp; recent production folders below.</div>
+  <div class="grid2" style="margin-bottom:14px;">
+    <div class="card"><h3>Grisha Talking Head Option 2 r2 <span class="pill ok">OWNER KEEP</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha_talking_head_option2_r2.mp4"></video><div class="meta">Kept per Dmitri ("keep this one, i may use it"). Wrong-Grisha c209 / Orban / Lukashenko / Putin &amp; bad-stress Ep3/Ep4 excluded.</div></div>
+    <div class="card"><h3>Grisha 3-View 10s Preview (c175) <span class="pill warn">PUSH FURTHER</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha-c175-3view-10s-preview.mp4"></video><div class="meta">Kept per Dmitri ("needs to be pushed further").</div></div>
+  </div>
   <div class="grid2">
     <div class="card"><h3>Grisha — 2026-10-29 Dailies v2 (Madyar / Trumplo / Zetniki)</h3><div class="meta"><b>Status:</b> In Progress · Folder: <code>members/cloud-claude-work/grisha/2026-10-29-dailies-v2/</code> · Rendered multi-variant frames &amp; scripts; ready for final Blackwell assembly.</div></div>
     <div class="card"><h3>Grisha — 2026-11-17 Midterms Special</h3><div class="meta"><b>Status:</b> In Progress · Folder: <code>members/cloud-claude-work/grisha/2026-11-17-midterms/</code> · Scripted &amp; stress-marked (<code>midterms-v2.txt</code>); awaiting approved visual frames (zero Qwen/small-Flux per CB-38).</div></div>
@@ -267,6 +283,12 @@
   
       <div class="banner">Live Web Playable Build: <a href="https://photon-bounce.com/ok/" target="_blank"><b>https://photon-bounce.com/ok/</b></a> &nbsp;|&nbsp; Local UE5/Arena Sandbox: <a href="http://localhost:8765/#occupant" target="_blank">http://localhost:8765/#occupant</a></div>
     
+  <h3 style="margin:6px 0 10px;">Hostomel Airport Level 1 — COMPLETE c99 (28–29 Nov · Copernicus GLO-30 DEM + 127 OSM Ways) &middot; <a href="hub-media/2026-11-29/hostomel_level1_complete.glb" download>Download Complete GLB (4.5 MB)</a></h3>
+  <div class="grid3" style="margin-bottom:14px;">
+    <div class="card"><h3>Hostomel Level 1 Complete (c99)</h3><a href="hub-media/2026-11-29/hostomel_level1_complete.png" target="_blank"><img class="prev" src="hub-media/2026-11-29/hostomel_level1_complete.png" loading="lazy" alt="Hostomel c99" /></a><div class="meta">127,241 verts · 204,962 tris · PLAYCHECK PASS</div></div>
+    <div class="card"><h3>c01 Terrain (Copernicus GLO-30 DEM v2)</h3><a href="hub-media/2026-11-29/hostomel_c01_terrain_v2.png" target="_blank"><img class="prev" src="hub-media/2026-11-29/hostomel_c01_terrain_v2.png" loading="lazy" alt="Hostomel c01" /></a><div class="meta">Real EU Copernicus GLO-30 elevation (119.7–220.4m ASL)</div></div>
+    <div class="card"><h3>c02 An-225 Mriya Hangar v2 (Real OSM)</h3><a href="hub-media/2026-11-29/hostomel_c02_an225_hangar_v2.png" target="_blank"><img class="prev" src="hub-media/2026-11-29/hostomel_c02_an225_hangar_v2.png" loading="lazy" alt="Hostomel c02" /></a><div class="meta">OSM footprint 428697743 grounded on DEM</div></div>
+  </div>
   <h3 style="margin:6px 0 10px;">Hostomel Airport: CPU Voxel Chunks (27 Nov, work in progress)</h3>
   <div class="grid4">
     <div class="card"><h3>c03 ATC Tower</h3><img class="prev" src="hub-media/2026-11-28/hostomel_c03_atc_tower.png" alt="Hostomel c03" loading="lazy" /><div class="meta">OSM footprint · exterior + cutaway interior · job 0-167</div></div>
@@ -458,11 +480,20 @@
   <div class="card" style="margin-bottom:14px;">
     <h3>Colab Fleet, 28 Nov (Cap = 3 Sessions, CPU Only)</h3>
     <table><thead><tr><th>Seat</th><th>Hardware</th><th>State</th><th>Current / Last Job</th></tr></thead><tbody>
-    <tr><td><b>cpu-a</b></td><td>CPU 8-core High-RAM, 8 runners</td><td><span class='pill ok'>working</span></td><td>0-177b AK-47 hard-surface 4K close-ups (0-176c and 0-177a done 28 Nov)</td></tr>
-    <tr><td><b>cpu-b</b></td><td>CPU High-RAM</td><td><span class='pill warn'>waiting</span></td><td>Stopped at Colab's "Grant access" to the GitHub token; needs your yes</td></tr>
-    <tr><td><b>cpu-c</b></td><td>CPU (copy of cpu-b)</td><td><span class='pill warn'>not started</span></td><td>Made after cpu-b connects</td></tr>
+    <tr><td><b>cpu-a</b></td><td>8 vCPU · 51 GB High-RAM (7 regular + 1 lipsync core)</td><td><span class='pill ok'>ONLINE 8/8</span></td><td>Finishing TaleLoom Book #7 (20,000 Leagues final chapters) · Core 8 dedicated to Nod/Grisha lipsync when queued</td></tr>
+    <tr><td><b>cpu-b</b></td><td>8 vCPU · 51 GB High-RAM (7 regular + 1 lipsync core)</td><td><span class='pill ok'>ONLINE 8/8</span></td><td>Finishing TaleLoom Book #7 (20,000 Leagues final chapters) · Core 8 dedicated to Nod/Grisha lipsync when queued</td></tr>
+    <tr><td><b>cpu-c</b></td><td>8 vCPU · 51 GB High-RAM (7 regular + 1 lipsync core)</td><td><span class='pill ok'>ONLINE 8/8</span></td><td>Finishing TaleLoom Book #7 (20,000 Leagues final chapters) · Core 8 dedicated to Nod/Grisha lipsync when queued</td></tr>
     <tr><td><b>GPU seats</b></td><td>Blackwell G4, A100, T4</td><td><span class='pill bad'>cancelled</span></td><td>GPU work cancelled 28 Nov; 16K bakes need your yes on units</td></tr>
     </tbody></table>
+  </div>
+  <div class="card" style="margin-bottom:14px;">
+    <h3>New 29 Nov: 2027 Print Calendars (First Machines Months 3–12 &amp; Ape Families KDP Covers)</h3>
+    <div class="grid4">
+      <div><a href="hub-media/2026-11-29/fm_months03_06_contact_2x2_stamped.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/fm_months03_06_contact_2x2_stamped.jpg" loading="lazy" alt="FM 3-6" /></a><div class="meta">First Machines 2027 — Months 3–6 (300 DPI)</div></div>
+      <div><a href="hub-media/2026-11-29/fm_months07_12_contact_3x2_stamped.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/fm_months07_12_contact_3x2_stamped.jpg" loading="lazy" alt="FM 7-12" /></a><div class="meta">First Machines 2027 — Months 7–12 (300 DPI)</div></div>
+      <div><a href="hub-media/2026-11-29/ape_families_paperback_cover.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/ape_families_paperback_cover.jpg" loading="lazy" alt="Ape PB" /></a><div class="meta">Ape Families 2027 — Paperback Cover (KDP PASS)</div></div>
+      <div><a href="hub-media/2026-11-29/ape_families_hardcover_cover.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/ape_families_hardcover_cover.jpg" loading="lazy" alt="Ape HC" /></a><div class="meta">Ape Families 2027 — Hardcover Cover (KDP PASS)</div></div>
+    </div>
   </div>
   <div class="card">
     <h3>Book Cover Previews (held off KDP while calendars go first)</h3>
@@ -471,6 +502,43 @@
       <div><img class="prev" src="hub-media/kdp/fascism_watch_opt4.jpg" alt="Fascism Watch" /><div class="meta">Fascism Watch</div></div>
       <div><img class="prev" src="hub-media/kdp/fix_this_world_nov2026_victor.jpg" alt="Fix This World Nov" /><div class="meta">Fix This World Nov 2026</div></div>
       <div><img class="prev" src="hub-media/kdp/ai_and_your_job_cover.jpg" alt="AI & Your Job" /><div class="meta">AI &amp; Your Job</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pane-fleet" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div class="proj-head">
+      <div>
+        <h2 style="margin:0;font-size:18px;">&#128373; FLEET MEMBERS — Live Investigator Connection Wall</h2>
+        <div class="sub">Dynamic diagram of every fleet machine, hardware specs, online/offline status, current tasks, dedicated 1-of-8 Nod/Grisha lipsync cores, and who connects to whom.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn-pri" onclick="syncFleetWall()">&#8635; Refresh Live Status</button>
+        <span id="mw-sync-lbl" style="font-size:12px;color:#94a3b8;">Ready</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <div class="mw-board">
+        <svg class="mw-svg" id="mw-svg" viewBox="0 0 1120 740" preserveAspectRatio="none"></svg>
+        <div id="mw-nodes"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h3>Live Fleet Activity Feed (origin/mudel-master)</h3>
+      <div id="mw-ticker" style="font-size:12px;display:flex;flex-direction:column;gap:4px;">Loading...</div>
+    </div>
+    <div class="order-box" data-tab="fleet" style="margin-top:12px;">
+      <div class="order-top">
+        <b>Owner Comments &amp; Direct Orders — Fleet Members</b>
+        <div class="order-btns">
+          <select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select>
+          <button type="button" class="btn-pri" onclick="addOrder('fleet')">Save Comment / Order</button>
+          <button type="button" class="btn-sec" onclick="copyAllOrders()">Copy All Orders (MD)</button>
+        </div>
+      </div>
+      <textarea class="o-text" rows="2" placeholder="Leave a fleet order or machine directive..."></textarea>
+      <div class="o-list" id="orders-fleet"></div>
     </div>
   </div>
 </div></section>
@@ -485,6 +553,7 @@ function openTab(id, btn) {
     const f = document.getElementById('ok-frame');
     if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
   }
+  if (id === 'fleet') { renderFleetWall(); syncFleetWall(); }
   history.replaceState(null, '', '#' + id);
 }
 function openTabById(id) {
@@ -598,6 +667,86 @@ function downloadOrders() {
   const blob = new Blob([buildOrdersMd()], { type: 'text/markdown' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'OWNER-ARENA-ORDERS.md'; a.click();
 }
+
+// === FLEET MEMBERS DYNAMIC INVESTIGATOR WALL ===
+const MW_NODES = [
+  { id:'dmitri', x:435, y:16, title:'DMITRI (Owner)', role:'Supreme Authority · Final Sign-Off', specs:'Controls #2246, Arena Reviews, Budget & GPU Gate', def:'ext', task:'Reviewing Duet Arena Hub v2 & Shooting Range' },
+  { id:'kramer', x:65, y:160, title:'KRAMER (Fleet Boss)', role:'Claude Coordinator · Rulebooks', specs:'RULEBOOK.md, KDP Books, #2246 Orders, Cross-Brain QA', def:'on', task:'Coordinating fleet priorities on #2246' },
+  { id:'pc_agy', x:435, y:190, title:'PC ANTIGRAVITY', role:'Windows Operator · 15-Min Cron', specs:'Duet Arena Updates · TurboSquid Rigs · CPU Queue Dispatch', def:'on', task:'15-min sync, 20K Leagues & TurboSquid rigs' },
+  { id:'aistudio', x:805, y:160, title:'AI STUDIO CO-BRAIN', role:'Owner Browser Tab (Fenced)', specs:'aistudio.google.com · Hands-off Owner Tab fence', def:'ext', task:'Manual Owner co-brain' },
+  { id:'github', x:435, y:375, title:'GITHUB FLEET BUS', role:'mudel-master · media-exacto · Pages', specs:'PhotonBounce/photonbounce & business-demos', def:'on', task:'Live queue, heartbeats, GLB/MP4/MP3 storage' },
+  { id:'cpu_a', x:35, y:550, title:'COLAB CPU-A (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
+  { id:'cpu_b', x:315, y:550, title:'COLAB CPU-B (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
+  { id:'cpu_c', x:595, y:550, title:'COLAB CPU-C (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
+  { id:'img_1', x:860, y:375, title:'IMAGE SEAT (img-1)', role:'Image & Proof Worker', specs:'Polls mudel-master image/proof queue', def:'on', task:'Syncing live status...' },
+  { id:'adviser', x:65, y:375, title:'ADVISER / RULE #3 QA', role:'Cross-Brain 5-Cycle QA', specs:'members/adviser-seat · Independent 5x QA', def:'warn', task:'Rule #3 cross-brain QA lane' },
+  { id:'gpu_bw', x:860, y:550, title:'GPU LANE (Fenced)', role:'Owner/Boss Approval Only', specs:'Strict CPU-only fence active for PC seat', def:'warn', task:'Standby (CPU-only fence)' }
+];
+const MW_EDGES = [
+  ['dmitri','kramer','#f59e0b'],['dmitri','pc_agy','#38bdf8'],['dmitri','aistudio','#a855f7'],
+  ['kramer','pc_agy','#ef4444'],['kramer','adviser','#f59e0b'],['kramer','github','#38bdf8'],
+  ['pc_agy','github','#22c55e'],['pc_agy','adviser','#f59e0b'],
+  ['pc_agy','cpu_a','#22c55e'],['pc_agy','cpu_b','#22c55e'],['pc_agy','cpu_c','#22c55e'],
+  ['github','cpu_a','#38bdf8'],['github','cpu_b','#38bdf8'],['github','cpu_c','#38bdf8'],
+  ['github','img_1','#22c55e'],['github','gpu_bw','#f59e0b']
+];
+let mwLive = {};
+function renderFleetWall() {
+  const svg = document.getElementById('mw-svg'), box = document.getElementById('mw-nodes');
+  if (!svg || !box) return;
+  const pos = {};
+  MW_NODES.forEach(n => pos[n.id] = { x: n.x + 122, y: n.y + 65 });
+  svg.innerHTML = MW_EDGES.map(([a,b,c]) =>
+    `<line x1="${pos[a].x}" y1="${pos[a].y}" x2="${pos[b].x}" y2="${pos[b].y}" stroke="${c}" stroke-width="2" stroke-opacity="0.58" stroke-dasharray="6 4"/>`
+  ).join('');
+  box.innerHTML = MW_NODES.map(n => {
+    const st = mwLive[n.id] || { s: n.def, t: n.task, a: '' };
+    const dc = st.s==='on'?'mw-on':(st.s==='off'?'mw-off':(st.s==='ext'?'mw-ext':'mw-warn'));
+    const lb = st.s==='on'?'ONLINE':(st.s==='off'?'OFFLINE':(st.s==='ext'?'OWNER':'STANDBY'));
+    return `<div class="mw-node" style="left:${n.x}px;top:${n.y}px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;">
+        <strong style="font-size:12.5px;color:#fff;">${n.title}</strong>
+        <span style="font-size:10px;font-weight:700;white-space:nowrap;"><i class="mw-dot ${dc}"></i>${lb}${st.a?' · '+st.a:''}</span>
+      </div>
+      <div style="font-size:10px;color:#38bdf8;font-weight:700;text-transform:uppercase;margin-bottom:4px;">${n.role}</div>
+      <div style="font-size:10.5px;color:#cbd5e1;background:#0b0f17;border:1px solid #223047;border-radius:5px;padding:4px 6px;margin-bottom:4px;">${n.specs}</div>
+      <div style="font-size:10.5px;color:#94a3b8;"><strong style="color:#e2e8f0;">Now:</strong> ${st.t}</div>
+    </div>`;
+  }).join('');
+}
+async function syncFleetWall() {
+  const lbl = document.getElementById('mw-sync-lbl');
+  if (lbl) lbl.textContent = 'Syncing mudel-master...';
+  try {
+    const r = await fetch('https://api.github.com/repos/PhotonBounce/photonbounce/commits?sha=mudel-master&per_page=25');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const cs = await r.json();
+    const now = Date.now();
+    const ago = iso => { const m = Math.max(0, Math.round((now - new Date(iso))/60000)); return m<60 ? m+'m ago' : Math.floor(m/60)+'h '+m%60+'m ago'; };
+    const seen = {};
+    cs.forEach(c => {
+      const msg = (c.commit?.message || '').split('\n')[0];
+      const dt = c.commit?.committer?.date || c.commit?.author?.date;
+      const mins = Math.round((now - new Date(dt))/60000);
+      const s = mins <= 20 ? 'on' : 'off';
+      [['cpu_a',/cpu-a/i],['cpu_b',/cpu-b/i],['cpu_c',/cpu-c/i],['img_1',/img-1/i],['pc_agy',/pc-antigravity|0-2[67]/i]].forEach(([k,rx])=>{
+        if (!seen[k] && rx.test(msg)) seen[k] = { s, a: ago(dt), t: msg.slice(0, 88) };
+      });
+    });
+    mwLive = seen;
+    renderFleetWall();
+    const tk = document.getElementById('mw-ticker');
+    if (tk) tk.innerHTML = cs.slice(0, 12).map(c => {
+      const msg = (c.commit?.message || '').split('\n')[0].replace(/</g,'&lt;');
+      return `<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #223047;padding:3px 0;"><span>${msg}</span><span style="color:#94a3b8;white-space:nowrap;">${c.sha.slice(0,7)} · ${ago(c.commit?.committer?.date)}</span></div>`;
+    }).join('');
+    if (lbl) lbl.textContent = 'Live synced @ ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  } catch (e) {
+    renderFleetWall();
+    if (lbl) lbl.textContent = 'Cached view (' + e.message + ')';
+  }
+}
+
 attachPerAssetCommentBoxes();
 renderOrders();
 if (location.hash) {

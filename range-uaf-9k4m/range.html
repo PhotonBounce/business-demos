@@ -316,8 +316,10 @@ button.fire.safe{filter:grayscale(.7)}
         <span class="mp-badge" id="modelCountBadge">26 audited models · Zero prototypes</span>
       </div>
       <div class="seg mp-hidden" id="gunSeg" role="group" aria-label="Gun">
-        <button type="button" data-gun="AK" aria-pressed="true">AK Claude</button>
-        <button type="button" data-gun="MAK" aria-pressed="false">Makarov Claude</button>
+        <button type="button" data-gun="AK" data-sub="" aria-pressed="true">AK Claude</button>
+        <button type="button" data-gun="MAK" data-sub="" aria-pressed="false">Makarov Claude</button>
+        <button type="button" data-gun="MAK" data-sub="fort12" aria-pressed="false" title="Fort-12 v4.1 4K PBR Rigged (TurboSquid)">Fort-12 (4K Rigged)</button>
+        <button type="button" data-gun="AK" data-sub="svd" aria-pressed="false" title="SVD Dragunov 4K PBR Rigged (TurboSquid)">SVD Dragunov (4K Rigged)</button>
         <button type="button" data-gun="GAT" data-gat="6" aria-pressed="false" title="Premium weapon (fictional, outside the historical timeline); the older model">Tempest-6 Gatling <span class="prem">PREMIUM</span> <span class="oldm">older model</span></button>
         <button type="button" data-gun="GAT" data-gat="7" aria-pressed="false" title="Premium weapon (fictional, outside the historical timeline); the newer model, the one on the board">Tempest-7 Gatling <span class="prem">PREMIUM</span></button>
       </div>
@@ -520,6 +522,7 @@ const GUNS = {
 // TEMPEST-7 (owner 20 Nov, thread 07934cef "have both in shooting range and board"): the Vykhor-7 GLB (vykhor7-gun, 824 KB, no textures, mudel-master
 // exacto-sim/vykhor7/glb), driven by the same rotary-gun sim as the Tempest-6; its nodes are mapped at load (spin_pivot spins, barrel_<r1..l1> are the bores).
 const GAT7_URL = "models/tempest7.glb.gz.b64.txt", GAT7_CUT_URL = "models/drone-vykhor7-cut.glb";
+const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-4k-rigged.glb.gz.b64.txt";
 const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [120, 1000] };   // standard, extended (the Tempest-6's extended feed is the 1,000-round backpack)
 const VIEW_IDS = { AK: ["gl", "view-ak47"], MAK: ["gl-makarov", "view-makarov"], GAT: ["gl-gatling", "view-gatling"], VEH: ["gl-vehicle", "view-vehicle"] };
 let GAME = prefs.game === true;   // game controls (click-to-fire): OFF by default again (owner, 18 Nov): left-drag orbits, wheel/pinch zooms, right-drag/two-finger pans, a click never fires
@@ -1064,14 +1067,14 @@ function fitCamera() {
 let loadToken = 0;
 async function showModel() {
   if (S.vehicle) return showVehicle();
-  const gun = S.gun, variant = S.cut ? "cut" : "asm", g7 = gun === "GAT" && !!S.gat7, keyName = (g7 ? "GAT7" : gun) + ":" + variant;
+  const gun = S.gun, variant = S.cut ? "cut" : "asm", g7 = gun === "GAT" && !!S.gat7, sub = S.sub || "", keyName = (g7 ? "GAT7" : (sub ? sub.toUpperCase() : gun)) + ":" + variant;
   const token = ++loadToken;
   if (activeRig) { activeRig.flash.visible = false; activeRig.flashLight.intensity = 0; activeRig.kick = 0; activeRig.outer.position.x = 0; activeRig.outer.rotation.z = 0; scene.remove(activeRig.outer); }
   activeRig = null; anim = null;
   if (!models[keyName]) {
     $("loading").hidden = false;
     try {
-      let url = g7 ? (variant === "cut" ? GAT7_CUT_URL : GAT7_URL) : GUNS[gun].models[variant];
+      let url = g7 ? (variant === "cut" ? GAT7_CUT_URL : GAT7_URL) : (sub === "fort12" ? FORT12_URL : (sub === "svd" ? SVD_URL : GUNS[gun].models[variant]));
       if (S.hd && !g7) { const hd = url.replace(".glb.gz.b64.txt", "-hd.glb.gz.b64.txt"); try { const h = await fetch(hd, { method: "HEAD" }); if (h.ok && !/text\/html/.test(h.headers.get("content-type") || "")) url = hd; } catch {} }   // Blackwell HD: the HD model when the cockpit bundle has one, else the normal one
       const gltf = await fetchGLB(url, `${GUNS[gun].name}${variant === "cut" ? " cutaway" : ""}`);
       models[keyName] = buildRig(gltf, gun); if (g7) models[keyName].v7 = true;
@@ -2075,7 +2078,7 @@ $("clear").addEventListener("click", () => {
   refresh();
 });
 
-function gunBtnOn(b, g) { return b.dataset.gun === g && (!b.dataset.gat || (b.dataset.gat === "7") === !!S.gat7); }
+function gunBtnOn(b, g) { return b.dataset.gun === g && (!b.dataset.gat || (b.dataset.gat === "7") === !!S.gat7) && (b.dataset.sub === undefined || b.dataset.sub === (S.sub || "")); }
 function selectGat(want7) {   // switch between the two rotary guns (same sim, different model)
   want7 = !!want7;
   if (S.gun === "GAT" && !S.vehicle && !!S.gat7 !== want7) { releaseFire(); S.gat7 = want7; for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(gunBtnOn(b, "GAT"))); clearFloor(); newSession(); showModel(); updateAgeWarn(); return; }
@@ -2097,7 +2100,7 @@ function buildModeAndDist() {
   syncModeBtn();
   $("distSeg").innerHTML = G.dists.map((d) => `<button type="button" data-d="${d}" aria-pressed="${d === S.dist[S.gun]}">${d} m</button>`).join("");
 }
-$("gunSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.gat) selectGat(b.dataset.gat === "7"); if (S.vehicle) { leaveVehicle(b.dataset.gun); return; } setGun(b.dataset.gun); });
+$("gunSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const wantSub = b.dataset.sub || ""; if (b.dataset.gat) selectGat(b.dataset.gat === "7"); const sameDiff = (S.gun === b.dataset.gun && !S.vehicle && (S.sub || "") !== wantSub); S.sub = wantSub; if (sameDiff) { releaseFire(); for (const x of $("gunSeg").children) x.setAttribute("aria-pressed", String(gunBtnOn(x, S.gun))); clearFloor(); newSession(); showModel(); updateAgeWarn(); return; } if (S.vehicle) { leaveVehicle(b.dataset.gun); return; } setGun(b.dataset.gun); });
 $("distSeg").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   S.dist[S.gun] = +b.dataset.d; for (const x of $("distSeg").children) x.setAttribute("aria-pressed", String(x === b));
@@ -4029,4 +4032,7 @@ if (DEBUG) {
 
 </script>
 
+<script>
+(function(){let d=false;const t=setInterval(()=>{const s=document.getElementById('sound');const o=s&&s.querySelector('option[value="ai"]');if(o&&!o.disabled&&!d){d=true;s.value='ai';s.dispatchEvent(new Event('change',{bubbles:true}));clearInterval(t);}},400);setTimeout(()=>clearInterval(t),25000);})();
+</script>
 </body></html>
