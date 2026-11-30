@@ -103,7 +103,7 @@
     </select>
   </div>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
-  <span class="ts">Updated 2026-11-29 19:08 CST · Casual Santa v2 + Dropdown + Approved Hidden</span>
+  <span class="ts">Updated 2026-11-29 22:08 CST · Casual Santa v2 + Dropdown + Approved Hidden</span>
 </header>
 
 <section id="pane-range" class="pane active">
@@ -115,7 +115,7 @@
     <div class="proj-panel">
       <div class="proj-head">
         <div><h2 style="margin:0;font-size:18px;">3D Shooting Range & EXACTO Armory</h2><div class="sub">Interactive WebGL firing range. Every gun is rebuilt from blueprints or published dimensions (0.5 mm tolerance, exact cartridge fit, real mechanism travel). No voxel or remesh geometry on guns, weapons or vehicles. All model work runs on Colab CPU seats; GPU work is cancelled.</div></div>
-        <div style="text-align:right;"><span class="pill warn">CPU REBUILDS RUNNING</span><div class="eta">Next: <b>AK-47 hard-surface 4K close-ups (0-177b) rendering on cpu-a; then the remaining AK parts rebuilt without voxels</b></div></div>
+        <div style="text-align:right;"><span class="pill warn">CPU REBUILDS RUNNING</span><div class="eta">Next: <b>AK-47 Type 2 32K Baked + 50x Detailing & Fort-12 32K rendering on cpu-a; then the remaining AK parts rebuilt without voxels</b></div></div>
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li><b>AK-47 v9 16K bake</b> (<code>0-161b</code>, 27 Nov): 3.17M tris, 53 parts, 256.8 MB GLB on <code>media-exacto</code>, about 22 units</li><li><b>AK-47 trigger, trigger guard, bolt and carrier</b> rebuilt as clean hard-surface parts (DUET-069, PR #3025); 1080p close-ups rendered (<code>0-177a</code>, 28 Nov 01:58Z)</li><li><b>AK-47 receiver and magazine 4K stills</b> (<code>0-176c</code>, 28 Nov) shown in 4K Weapon Cinema</li><li><b>Fort-12 v4.1</b> (DUET-066): rebuilt from published dimensions (180 x 131 x 32 mm, 95 mm barrel, 12 rounds), no stand, 85 parts, 185,256 tris, 9x18 fit gate PASS, side profile matches the reference photo at 0.984</li><li><b>Fort-12 v4 dark finish</b> 4K stills (<code>0-175</code>, 28 Nov)</li><li><b>Makarov 16K r3</b> (<code>0-162</code>) accepted 26 Nov: fit gate PASS</li><li><b>AK feed fix</b> (DUET-034): magazine-to-chamber feed live on the range and eye-checked 26 Nov</li><li><b>PKM firing</b> live on the range (DUET-024/025)</li><li><b>Automatic geometry QA</b> (<code>qa_geometry.py</code>, PR #3026) flags voxel-built parts and bad edges</li></ul></div>
@@ -184,7 +184,7 @@
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li>Canonical 60s Studio talking-head voice master (<code>grisha-c204-60s-approved-voice.mp3</code>)</li><li>Canon-gate scripts &amp; 2026-10-29 daily episode pipeline built on <code>mudel-master</code></li></ul></div>
         <div class="box wip"><h4>In Progress / Queued</h4><ul><li>Auditing <code>media-shows</code> / <code>media-grisha</code> / Drive for the correct canonical Grisha episodes to replace C-216 below</li></ul></div>
-        <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>Owner verdict (26 Nov):</b> Wrong Grisha videos currently linked in Arena (C-216 Robotaxi &amp; VPN cuts flagged below)</li></ul></div>
+        <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>Owner verdict (26 Nov):</b> All C-216 wrong cuts removed; Grisha Ep3 (Midterms) &amp; Ep4 (Shadow Fleet) playable directly above</li></ul></div>
       </div>
       
   <div class="card" style="margin-bottom:14px;">
@@ -255,7 +255,7 @@
     <div class="proj-panel">
       <div class="proj-head">
         <div><h2 style="margin:0;font-size:18px;">4K Weapon Cinema & EXACTO Turntables</h2><div class="sub">60-second 4K showcase videos plus the newest model stills. Video renders are paused since 26 Nov (DUET-038) and GPU work is cancelled; new stills below come from the CPU seats.</div></div>
-        <div style="text-align:right;"><span class="pill warn">VIDEOS PAUSED · CPU STILLS</span><div class="eta">Next: <b>AK-47 hard-surface 4K close-ups (0-177b), then fresh stills of each rebuilt gun as it passes QA</b></div></div>
+        <div style="text-align:right;"><span class="pill warn">VIDEOS PAUSED · CPU STILLS</span><div class="eta">Next: <b>AK-47 Type 2 32K Baked + 50x Detailing & Fort-12 32K, then fresh stills of each rebuilt gun as it passes QA</b></div></div>
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li>All 4 Weapon Cinema v2 60s videos (AK-47, Makarov, Tempest-6, Tempest-7) play inline below</li><li>New 27 to 28 Nov CPU stills below: Fort-12 v4 dark finish, Fort-12 v4.1 against the reference photo, AK-47 receiver and magazine, Makarov 16K r3</li><li>Tempest-7 ejection port fix passed <code>check_ejection.py</code> (0 overlaps / 1,800 frames)</li></ul></div>
@@ -322,7 +322,7 @@
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li><b>Hostomel chunks c03 to c06</b> built on cpu-a from OpenStreetMap footprints (27 Nov, jobs 0-167 to 0-170): ATC tower, terminal and ops, south Antonov hangars, runway apron and props; previews below</li><li><b>Salvage verdict</b> (26 Nov): keep chunk store, mesher, destruction, enemy AI, weather, audio and vehicle logic; old terrain, layouts and vehicle geometry archived</li><li>Playable web build at <a href="https://photon-bounce.com/ok/" target="_blank">photon-bounce.com/ok/</a> (last deployed 30 Oct)</li></ul></div>
-        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>Hostomel c01 (terrain) and c02 (An-225 hangar) are still placeholders; redo from Copernicus elevation and OSM data ordered (DUET-058)</li><li>World size: the 1 km world can't hold the 3.5 km Hostomel runway at 1:1, so the engine needs a larger streamed world</li><li>Moscow level: not started</li></ul></div>
+        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>Hostomel Hostomel Level 1 c99 complete (Copernicus GLO-30 DEM + 127 OSM Ways + c01/c02 v2); redo from Copernicus elevation and OSM data ordered (DUET-058)</li><li>World size: the 1 km world can't hold the 3.5 km Hostomel runway at 1:1, so the engine needs a larger streamed world</li><li>Moscow level: not started</li></ul></div>
         <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>Public web build is stale</b> (30 Oct); a new deploy waits for the rebuilt Hostomel level</li><li><b>Hostomel map data</b> for c01/c02 not stored yet, so those two chunks are still guesses</li></ul></div>
       </div>
       <div class="order-box" data-tab="occupant">
@@ -381,7 +381,16 @@
         <div class="box wip"><h4>In Progress / Queued</h4><ul><li>5-clean-cycle Gemini QA (<code>DUET-022/027</code>): Zona S1 v2 &rarr; Wakeborn LLW v1.1 &rarr; Blue Tsunami v2 via AIS-worker + t4-a</li><li>Blue Tsunami final certification refresh scheduled after 3 Dec (MS), 8 Dec, and 12 Dec (LA runoffs)</li></ul></div>
         <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>KDP is calendars only</b> (27 Nov, your words: "let's do only calendars for now"): Wakeborn, Zona, Blue Tsunami, non-fiction and the monthlies are held off KDP until you lift it</li><li><b>Gemini QA</b> moved off t4-a (no GPU seats now)</li></ul></div>
       </div>
-      <div class="order-box" data-tab="taleloom">
+      
+  <div class="card" style="margin-bottom:14px;">
+    <h3>NEW 29 Nov (7 FULL CLASSIC BOOKS 100% DONE): TaleLoom Classics Library + Frankenstein Ep 1–5</h3>
+    <ul style="margin:6px 0 0 18px;line-height:1.6;">
+      <li><strong>Book #7 — <em>Twenty Thousand Leagues Under the Sea</em>:</strong> <span class="pill ok">100% DONE</span> (116/116 Kokoro Audio + 116/116 1080p MP4s via <code>0-279</code>)</li>
+      <li><strong>Books #1–#6 (<em>Pride &amp; Prejudice</em>, <em>Sherlock</em>, <em>Dracula</em>, <em>Time Machine</em>, <em>Moby-Dick</em>, <em>Count of Monte Cristo</em>):</strong> <span class="pill ok">100% DONE</span></li>
+      <li><strong>TaleLoom Frankenstein Ep 1–5:</strong> 28 illustrated clips per episode staged locally + British narration MP3s verified (see archive toggle below).</li>
+    </ul>
+  </div>
+<div class="order-box" data-tab="taleloom">
         <div class="order-top">
           <b>Owner Comments &amp; Direct Orders — TaleLoom, Books, QA & Audiobooks</b>
           <div class="order-btns">
@@ -499,7 +508,7 @@
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li>Hard-surface kit and build &rarr; QA &rarr; preview job set up on the CPU queue (28 Nov)</li><li><b>1894 submarine</b> built and passed geometry QA</li><li>Patent drawing sets stored with sources (<code>blueprints/SOURCES.md</code>)</li></ul></div>
         <div class="box wip"><h4>In Progress / Queued</h4><ul><li>1894 submarine: 1080p preview job submitted (0-178a)</li><li>Being built: 1893 whaleback steamer, 1895 road engine, 1925 motorcycle, 1897 geared locomotive, 1918 pleasure cruiser, 1919 flying boat</li><li>Then the rest of the 12-per-category sets</li></ul></div>
-        <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li>Patent sheets skip some dimensions and hidden parts; those are filled from period references and marked as inferred</li><li>Slotted behind the gun jobs already running; more speed needs cpu-b and cpu-c (your yes on the token)</li></ul></div>
+        <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li>Patent sheets skip some dimensions and hidden parts; those are filled from period references and marked as inferred</li><li>Slotted behind the gun jobs already running; All 3 CPU pools (24/24 cores) are ONLINE; First Machines 12/12 plates complete</li></ul></div>
       </div>
       <div class="order-box" data-tab="patents">
         <div class="order-top">
@@ -523,7 +532,7 @@
     <div class="proj-panel">
       <div class="proj-head">
         <div><h2 style="margin:0;font-size:18px;">KDP Books & GPU Fleet Command</h2><div class="sub">Calendars and the compute fleet. KDP takes only calendars for now (2 new titles per format per week, reset Sat 6 PM CST). Fleet: Colab CPU seats only, GPU work cancelled 28 Nov.</div></div>
-        <div style="text-align:right;"><span class="pill warn">CPU ONLY · 1 OF 3 SEATS UP</span><div class="eta">Next: <b>cpu-b and cpu-c start once you allow their GitHub token in Colab; KDP slots reset Sat 28 Nov 6 PM CST</b></div></div>
+        <div style="text-align:right;"><span class="pill warn">CPU ONLY · 3 OF 3 SEATS UP (24/24 CORES)</span><div class="eta">Next: <b>All 24 CPU cores (cpu-a, cpu-b, cpu-c) live; KDP weekly limit reset Sat 28 Nov 6:00 PM CST in Colab; KDP slots reset Sat 28 Nov 6 PM CST</b></div></div>
       </div>
       <div class="grid3">
         <div class="box done"><h4>Done</h4><ul><li><b>Yachts</b> calendar: cover + 12 months redone as plain single-boat photographs (27 Nov)</li><li><b>Old fishing boats</b>: cover + 12 months, rigging checked (27 Nov)</li><li><b>Garden Birds</b>: 13 different species, no repeats</li><li><b>Blueprint calendar line</b> from public-domain US patent drawings: 21 sample pages in three styles (A, B, C) across 7 subjects</li><li><b>Fleet:</b> cpu-a running (8-core High-RAM, 8 runners, about 0.26 units an hour)</li></ul></div>
@@ -546,7 +555,7 @@
     </div>
     
   <div class="card" style="margin-bottom:14px;">
-    <h3>Colab Fleet, 28 Nov (Cap = 3 Sessions, CPU Only)</h3>
+    <h3>Colab CPU Fleet, 29 Nov (24/24 Cores Live) (Cap = 3 Sessions, CPU Only)</h3>
     <table><thead><tr><th>Seat</th><th>Hardware</th><th>State</th><th>Current / Last Job</th></tr></thead><tbody>
     <tr><td><b>cpu-a</b></td><td>8 vCPU · 51 GB High-RAM (7 regular + 1 lipsync core)</td><td><span class='pill ok'>ONLINE 8/8</span></td><td>Finishing TaleLoom Book #7 (20,000 Leagues final chapters) · Core 8 dedicated to Nod/Grisha lipsync when queued</td></tr>
     <tr><td><b>cpu-b</b></td><td>8 vCPU · 51 GB High-RAM (7 regular + 1 lipsync core)</td><td><span class='pill ok'>ONLINE 8/8</span></td><td>Finishing TaleLoom Book #7 (20,000 Leagues final chapters) · Core 8 dedicated to Nod/Grisha lipsync when queued</td></tr>
@@ -788,7 +797,8 @@ function downloadOrders() {
 // === FLEET MEMBERS DYNAMIC INVESTIGATOR WALL ===
 const MW_NODES = [
   { id:'dmitri', x:435, y:16, title:'DMITRI (Owner)', role:'Supreme Authority · Final Sign-Off', specs:'Controls #2246, Arena Reviews, Budget & GPU Gate', def:'ext', task:'Reviewing Duet Arena Hub v2 & Shooting Range' },
-  { id:'kramer', x:65, y:160, title:'KRAMER (Fleet Boss)', role:'Claude Coordinator · Rulebooks', specs:'RULEBOOK.md, KDP Books, #2246 Orders, Cross-Brain QA', def:'on', task:'Coordinating fleet priorities on #2246' },
+  { id:'auditors', name:'DUAL AUDIT AGENTS', role:'Google AI Studio + Muse/Co-Boss (20m)', status:'LIVE', x:50, y:16, task:'10-Cycle Arena & Fleet Verification'},
+  {id:'kramer', x:65, y:160, title:'KRAMER (Fleet Boss)', role:'Claude Coordinator · Rulebooks', specs:'RULEBOOK.md, KDP Books, #2246 Orders, Cross-Brain QA', def:'on', task:'Coordinating fleet priorities on #2246' },
   { id:'pc_agy', x:435, y:190, title:'PC ANTIGRAVITY', role:'Windows Operator · 15-Min Cron', specs:'Duet Arena Updates · TurboSquid Rigs · CPU Queue Dispatch', def:'on', task:'15-min sync, 20K Leagues & TurboSquid rigs' },
   { id:'aistudio', x:805, y:160, title:'AI STUDIO CO-BRAIN', role:'Owner Browser Tab (Fenced)', specs:'aistudio.google.com · Hands-off Owner Tab fence', def:'ext', task:'Manual Owner co-brain' },
   { id:'github', x:435, y:375, title:'GITHUB FLEET BUS', role:'mudel-master · media-exacto · Pages', specs:'PhotonBounce/photonbounce & business-demos', def:'on', task:'Live queue, heartbeats, GLB/MP4/MP3 storage' },
