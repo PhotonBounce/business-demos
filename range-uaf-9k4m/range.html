@@ -516,13 +516,13 @@ const GUNS = {
         models: { asm: "models/makarov-claude.glb.gz.b64.txt", cut: "models/makarov-claude-cutaway.glb.gz.b64.txt" }, cip: 160, ext: EXT.MAK,
         tgtW: { 1.5: 40, 10: 30, 25: 40, 50: 60 }, cal: 9.27 },
   GAT: { get name() { return typeof S !== "undefined" && S.gat7 ? "Tempest-7 Gatling" : "Tempest-6 Gatling"; }, modes: [["low", "LOW (1,200 rpm)"], ["med", "MED (2,000 rpm)"], ["high", "HIGH (3,000 rpm)"]], dists: [1.5, 25, 100, 300],
-        models: { asm: "models/gatling.glb.gz.b64.txt", cut: "models/gatling-cutaway.glb.gz.b64.txt" }, cip: 430, ext: EXT.GAT,
+        models: { asm: "models/gatling-hd.glb.gz.b64.txt", cut: "models/gatling-cutaway.glb.gz.b64.txt" }, cip: 430, ext: EXT.GAT,
         tgtW: { 1.5: 55, 25: 30, 100: 50, 300: 100 }, cal: 5.56 },
 };
 // TEMPEST-7 (owner 20 Nov, thread 07934cef "have both in shooting range and board"): the Vykhor-7 GLB (vykhor7-gun, 824 KB, no textures, mudel-master
 // exacto-sim/vykhor7/glb), driven by the same rotary-gun sim as the Tempest-6; its nodes are mapped at load (spin_pivot spins, barrel_<r1..l1> are the bores).
 const GAT7_URL = "models/tempest7.glb.gz.b64.txt", GAT7_CUT_URL = "models/drone-vykhor7-cut.glb";
-const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-4k-rigged.glb.gz.b64.txt";
+const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-c147-glass-pso1.glb.gz.b64.txt";
 const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [120, 1000] };   // standard, extended (the Tempest-6's extended feed is the 1,000-round backpack)
 const VIEW_IDS = { AK: ["gl", "view-ak47"], MAK: ["gl-makarov", "view-makarov"], GAT: ["gl-gatling", "view-gatling"], VEH: ["gl-vehicle", "view-vehicle"] };
 let GAME = prefs.game === true;   // game controls (click-to-fire): OFF by default again (owner, 18 Nov): left-drag orbits, wheel/pinch zooms, right-drag/two-finger pans, a click never fires
@@ -3010,7 +3010,7 @@ function stepRotor(rawDt) {
 
 // ---- vehicles (outdoor range): the Tractor UA, its dozer blade, its flag and the Tempest-6 on the turret ring
 let vehRig = null, vehLoading = null;
-const VEH_MODELS = { tractor: "models/tractor-ua.glb.gz.b64.txt" };
+const VEH_MODELS = { tractor: "models/tractor-hd.glb.gz.b64.txt" };
 // VIEW-ONLY vehicles (orbit / inspect / Reset view / Maximize; the tractor's roof Tempest-6 is the only vehicle gun wired to the sim).
 // Sources: T-64BV = projects/ok-arena-k7x9/models (origin/main); BMP-3 and BM-21 = the v5 hero exports (origin/mudel-master shows/gpu/production/inputs/*-v5-hero.glb.gz.b64.part*).
 // Their pivots: BMP-3 turret -> gun (+ spin_* road wheels, rollers, idlers, sprockets); BM-21 launcher_traverse -> launcher_elevation (+ spin_* wheels).
