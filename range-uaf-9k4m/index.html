@@ -71,6 +71,12 @@
   .mw-warn { background:#f59e0b; }
   .mw-off { background:#ef4444; }
   .mw-ext { background:#a855f7; }
+
+  /* RULEBOOK 3.11 ARENA: Approved / Earlier items hidden behind a big toggle button */
+  .approved-toggle-btn { display:block; width:100%; margin:16px 0 8px; padding:12px 16px; background:#15251c; color:#4ade80; border:1.5px solid #22c55e; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer; text-align:center; letter-spacing:.3px; }
+  .approved-toggle-btn:hover { background:#1c3326; }
+  .approved-section { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #294063; }
+  .approved-section.open { display:block; }
 </style>
 </head>
 <body>
@@ -89,7 +95,7 @@
     <button class="tab" onclick="openTab('fleet',this)">&#128373; FLEET MEMBERS</button>
   </div>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
-  <span class="ts">Updated 2026-11-29 18:15 CST</span>
+  <span class="ts">Updated 2026-11-29 18:24 CST · Approved items hidden behind buttons</span>
 </header>
 
 <section id="pane-range" class="pane active">
@@ -192,12 +198,16 @@
     <div class="card"><h3>Grisha Talking Head Option 2 r2 <span class="pill ok">OWNER KEEP</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha_talking_head_option2_r2.mp4"></video><div class="meta">Kept per Dmitri ("keep this one, i may use it"). Wrong-Grisha c209 / Orban / Lukashenko / Putin &amp; bad-stress Ep3/Ep4 excluded.</div></div>
     <div class="card"><h3>Grisha 3-View 10s Preview (c175) <span class="pill warn">PUSH FURTHER</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha-c175-3view-10s-preview.mp4"></video><div class="meta">Kept per Dmitri ("needs to be pushed further").</div></div>
   </div>
-  <div class="grid2">
+  <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-grisha-old', this)">&#9989; Show Approved / Archive Grisha Production Folders & Reference Audio (4 cards)</button>
+<div id="app-grisha-old" class="approved-section">
+<div class="grid2">
     <div class="card"><h3>Grisha — 2026-10-29 Dailies v2 (Madyar / Trumplo / Zetniki)</h3><div class="meta"><b>Status:</b> In Progress · Folder: <code>members/cloud-claude-work/grisha/2026-10-29-dailies-v2/</code> · Rendered multi-variant frames &amp; scripts; ready for final Blackwell assembly.</div></div>
     <div class="card"><h3>Grisha — 2026-11-17 Midterms Special</h3><div class="meta"><b>Status:</b> In Progress · Folder: <code>members/cloud-claude-work/grisha/2026-11-17-midterms/</code> · Scripted &amp; stress-marked (<code>midterms-v2.txt</code>); awaiting approved visual frames (zero Qwen/small-Flux per CB-38).</div></div>
     <div class="card"><h3>Grisha — 2026-11-19 Robotaxi &amp; VPN (Canonical Illustrated Builds)</h3><div class="meta"><b>Status:</b> Rebuilding (C-216 wrong cuts removed) · Folders: <code>2026-11-19-robotaxi/</code> &amp; <code>2026-11-19-vpn/</code> · Approved 60s Voice Master below:</div><audio controls style="margin-top:8px;" src="hub-media/grisha-60s-voice.mp3"></audio></div>
     <div class="card"><h3>Grisha — Catchup Animated &amp; Books Episodes (2026-09-27 / 2026-10-26)</h3><div class="meta"><b>Status:</b> Storyboard / v3 Frames Ready · Alaska Supermarket, Bali Monkeys iPhone, Cocaine Bear, Army Drunk Worldwars, Brave New World, Buddenbrooks, Canterville Ghost, Count of Monte Cristo, Cyberiad, Skotny Dvor.</div></div>
   </div>
+
+</div>
 </div></section>
 
 <section id="pane-cinema" class="pane"><div class="wrap">
@@ -227,14 +237,18 @@
       </div>
     </div>
     
-  <h3 style="margin:6px 0 10px;">4K Weapon Cinema v2 (60s Playable Inline)</h3>
+  <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-cinema-v2', this)">&#9989; Show Approved / Earlier 4K Weapon Cinema v2 Videos (4 videos)</button>
+<div id="app-cinema-v2" class="approved-section">
+<h3 style="margin:6px 0 10px;">4K Weapon Cinema v2 (60s Playable Inline)</h3>
   <div class="grid2">
     <div class="card"><h3>AK-47 4K Cinema v2 (60s)</h3><video controls preload="metadata" src="media/cinema/ak47-cinema-v2-60s-web.mp4"></video><div class="meta">Full 4K master (92 MB) on PC/Drive · Web stream plays inline here</div></div>
     <div class="card"><h3>Makarov PM 4K Cinema v2 (60s)</h3><video controls preload="metadata" src="media/cinema/makarov-cinema-v2-60s-web.mp4"></video><div class="meta">Full 4K master (52 MB) on PC/Drive · Web stream plays inline here</div></div>
     <div class="card"><h3>Tempest-6 Gatling 4K Cinema v2 (60s)</h3><video controls preload="metadata" src="media/cinema/tempest6-cinema-v2-60s-web.mp4"></video><div class="meta">Full 4K master (60 MB) on PC/Drive · Web stream plays inline here</div></div>
     <div class="card"><h3>Tempest-7 Gatling 4K Cinema v2 (60s)</h3><video controls preload="metadata" src="media/cinema/tempest7-cinema-v2-60s-web.mp4"></video><div class="meta">Full 4K master (71 MB) on PC/Drive · r2 ejection-port fix built (0477e3f1)</div></div>
   </div>
-  <h3 style="margin:18px 0 10px;">New 27&ndash;28 Nov: CPU stills (full size, open to zoom)</h3>
+  
+</div>
+<h3 style="margin:18px 0 10px;">New 27&ndash;28 Nov: CPU stills (full size, open to zoom)</h3>
   <div class="grid4">
     <div class="card"><h3>Fort-12 v4 Dark Finish, Left</h3><a href="hub-media/2026-11-28/fort12_v4_dark_left.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-28/fort12_v4_dark_left.jpg" alt="Fort-12 v4 dark left" loading="lazy" /></a><div class="meta">3840x2160 · job 0-175 · 28 Nov · no stand</div></div>
     <div class="card"><h3>Fort-12 v4 Dark Finish, 3/4 Front</h3><a href="hub-media/2026-11-28/fort12_v4_dark_34front_left.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-28/fort12_v4_dark_34front_left.jpg" alt="Fort-12 v4 dark 3/4" loading="lazy" /></a><div class="meta">3840x2160 · job 0-175 · 28 Nov</div></div>
@@ -244,13 +258,17 @@
     <div class="card"><h3>Makarov 16K r3, Full</h3><a href="hub-media/2026-11-28/makarov-v9-r3_2026-11-26_full.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-28/makarov-v9-r3_2026-11-26_full.jpg" alt="Makarov r3" loading="lazy" /></a><div class="meta">Job 0-162 · accepted 26 Nov · fit gate PASS</div></div>
     <div class="card"><h3>Makarov 16K r3, Slide Macro</h3><a href="hub-media/2026-11-28/makarov-v9-r3_2026-11-26_macro-slide.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-28/makarov-v9-r3_2026-11-26_macro-slide.jpg" alt="Makarov r3 slide" loading="lazy" /></a><div class="meta">Job 0-162 · 26 Nov</div></div>
   </div>
-  <h3 style="margin:18px 0 10px;">Earlier: Makarov V9 16K r2 (<code>0-149</code>, 1.88M tris, 16384px PBR+AO+ORM)</h3>
+  <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-cinema-old', this)">&#9989; Show Approved / Earlier Makarov V9 16K r2 Stills (4 images)</button>
+<div id="app-cinema-old" class="approved-section">
+<h3 style="margin:18px 0 10px;">Earlier: Makarov V9 16K r2 (<code>0-149</code>, 1.88M tris, 16384px PBR+AO+ORM)</h3>
   <div class="grid4">
     <div class="card"><h3>Full Studio After Shot</h3><img class="prev" src="media/exacto/after_makarov16k_hd.jpg" alt="Makarov 16K after" /></div>
     <div class="card"><h3>Macro — Frame</h3><img class="prev" src="media/exacto/macro_makarov16k_frame_hd.jpg" alt="Makarov 16K frame" /></div>
     <div class="card"><h3>Macro — Slide</h3><img class="prev" src="media/exacto/macro_makarov16k_slide_hd.jpg" alt="Makarov 16K slide" /></div>
     <div class="card"><h3>Macro — Barrel</h3><img class="prev" src="media/exacto/macro_makarov16k_barrel_hd.jpg" alt="Makarov 16K barrel" /></div>
   </div>
+
+</div>
 </div></section>
 
 <section id="pane-occupant" class="pane"><div class="wrap">
@@ -289,7 +307,9 @@
     <div class="card"><h3>c01 Terrain (Copernicus GLO-30 DEM v2)</h3><a href="hub-media/2026-11-29/hostomel_c01_terrain_v2.png" target="_blank"><img class="prev" src="hub-media/2026-11-29/hostomel_c01_terrain_v2.png" loading="lazy" alt="Hostomel c01" /></a><div class="meta">Real EU Copernicus GLO-30 elevation (119.7–220.4m ASL)</div></div>
     <div class="card"><h3>c02 An-225 Mriya Hangar v2 (Real OSM)</h3><a href="hub-media/2026-11-29/hostomel_c02_an225_hangar_v2.png" target="_blank"><img class="prev" src="hub-media/2026-11-29/hostomel_c02_an225_hangar_v2.png" loading="lazy" alt="Hostomel c02" /></a><div class="meta">OSM footprint 428697743 grounded on DEM</div></div>
   </div>
-  <h3 style="margin:6px 0 10px;">Hostomel Airport: CPU Voxel Chunks (27 Nov, work in progress)</h3>
+  <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-ok-old', this)">&#9989; Show Approved / Earlier Hostomel Chunks & Pre-Rebuild Weapon Assets (8 cards)</button>
+<div id="app-ok-old" class="approved-section">
+<h3 style="margin:6px 0 10px;">Hostomel Airport: CPU Voxel Chunks (27 Nov, work in progress)</h3>
   <div class="grid4">
     <div class="card"><h3>c03 ATC Tower</h3><img class="prev" src="hub-media/2026-11-28/hostomel_c03_atc_tower.png" alt="Hostomel c03" loading="lazy" /><div class="meta">OSM footprint · exterior + cutaway interior · job 0-167</div></div>
     <div class="card"><h3>c04 Terminal &amp; Ops</h3><img class="prev" src="hub-media/2026-11-28/hostomel_c04_terminal_ops.png" alt="Hostomel c04" loading="lazy" /><div class="meta">Job 0-168</div></div>
@@ -303,6 +323,8 @@
     <div class="card"><h3>UE5 Project &amp; Pixel Streaming 2</h3><div class="meta" style="margin-top:0;line-height:1.6;"><code>OccupantKiller.uproject</code> + <code>import_fleet_glbs_and_render.py</code> + <code>launch_pixel_streaming2.py</code> ready in <code>members/antigravity-work/ue5/OccupantKiller/</code>.</div></div>
     <div class="card"><h3>Web Playable &amp; Release Audit</h3><div class="meta" style="margin-top:0;line-height:1.6;"><a href="https://photon-bounce.com/ok/" target="_blank"><b>Launch Web Build (photon-bounce.com/ok/) &rarr;</b></a><br>Audit <code>OK-1..OK-8</code> complete; 3 Nov build + Bradley stage-5 fix + public APK/EXE mirror queued.</div></div>
   </div>
+
+</div>
 </div></section>
 
 <section id="pane-taleloom" class="pane"><div class="wrap">
@@ -333,7 +355,9 @@
     </div>
     
   
-      <div class="banner"><b>UPDATED PER OWNER ARENA ORDER (03:37Z):</b> All active project audiobooks (Wakeborn, Zona Chronicles, Fix This World, Dictatorships Today, Marmalade Ledger, Quiet Count, TaleLoom Frankenstein Ep01&ndash;Ep05) are now playable &amp; downloadable right here.</div>
+      <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-taleloom-old', this)">&#9989; Show Approved / Earlier Mastered Audiobooks & Book Drafts (17 MP3s + 4 Docs)</button>
+<div id="app-taleloom-old" class="approved-section">
+<div class="banner"><b>UPDATED PER OWNER ARENA ORDER (03:37Z):</b> All active project audiobooks (Wakeborn, Zona Chronicles, Fix This World, Dictatorships Today, Marmalade Ledger, Quiet Count, TaleLoom Frankenstein Ep01&ndash;Ep05) are now playable &amp; downloadable right here.</div>
       <div class="grid2">
         <div class="card"><h3>Active Book Drafts &amp; QA Docs (Google Drive)</h3>
           <ul style="margin:6px 0 0 18px;line-height:1.8;">
@@ -387,6 +411,8 @@
         </div>
       </div>
     
+
+</div>
 </div></section>
 
 <section id="pane-kalshi" class="pane"><div class="wrap">
@@ -495,7 +521,9 @@
       <div><a href="hub-media/2026-11-29/ape_families_hardcover_cover.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/ape_families_hardcover_cover.jpg" loading="lazy" alt="Ape HC" /></a><div class="meta">Ape Families 2027 — Hardcover Cover (KDP PASS)</div></div>
     </div>
   </div>
-  <div class="card">
+  <button type="button" class="approved-toggle-btn" onclick="toggleApproved('app-kdp-old', this)">&#9989; Show Approved / Held Book Cover Previews (4 covers)</button>
+<div id="app-kdp-old" class="approved-section">
+<div class="card">
     <h3>Book Cover Previews (held off KDP while calendars go first)</h3>
     <div class="grid4">
       <div><img class="prev" src="hub-media/kdp/daily_dose_trump_oct2026.jpg" alt="Daily Dose Oct 2026" /><div class="meta">Daily Dose Oct 2026 ($0.99 / 35%)</div></div>
@@ -504,6 +532,8 @@
       <div><img class="prev" src="hub-media/kdp/ai_and_your_job_cover.jpg" alt="AI & Your Job" /><div class="meta">AI &amp; Your Job</div></div>
     </div>
   </div>
+
+</div>
 </div></section>
 
 <section id="pane-fleet" class="pane"><div class="wrap">
@@ -544,6 +574,14 @@
 </div></section>
 
 <script>
+
+function toggleApproved(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.classList.toggle('open');
+  btn.innerHTML = (open ? '&#9660; Hide ' : '&#9989; Show ') + btn.textContent.replace(/^[^A-Za-z]*(Show|Hide)\s+/i, '');
+}
+
 function openTab(id, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
