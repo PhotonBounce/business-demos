@@ -9,6 +9,13 @@
   #modelPicker optgroup { background:#0e131d; color:#8fb7ff; font-weight:700; }
   #modelPicker option { background:#161d2b; color:#eef3ff; font-weight:500; }
   .mp-badge { font-size:11px; padding:3px 7px; border-radius:999px; background:#1c2940; color:#8fd0ff; border:1px solid #314b74; }
+  #projectTabsWrap { display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:100%; margin-bottom:6px; }
+  #projectTabs { display:flex; flex-wrap:wrap; gap:5px; }
+  .proj-tab { padding:4px 10px; border-radius:6px; border:1px solid #314b74; background:#141b28; color:#c8d8f0; font:600 12px/1.2 system-ui,sans-serif; cursor:pointer; }
+  .proj-tab:hover { background:#1d2940; color:#fff; }
+  .proj-tab[aria-selected="true"] { background:#c62f2b; border-color:#e04944; color:#fff; }
+  .proj-tab .pt-cnt { opacity:0.75; font-weight:500; margin-left:4px; font-size:11px; }
+  .wip-toggle { display:inline-flex; align-items:center; gap:5px; margin-left:auto; font:600 11px/1.2 system-ui,sans-serif; color:#9bb3d4; cursor:pointer; user-select:none; padding:3px 8px; border-radius:6px; border:1px solid #2b3c58; background:#101622; }
   #gunSeg.mp-hidden, #vehSeg.mp-hidden { display:none !important; }
 
 </style></head><body>
@@ -230,23 +237,29 @@ button.fire.safe{filter:grayscale(.7)}
   </header>
 
   <section class="controls" aria-label="Range settings">
-    <div class="ctl wide"><span>Gun</span>
+    <div class="ctl wide"><span>Project &amp; Model</span>
+            <div id="projectTabsWrap">
+              <div id="projectTabs" role="tablist" aria-label="Projects"></div>
+              <label class="wip-toggle" title="Toggle unpassed work-in-progress models">
+                <input type="checkbox" id="showWipToggle" />
+                <span>Show work-in-progress</span>
+              </label>
+            </div>
             <div id="modelPickerWrap">
         <select id="modelPicker" aria-label="Select Model">
-        <optgroup label="★ NEWEST HD Small Arms (Live Fire + AI Audio + Cutaway)">
-          <option value="gun:FORT12" selected>&#9733; NEW 29 Nov: Fort-12 v4.1 (4K PBR Rigged · LIVE FIRE + AI AUDIO)</option>
-          <option value="gun:SVD">&#9733; NEW 29 Nov: SVD Dragunov (c147 Glass PSO-1 · 47.9 MB · LIVE FIRE + AI AUDIO)</option>
-          <option value="gun:AK">&#9733; AK-47 Working Internals (+ Cutaway · 1.12M tris · LIVE)</option>
-          <option value="gun:MAK">&#9733; Makarov PM (+ Cutaway · 901K tris · LIVE)</option>
-          <option value="gun:GAT7">&#9733; Tempest-7 Gatling HD (+ Cutaway · LIVE)</option>
-        </optgroup>
-        <optgroup label="★ NEWEST HD Vehicles (Live Fire)">
-          <option value="veh:t64bv">T-64BV Main Battle Tank [867K tris · LIVE]</option>
-          <option value="veh:bmp3">BMP-3 IFV [887K tris · LIVE]</option>
-          <option value="veh:tractor">Tractor UA HD + Roof Gatling [37.6 MB · LIVE]</option>
+        <optgroup label="Passed Models">
+          <option value="gun:FORT12" selected>Fort-12 v4.1 (4K Rigged)</option>
+          <option value="gun:SVD">SVD Dragunov (4K Rigged)</option>
+          <option value="gun:AK">AK-47 (Working Internals)</option>
+          <option value="gun:MAK">Makarov PM</option>
+          <option value="gun:GAT7">Tempest-7 Gatling</option>
+          <option value="veh:t64bv">T-64BV Main Battle Tank</option>
+          <option value="veh:bmp3">BMP-3 IFV</option>
+          <option value="veh:bm21">BM-21 Grad</option>
+          <option value="veh:tractor">Tractor UA HD</option>
         </optgroup>
         </select>
-        <span class="mp-badge" id="modelCountBadge">8 HD models (Recents Only) · 29 Nov Fort-12 4K Rigged & SVD c147 Glass PSO-1 LIVE</span>
+        <span class="mp-badge" id="modelCountBadge" data-manifest-ts>Loading manifest…</span>
       </div>
       <div class="seg mp-hidden" id="gunSeg" role="group" aria-label="Gun">
         <button type="button" data-gun="AK" data-sub="" aria-pressed="true">AK Claude</button>
@@ -3353,6 +3366,88 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
   $("vehSeg").addEventListener("click", () => setTimeout(syncPicker, 20));
   syncPicker();
   window.__syncModelPicker = syncPicker;
+
+  // ---- Order 81: Manifest-driven Project Tabs (one tab per project, passed-only default + WIP toggle) ----
+  let activeProject = null;
+  function buildProjectUI(manifest) {
+    const tabsEl = $("projectTabs");
+    const wipEl = $("showWipToggle");
+    const badgeEl = $("modelCountBadge");
+    if (!tabsEl || !manifest || !Array.isArray(manifest.models)) return;
+    const showWip = !!(wipEl && wipEl.checked);
+    const visibleModels = manifest.models.filter((m) => showWip || m.status === "passed");
+    const byProj = new Map();
+    for (const m of visibleModels) {
+      const p = m.project || "Other";
+      if (!byProj.has(p)) byProj.set(p, []);
+      byProj.get(p).push(m);
+    }
+    const projNames = Array.from(byProj.keys());
+    if (!activeProject || !byProj.has(activeProject)) {
+      activeProject = projNames[0] || null;
+    }
+
+    tabsEl.innerHTML = "";
+    for (const pName of projNames) {
+      const list = byProj.get(pName);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "proj-tab";
+      b.dataset.project = pName;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(pName === activeProject));
+      b.innerHTML = `${pName}<span class="pt-cnt">(${list.length})</span>`;
+      b.addEventListener("click", () => {
+        activeProject = pName;
+        renderModelsForProject(manifest, byProj, showWip, true);
+      });
+      tabsEl.appendChild(b);
+    }
+    renderModelsForProject(manifest, byProj, showWip, false);
+    if (badgeEl) {
+      const pCnt = (manifest.counts && manifest.counts.passed != null) ? manifest.counts.passed : visibleModels.length;
+      badgeEl.textContent = showWip
+        ? `${visibleModels.length} models (${pCnt} passed + WIP) · Updated ${manifest.updated_utc}`
+        : `${pCnt} passed models · Updated ${manifest.updated_utc}`;
+    }
+  }
+
+  function renderModelsForProject(manifest, byProj, showWip, triggerSwitch) {
+    const tabsEl = $("projectTabs");
+    if (tabsEl) {
+      for (const b of tabsEl.querySelectorAll(".proj-tab")) {
+        b.setAttribute("aria-selected", String(b.dataset.project === activeProject));
+      }
+    }
+    const list = (activeProject && byProj.get(activeProject)) || [];
+    mp.innerHTML = "";
+    const og = document.createElement("optgroup");
+    og.label = `${activeProject || "Models"} (${showWip ? "Passed + WIP" : "Passed"})`;
+    for (const m of list) {
+      const opt = document.createElement("option");
+      opt.value = m.range_key || "gun:AK";
+      opt.dataset.modelId = m.id;
+      opt.textContent = m.status === "wip" ? `[WIP] ${m.label}` : m.label;
+      og.appendChild(opt);
+    }
+    mp.appendChild(og);
+    if (list.length) {
+      window.CURRENT_ASSET_ID = list[0].id;
+      mp.selectedIndex = 0;
+      if (triggerSwitch) {
+        mp.dispatchEvent(new Event("change"));
+      }
+    }
+  }
+
+  const wipToggle = $("showWipToggle");
+  if (wipToggle) {
+    wipToggle.addEventListener("change", () => {
+      if (window.ARENA_MANIFEST) buildProjectUI(window.ARENA_MANIFEST);
+    });
+  }
+  window.addEventListener("arena:manifest-ready", (e) => buildProjectUI(e.detail));
+  if (window.ARENA_MANIFEST) buildProjectUI(window.ARENA_MANIFEST);
 })();
 
 syncOpenLink();

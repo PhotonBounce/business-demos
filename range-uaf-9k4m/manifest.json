@@ -1,13 +1,15 @@
 {
- "schema": "photonbounce-arena-manifest-v1",
- "order": "ORDER-35-DYNAMIC-MANIFEST",
- "updated_utc": "2026-12-02T01:29:42Z",
+ "schema": "photonbounce-arena-manifest-v2",
+ "order": "ORDER-81-PROJECT-TABS-PASSED-DEFAULT",
+ "updated_utc": "2026-12-02T12:19:53Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
  "counts": {
   "models": 111,
-  "sound_groups": 2
+  "sound_groups": 2,
+  "passed": 10,
+  "wip": 101
  },
  "models": [
   {
@@ -17,7 +19,10 @@
    "url": "models/9m22-rocket.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 155504,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ak-claude-cutaway",
@@ -26,7 +31,10 @@
    "url": "models/ak-claude-cutaway.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 7110964,
-   "version": "published"
+   "version": "published",
+   "project": "AK-47",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ak-claude",
@@ -35,7 +43,10 @@
    "url": "models/ak-claude.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 12129844,
-   "version": "published"
+   "version": "published",
+   "project": "AK-47",
+   "status": "passed",
+   "range_key": "gun:AK"
   },
   {
    "id": "alligator-cut",
@@ -44,7 +55,10 @@
    "url": "models/alligator-cut.glb",
    "format": "glb",
    "size_bytes": 194284,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "alligator-glass",
@@ -53,7 +67,10 @@
    "url": "models/alligator-glass.glb",
    "format": "glb",
    "size_bytes": 199948,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "alligator-reg",
@@ -62,7 +79,10 @@
    "url": "models/alligator-reg.glb",
    "format": "glb",
    "size_bytes": 199948,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ammo-bmp3-100-atgm",
@@ -71,7 +91,10 @@
    "url": "models/ammo-bmp3-100-atgm.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 26364,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ammo-bmp3-100-hefrag",
@@ -80,7 +103,10 @@
    "url": "models/ammo-bmp3-100-hefrag.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 20408,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ammo-t64-apfsds",
@@ -89,7 +115,10 @@
    "url": "models/ammo-t64-apfsds.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 40872,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ammo-t64-heat",
@@ -98,7 +127,10 @@
    "url": "models/ammo-t64-heat.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 37528,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ammo-t64-hefrag",
@@ -107,7 +139,10 @@
    "url": "models/ammo-t64-hefrag.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 36212,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "bm21-hd-4k",
@@ -116,7 +151,10 @@
    "url": "models/bm21-hd-4k.glb",
    "format": "glb",
    "size_bytes": 17122412,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:bm21"
   },
   {
    "id": "bm21",
@@ -125,7 +163,10 @@
    "url": "models/bm21.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 3411896,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:bm21"
   },
   {
    "id": "bmp2-hd",
@@ -134,7 +175,10 @@
    "url": "models/bmp2-hd.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 30287684,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "bmp3-hd-4k",
@@ -143,7 +187,10 @@
    "url": "models/bmp3-hd-4k.glb",
    "format": "glb",
    "size_bytes": 15664860,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:bmp3"
   },
   {
    "id": "bmp3",
@@ -152,7 +199,10 @@
    "url": "models/bmp3.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 5098836,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:bmp3"
   },
   {
    "id": "drone-fpv10-v5",
@@ -161,7 +211,10 @@
    "url": "models/drone-fpv10-v5.glb",
    "format": "glb",
    "size_bytes": 9878840,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-loiterx-v5",
@@ -170,7 +223,10 @@
    "url": "models/drone-loiterx-v5.glb",
    "format": "glb",
    "size_bytes": 6768480,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-reconquad-v5",
@@ -179,7 +235,10 @@
    "url": "models/drone-reconquad-v5.glb",
    "format": "glb",
    "size_bytes": 7424404,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-shahed136",
@@ -188,7 +247,10 @@
    "url": "models/drone-shahed136.glb",
    "format": "glb",
    "size_bytes": 5741520,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-vampire-v5",
@@ -197,7 +259,10 @@
    "url": "models/drone-vampire-v5.glb",
    "format": "glb",
    "size_bytes": 13172752,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-vykhor7-cut",
@@ -206,7 +271,10 @@
    "url": "models/drone-vykhor7-cut.glb",
    "format": "glb",
    "size_bytes": 710240,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "drone-vykhor7",
@@ -215,7 +283,10 @@
    "url": "models/drone-vykhor7.glb",
    "format": "glb",
    "size_bytes": 10571376,
-   "version": "published"
+   "version": "published",
+   "project": "Drones",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "elephant-700ne-cut",
@@ -224,7 +295,10 @@
    "url": "models/elephant-700ne-cut.glb",
    "format": "glb",
    "size_bytes": 190268,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "elephant-700ne-gls",
@@ -233,7 +307,10 @@
    "url": "models/elephant-700ne-gls.glb",
    "format": "glb",
    "size_bytes": 194516,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "elephant-700ne-reg",
@@ -242,7 +319,10 @@
    "url": "models/elephant-700ne-reg.glb",
    "format": "glb",
    "size_bytes": 194516,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort12-1m-hero-cutaway",
@@ -251,7 +331,10 @@
    "url": "models/fort12-1m-hero-cutaway.glb",
    "format": "glb",
    "size_bytes": 30790668,
-   "version": "published"
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "gun:FORT12"
   },
   {
    "id": "fort12-1m-hero",
@@ -260,7 +343,10 @@
    "url": "models/fort12-1m-hero.glb",
    "format": "glb",
    "size_bytes": 36112928,
-   "version": "published"
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "gun:FORT12"
   },
   {
    "id": "fort12-cutaway-wip",
@@ -269,7 +355,10 @@
    "url": "models/fort12-cutaway-wip.glb",
    "format": "glb",
    "size_bytes": 5241804,
-   "version": "published"
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "gun:FORT12"
   },
   {
    "id": "fort12-v41-rigged",
@@ -278,7 +367,10 @@
    "url": "models/fort12-v41-rigged.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 10801628,
-   "version": "published"
+   "version": "published",
+   "project": "Fort-12",
+   "status": "passed",
+   "range_key": "gun:FORT12"
   },
   {
    "id": "fort12-wip",
@@ -287,7 +379,10 @@
    "url": "models/fort12-wip.glb",
    "format": "glb",
    "size_bytes": 5776544,
-   "version": "published"
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "gun:FORT12"
   },
   {
    "id": "fort14tp-cut",
@@ -296,7 +391,10 @@
    "url": "models/fort14tp-cut.glb",
    "format": "glb",
    "size_bytes": 366660,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort14tp-glass",
@@ -305,7 +403,10 @@
    "url": "models/fort14tp-glass.glb",
    "format": "glb",
    "size_bytes": 397480,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort14tp-reg",
@@ -314,7 +415,10 @@
    "url": "models/fort14tp-reg.glb",
    "format": "glb",
    "size_bytes": 397480,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort17-cut",
@@ -323,7 +427,10 @@
    "url": "models/fort17-cut.glb",
    "format": "glb",
    "size_bytes": 149060,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort17-gls",
@@ -332,7 +439,10 @@
    "url": "models/fort17-gls.glb",
    "format": "glb",
    "size_bytes": 153320,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort17-reg",
@@ -341,7 +451,10 @@
    "url": "models/fort17-reg.glb",
    "format": "glb",
    "size_bytes": 153320,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort221-cut",
@@ -350,7 +463,10 @@
    "url": "models/fort221-cut.glb",
    "format": "glb",
    "size_bytes": 148424,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort221-gls",
@@ -359,7 +475,10 @@
    "url": "models/fort221-gls.glb",
    "format": "glb",
    "size_bytes": 151256,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort221-reg",
@@ -368,7 +487,10 @@
    "url": "models/fort221-reg.glb",
    "format": "glb",
    "size_bytes": 151256,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort500-cut",
@@ -377,7 +499,10 @@
    "url": "models/fort500-cut.glb",
    "format": "glb",
    "size_bytes": 145840,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort500-gls",
@@ -386,7 +511,10 @@
    "url": "models/fort500-gls.glb",
    "format": "glb",
    "size_bytes": 150592,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "fort500-reg",
@@ -395,7 +523,10 @@
    "url": "models/fort500-reg.glb",
    "format": "glb",
    "size_bytes": 150592,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "gatling-cutaway",
@@ -404,7 +535,10 @@
    "url": "models/gatling-cutaway.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 923136,
-   "version": "published"
+   "version": "published",
+   "project": "Tempest-7",
+   "status": "wip",
+   "range_key": "gun:GAT6"
   },
   {
    "id": "gatling-hd",
@@ -413,7 +547,10 @@
    "url": "models/gatling-hd.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 16010532,
-   "version": "published"
+   "version": "published",
+   "project": "Tempest-7",
+   "status": "wip",
+   "range_key": "gun:GAT6"
   },
   {
    "id": "gatling",
@@ -422,7 +559,10 @@
    "url": "models/gatling.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 1515500,
-   "version": "published"
+   "version": "published",
+   "project": "Tempest-7",
+   "status": "wip",
+   "range_key": "gun:GAT6"
   },
   {
    "id": "gepard-cutaway",
@@ -431,7 +571,10 @@
    "url": "models/gepard-cutaway.glb",
    "format": "glb",
    "size_bytes": 530612,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "gepard-ext",
@@ -440,7 +583,10 @@
    "url": "models/gepard-ext.glb",
    "format": "glb",
    "size_bytes": 905228,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "horizons-lord-cut",
@@ -449,7 +595,10 @@
    "url": "models/horizons-lord-cut.glb",
    "format": "glb",
    "size_bytes": 53128,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "horizons-lord-gls",
@@ -458,7 +607,10 @@
    "url": "models/horizons-lord-gls.glb",
    "format": "glb",
    "size_bytes": 57376,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "horizons-lord-reg",
@@ -467,7 +619,10 @@
    "url": "models/horizons-lord-reg.glb",
    "format": "glb",
    "size_bytes": 57376,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "javelin-hd",
@@ -476,7 +631,10 @@
    "url": "models/javelin-hd.glb",
    "format": "glb",
    "size_bytes": 6172052,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "javelin-missile",
@@ -485,7 +643,10 @@
    "url": "models/javelin-missile.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 108076,
-   "version": "published"
+   "version": "published",
+   "project": "Ammo",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "javelin",
@@ -494,7 +655,10 @@
    "url": "models/javelin.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 199588,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "km762-cut",
@@ -503,7 +667,10 @@
    "url": "models/km762-cut.glb",
    "format": "glb",
    "size_bytes": 222080,
-   "version": "published"
+   "version": "published",
+   "project": "PKM",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "km762-glass",
@@ -512,7 +679,10 @@
    "url": "models/km762-glass.glb",
    "format": "glb",
    "size_bytes": 226616,
-   "version": "published"
+   "version": "published",
+   "project": "PKM",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "km762-reg",
@@ -521,7 +691,10 @@
    "url": "models/km762-reg.glb",
    "format": "glb",
    "size_bytes": 226616,
-   "version": "published"
+   "version": "published",
+   "project": "PKM",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "leopard2a4-hd",
@@ -530,7 +703,10 @@
    "url": "models/leopard2a4-hd.glb",
    "format": "glb",
    "size_bytes": 18224528,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "m113-hd",
@@ -539,7 +715,10 @@
    "url": "models/m113-hd.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 35421816,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "makarov-claude-cutaway",
@@ -548,7 +727,10 @@
    "url": "models/makarov-claude-cutaway.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 11406556,
-   "version": "published"
+   "version": "published",
+   "project": "Makarov",
+   "status": "wip",
+   "range_key": "gun:MAK"
   },
   {
    "id": "makarov-claude",
@@ -557,7 +739,10 @@
    "url": "models/makarov-claude.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 11387552,
-   "version": "published"
+   "version": "published",
+   "project": "Makarov",
+   "status": "passed",
+   "range_key": "gun:MAK"
   },
   {
    "id": "malyuk-1m-hero-cutaway",
@@ -566,7 +751,10 @@
    "url": "models/malyuk-1m-hero-cutaway.glb",
    "format": "glb",
    "size_bytes": 30322232,
-   "version": "published"
+   "version": "published",
+   "project": "Malyuk",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "malyuk-1m-hero",
@@ -575,7 +763,10 @@
    "url": "models/malyuk-1m-hero.glb",
    "format": "glb",
    "size_bytes": 33337236,
-   "version": "published"
+   "version": "published",
+   "project": "Malyuk",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "malyuk-cut",
@@ -584,7 +775,10 @@
    "url": "models/malyuk-cut.glb",
    "format": "glb",
    "size_bytes": 444996,
-   "version": "published"
+   "version": "published",
+   "project": "Malyuk",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "malyuk-glass",
@@ -593,7 +787,10 @@
    "url": "models/malyuk-glass.glb",
    "format": "glb",
    "size_bytes": 456324,
-   "version": "published"
+   "version": "published",
+   "project": "Malyuk",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "malyuk-reg",
@@ -602,7 +799,10 @@
    "url": "models/malyuk-reg.glb",
    "format": "glb",
    "size_bytes": 456324,
-   "version": "published"
+   "version": "published",
+   "project": "Malyuk",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "mtlb-hd",
@@ -611,7 +811,10 @@
    "url": "models/mtlb-hd.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 30312204,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "npc-ru-private",
@@ -620,7 +823,10 @@
    "url": "models/npc-ru-private.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 7722728,
-   "version": "published"
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "npc-ua-private",
@@ -629,7 +835,10 @@
    "url": "models/npc-ua-private.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 7869316,
-   "version": "published"
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "pkm-8k",
@@ -638,7 +847,10 @@
    "url": "models/pkm-8k.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 60600668,
-   "version": "published"
+   "version": "published",
+   "project": "PKM",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ptrd41-cut",
@@ -647,7 +859,10 @@
    "url": "models/ptrd41-cut.glb",
    "format": "glb",
    "size_bytes": 162072,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ptrd41-reg",
@@ -656,7 +871,10 @@
    "url": "models/ptrd41-reg.glb",
    "format": "glb",
    "size_bytes": 163324,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ptrs41-cut",
@@ -665,7 +883,10 @@
    "url": "models/ptrs41-cut.glb",
    "format": "glb",
    "size_bytes": 164680,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "ptrs41-reg",
@@ -674,7 +895,10 @@
    "url": "models/ptrs41-reg.glb",
    "format": "glb",
    "size_bytes": 168928,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "pzh2000-cutaway",
@@ -683,7 +907,10 @@
    "url": "models/pzh2000-cutaway.glb",
    "format": "glb",
    "size_bytes": 791420,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "pzh2000-ext",
@@ -692,7 +919,10 @@
    "url": "models/pzh2000-ext.glb",
    "format": "glb",
    "size_bytes": 1411448,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "rpg7-hd",
@@ -701,7 +931,10 @@
    "url": "models/rpg7-hd.glb",
    "format": "glb",
    "size_bytes": 589424,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "rpg7",
@@ -710,7 +943,10 @@
    "url": "models/rpg7.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 173628,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "solothurn-s18-cut",
@@ -719,7 +955,10 @@
    "url": "models/solothurn-s18-cut.glb",
    "format": "glb",
    "size_bytes": 136540,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "solothurn-s18-gls",
@@ -728,7 +967,10 @@
    "url": "models/solothurn-s18-gls.glb",
    "format": "glb",
    "size_bytes": 139376,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "solothurn-s18-reg",
@@ -737,7 +979,10 @@
    "url": "models/solothurn-s18-reg.glb",
    "format": "glb",
    "size_bytes": 139376,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "svd-1m-hero-cutaway",
@@ -746,7 +991,10 @@
    "url": "models/svd-1m-hero-cutaway.glb",
    "format": "glb",
    "size_bytes": 30396128,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-1m-hero",
@@ -755,7 +1003,10 @@
    "url": "models/svd-1m-hero.glb",
    "format": "glb",
    "size_bytes": 34006408,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-4k-rigged",
@@ -764,7 +1015,10 @@
    "url": "models/svd-4k-rigged.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 7908848,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "passed",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-6x49-reg",
@@ -773,7 +1027,10 @@
    "url": "models/svd-6x49-reg.glb",
    "format": "glb",
    "size_bytes": 221728,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-c147-glass-pso1",
@@ -782,7 +1039,10 @@
    "url": "models/svd-c147-glass-pso1.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 46213144,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "passed",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-glass-pso1",
@@ -791,7 +1051,10 @@
    "url": "models/svd-glass-pso1.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 46213144,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-sm-sup-reg",
@@ -800,7 +1063,10 @@
    "url": "models/svd-sm-sup-reg.glb",
    "format": "glb",
    "size_bytes": 215952,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-v6-cutaway",
@@ -809,7 +1075,10 @@
    "url": "models/svd-v6-cutaway.glb",
    "format": "glb",
    "size_bytes": 5937756,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svd-v6-ria",
@@ -818,7 +1087,10 @@
    "url": "models/svd-v6-ria.glb",
    "format": "glb",
    "size_bytes": 7210576,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svdk-cut",
@@ -827,7 +1099,10 @@
    "url": "models/svdk-cut.glb",
    "format": "glb",
    "size_bytes": 216840,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svdk-reg",
@@ -836,7 +1111,10 @@
    "url": "models/svdk-reg.glb",
    "format": "glb",
    "size_bytes": 222504,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svds-cut",
@@ -845,7 +1123,10 @@
    "url": "models/svds-cut.glb",
    "format": "glb",
    "size_bytes": 216064,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svds-reg",
@@ -854,7 +1135,10 @@
    "url": "models/svds-reg.glb",
    "format": "glb",
    "size_bytes": 221728,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "svdsm-reg",
@@ -863,7 +1147,10 @@
    "url": "models/svdsm-reg.glb",
    "format": "glb",
    "size_bytes": 227024,
-   "version": "published"
+   "version": "published",
+   "project": "SVD",
+   "status": "wip",
+   "range_key": "gun:SVD"
   },
   {
    "id": "t64bv-cutaway-32k",
@@ -872,7 +1159,10 @@
    "url": "models/t64bv-cutaway-32k.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 17094384,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:t64bv"
   },
   {
    "id": "t64bv-hd-4k",
@@ -881,7 +1171,10 @@
    "url": "models/t64bv-hd-4k.glb",
    "format": "glb",
    "size_bytes": 26706708,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:t64bv"
   },
   {
    "id": "t64bv-v4",
@@ -890,7 +1183,10 @@
    "url": "models/t64bv-v4.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 5766508,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:t64bv"
   },
   {
    "id": "t64bv",
@@ -899,7 +1195,10 @@
    "url": "models/t64bv.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 251236,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:t64bv"
   },
   {
    "id": "t72b3-hd",
@@ -908,7 +1207,10 @@
    "url": "models/t72b3-hd.glb",
    "format": "glb",
    "size_bytes": 17319180,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "tempest7",
@@ -917,7 +1219,10 @@
    "url": "models/tempest7.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 387024,
-   "version": "published"
+   "version": "published",
+   "project": "Tempest-7",
+   "status": "passed",
+   "range_key": "gun:GAT7"
   },
   {
    "id": "tractor-hd",
@@ -926,7 +1231,10 @@
    "url": "models/tractor-hd.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 34698784,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:tractor"
   },
   {
    "id": "tractor-ua",
@@ -935,7 +1243,10 @@
    "url": "models/tractor-ua.glb.gz.b64.txt",
    "format": "glb-gz-b64",
    "size_bytes": 13691588,
-   "version": "published"
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:tractor"
   },
   {
    "id": "uar10-cut",
@@ -944,7 +1255,10 @@
    "url": "models/uar10-cut.glb",
    "format": "glb",
    "size_bytes": 260348,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "uar10-glass",
@@ -953,7 +1267,10 @@
    "url": "models/uar10-glass.glb",
    "format": "glb",
    "size_bytes": 269356,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "uar10-reg",
@@ -962,7 +1279,10 @@
    "url": "models/uar10-reg.glb",
    "format": "glb",
    "size_bytes": 269356,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "uar15-cut",
@@ -971,7 +1291,10 @@
    "url": "models/uar15-cut.glb",
    "format": "glb",
    "size_bytes": 417620,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "uar15-glass",
@@ -980,7 +1303,10 @@
    "url": "models/uar15-glass.glb",
    "format": "glb",
    "size_bytes": 426628,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "uar15-reg",
@@ -989,7 +1315,10 @@
    "url": "models/uar15-reg.glb",
    "format": "glb",
    "size_bytes": 426628,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "vortex-v12-glass",
@@ -998,7 +1327,10 @@
    "url": "models/vortex-v12-glass.glb",
    "format": "glb",
    "size_bytes": 806428,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   },
   {
    "id": "vortex-v12",
@@ -1007,7 +1339,10 @@
    "url": "models/vortex-v12.glb",
    "format": "glb",
    "size_bytes": 805948,
-   "version": "published"
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "gun:AK"
   }
  ],
  "sounds": [
@@ -1032,6 +1367,68 @@
     "ai-outdoor.bundle.json",
     "ai-room.bundle.json"
    ]
+  }
+ ],
+ "projects": [
+  {
+   "name": "Vehicles",
+   "passed": 4,
+   "wip": 15
+  },
+  {
+   "name": "SVD",
+   "passed": 2,
+   "wip": 12
+  },
+  {
+   "name": "AK-47",
+   "passed": 1,
+   "wip": 1
+  },
+  {
+   "name": "Fort-12",
+   "passed": 1,
+   "wip": 4
+  },
+  {
+   "name": "Makarov",
+   "passed": 1,
+   "wip": 1
+  },
+  {
+   "name": "Tempest-7",
+   "passed": 1,
+   "wip": 3
+  },
+  {
+   "name": "Ammo",
+   "passed": 0,
+   "wip": 7
+  },
+  {
+   "name": "Drones",
+   "passed": 0,
+   "wip": 7
+  },
+  {
+   "name": "Malyuk",
+   "passed": 0,
+   "wip": 5
+  },
+  {
+   "name": "NPCs",
+   "passed": 0,
+   "wip": 2
+  },
+  {
+   "name": "PKM",
+   "passed": 0,
+   "wip": 4
+  },
+  {
+   "name": "Special Arms",
+   "passed": 0,
+   "wip": 40
   }
  ]
 }

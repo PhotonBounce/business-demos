@@ -46,9 +46,14 @@
     ].join(";");
 
     const badge = document.createElement("span");
-    badge.textContent = `Manifest: ${manifest.counts.models} models`;
+    const passedN = (manifest.counts && manifest.counts.passed != null) ? manifest.counts.passed : manifest.counts.models;
+    badge.textContent = `Manifest: ${passedN} passed / ${manifest.counts.models} total · ${manifest.updated_utc}`;
     badge.title = `Updated ${manifest.updated_utc}`;
     badge.style.opacity = "0.85";
+
+    document.querySelectorAll("[data-manifest-ts]").forEach((el) => {
+      el.textContent = `Updated ${manifest.updated_utc} · ${passedN} passed / ${manifest.counts.models} models`;
+    });
 
     const btn = document.createElement("button");
     btn.type = "button";
