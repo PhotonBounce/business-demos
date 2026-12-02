@@ -299,6 +299,37 @@
 </section>
 
 <section id="pane-occupant" class="pane"><div class="wrap">
+<div id="order25-occupant-launcher" style="background:#111827;border:1px solid #2b3a55;border-radius:10px;padding:12px 14px;margin:10px 0 14px 0;">
+  <div style="font-weight:700;color:#93c5fd;margin-bottom:8px;font-size:13px;">&#127919; Live 3D Shooting Range &mdash; Load &amp; Fire Current Occupant Killer Models (Sim + AI Firing Audio)</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+    <button class="o25-btn" onclick="openInRange('gun:FORT12')">Fort-12 v4.1 (Rigged + Fire)</button>
+    <button class="o25-btn" onclick="openInRange('gun:SVD')">SVD Dragunov c147 (PSO-1 + Fire)</button>
+    <button class="o25-btn" onclick="openInRange('gun:AK')">AK-47 Working Internals (Fire)</button>
+    <button class="o25-btn" onclick="openInRange('gun:MAK')">Makarov PM (Fire)</button>
+    <button class="o25-btn" onclick="openInRange('gun:GAT7')">Tempest-7 Gatling HD (Fire)</button>
+    <button class="o25-btn" onclick="openInRange('veh:t64bv')">T-64BV Tank (Live Fire)</button>
+    <button class="o25-btn" onclick="openInRange('veh:bmp3')">BMP-3 IFV (Live Fire)</button>
+    <button class="o25-btn" onclick="openInRange('veh:tractor')">Tractor UA HD + Gatling</button>
+    <button class="o25-btn" onclick="openInRange('vo:pkm-8k')">PKM 8K GPMG</button>
+    <button class="o25-btn" onclick="openInRange('vo:leopard2a4-hd')">Leopard 2A4 HD</button>
+    <button class="o25-btn" onclick="openInRange('vo:npc-ua-private')">NPC UA Private</button>
+    <button class="o25-btn" onclick="openInRange('vo:npc-ru-private')">NPC RU Private</button>
+  </div>
+</div>
+<style>.o25-btn{background:#1e293b;color:#e2e8f0;border:1px solid #3b82f6;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}.o25-btn:hover{background:#2563eb;color:#fff}</style>
+<script>
+window.openInRange = function(val){
+  const tab = document.querySelector('[data-tab="range"]');
+  if (tab) tab.click();
+  const fr = document.getElementById('range-frame');
+  if (fr && fr.contentWindow) {
+    fr.contentWindow.postMessage({type:'selectModel', value: val}, '*');
+  } else if (fr) {
+    fr.src = 'range.html?select=' + encodeURIComponent(val);
+  }
+};
+</script>
+
   
     <div class="proj-panel">
       <div class="proj-head">
@@ -866,4 +897,5 @@ if (location.hash) {
   if (document.getElementById('pane-' + h)) openTabById(h);
 }
 </script>
+  <script src="manifest-loader.js"></script>
 </body></html>

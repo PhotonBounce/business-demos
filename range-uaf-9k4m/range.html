@@ -2971,7 +2971,6 @@ const VIEWONLY = {
   "svd-v6-cutaway": { file: "models/svd-v6-cutaway.glb", label: "SVD Dragunov v6 RIA Cutaway", lenM: 2.6 },
   "svd-1m-hero": { label: "SVD Dragunov WIP Prototype", file: "models/svd-1m-hero.glb" }, "svd-1m-hero-cutaway": { label: "SVD Dragunov Cutaway WIP Prototype", file: "models/svd-1m-hero-cutaway.glb" }, "fort12-1m-hero": { label: "Fort-12 WIP Prototype", file: "models/fort12-1m-hero.glb", lenM: 1.55 }, "fort12-1m-hero-cutaway": { label: "Fort-12 Cutaway WIP Prototype", file: "models/fort12-1m-hero-cutaway.glb", lenM: 1.55 }, "malyuk-1m-hero": { label: "Malyuk (Vulcan-M) WIP Prototype", file: "models/malyuk-1m-hero.glb", lenM: 2.1 }, "malyuk-1m-hero-cutaway": { label: "Malyuk (Vulcan-M) Cutaway WIP Prototype", file: "models/malyuk-1m-hero-cutaway.glb", lenM: 2.1 }, "svd-glass-pso1": { file: "models/svd-glass-pso1.glb.gz.b64.txt", label: "SVD Dragunov Glass + PSO-1", lenM: 2.6 },
   "pkm-8k": { file: "models/pkm-8k.glb.gz.b64.txt", label: "PKM GPMG 8K Benchmark", lenM: 2.55 },
-  "ak-v8src": { file: "models/ak-v8src.glb.gz.b64.txt", label: "AK-47 Sculpted v8 Benchmark", lenM: 2.15 },
   "t64bv-cutaway-32k": { file: "models/t64bv-cutaway-32k.glb.gz.b64.txt", label: "T-64BV Cutaway Interior", lenM: 9.225 },
   "t72b3-hd": { file: "models/t72b3-hd.glb", label: "T-72B3 Main Battle Tank", lenM: 9.53 },
   "leopard2a4-hd": { file: "models/leopard2a4-hd.glb", label: "Leopard 2A4 Main Battle Tank", lenM: 9.67 },
@@ -3978,9 +3977,31 @@ if (DEBUG) {
   requestAnimationFrame(rcTick);
 })();
 
+
+// [ORDER-25] URL ?select=... and parent postMessage({type:'selectModel', value}) bridge
+(function(){
+  function applySelect(val){
+    if (!val) return;
+    const mp = document.getElementById('modelpicker');
+    if (!mp) return;
+    if ([...mp.options].some(o => o.value === val)) {
+      mp.value = val;
+      mp.dispatchEvent(new Event('change'));
+    }
+  }
+  window.addEventListener('message', (ev) => {
+    if (ev && ev.data && ev.data.type === 'selectModel' && typeof ev.data.value === 'string') {
+      applySelect(ev.data.value);
+    }
+  });
+  const want = new URLSearchParams(location.search).get('select');
+  if (want) setTimeout(() => applySelect(want), 450);
+})();
+
 </script>
 
 <script>
 (function(){let d=false;const t=setInterval(()=>{const s=document.getElementById('sound');const o=s&&s.querySelector('option[value="ai"]');if(o&&!o.disabled&&!d){d=true;s.value='ai';s.dispatchEvent(new Event('change',{bubbles:true}));clearInterval(t);}},400);setTimeout(()=>clearInterval(t),25000);})();
 </script>
+  <script src="manifest-loader.js"></script>
 </body></html>

@@ -1,0 +1,1037 @@
+{
+ "schema": "photonbounce-arena-manifest-v1",
+ "order": "ORDER-35-DYNAMIC-MANIFEST",
+ "updated_utc": "2026-12-02T01:29:42Z",
+ "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
+ "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
+ "feedback_label": "arena-feedback",
+ "counts": {
+  "models": 111,
+  "sound_groups": 2
+ },
+ "models": [
+  {
+   "id": "9m22-rocket",
+   "label": "9M22 ROCKET",
+   "category": "ammo",
+   "url": "models/9m22-rocket.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 155504,
+   "version": "published"
+  },
+  {
+   "id": "ak-claude-cutaway",
+   "label": "AK CLAUDE CUTAWAY",
+   "category": "weapon",
+   "url": "models/ak-claude-cutaway.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 7110964,
+   "version": "published"
+  },
+  {
+   "id": "ak-claude",
+   "label": "AK CLAUDE",
+   "category": "weapon",
+   "url": "models/ak-claude.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 12129844,
+   "version": "published"
+  },
+  {
+   "id": "alligator-cut",
+   "label": "ALLIGATOR CUT",
+   "category": "weapon",
+   "url": "models/alligator-cut.glb",
+   "format": "glb",
+   "size_bytes": 194284,
+   "version": "published"
+  },
+  {
+   "id": "alligator-glass",
+   "label": "ALLIGATOR GLASS",
+   "category": "weapon",
+   "url": "models/alligator-glass.glb",
+   "format": "glb",
+   "size_bytes": 199948,
+   "version": "published"
+  },
+  {
+   "id": "alligator-reg",
+   "label": "ALLIGATOR REG",
+   "category": "weapon",
+   "url": "models/alligator-reg.glb",
+   "format": "glb",
+   "size_bytes": 199948,
+   "version": "published"
+  },
+  {
+   "id": "ammo-bmp3-100-atgm",
+   "label": "AMMO BMP3 100 ATGM",
+   "category": "vehicle",
+   "url": "models/ammo-bmp3-100-atgm.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 26364,
+   "version": "published"
+  },
+  {
+   "id": "ammo-bmp3-100-hefrag",
+   "label": "AMMO BMP3 100 HEFRAG",
+   "category": "vehicle",
+   "url": "models/ammo-bmp3-100-hefrag.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 20408,
+   "version": "published"
+  },
+  {
+   "id": "ammo-t64-apfsds",
+   "label": "AMMO T64 APFSDS",
+   "category": "vehicle",
+   "url": "models/ammo-t64-apfsds.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 40872,
+   "version": "published"
+  },
+  {
+   "id": "ammo-t64-heat",
+   "label": "AMMO T64 HEAT",
+   "category": "vehicle",
+   "url": "models/ammo-t64-heat.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 37528,
+   "version": "published"
+  },
+  {
+   "id": "ammo-t64-hefrag",
+   "label": "AMMO T64 HEFRAG",
+   "category": "vehicle",
+   "url": "models/ammo-t64-hefrag.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 36212,
+   "version": "published"
+  },
+  {
+   "id": "bm21-hd-4k",
+   "label": "BM21 HD 4K",
+   "category": "vehicle",
+   "url": "models/bm21-hd-4k.glb",
+   "format": "glb",
+   "size_bytes": 17122412,
+   "version": "published"
+  },
+  {
+   "id": "bm21",
+   "label": "BM21",
+   "category": "vehicle",
+   "url": "models/bm21.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 3411896,
+   "version": "published"
+  },
+  {
+   "id": "bmp2-hd",
+   "label": "BMP2 HD",
+   "category": "vehicle",
+   "url": "models/bmp2-hd.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 30287684,
+   "version": "published"
+  },
+  {
+   "id": "bmp3-hd-4k",
+   "label": "BMP3 HD 4K",
+   "category": "vehicle",
+   "url": "models/bmp3-hd-4k.glb",
+   "format": "glb",
+   "size_bytes": 15664860,
+   "version": "published"
+  },
+  {
+   "id": "bmp3",
+   "label": "BMP3",
+   "category": "vehicle",
+   "url": "models/bmp3.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 5098836,
+   "version": "published"
+  },
+  {
+   "id": "drone-fpv10-v5",
+   "label": "DRONE FPV10 V5",
+   "category": "drone",
+   "url": "models/drone-fpv10-v5.glb",
+   "format": "glb",
+   "size_bytes": 9878840,
+   "version": "published"
+  },
+  {
+   "id": "drone-loiterx-v5",
+   "label": "DRONE LOITERX V5",
+   "category": "drone",
+   "url": "models/drone-loiterx-v5.glb",
+   "format": "glb",
+   "size_bytes": 6768480,
+   "version": "published"
+  },
+  {
+   "id": "drone-reconquad-v5",
+   "label": "DRONE RECONQUAD V5",
+   "category": "drone",
+   "url": "models/drone-reconquad-v5.glb",
+   "format": "glb",
+   "size_bytes": 7424404,
+   "version": "published"
+  },
+  {
+   "id": "drone-shahed136",
+   "label": "DRONE SHAHED136",
+   "category": "drone",
+   "url": "models/drone-shahed136.glb",
+   "format": "glb",
+   "size_bytes": 5741520,
+   "version": "published"
+  },
+  {
+   "id": "drone-vampire-v5",
+   "label": "DRONE VAMPIRE V5",
+   "category": "drone",
+   "url": "models/drone-vampire-v5.glb",
+   "format": "glb",
+   "size_bytes": 13172752,
+   "version": "published"
+  },
+  {
+   "id": "drone-vykhor7-cut",
+   "label": "DRONE VYKHOR7 CUT",
+   "category": "drone",
+   "url": "models/drone-vykhor7-cut.glb",
+   "format": "glb",
+   "size_bytes": 710240,
+   "version": "published"
+  },
+  {
+   "id": "drone-vykhor7",
+   "label": "DRONE VYKHOR7",
+   "category": "drone",
+   "url": "models/drone-vykhor7.glb",
+   "format": "glb",
+   "size_bytes": 10571376,
+   "version": "published"
+  },
+  {
+   "id": "elephant-700ne-cut",
+   "label": "ELEPHANT 700NE CUT",
+   "category": "weapon",
+   "url": "models/elephant-700ne-cut.glb",
+   "format": "glb",
+   "size_bytes": 190268,
+   "version": "published"
+  },
+  {
+   "id": "elephant-700ne-gls",
+   "label": "ELEPHANT 700NE GLS",
+   "category": "weapon",
+   "url": "models/elephant-700ne-gls.glb",
+   "format": "glb",
+   "size_bytes": 194516,
+   "version": "published"
+  },
+  {
+   "id": "elephant-700ne-reg",
+   "label": "ELEPHANT 700NE REG",
+   "category": "weapon",
+   "url": "models/elephant-700ne-reg.glb",
+   "format": "glb",
+   "size_bytes": 194516,
+   "version": "published"
+  },
+  {
+   "id": "fort12-1m-hero-cutaway",
+   "label": "FORT12 1M HERO CUTAWAY",
+   "category": "weapon",
+   "url": "models/fort12-1m-hero-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 30790668,
+   "version": "published"
+  },
+  {
+   "id": "fort12-1m-hero",
+   "label": "FORT12 1M HERO",
+   "category": "weapon",
+   "url": "models/fort12-1m-hero.glb",
+   "format": "glb",
+   "size_bytes": 36112928,
+   "version": "published"
+  },
+  {
+   "id": "fort12-cutaway-wip",
+   "label": "FORT12 CUTAWAY WIP",
+   "category": "weapon",
+   "url": "models/fort12-cutaway-wip.glb",
+   "format": "glb",
+   "size_bytes": 5241804,
+   "version": "published"
+  },
+  {
+   "id": "fort12-v41-rigged",
+   "label": "FORT12 V41 RIGGED",
+   "category": "weapon",
+   "url": "models/fort12-v41-rigged.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 10801628,
+   "version": "published"
+  },
+  {
+   "id": "fort12-wip",
+   "label": "FORT12 WIP",
+   "category": "weapon",
+   "url": "models/fort12-wip.glb",
+   "format": "glb",
+   "size_bytes": 5776544,
+   "version": "published"
+  },
+  {
+   "id": "fort14tp-cut",
+   "label": "FORT14TP CUT",
+   "category": "weapon",
+   "url": "models/fort14tp-cut.glb",
+   "format": "glb",
+   "size_bytes": 366660,
+   "version": "published"
+  },
+  {
+   "id": "fort14tp-glass",
+   "label": "FORT14TP GLASS",
+   "category": "weapon",
+   "url": "models/fort14tp-glass.glb",
+   "format": "glb",
+   "size_bytes": 397480,
+   "version": "published"
+  },
+  {
+   "id": "fort14tp-reg",
+   "label": "FORT14TP REG",
+   "category": "weapon",
+   "url": "models/fort14tp-reg.glb",
+   "format": "glb",
+   "size_bytes": 397480,
+   "version": "published"
+  },
+  {
+   "id": "fort17-cut",
+   "label": "FORT17 CUT",
+   "category": "weapon",
+   "url": "models/fort17-cut.glb",
+   "format": "glb",
+   "size_bytes": 149060,
+   "version": "published"
+  },
+  {
+   "id": "fort17-gls",
+   "label": "FORT17 GLS",
+   "category": "weapon",
+   "url": "models/fort17-gls.glb",
+   "format": "glb",
+   "size_bytes": 153320,
+   "version": "published"
+  },
+  {
+   "id": "fort17-reg",
+   "label": "FORT17 REG",
+   "category": "weapon",
+   "url": "models/fort17-reg.glb",
+   "format": "glb",
+   "size_bytes": 153320,
+   "version": "published"
+  },
+  {
+   "id": "fort221-cut",
+   "label": "FORT221 CUT",
+   "category": "weapon",
+   "url": "models/fort221-cut.glb",
+   "format": "glb",
+   "size_bytes": 148424,
+   "version": "published"
+  },
+  {
+   "id": "fort221-gls",
+   "label": "FORT221 GLS",
+   "category": "weapon",
+   "url": "models/fort221-gls.glb",
+   "format": "glb",
+   "size_bytes": 151256,
+   "version": "published"
+  },
+  {
+   "id": "fort221-reg",
+   "label": "FORT221 REG",
+   "category": "weapon",
+   "url": "models/fort221-reg.glb",
+   "format": "glb",
+   "size_bytes": 151256,
+   "version": "published"
+  },
+  {
+   "id": "fort500-cut",
+   "label": "FORT500 CUT",
+   "category": "weapon",
+   "url": "models/fort500-cut.glb",
+   "format": "glb",
+   "size_bytes": 145840,
+   "version": "published"
+  },
+  {
+   "id": "fort500-gls",
+   "label": "FORT500 GLS",
+   "category": "weapon",
+   "url": "models/fort500-gls.glb",
+   "format": "glb",
+   "size_bytes": 150592,
+   "version": "published"
+  },
+  {
+   "id": "fort500-reg",
+   "label": "FORT500 REG",
+   "category": "weapon",
+   "url": "models/fort500-reg.glb",
+   "format": "glb",
+   "size_bytes": 150592,
+   "version": "published"
+  },
+  {
+   "id": "gatling-cutaway",
+   "label": "GATLING CUTAWAY",
+   "category": "weapon",
+   "url": "models/gatling-cutaway.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 923136,
+   "version": "published"
+  },
+  {
+   "id": "gatling-hd",
+   "label": "GATLING HD",
+   "category": "weapon",
+   "url": "models/gatling-hd.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 16010532,
+   "version": "published"
+  },
+  {
+   "id": "gatling",
+   "label": "GATLING",
+   "category": "weapon",
+   "url": "models/gatling.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 1515500,
+   "version": "published"
+  },
+  {
+   "id": "gepard-cutaway",
+   "label": "GEPARD CUTAWAY",
+   "category": "vehicle",
+   "url": "models/gepard-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 530612,
+   "version": "published"
+  },
+  {
+   "id": "gepard-ext",
+   "label": "GEPARD EXT",
+   "category": "vehicle",
+   "url": "models/gepard-ext.glb",
+   "format": "glb",
+   "size_bytes": 905228,
+   "version": "published"
+  },
+  {
+   "id": "horizons-lord-cut",
+   "label": "HORIZONS LORD CUT",
+   "category": "weapon",
+   "url": "models/horizons-lord-cut.glb",
+   "format": "glb",
+   "size_bytes": 53128,
+   "version": "published"
+  },
+  {
+   "id": "horizons-lord-gls",
+   "label": "HORIZONS LORD GLS",
+   "category": "weapon",
+   "url": "models/horizons-lord-gls.glb",
+   "format": "glb",
+   "size_bytes": 57376,
+   "version": "published"
+  },
+  {
+   "id": "horizons-lord-reg",
+   "label": "HORIZONS LORD REG",
+   "category": "weapon",
+   "url": "models/horizons-lord-reg.glb",
+   "format": "glb",
+   "size_bytes": 57376,
+   "version": "published"
+  },
+  {
+   "id": "javelin-hd",
+   "label": "JAVELIN HD",
+   "category": "weapon",
+   "url": "models/javelin-hd.glb",
+   "format": "glb",
+   "size_bytes": 6172052,
+   "version": "published"
+  },
+  {
+   "id": "javelin-missile",
+   "label": "JAVELIN MISSILE",
+   "category": "ammo",
+   "url": "models/javelin-missile.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 108076,
+   "version": "published"
+  },
+  {
+   "id": "javelin",
+   "label": "JAVELIN",
+   "category": "weapon",
+   "url": "models/javelin.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 199588,
+   "version": "published"
+  },
+  {
+   "id": "km762-cut",
+   "label": "KM762 CUT",
+   "category": "weapon",
+   "url": "models/km762-cut.glb",
+   "format": "glb",
+   "size_bytes": 222080,
+   "version": "published"
+  },
+  {
+   "id": "km762-glass",
+   "label": "KM762 GLASS",
+   "category": "weapon",
+   "url": "models/km762-glass.glb",
+   "format": "glb",
+   "size_bytes": 226616,
+   "version": "published"
+  },
+  {
+   "id": "km762-reg",
+   "label": "KM762 REG",
+   "category": "weapon",
+   "url": "models/km762-reg.glb",
+   "format": "glb",
+   "size_bytes": 226616,
+   "version": "published"
+  },
+  {
+   "id": "leopard2a4-hd",
+   "label": "LEOPARD2A4 HD",
+   "category": "vehicle",
+   "url": "models/leopard2a4-hd.glb",
+   "format": "glb",
+   "size_bytes": 18224528,
+   "version": "published"
+  },
+  {
+   "id": "m113-hd",
+   "label": "M113 HD",
+   "category": "vehicle",
+   "url": "models/m113-hd.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 35421816,
+   "version": "published"
+  },
+  {
+   "id": "makarov-claude-cutaway",
+   "label": "MAKAROV CLAUDE CUTAWAY",
+   "category": "weapon",
+   "url": "models/makarov-claude-cutaway.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 11406556,
+   "version": "published"
+  },
+  {
+   "id": "makarov-claude",
+   "label": "MAKAROV CLAUDE",
+   "category": "weapon",
+   "url": "models/makarov-claude.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 11387552,
+   "version": "published"
+  },
+  {
+   "id": "malyuk-1m-hero-cutaway",
+   "label": "MALYUK 1M HERO CUTAWAY",
+   "category": "weapon",
+   "url": "models/malyuk-1m-hero-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 30322232,
+   "version": "published"
+  },
+  {
+   "id": "malyuk-1m-hero",
+   "label": "MALYUK 1M HERO",
+   "category": "weapon",
+   "url": "models/malyuk-1m-hero.glb",
+   "format": "glb",
+   "size_bytes": 33337236,
+   "version": "published"
+  },
+  {
+   "id": "malyuk-cut",
+   "label": "MALYUK CUT",
+   "category": "weapon",
+   "url": "models/malyuk-cut.glb",
+   "format": "glb",
+   "size_bytes": 444996,
+   "version": "published"
+  },
+  {
+   "id": "malyuk-glass",
+   "label": "MALYUK GLASS",
+   "category": "weapon",
+   "url": "models/malyuk-glass.glb",
+   "format": "glb",
+   "size_bytes": 456324,
+   "version": "published"
+  },
+  {
+   "id": "malyuk-reg",
+   "label": "MALYUK REG",
+   "category": "weapon",
+   "url": "models/malyuk-reg.glb",
+   "format": "glb",
+   "size_bytes": 456324,
+   "version": "published"
+  },
+  {
+   "id": "mtlb-hd",
+   "label": "MTLB HD",
+   "category": "vehicle",
+   "url": "models/mtlb-hd.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 30312204,
+   "version": "published"
+  },
+  {
+   "id": "npc-ru-private",
+   "label": "NPC RU PRIVATE",
+   "category": "npc",
+   "url": "models/npc-ru-private.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 7722728,
+   "version": "published"
+  },
+  {
+   "id": "npc-ua-private",
+   "label": "NPC UA PRIVATE",
+   "category": "npc",
+   "url": "models/npc-ua-private.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 7869316,
+   "version": "published"
+  },
+  {
+   "id": "pkm-8k",
+   "label": "PKM 8K",
+   "category": "weapon",
+   "url": "models/pkm-8k.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 60600668,
+   "version": "published"
+  },
+  {
+   "id": "ptrd41-cut",
+   "label": "PTRD41 CUT",
+   "category": "weapon",
+   "url": "models/ptrd41-cut.glb",
+   "format": "glb",
+   "size_bytes": 162072,
+   "version": "published"
+  },
+  {
+   "id": "ptrd41-reg",
+   "label": "PTRD41 REG",
+   "category": "weapon",
+   "url": "models/ptrd41-reg.glb",
+   "format": "glb",
+   "size_bytes": 163324,
+   "version": "published"
+  },
+  {
+   "id": "ptrs41-cut",
+   "label": "PTRS41 CUT",
+   "category": "weapon",
+   "url": "models/ptrs41-cut.glb",
+   "format": "glb",
+   "size_bytes": 164680,
+   "version": "published"
+  },
+  {
+   "id": "ptrs41-reg",
+   "label": "PTRS41 REG",
+   "category": "weapon",
+   "url": "models/ptrs41-reg.glb",
+   "format": "glb",
+   "size_bytes": 168928,
+   "version": "published"
+  },
+  {
+   "id": "pzh2000-cutaway",
+   "label": "PZH2000 CUTAWAY",
+   "category": "vehicle",
+   "url": "models/pzh2000-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 791420,
+   "version": "published"
+  },
+  {
+   "id": "pzh2000-ext",
+   "label": "PZH2000 EXT",
+   "category": "vehicle",
+   "url": "models/pzh2000-ext.glb",
+   "format": "glb",
+   "size_bytes": 1411448,
+   "version": "published"
+  },
+  {
+   "id": "rpg7-hd",
+   "label": "RPG7 HD",
+   "category": "weapon",
+   "url": "models/rpg7-hd.glb",
+   "format": "glb",
+   "size_bytes": 589424,
+   "version": "published"
+  },
+  {
+   "id": "rpg7",
+   "label": "RPG7",
+   "category": "weapon",
+   "url": "models/rpg7.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 173628,
+   "version": "published"
+  },
+  {
+   "id": "solothurn-s18-cut",
+   "label": "SOLOTHURN S18 CUT",
+   "category": "weapon",
+   "url": "models/solothurn-s18-cut.glb",
+   "format": "glb",
+   "size_bytes": 136540,
+   "version": "published"
+  },
+  {
+   "id": "solothurn-s18-gls",
+   "label": "SOLOTHURN S18 GLS",
+   "category": "weapon",
+   "url": "models/solothurn-s18-gls.glb",
+   "format": "glb",
+   "size_bytes": 139376,
+   "version": "published"
+  },
+  {
+   "id": "solothurn-s18-reg",
+   "label": "SOLOTHURN S18 REG",
+   "category": "weapon",
+   "url": "models/solothurn-s18-reg.glb",
+   "format": "glb",
+   "size_bytes": 139376,
+   "version": "published"
+  },
+  {
+   "id": "svd-1m-hero-cutaway",
+   "label": "SVD 1M HERO CUTAWAY",
+   "category": "weapon",
+   "url": "models/svd-1m-hero-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 30396128,
+   "version": "published"
+  },
+  {
+   "id": "svd-1m-hero",
+   "label": "SVD 1M HERO",
+   "category": "weapon",
+   "url": "models/svd-1m-hero.glb",
+   "format": "glb",
+   "size_bytes": 34006408,
+   "version": "published"
+  },
+  {
+   "id": "svd-4k-rigged",
+   "label": "SVD 4K RIGGED",
+   "category": "weapon",
+   "url": "models/svd-4k-rigged.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 7908848,
+   "version": "published"
+  },
+  {
+   "id": "svd-6x49-reg",
+   "label": "SVD 6X49 REG",
+   "category": "weapon",
+   "url": "models/svd-6x49-reg.glb",
+   "format": "glb",
+   "size_bytes": 221728,
+   "version": "published"
+  },
+  {
+   "id": "svd-c147-glass-pso1",
+   "label": "SVD C147 GLASS PSO1",
+   "category": "weapon",
+   "url": "models/svd-c147-glass-pso1.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 46213144,
+   "version": "published"
+  },
+  {
+   "id": "svd-glass-pso1",
+   "label": "SVD GLASS PSO1",
+   "category": "weapon",
+   "url": "models/svd-glass-pso1.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 46213144,
+   "version": "published"
+  },
+  {
+   "id": "svd-sm-sup-reg",
+   "label": "SVD SM SUP REG",
+   "category": "weapon",
+   "url": "models/svd-sm-sup-reg.glb",
+   "format": "glb",
+   "size_bytes": 215952,
+   "version": "published"
+  },
+  {
+   "id": "svd-v6-cutaway",
+   "label": "SVD V6 CUTAWAY",
+   "category": "weapon",
+   "url": "models/svd-v6-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 5937756,
+   "version": "published"
+  },
+  {
+   "id": "svd-v6-ria",
+   "label": "SVD V6 RIA",
+   "category": "weapon",
+   "url": "models/svd-v6-ria.glb",
+   "format": "glb",
+   "size_bytes": 7210576,
+   "version": "published"
+  },
+  {
+   "id": "svdk-cut",
+   "label": "SVDK CUT",
+   "category": "weapon",
+   "url": "models/svdk-cut.glb",
+   "format": "glb",
+   "size_bytes": 216840,
+   "version": "published"
+  },
+  {
+   "id": "svdk-reg",
+   "label": "SVDK REG",
+   "category": "weapon",
+   "url": "models/svdk-reg.glb",
+   "format": "glb",
+   "size_bytes": 222504,
+   "version": "published"
+  },
+  {
+   "id": "svds-cut",
+   "label": "SVDS CUT",
+   "category": "weapon",
+   "url": "models/svds-cut.glb",
+   "format": "glb",
+   "size_bytes": 216064,
+   "version": "published"
+  },
+  {
+   "id": "svds-reg",
+   "label": "SVDS REG",
+   "category": "weapon",
+   "url": "models/svds-reg.glb",
+   "format": "glb",
+   "size_bytes": 221728,
+   "version": "published"
+  },
+  {
+   "id": "svdsm-reg",
+   "label": "SVDSM REG",
+   "category": "weapon",
+   "url": "models/svdsm-reg.glb",
+   "format": "glb",
+   "size_bytes": 227024,
+   "version": "published"
+  },
+  {
+   "id": "t64bv-cutaway-32k",
+   "label": "T64BV CUTAWAY 32K",
+   "category": "vehicle",
+   "url": "models/t64bv-cutaway-32k.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 17094384,
+   "version": "published"
+  },
+  {
+   "id": "t64bv-hd-4k",
+   "label": "T64BV HD 4K",
+   "category": "vehicle",
+   "url": "models/t64bv-hd-4k.glb",
+   "format": "glb",
+   "size_bytes": 26706708,
+   "version": "published"
+  },
+  {
+   "id": "t64bv-v4",
+   "label": "T64BV V4",
+   "category": "vehicle",
+   "url": "models/t64bv-v4.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 5766508,
+   "version": "published"
+  },
+  {
+   "id": "t64bv",
+   "label": "T64BV",
+   "category": "vehicle",
+   "url": "models/t64bv.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 251236,
+   "version": "published"
+  },
+  {
+   "id": "t72b3-hd",
+   "label": "T72B3 HD",
+   "category": "vehicle",
+   "url": "models/t72b3-hd.glb",
+   "format": "glb",
+   "size_bytes": 17319180,
+   "version": "published"
+  },
+  {
+   "id": "tempest7",
+   "label": "TEMPEST7",
+   "category": "weapon",
+   "url": "models/tempest7.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 387024,
+   "version": "published"
+  },
+  {
+   "id": "tractor-hd",
+   "label": "TRACTOR HD",
+   "category": "vehicle",
+   "url": "models/tractor-hd.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 34698784,
+   "version": "published"
+  },
+  {
+   "id": "tractor-ua",
+   "label": "TRACTOR UA",
+   "category": "vehicle",
+   "url": "models/tractor-ua.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 13691588,
+   "version": "published"
+  },
+  {
+   "id": "uar10-cut",
+   "label": "UAR10 CUT",
+   "category": "weapon",
+   "url": "models/uar10-cut.glb",
+   "format": "glb",
+   "size_bytes": 260348,
+   "version": "published"
+  },
+  {
+   "id": "uar10-glass",
+   "label": "UAR10 GLASS",
+   "category": "weapon",
+   "url": "models/uar10-glass.glb",
+   "format": "glb",
+   "size_bytes": 269356,
+   "version": "published"
+  },
+  {
+   "id": "uar10-reg",
+   "label": "UAR10 REG",
+   "category": "weapon",
+   "url": "models/uar10-reg.glb",
+   "format": "glb",
+   "size_bytes": 269356,
+   "version": "published"
+  },
+  {
+   "id": "uar15-cut",
+   "label": "UAR15 CUT",
+   "category": "weapon",
+   "url": "models/uar15-cut.glb",
+   "format": "glb",
+   "size_bytes": 417620,
+   "version": "published"
+  },
+  {
+   "id": "uar15-glass",
+   "label": "UAR15 GLASS",
+   "category": "weapon",
+   "url": "models/uar15-glass.glb",
+   "format": "glb",
+   "size_bytes": 426628,
+   "version": "published"
+  },
+  {
+   "id": "uar15-reg",
+   "label": "UAR15 REG",
+   "category": "weapon",
+   "url": "models/uar15-reg.glb",
+   "format": "glb",
+   "size_bytes": 426628,
+   "version": "published"
+  },
+  {
+   "id": "vortex-v12-glass",
+   "label": "VORTEX V12 GLASS",
+   "category": "weapon",
+   "url": "models/vortex-v12-glass.glb",
+   "format": "glb",
+   "size_bytes": 806428,
+   "version": "published"
+  },
+  {
+   "id": "vortex-v12",
+   "label": "VORTEX V12",
+   "category": "weapon",
+   "url": "models/vortex-v12.glb",
+   "format": "glb",
+   "size_bytes": 805948,
+   "version": "published"
+  }
+ ],
+ "sounds": [
+  {
+   "group": "recorded",
+   "count": 2,
+   "path": "sounds/recorded/",
+   "sample_files": [
+    "MANIFEST.json",
+    "recorded.bundle.json"
+   ]
+  },
+  {
+   "group": "ai",
+   "count": 6,
+   "path": "sounds/ai/",
+   "sample_files": [
+    "MANIFEST.json",
+    "ai-ak.bundle.json",
+    "ai-core.bundle.json",
+    "ai-mak.bundle.json",
+    "ai-outdoor.bundle.json",
+    "ai-room.bundle.json"
+   ]
+  }
+ ]
+}
