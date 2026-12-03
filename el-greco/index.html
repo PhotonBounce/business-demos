@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Greco Family Restaurant — Μιλγουόκι</title>
+<style>
+  :root{
+    --blue:#0d4d8f; --blue-dark:#093a6d; --sky:#eaf3fb; --gold:#c9a227;
+    --ink:#1d2733; --muted:#5a6a7a; --line:#dbe5ee; --card:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fdfcf9;line-height:1.55}
+  a{color:var(--blue)}
+  header{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--gold);z-index:10}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{font-size:26px;font-weight:bold;color:var(--blue-dark);letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--blue)}
+  .lang{display:flex;border:1px solid var(--blue);border-radius:20px;overflow:hidden}
+  .lang button{border:0;background:#fff;color:var(--blue);padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit}
+  .lang button.on{background:var(--blue);color:#fff}
+  .hero{background:linear-gradient(160deg,var(--blue-dark),var(--blue));color:#fff;text-align:center;padding:74px 20px 64px}
+  .hero .kick{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:14px}
+  .hero h1{font-size:52px;margin:14px 0 6px}
+  .hero h2{font-size:23px;font-weight:normal;color:#d7e8f8}
+  .hero p{max-width:640px;margin:20px auto 0;color:#eef5fc;font-size:18px}
+  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:30px;text-decoration:none;font-size:17px}
+  .btn.gold{background:var(--gold);color:#231f08}
+  .btn.ghost{border:2px solid #fff;color:#fff}
+  .strip{background:var(--sky);border-bottom:1px solid var(--line)}
+  .strip .in{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:center;font-size:16px;color:var(--blue-dark)}
+  section{max-width:1080px;margin:0 auto;padding:56px 20px 8px}
+  h3.sec{font-size:32px;color:var(--blue-dark);text-align:center;margin-bottom:6px}
+  .secsub{text-align:center;color:var(--muted);margin-bottom:30px;font-size:17px}
+  .menu-group{margin-bottom:34px}
+  .menu-group h4{font-size:21px;color:var(--blue);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:14px}
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 40px}
+  .item{display:flex;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line)}
+  .item .nm{font-weight:bold}
+  .item .ds{display:block;font-weight:normal;color:var(--muted);font-size:15px}
+  .item .pr{margin-left:auto;color:var(--blue-dark);font-weight:bold;white-space:nowrap}
+  .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px;font-size:18px}
+  .story p+p{margin-top:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+  .card h4{font-size:21px;color:var(--blue);margin-bottom:12px}
+  .card table{width:100%;border-collapse:collapse;font-size:17px}
+  .card td{padding:5px 0;border-bottom:1px dotted var(--line)}
+  .card td:last-child{text-align:right;white-space:nowrap}
+  .big{font-size:20px}
+  footer{margin-top:56px;background:var(--blue-dark);color:#cfe2f2;text-align:center;padding:30px 20px;font-size:15px}
+  footer .fn{color:#fff;font-size:18px}
+  footer .demo{margin-top:10px;color:#9db9d4;font-size:13px}
+  @media(max-width:640px){.hero h1{font-size:38px}nav{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">EL <span>GRECO</span></div>
+    <nav>
+      <a href="#menu" data-i18n="nav_menu">Μενού</a>
+      <a href="#story" data-i18n="nav_story">Η Ιστορία μας</a>
+      <a href="#visit" data-i18n="nav_visit">Ώρες &amp; Τοποθεσία</a>
+      <a href="#visit" data-i18n="nav_contact">Επικοινωνία</a>
+    </nav>
+    <div class="lang">
+      <button id="btn-el" class="on" onclick="setLang('el')">ΕΛ</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="kick" data-i18n="kick">Μιλγουόκι · Ουισκόνσιν · Από το 1996</div>
+  <h1 data-i18n="h1">El Greco Family Restaurant</h1>
+  <h2 data-i18n="h2">Ελληνικές γεύσεις &amp; αμερικανική φιλοξενία, όλη μέρα</h2>
+  <p data-i18n="hero_p">Πρωινό όλη μέρα, παραδοσιακά ελληνικά πιάτα και φρέσκα γλυκά από τον φούρνο μας. Μια οικογενειακή επιχείρηση με ρίζες από την Ελλάδα, στην καρδιά του Μιλγουόκι.</p>
+  <div class="cta">
+    <a class="btn gold" href="#menu" data-i18n="cta_menu">Δείτε το Μενού</a>
+    <a class="btn ghost" href="tel:+14144620541" data-i18n="cta_call">Καλέστε: (414) 462-0541</a>
+  </div>
+</div>
+
+<div class="strip"><div class="in">
+  <span data-i18n="f1">🍳 Πρωινό όλη μέρα</span>
+  <span data-i18n="f2">🥐 Φρέσκος φούρνος</span>
+  <span data-i18n="f3">🪑 Χωρίς κράτηση — σειρά προτεραιότητας</span>
+  <span data-i18n="f4">📞 Παραγγελίες για παραλαβή</span>
+  <a href="https://www.toasttab.com/local/order/el-greco-family-restaurant-9143-west-appleton-avenue" style="color:var(--blue-dark)" data-i18n="f5">🛵 Παραγγελία online</a>
+</div></div>
+
+<section id="menu">
+  <h3 class="sec" data-i18n="menu_h">Το Μενού μας</h3>
+  <p class="secsub" data-i18n="menu_sub">Αγαπημένα πιάτα των πελατών μας — το πλήρες μενού είναι πολύ μεγαλύτερο.</p>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_breakfast">Πρωινό — σερβίρεται όλη μέρα</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m1n">Ελληνική Ομελέτα</span><span class="ds" data-i18n="m1d">Γύρος, ντομάτα, κρεμμύδι και φέτα</span></div><span class="pr"></span></div>
+      <div class="item"><div><span class="nm" data-i18n="m2n">Ομελέτα El Greco</span><span class="ds" data-i18n="m2d">Η σπεσιαλιτέ του σπιτιού</span></div><span class="pr"></span></div>
+      <div class="item"><div><span class="nm" data-i18n="m3n">Μεσογειακό Τηγάνι (Skillet)</span><span class="ds" data-i18n="m3d">Λουκάνικο, μανιτάρια, κρεμμύδι και τυρί Colby</span></div><span class="pr"></span></div>
+      <div class="item"><div><span class="nm" data-i18n="m4n">Τηγάνι El Greco (Skillet)</span><span class="ds" data-i18n="m4d">Με τοστ της επιλογής σας, βούτυρο και μαρμελάδα</span></div><span class="pr"></span></div>
+      <div class="item"><div><span class="nm" data-i18n="m5n">Συνδυασμός El Greco</span><span class="ds" data-i18n="m5d">Το πλούσιο πρωινό της οικογένειας</span></div><span class="pr"></span></div>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_greek">Ελληνικές Σπεσιαλιτέ</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m6n">Πιάτο Γύρου</span><span class="ds" data-i18n="m6d">Ανοιχτός γύρος με κρεμμύδι, ντομάτα και μικρή ελληνική σαλάτα</span></div><span class="pr">$17.00</span></div>
+      <div class="item"><div><span class="nm" data-i18n="m7n">Σάντουιτς Γύρου</span><span class="ds" data-i18n="m7d">Με ντομάτα, κρεμμύδι και σάλτσα γύρου</span></div><span class="pr"></span></div>
+      <div class="item"><div><span class="nm" data-i18n="m8n">Σουβλάκι Κοτόπουλο</span><span class="ds" data-i18n="m8d">Δύο σουβλάκια με λαχανικά, ρύζι και μικρή ελληνική σαλάτα</span></div><span class="pr">$18.00</span></div>
+      <div class="item"><div><span class="nm" data-i18n="m9n">Αθηναϊκό Κοτόπουλο</span><span class="ds" data-i18n="m9d">Κοτόπουλο φούρνου με ρίγανη και λεμόνι, με πατάτα και μικρή ελληνική σαλάτα</span></div><span class="pr">$18.00</span></div>
+      <div class="item"><div><span class="nm" data-i18n="m10n">Σπανακόπιτα</span><span class="ds" data-i18n="m10d">Σπιτική, με φρέσκο φύλλο και φέτα</span></div><span class="pr"></span></div>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_salads">Σαλάτες</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m11n">Ελληνική Σαλάτα</span><span class="ds" data-i18n="m11d">Φέτα, ντομάτα, αγγούρι, κρεμμύδι, πιπεροντσίνι και ελληνικές ελιές</span></div><span class="pr">$12.00</span></div>
+      <div class="item"><div><span class="nm" data-i18n="m12n">Σαλάτα του Σεφ</span><span class="ds" data-i18n="m12d">Ζαμπόν, γαλοπούλα, τυριά, αυγό και φρέσκα λαχανικά</span></div><span class="pr">$15.00</span></div>
+      <div class="item"><div><span class="nm" data-i18n="m13n">Σαλάτα Cobb</span><span class="ds" data-i18n="m13d">Φρέσκια και χορταστική</span></div><span class="pr"></span></div>
+    </div>
+  </div>
+  <p class="secsub" style="margin-top:6px" data-i18n="menu_note">Οι τιμές είναι από το τρέχον μενού online παραγγελιών του εστιατορίου.</p>
+</section>
+
+<section id="story">
+  <h3 class="sec" data-i18n="story_h">Η Ιστορία μας</h3>
+  <p class="secsub" data-i18n="story_sub">Μια οικογένεια, δύο πόλεις, μία κουζίνα.</p>
+  <div class="story">
+    <p data-i18n="story_p1">Η οικογένειά μας ήρθε από την Ελλάδα και άνοιξε το πρώτο της εστιατόριο στη Νέα Υόρκη. Το 1996 μετακομίσαμε στο Μιλγουόκι και ανοίξαμε το σημερινό μας εστιατόριο στην Appleton Avenue.</p>
+    <p data-i18n="story_p2">Το όνομά μας προέρχεται από τον μεγάλο Έλληνα ζωγράφο Δομήνικο Θεοτοκόπουλο, γνωστό σε όλο τον κόσμο ως El Greco — «ο Έλληνας». Έτσι μας αποκαλούσαν κι εμάς, και έτσι έμεινε το όνομα.</p>
+    <p data-i18n="story_p3">Στόχος μας από την πρώτη μέρα: ένα νόστιμο γεύμα, σε τίμια τιμή, με τη ζεστασιά του σπιτικού φαγητού.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <h3 class="sec" data-i18n="visit_h">Ώρες &amp; Τοποθεσία</h3>
+  <p class="secsub" data-i18n="visit_sub">Θα χαρούμε να σας δούμε από κοντά.</p>
+  <div class="cols">
+    <div class="card">
+      <h4 data-i18n="hours_h">Ώρες Λειτουργίας</h4>
+      <table>
+        <tr><td data-i18n="d_week">Δευτέρα – Παρασκευή</td><td>7:00 – 15:00</td></tr>
+        <tr><td data-i18n="d_wknd">Σάββατο – Κυριακή</td><td>7:00 – 16:00</td></tr>
+      </table>
+      <p style="margin-top:12px" data-i18n="hours_note">Πρωινό σερβίρεται όλη μέρα. Εξυπηρέτηση με σειρά προτεραιότητας, χωρίς κράτηση.</p>
+    </div>
+    <div class="card">
+      <h4 data-i18n="contact_h">Επικοινωνία</h4>
+      <p class="big">El Greco Family Restaurant</p>
+      <p>9143 W Appleton Ave<br>Milwaukee, WI 53225</p>
+      <p style="margin-top:10px"><a href="tel:+14144620541">(414) 462-0541</a></p>
+      <p style="margin-top:10px" data-i18n="contact_note">Καλέστε μας για παραγγελίες παραλαβής και για ό,τι χρειαστείτε.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fn">El Greco Family Restaurant — 9143 W Appleton Ave, Milwaukee, WI 53225 — (414) 462-0541</div>
+  <div data-i18n="foot_line">Σας περιμένουμε — καλή όρεξη!</div>
+  <div class="demo" data-i18n="foot_demo">Ιστοσελίδα-δείγμα που δημιούργησε η PhotonBounce για το εστιατόριο — δωρεάν και χωρίς καμία υποχρέωση.</div>
+</footer>
+
+<script>
+var I18N = {
+  en: {
+    nav_menu:"Menu", nav_story:"Our Story", nav_visit:"Hours & Location", nav_contact:"Contact",
+    kick:"Milwaukee · Wisconsin · Since 1996",
+    h1:"El Greco Family Restaurant",
+    h2:"Greek flavors & American hospitality, all day long",
+    hero_p:"Breakfast all day, traditional Greek dishes and fresh sweets from our own bakery. A family business with roots in Greece, in the heart of Milwaukee.",
+    cta_menu:"See the Menu", cta_call:"Call: (414) 462-0541",
+    f1:"🍳 Breakfast all day", f2:"🥐 Fresh bakery", f3:"🪑 No reservations — first come, first served", f4:"📞 Takeout orders by phone", f5:"🛵 Order online",
+    menu_h:"Our Menu", menu_sub:"Our guests' favorite dishes — the full menu is much bigger.",
+    g_breakfast:"Breakfast — served all day",
+    m1n:"Greek Omelet", m1d:"Gyro meat, tomatoes, onions and feta cheese",
+    m2n:"El Greco Omelet", m2d:"The house specialty",
+    m3n:"Mediterranean Skillet", m3d:"Sausage, mushrooms, onions and Colby cheese",
+    m4n:"El Greco Skillet", m4d:"With your choice of toast, butter and jelly",
+    m5n:"El Greco Combo", m5d:"The family's hearty breakfast",
+    g_greek:"Greek Specialties",
+    m6n:"Gyro Plate Dinner", m6d:"Open-faced gyro with onions, tomatoes and a small Greek salad",
+    m7n:"Gyro Sandwich", m7d:"With tomatoes, onions and gyro sauce",
+    m8n:"Chicken Shish Kabobs", m8d:"Two chicken skewers with vegetables, rice and a small Greek salad",
+    m9n:"Athenian Chicken", m9d:"Rotisserie chicken with oregano and lemon, choice of potato and a small Greek salad",
+    m10n:"Spinach Pie", m10d:"Homemade, with fresh phyllo and feta",
+    g_salads:"Salads",
+    m11n:"Greek Salad", m11d:"Feta, tomatoes, cucumbers, onions, pepperoncini and Greek olives",
+    m12n:"Chef Salad", m12d:"Ham, turkey, Swiss & American cheese, egg and fresh vegetables",
+    menu_note:"Prices are from the restaurant's current online ordering menu.",
+    m13n:"Cobb Salad", m13d:"Fresh and filling",
+    story_h:"Our Story", story_sub:"One family, two cities, one kitchen.",
+    story_p1:"Our family came from Greece and opened its first restaurant in New York. In 1996 we moved to Milwaukee and opened our current restaurant on Appleton Avenue.",
+    story_p2:"Our name comes from the great Greek painter Domenikos Theotokopoulos, known around the world as El Greco — “The Greek.” That is what everyone called us, too, and the name stayed.",
+    story_p3:"Our goal from day one: a great-tasting meal at a fair price, with the warmth of home cooking.",
+    visit_h:"Hours & Location", visit_sub:"We would love to see you in person.",
+    hours_h:"Opening Hours", d_week:"Monday – Friday", d_wknd:"Saturday – Sunday",
+    hours_note:"Breakfast is served all day. First come, first served — no reservations needed.",
+    contact_h:"Contact", contact_note:"Call us for takeout orders and anything you need.",
+    foot_line:"We look forward to seeing you — kali orexi!",
+    foot_demo:"Demo website created by PhotonBounce for the restaurant — free and with no obligation."
+  }
+};
+var EL = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+  EL[el.getAttribute("data-i18n")] = el.innerHTML;
+});
+function setLang(lang){
+  var dict = (lang === "en") ? I18N.en : EL;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.documentElement.lang = lang;
+  document.getElementById("btn-el").classList.toggle("on", lang === "el");
+  document.getElementById("btn-en").classList.toggle("on", lang === "en");
+}
+</script>
+</body>
+</html>
