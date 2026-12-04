@@ -394,7 +394,8 @@ button.fire.safe{filter:grayscale(.7)}
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // 4 Dec: the Dec 3-4 builds ship meshopt-compressed with WebP textures
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";   // 4 Dec: the Dec 3-4 builds ship meshopt-compressed with WebP textures
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { AK, MAK, AKSession, MakSession, EXT, fmt, RNG as SessionRNG } from "./sim.js";
@@ -1004,6 +1005,15 @@ function restPose() {
   return p;
 }
 
+// 4 Dec: the Dec 3-4 builds get a reflection environment made on the renderer that draws them (a PMREM texture belongs to one
+// WebGL context; without it their metallic and black-polymer surfaces render as flat black)
+const roomEnvByRenderer = new WeakMap();
+function roomEnvFor(r) { let t = roomEnvByRenderer.get(r); if (!t) { const pm = new THREE.PMREMGenerator(r); t = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); roomEnvByRenderer.set(r, t); } return t; }
+function lightFreshModel(rig, r) {
+  if (!rig || !r || rig._envR === r) return; const env = roomEnvFor(r);
+  rig.outer.traverse((o) => { if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial) { m.envMap = env; m.envMapIntensity = Math.max(1.0, m.envMapIntensity || 0); m.needsUpdate = true; } });
+  rig._envR = r; dirty = true;
+}
 // 4 Dec: the Dec 3-4 view-only builds are framed to their own world bounding box (centre + bounding sphere), not to the origin
 function fitStaticBox(rig) {
   rig.outer.updateMatrixWorld(true);
@@ -1682,6 +1692,7 @@ function refresh() {
       if (!noMag) { const cap = window.__staticCapFor(k), rem = (window.__staticAmmo && window.__staticAmmo[k] != null) ? window.__staticAmmo[k] : cap;
         $("magc").textContent = `${rem}/${cap}`; $("chdot").className = "dot" + (rem > 0 ? " on" : ""); $("chtxt").textContent = rem > 0 ? "loaded" : "empty"; }
     } else { magPill.hidden = false; chPill.hidden = false; } }
+  syncVehicleUi();
   $("clear").classList.toggle("needed", !!st.jam);
   $("clear").classList.toggle("random", !!(S.session.jam && S.session.jam.random));
   { const t = S.session.jam && S.session.jam.random ? ({ misfire: "TAP-RACK", stovepipe: "RACK", double_feed: "DBL FEED" })[S.session.jam.random] : "CLEAR"; setLbl($("clear"), t); $("clear").setAttribute("aria-label", t === "CLEAR" ? "Clear jam" : "Clear jam: " + t); $("clear").title = $("clear").getAttribute("aria-label"); }
@@ -3182,8 +3193,20 @@ function staticPose() {   // BMP-3 turret / gun, BM-21 launcher traverse / eleva
   if (r.pv.elev) r.pv.elev.rotation.x = el * Math.PI / 180;   // the barrels / pods point to -Z in the GLB; +X raises that end
   dirty = true;
 }
+// 4 Dec: the turret / elevation / wheels panel and the support-weapon row belong to vehicles (and the support weapons) only
+function isVehicleKey(k) {
+  if (!k) return false; if (k === "tractor") return true;
+  const VO = window.__VIEWONLY && window.__VIEWONLY[k]; if (VO && VO.build) return true;            // vehfire.js support weapons
+  const m = window.ARENA_MODELS_BY_ID && window.ARENA_MODELS_BY_ID[k]; if (m) return m.category === "vehicle" && !(VO && VO.noFire && /benz/.test(k));
+  return /^(t64bv|bmp[23]|bm21|t72|leopard|m113|mtlb|pzh2000|gepard)/.test(k);
+}
+function syncVehicleUi() {
+  const veh = isVehicleKey(S.vehicle), sw = $("supSeg");
+  if (sw) sw.hidden = !veh;
+  if (S.vehicle && !veh) $("vehpanel").hidden = true;
+}
 function configVehPanel(v) {   // the same panel serves the tractor, the BMP-3 and the BM-21
-  const t = v === "tractor", st = !!(v && VIEWONLY[v]);
+  const t = v === "tractor", st = !!(v && VIEWONLY[v]) && isVehicleKey(v);
   $("vehpanel").hidden = !(t || st);
   $("blade").closest("label").hidden = !t; $("blood").closest("label").hidden = !t; $("rollrow").hidden = !st;
   const set = (id, min, max, val) => { const e = $(id); e.min = min; e.max = max; e.value = val; };
@@ -3226,6 +3249,7 @@ async function showVehicle() {
     if (token !== loadToken) return;
     $("loading").hidden = true;
     activeRig = staticRigs[key]; scene.add(activeRig.outer); look.catcher.visible = false; configVehPanel(key); placeRange();
+    if (VO.fitBox) lightFreshModel(activeRig, renderer);
     S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = true; $("autorot").checked = true; S.autoRotate = true;
     camera.far = 1200; camera.updateProjectionMatrix();
     if (PHONE) for (const v of Object.values(VIEWS)) v.hq.renderer.setPixelRatio(0.75);
