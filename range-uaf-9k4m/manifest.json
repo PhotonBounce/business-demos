@@ -1,16 +1,16 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
-  "order": "ORDER-109-ARENA-REFRESH-DEC04-PM-M7-R11-R6-EP3",
-  "updated_utc": "2026-12-04T17:59:03Z",
+  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
+  "updated_utc": "2026-12-04T22:40:52Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
   "counts": {
-    "models": 115,
+    "models": 52,
     "sound_groups": 2,
-    "passed": 9,
-    "wip": 106,
-    "superseded_hidden": 24,
+    "passed": 7,
+    "wip": 45,
+    "superseded_hidden": 87,
     "models_in_manifest": 139,
     "added_this_order": 21,
     "latest_builds": 14,
@@ -67,7 +67,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "alligator-glass",
@@ -79,7 +81,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "alligator-reg",
@@ -91,7 +95,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "ammo-bmp3-100-atgm",
@@ -189,7 +195,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "bmp3-hd-4k",
@@ -311,7 +319,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "elephant-700ne-gls",
@@ -323,7 +333,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "elephant-700ne-reg",
@@ -335,7 +347,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort12-1m-hero-cutaway",
@@ -415,7 +429,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort14tp-glass",
@@ -427,7 +443,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort14tp-reg",
@@ -439,7 +457,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort17-cut",
@@ -451,7 +471,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort17-gls",
@@ -463,7 +485,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort17-reg",
@@ -475,7 +499,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort221-cut",
@@ -487,7 +513,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort221-gls",
@@ -499,7 +527,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort221-reg",
@@ -511,7 +541,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort500-cut",
@@ -523,7 +555,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort500-gls",
@@ -535,7 +569,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort500-reg",
@@ -547,7 +583,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "gatling-cutaway",
@@ -559,7 +597,9 @@
       "version": "published",
       "project": "Tempest-7",
       "status": "wip",
-      "range_key": "gun:GAT6"
+      "range_key": "gun:GAT6",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "gatling-hd",
@@ -571,7 +611,9 @@
       "version": "published",
       "project": "Tempest-7",
       "status": "wip",
-      "range_key": "gun:GAT6"
+      "range_key": "gun:GAT6",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "gatling",
@@ -597,7 +639,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "gepard-ext",
@@ -609,7 +653,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "horizons-lord-cut",
@@ -621,7 +667,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "horizons-lord-gls",
@@ -633,7 +681,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "horizons-lord-reg",
@@ -645,7 +695,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "javelin-hd",
@@ -657,7 +709,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "javelin-missile",
@@ -695,7 +749,9 @@
       "version": "published",
       "project": "PKM",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "km762-glass",
@@ -707,7 +763,9 @@
       "version": "published",
       "project": "PKM",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "km762-reg",
@@ -719,7 +777,9 @@
       "version": "published",
       "project": "PKM",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "leopard2a4-hd",
@@ -731,7 +791,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "m113-hd",
@@ -743,7 +805,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "makarov-claude-cutaway",
@@ -779,7 +843,9 @@
       "version": "published",
       "project": "Malyuk",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "malyuk-1m-hero",
@@ -791,7 +857,9 @@
       "version": "published",
       "project": "Malyuk",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "malyuk-cut",
@@ -845,7 +913,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "npc-ru-private",
@@ -897,7 +967,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "ptrd41-reg",
@@ -909,7 +981,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "ptrs41-cut",
@@ -921,7 +995,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "ptrs41-reg",
@@ -933,7 +1009,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "pzh2000-cutaway",
@@ -945,7 +1023,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "pzh2000-ext",
@@ -957,7 +1037,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "rpg7-hd",
@@ -969,7 +1051,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "rpg7",
@@ -995,7 +1079,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "solothurn-s18-gls",
@@ -1007,7 +1093,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "solothurn-s18-reg",
@@ -1019,7 +1107,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svd-1m-hero-cutaway",
@@ -1069,7 +1159,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svd-c147-glass-pso1",
@@ -1107,7 +1199,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svd-v6-cutaway",
@@ -1147,7 +1241,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svdk-reg",
@@ -1159,7 +1255,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svds-cut",
@@ -1171,7 +1269,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svds-reg",
@@ -1183,7 +1283,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "svdsm-reg",
@@ -1195,7 +1297,9 @@
       "version": "published",
       "project": "SVD",
       "status": "wip",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "t64bv-cutaway-32k",
@@ -1259,7 +1363,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "tempest7",
@@ -1271,7 +1377,9 @@
       "version": "published",
       "project": "Tempest-7",
       "status": "passed",
-      "range_key": "gun:GAT7"
+      "range_key": "gun:GAT7",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "tractor-hd",
@@ -1283,7 +1391,9 @@
       "version": "published",
       "project": "Vehicles",
       "status": "passed",
-      "range_key": "veh:tractor"
+      "range_key": "veh:tractor",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "tractor-ua",
@@ -1309,7 +1419,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "uar10-glass",
@@ -1321,7 +1433,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "uar10-reg",
@@ -1333,7 +1447,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "uar15-cut",
@@ -1345,7 +1461,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "uar15-glass",
@@ -1357,7 +1475,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "uar15-reg",
@@ -1369,7 +1489,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "vortex-v12-glass",
@@ -1381,7 +1503,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "vortex-v12",
@@ -1393,7 +1517,9 @@
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "gun:AK",
+      "superseded": true,
+      "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
       "id": "fort12-v51",

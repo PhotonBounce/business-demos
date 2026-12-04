@@ -87,21 +87,34 @@
 <body>
 <header>
   <div class="brand">PHOTONBOUNCE ARENA HUB v2</div>
-  <div class="proj-select-wrap">
-    <label for="project-select">Project:</label>
-    <select id="project-select" aria-label="Select project" onchange="openTab(this.value)">
-      <option value="range" selected>3D Shooting Range</option>
-      <option value="nod">Nod Kremlinoff</option>
-      <option value="grisha">Grisha</option>
-      <option value="cinema">4K Weapon Cinema</option>
-      <option value="occupant">Occupant Killer</option>
-      <option value="taleloom">Books, TaleLoom &amp; Audio</option>
-      <option value="kalshi">Kalshi Sentinel (PAPER)</option>
-      <option value="patents">Patent Vehicles</option>
-      <option value="kdp">Calendars &amp; CPU Fleet</option>
-      <option value="fleet">&#128373; FLEET MEMBERS (Live Wall)</option>
-    </select>
+  <div class="tabs" id="project-tabs" role="tablist" aria-label="Projects">
+    <button type="button" class="tab active" data-tab="range" onclick="openTab('range', this)">3D Range</button>
+    <button type="button" class="tab" data-tab="occupant" onclick="openTab('occupant', this)">Occupant Killer</button>
+    <button type="button" class="tab" data-tab="nod" onclick="openTab('nod', this)">Nod</button>
+    <button type="button" class="tab" data-tab="grisha" onclick="openTab('grisha', this)">Grisha</button>
+    <button type="button" class="tab" data-tab="wakeborn" onclick="openTab('wakeborn', this)">Wakeborn</button>
+    <button type="button" class="tab" data-tab="zona" onclick="openTab('zona', this)">Zona</button>
+    <button type="button" class="tab" data-tab="taleloom" onclick="openTab('taleloom', this)">TaleLoom</button>
+    <button type="button" class="tab" data-tab="patents" onclick="openTab('patents', this)">Benz 1886R</button>
+    <button type="button" class="tab" data-tab="cinema" onclick="openTab('cinema', this)">Weapon Cinema</button>
+    <button type="button" class="tab" data-tab="kalshi" onclick="openTab('kalshi', this)">Kalshi</button>
+    <button type="button" class="tab" data-tab="kdp" onclick="openTab('kdp', this)">Calendars &amp; CPU</button>
+    <button type="button" class="tab" data-tab="fleet" onclick="openTab('fleet', this)">&#128373; Fleet Wall</button>
   </div>
+  <select id="project-select" aria-label="Select project" onchange="openTab(this.value)" style="display:none;">
+    <option value="range" selected>3D Shooting Range</option>
+    <option value="occupant">Occupant Killer</option>
+    <option value="nod">Nod Kremlinoff</option>
+    <option value="grisha">Grisha</option>
+    <option value="wakeborn">Wakeborn</option>
+    <option value="zona">Zona Chronicles</option>
+    <option value="taleloom">TaleLoom &amp; Audio</option>
+    <option value="patents">Benz 1886R / Patent Vehicles</option>
+    <option value="cinema">4K Weapon Cinema</option>
+    <option value="kalshi">Kalshi Sentinel (PAPER)</option>
+    <option value="kdp">Calendars &amp; CPU Fleet</option>
+    <option value="fleet">FLEET MEMBERS (Live Wall)</option>
+  </select>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
   <span class="ts" id="hub-manifest-ts" data-manifest-ts>Manifest: loading…</span>
 </header>
@@ -383,6 +396,34 @@ window.openInRange = function(val){
   </div>
 
 </div>
+</div></section>
+
+<section id="pane-wakeborn" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div class="proj-head">
+      <div><h2 style="margin:0;font-size:18px;">Wakeborn</h2><div class="sub">Sci-fi novel series (Book 0: The Cradle Clause; Light-Lag Witness). Dedicated project tab — latest QA passes &amp; chapters appear above from manifest.json.</div></div>
+      <div><span class="pill warn">IN QA / EDITORIAL</span></div>
+    </div>
+    <div class="order-box" data-tab="wakeborn">
+      <div class="order-top"><b>Owner Comments &amp; Direct Orders — Wakeborn</b><div class="order-btns"><select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select><button type="button" class="btn-pri" onclick="addOrder('wakeborn')">Save Comment / Order</button></div></div>
+      <textarea class="o-text" rows="2" placeholder="Leave a comment or order for Wakeborn..."></textarea>
+      <div class="o-list" id="orders-wakeborn"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pane-zona" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div class="proj-head">
+      <div><h2 style="margin:0;font-size:18px;">Zona Chronicles</h2><div class="sub">Storyline 1 (ch01 v4, 5/5 QA passes completed Dec 3). Dedicated project tab — latest builds appear above from manifest.json.</div></div>
+      <div><span class="pill ok">CH01 V4 · 5/5 QA</span></div>
+    </div>
+    <div class="order-box" data-tab="zona">
+      <div class="order-top"><b>Owner Comments &amp; Direct Orders — Zona Chronicles</b><div class="order-btns"><select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select><button type="button" class="btn-pri" onclick="addOrder('zona')">Save Comment / Order</button></div></div>
+      <textarea class="o-text" rows="2" placeholder="Leave a comment or order for Zona Chronicles..."></textarea>
+      <div class="o-list" id="orders-zona"></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="pane-taleloom" class="pane"><div class="wrap">
@@ -692,6 +733,7 @@ function openTab(id, btn) {
   if (!pane) return;
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   pane.classList.add('active');
+  document.querySelectorAll('#project-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
   const sel = document.getElementById('project-select');
   if (sel && sel.value !== id) sel.value = id;
   if (id === 'occupant') {

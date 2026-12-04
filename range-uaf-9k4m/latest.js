@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const PANE_OF = { "AK-47": "range", "Fort-12": "range", "AK Accessories": "range", "NPCs": "range", "Nod": "nod", "Grisha": "grisha",
-    "Hostomel": "occupant", "Benz 1886R": "patents", "TaleLoom": "taleloom", "Zona": "taleloom", "Wakeborn": "taleloom" };
+    "Hostomel": "occupant", "Benz 1886R": "patents", "TaleLoom": "taleloom", "Zona": "zona", "Wakeborn": "wakeborn" };
   const NO_NEW = { cinema: "4K Weapon Cinema", kalshi: "Kalshi Sentinel", kdp: "Calendars & CPU Fleet" };
   const BATCH_KEY = "pb_arena_feedback_batch_v1";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
