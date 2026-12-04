@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Office Brain — a demo for Elliot · Photon Bounce</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --ink:#17263a; --muted:#5a6b80; --bg:#f4f7fa; --card:#ffffff;
+    --accent:#0e7c66; --accent-dark:#0a5f4f; --accent-soft:#e3f2ee;
+    --sand:#fdf6e9; --line:#dce5ee; --radius:16px;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+  header.hero{ background:linear-gradient(135deg,#0d2b3e 0%,#0e7c66 130%); color:#fff; padding:56px 0 48px; }
+  .kicker{ text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; font-weight:700; color:#9fe3d2; margin-bottom:14px; }
+  header.hero h1{ font-size:2.4rem; line-height:1.15; max-width:720px; }
+  header.hero p.lede{ margin-top:16px; font-size:1.13rem; color:#dcefe9; max-width:680px; }
+  .hero-note{ margin-top:22px; display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35);
+              border-radius:999px; padding:8px 16px; font-size:.92rem; }
+  section{ padding:44px 0 8px; }
+  h2{ font-size:1.55rem; margin-bottom:8px; }
+  .sub{ color:var(--muted); max-width:700px; margin-bottom:24px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .card .icon{ font-size:1.5rem; margin-bottom:10px; }
+  .card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .card p{ color:var(--muted); font-size:.95rem; }
+  /* Chat demo */
+  .chat-shell{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+               box-shadow:0 10px 30px rgba(13,43,62,.08); }
+  .chat-head{ background:#0d2b3e; color:#fff; padding:14px 18px; display:flex; align-items:center; gap:10px; }
+  .dot{ width:11px; height:11px; border-radius:50%; background:#35d0a5; flex:none; }
+  .chat-head strong{ font-size:1rem; }
+  .chat-head span{ color:#a9c6bb; font-size:.85rem; }
+  .chat-log{ padding:18px; display:flex; flex-direction:column; gap:12px; min-height:260px; max-height:430px; overflow-y:auto; background:#fbfcfd; }
+  .msg{ max-width:85%; padding:11px 14px; border-radius:14px; font-size:.97rem; white-space:pre-wrap; word-wrap:break-word; }
+  .msg.bot{ background:var(--accent-soft); align-self:flex-start; border-bottom-left-radius:4px; }
+  .msg.user{ background:#0d2b3e; color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 14px; background:#fbfcfd; }
+  .chip{ border:1px solid var(--accent); color:var(--accent-dark); background:#fff; border-radius:999px;
+         padding:10px 14px; font-size:.9rem; cursor:pointer; min-height:44px; }
+  .chip:hover,.chip:focus{ background:var(--accent-soft); }
+  .chat-input{ display:flex; gap:10px; padding:14px 18px 18px; border-top:1px solid var(--line); background:#fff; }
+  .chat-input input{ flex:1; min-width:0; font-size:1rem; padding:12px 14px; border:1px solid var(--line); border-radius:10px; min-height:48px; }
+  .chat-input button{ background:var(--accent); color:#fff; border:none; border-radius:10px; padding:12px 20px;
+                      font-size:1rem; font-weight:600; cursor:pointer; min-height:48px; min-width:84px; }
+  .chat-input button:hover,.chat-input button:focus{ background:var(--accent-dark); }
+  .fineprint{ color:var(--muted); font-size:.85rem; margin-top:10px; }
+  /* Worked example */
+  .example{ background:var(--sand); border:1px solid #efdfba; border-radius:var(--radius); padding:22px; }
+  .example h3{ margin-bottom:10px; font-size:1.1rem; }
+  .example ol{ margin-left:20px; }
+  .example li{ margin-bottom:7px; }
+  .example .verdict{ margin-top:12px; font-weight:600; }
+  /* Control split */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .split .card ul{ margin-left:18px; color:var(--muted); font-size:.95rem; }
+  .split .card li{ margin-bottom:6px; }
+  .cta{ background:#0d2b3e; color:#fff; border-radius:var(--radius); padding:30px 24px; text-align:center; margin:36px 0 10px; }
+  .cta h2{ color:#fff; }
+  .cta p{ color:#c8d8e2; max-width:620px; margin:8px auto 0; }
+  footer{ padding:26px 0 40px; color:var(--muted); font-size:.88rem; text-align:center; }
+  @media (max-width:640px){
+    header.hero{ padding:40px 0 36px; }
+    header.hero h1{ font-size:1.85rem; }
+    .split{ grid-template-columns:1fr; }
+    .msg{ max-width:92%; }
+    .chat-input{ flex-direction:column; }
+    .chat-input button{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Photon Bounce · Prepared for Elliot · Miami Beach</div>
+    <h1>An AI office brain for your office</h1>
+    <p class="lede">A semi-automatic AI assistant that learns your office's own information — and handles the routine questions, drafting, and everyday tech walk-throughs, so your people don't have to.</p>
+    <div class="hero-note">This is a working demo with sample answers. Your real office brain is built on <em>your</em> documents and rules.</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What it does, day to day</h2>
+    <p class="sub">Four jobs a small office feels immediately — the same kind of help we offered for your printer, available to your whole team any time.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon" aria-hidden="true">💬</div>
+        <h3>Answers questions</h3>
+        <p>Staff and customers ask in plain words; the brain answers from your office documents — hours, policies, prices, procedures — instead of everyone hunting through files.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">✉️</div>
+        <h3>Drafts emails &amp; documents</h3>
+        <p>Replies, estimates, letters, summaries. It writes the first draft in your tone; a person reviews and sends. Nothing goes out on its own.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">🖨️</div>
+        <h3>Walks through IT problems</h3>
+        <p>Printer won't print, Wi-Fi dropped, cartridge error — it guides whoever is standing there, step by step, and says honestly when a problem needs a human or a different part.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true">⏰</div>
+        <h3>Reminders &amp; organization</h3>
+        <p>Appointments, follow-ups, supply orders, deadlines — the brain keeps office information organized and nudges the right person before things slip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Try it — ask the office brain something</h2>
+    <p class="sub">Tap a sample question or type your own. Try asking about the printer, office hours, or drafting an email.</p>
+    <div class="chat-shell">
+      <div class="chat-head">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Office Brain</strong><span>· demo — sample answers</span>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="msg bot">Hi Elliot — I'm the office brain demo. Ask me about office hours, drafting an email, or that HP printer of yours, and I'll show you how I'd handle it.</div>
+      </div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-q="My HP printer won't accept aftermarket cartridges. What do I do?">🖨️ My HP printer rejects aftermarket ink</button>
+        <button type="button" class="chip" data-q="What are our office hours?">🕘 What are our office hours?</button>
+        <button type="button" class="chip" data-q="Draft an email rescheduling a client's appointment">✉️ Draft a reschedule email</button>
+        <button type="button" class="chip" data-q="Remind me what I need to do before we run out of supplies">⏰ Remind me about supplies</button>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <label for="chatText" class="sr-only" style="position:absolute;left:-9999px;">Type your question</label>
+        <input id="chatText" type="text" placeholder="Ask the office brain…" autocomplete="off">
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </div>
+    <p class="fineprint">Demo answers are pre-written samples. A live office brain answers from your real documents and flags anything it isn't sure about instead of guessing.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A worked example: your printer</h2>
+    <p class="sub">This is the exact walk-through the office brain would give anyone on your team standing at that printer.</p>
+    <div class="example">
+      <h3>Problem: HP OfficeJet Pro 8125e won't work with aftermarket cartridges</h3>
+      <ol>
+        <li><strong>Check the family:</strong> this printer takes HP 923 cartridges in the US (high-yield: 923e). Anything else is rejected on sight.</li>
+        <li><strong>Check the chip:</strong> the 8125e only accepts cartridges carrying a genuine HP chip — HP calls this Dynamic Security. Ask the cartridge seller whether theirs reuses an original HP chip; a non-HP chip is blocked, and firmware updates can block cartridges that worked before.</li>
+        <li><strong>Reseat &amp; clean:</strong> remove any leftover protective tape, wipe the copper contacts with a dry lint-free cloth, push each cartridge in until it clicks.</li>
+        <li><strong>Power reset:</strong> unplug for 60 seconds, plug straight into a wall outlet, power back on.</li>
+        <li><strong>Know the limit:</strong> if HP+ was turned on during setup, HP's own documentation says the printer requires genuine HP ink for its lifetime — no setting changes that. The practical routes are genuine HP 923 cartridges or HP Instant Ink, which ships ink before you run out and charges by the page.</li>
+      </ol>
+      <p class="verdict">That's the honest answer, in two minutes — no one fumbling around, and no paid visit for something a visit can't change.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>You control it. We build and maintain it.</h2>
+    <p class="sub">Semi-automatic on purpose: the brain does the routine work, people keep the decisions.</p>
+    <div class="split">
+      <div class="card">
+        <h3>You control</h3>
+        <ul>
+          <li>Which documents and information it can use</li>
+          <li>Which questions it may answer on its own — and which it must hand to a person</li>
+          <li>Every outgoing message: it drafts, you approve</li>
+          <li>Pause it or change its rules at any time</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Photon Bounce handles</h3>
+        <ul>
+          <li>Setup: building the brain around your office's real documents</li>
+          <li>Training it on your tone, policies, and procedures</li>
+          <li>Ongoing maintenance, updates, and accuracy checks</li>
+          <li>Support when something new comes up — like the next printer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <h2>Want one built on your office's real information?</h2>
+      <p>Reply to Dmitri's email and tell us a little about your office. We'll tailor this demo into a working office brain for your team — set up and maintained by Photon Bounce, controlled by you.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Demo prepared by Photon Bounce · Grafton / Milwaukee, Wisconsin · Working remotely for offices anywhere.<br>
+    Sample content only — no real office data is used in this demo.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var log = document.getElementById('chatLog');
+  var form = document.getElementById('chatForm');
+  var input = document.getElementById('chatText');
+
+  var ANSWERS = [
+    { keys:['printer','cartridge','ink','hp','8125e','print'],
+      text:"Here's the walk-through for that HP OfficeJet Pro 8125e:\n\n1) It takes HP 923 cartridges (US). Wrong family = instant rejection.\n2) This model only accepts cartridges with a genuine HP chip (HP calls it Dynamic Security). Aftermarket cartridges only work if they reuse an original HP chip — and only if HP+ was never turned on.\n3) Reseat each cartridge until it clicks, after wiping the copper contacts with a dry lint-free cloth.\n4) Unplug for 60 seconds, then power back on.\n\nIf it still refuses them, it's a lock built into the printer, not a fault — the fixes are genuine HP 923 ink or HP Instant Ink. There's a full worked example just below this chat." },
+    { keys:['hour','open','close','when'],
+      text:"In your live office brain, I'd answer this straight from your real office information — for example: \"We're open Monday to Friday, 9 to 5, and Saturday by appointment.\" You decide exactly what I say, and you can change it any time. (This demo uses sample wording.)" },
+    { keys:['email','draft','reschedul','appointment','write','letter'],
+      text:"Here's a draft — you review it before anything is sent:\n\n\"Hi [Name],\n\nI'm sorry we need to move your appointment. Would [new day/time] work for you instead? If not, tell me a time that does and we'll make it happen.\n\nThanks for your understanding,\n[Your office]\"\n\nWant me to adjust the tone — shorter, warmer, more formal?" },
+    { keys:['remind','suppl','order','stock','task','deadline','follow'],
+      text:"Here's how I'd handle that: I keep a running list of your supplies and their reorder points — paper, ink, everyday consumables. When something gets close, I remind the person you named, with the exact item and where you usually order it. No more discovering an empty shelf mid-job. In your live version, this list comes from your real office." },
+    { keys:['price','cost','much'],
+      text:"Pricing depends on the size of your office and how much the brain should handle — Dmitri will give you a straight number once he knows a bit about your setup. The demo and the printer help are free either way." },
+    { keys:['who','control','access','data','private','secur'],
+      text:"You do. You choose which documents I can use, which questions I answer on my own, and which ones I hand to a person. I draft — people approve. Photon Bounce sets me up and maintains me, but the rules and the information are yours." }
+  ];
+  var FALLBACK = "Good question — in a live office brain, I'd answer that from your office's own documents, and if I wasn't sure, I'd say so and hand it to a person instead of guessing. In this demo, try asking me about the printer, office hours, drafting an email, or supply reminders.";
+
+  function addMsg(text, who){
+    var d = document.createElement('div');
+    d.className = 'msg ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+  function answer(q){
+    var low = q.toLowerCase();
+    for (var i=0;i<ANSWERS.length;i++){
+      for (var j=0;j<ANSWERS[i].keys.length;j++){
+        if (low.indexOf(ANSWERS[i].keys[j]) !== -1){ return ANSWERS[i].text; }
+      }
+    }
+    return FALLBACK;
+  }
+  function ask(q){
+    q = (q||'').trim();
+    if(!q) return;
+    addMsg(q,'user');
+    setTimeout(function(){ addMsg(answer(q),'bot'); }, 250);
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    ask(input.value);
+    input.value='';
+    input.focus();
+  });
+  var chips = document.querySelectorAll('.chip');
+  for (var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click', function(){ ask(this.getAttribute('data-q')); });
+  }
+})();
+</script>
+</body>
+</html>
