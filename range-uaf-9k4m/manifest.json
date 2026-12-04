@@ -1859,20 +1859,43 @@
     },
     {
       "id": "benz1886r",
-      "label": "BENZ PATENT-MOTORWAGEN 1886 (REAL)",
+      "label": "BENZ PATENT-MOTORWAGEN 1886 (REAL, RIGGED)",
       "category": "vehicle",
-      "url": "models/benz1886r.glb",
+      "url": "models/benz1886r-rigged.glb",
       "format": "glb",
-      "size_bytes": 5640024,
+      "size_bytes": 6129948,
       "version": "published",
       "project": "Benz 1886R",
       "status": "wip",
       "range_key": "veh:benz1886r",
       "added_utc": "2026-12-03",
       "source": "exacto/vehicles/2026-12-03-benz1886-real/benz1886r_pbr8192.glb.part000-015",
-      "note": "8K PBR source; web build textures 4096",
+      "note": "8K PBR source; web build textures 4096. 4 Dec: rigged and animated (separated from the joined mesh by the named-part geom GLB; arena auto-plays drive_loop)",
       "source_bytes": 48073784,
-      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto",
+      "rig": {
+        "clips": [
+          "drive_loop",
+          "steer",
+          "engine_idle"
+        ],
+        "pivots": [
+          "steer (tiller + fork, vertical steering axis)",
+          "wheel_front",
+          "wheel_rear_l",
+          "wheel_rear_r",
+          "crank_flywheel",
+          "motor_shaft",
+          "countershaft",
+          "piston",
+          "conrod",
+          "belt_lacing_0",
+          "belt_lacing_1"
+        ],
+        "drive_loop": "8 s seamless: 2.2 m/s, crank 210 rpm, rear 5 rev, front 8, countershaft 12, motor shaft 14 (bevel 16:32); tiller weaves +-10 deg",
+        "added_utc": "2026-12-04",
+        "by": "cc-w (owner QA #2246 item 6)"
+      }
     },
     {
       "id": "owner-ak-whole-rifle",
