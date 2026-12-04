@@ -241,7 +241,7 @@ button.fire.safe{filter:grayscale(.7)}
             <div id="projectTabsWrap">
               <div id="projectTabs" role="tablist" aria-label="Projects"></div>
               <label class="wip-toggle" title="Toggle unpassed work-in-progress models">
-                <input type="checkbox" id="showWipToggle" />
+                <input type="checkbox" id="showWipToggle" checked />
                 <span>Show work-in-progress</span>
               </label>
             </div>
@@ -394,6 +394,7 @@ button.fire.safe{filter:grayscale(.7)}
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // 4 Dec: the Dec 3-4 builds ship meshopt-compressed with WebP textures
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { AK, MAK, AKSession, MakSession, EXT, fmt, RNG as SessionRNG } from "./sim.js";
@@ -560,7 +561,7 @@ async function fetchGLB(url, label) {
     $("loading").textContent = `Unpacking ${label}...`;
     buf = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   }
-  return new Promise((ok, err) => new GLTFLoader().parse(buf, "", ok, err));
+  return new Promise((ok, err) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf, "", ok, err));
 }
 
 // AK: the 30 rounds ship as one merged mesh per material. Find each round's slot from the primer discs (30 separate
@@ -3051,7 +3052,29 @@ const VIEWONLY = {
   "horizons-lord-gls": { file: "models/horizons-lord-gls.glb", label: "Horizon's Lord Full Glass Skin [GLASS]", lenM: 3.35 },
   "solothurn-s18-reg": { file: "models/solothurn-s18-reg.glb", label: "Swiss Solothurn S-18/1000 (20mm WWII ATR) [NEW]", lenM: 3.65 },
   "solothurn-s18-cut": { file: "models/solothurn-s18-cut.glb", label: "Swiss Solothurn S-18/1000 Cutaway [CUTAWAY]", lenM: 3.65 },
-  "solothurn-s18-gls": { file: "models/solothurn-s18-gls.glb", label: "Swiss Solothurn S-18/1000 Full Glass Skin [GLASS]", lenM: 3.65 }
+  "solothurn-s18-gls": { file: "models/solothurn-s18-gls.glb", label: "Swiss Solothurn S-18/1000 Full Glass Skin [GLASS]", lenM: 3.65 },
+  // ---- 4 Dec 2026 refresh (Dec 3-4 builds; manifest ORDER-109-ARENA-REFRESH). noFire = inspect only (accessories, people, cars); noScale = already in metres
+  "fort12-v51": { file: "models/fort12-v51.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Rigged (9x18mm) [NEW 3 Dec]", lenM: 1.65 },
+  "fort12-v51-cutaway": { file: "models/fort12-v51-cutaway.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Cutaway [NEW 3 Dec]", lenM: 1.65 },
+  "ak-acc-tripo-pso1": { file: "models/ak-acc-tripo-pso1.glb", label: "PSO-1 Scope (Tripo) [NEW 4 Dec]", lenM: 0.94, noFire: true },
+  "ak-acc-tripo-gp25": { file: "models/ak-acc-tripo-gp25.glb", label: "GP-25 Launcher (Tripo) [NEW 4 Dec]", lenM: 0.81, noFire: true },
+  "ak-acc-tripo-bayonet6kh4": { file: "models/ak-acc-tripo-bayonet6kh4.glb", label: "6Kh4 Bayonet (Tripo) [NEW 4 Dec]", lenM: 0.7, noFire: true },
+  "ak-acc-tripo-akmmag": { file: "models/ak-acc-tripo-akmmag.glb", label: "AKM 30-rd Magazine (Tripo) [NEW 4 Dec]", lenM: 0.6, noFire: true },
+  "ak-acc-pso1-r6": { file: "models/ak-acc-pso1-r6.glb", label: "PSO-1 Scope r6 (hand-built) [NEW 3 Dec]", lenM: 0.94, noFire: true },
+  "ak-acc-gp25-r7": { file: "models/ak-acc-gp25-r7.glb", label: "GP-25 Launcher r7 (hand-built) [NEW 3 Dec]", lenM: 0.81, noFire: true },
+  "ak-acc-bayonet6kh4-r2": { file: "models/ak-acc-bayonet6kh4-r2.glb", label: "6Kh4 Bayonet + Scabbard r2 (hand-built) [NEW 3 Dec]", lenM: 0.7, noFire: true },
+  "ak-acc-akmmag-r2": { file: "models/ak-acc-akmmag-r2.glb", label: "AKM 30-rd Steel Magazine r2 [NEW 3 Dec]", lenM: 0.6, noFire: true },
+  "ak-acc-plummag-r2": { file: "models/ak-acc-plummag-r2.glb", label: "AK Plum Bakelite Magazine r2 [NEW 3 Dec]", lenM: 0.6, noFire: true },
+  "ak-acc-rpk40-r1": { file: "models/ak-acc-rpk40-r1.glb", label: "RPK 40-rd Magazine r1 [NEW 3 Dec]", lenM: 0.7, noFire: true },
+  "ak-acc-rpk75-r2": { file: "models/ak-acc-rpk75-r2.glb", label: "RPK 75-rd Drum r2 [NEW 3 Dec]", lenM: 0.5, noFire: true },
+  "ak-acc-akmbrake-r1": { file: "models/ak-acc-akmbrake-r1.glb", label: "AKM Slant Muzzle Brake r1 [NEW 3 Dec]", lenM: 0.5, noFire: true },
+  "ak-acc-pbs1-r1": { file: "models/ak-acc-pbs1-r1.glb", label: "PBS-1 Suppressor r1 [NEW 3 Dec]", lenM: 0.6, noFire: true },
+  "ak-acc-pouch-r1": { file: "models/ak-acc-pouch-r1.glb", label: "AK Magazine Pouch r1 [NEW 3 Dec]", lenM: 0.6, noFire: true },
+  "ak-acc-sling-r1": { file: "models/ak-acc-sling-r1.glb", label: "AK Sling r1 [NEW 3 Dec]", lenM: 1.2, noFire: true },
+  "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", lenM: 1.1, noFire: true },
+  "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", lenM: 1, noScale: true, noFire: true },
+  "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", lenM: 1, noScale: true, noFire: true },
+  "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", lenM: 2.7, noFire: true }
 };
 const staticRigs = {}, staticLoading = {};
 function buildStaticRig(gltf, key) {
@@ -3065,7 +3088,7 @@ function buildStaticRig(gltf, key) {
   gltf.scene.traverse((o) => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); const m = o.material; if (m && m.isMeshStandardMaterial) { const nm = (m.name || "").toLowerCase(); if (!m.normalMap && /steel|blued|parker|case_hardened|chrome/.test(nm)) { m.normalMap = T4K.sn; m.normalScale = new THREE.Vector2(0.45, 0.45); m.roughnessMap = T4K.sr; m.metalness = Math.max(m.metalness || 0, 0.88); m.roughness = Math.min(m.roughness || 0.4, 0.32); m.envMapIntensity = 1.6; m.needsUpdate = true; } else if (!m.map && /walnut|wood/.test(nm)) { m.map = T4K.wa; m.normalMap = T4K.wn; m.normalScale = new THREE.Vector2(0.4, 0.4); m.roughness = 0.42; m.envMapIntensity = 1.25; m.needsUpdate = true; } else if (m.envMapIntensity !== undefined) { m.envMapIntensity = Math.max(m.envMapIntensity, 1.35); } } o.castShadow = true; o.receiveShadow = true; } });
   outer.updateMatrixWorld(true);
   let box = new THREE.Box3().setFromObject(gltf.scene), sz = box.getSize(new THREE.Vector3());
-  const L = Math.max(sz.x, sz.z), sc = VIEWONLY[key].lenM / L; if (Math.abs(sc - 1) > 0.15) gltf.scene.scale.multiplyScalar(sc);   // a vehicle is metres long; the arena exports are not always
+  const L = Math.max(sz.x, sz.z), sc = VIEWONLY[key].lenM / L; if (!VIEWONLY[key].noScale && Math.abs(sc - 1) > 0.15) gltf.scene.scale.multiplyScalar(sc);   // a vehicle is metres long; the arena exports are not always
   outer.updateMatrixWorld(true); box = new THREE.Box3().setFromObject(gltf.scene); sz = box.getSize(new THREE.Vector3());
   if (sz.z > sz.x) orient.rotation.y = -Math.PI / 2;   // the long axis points down the range (+x)
   outer.updateMatrixWorld(true); box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); orient.position.sub(c); outer.updateMatrixWorld(true);
@@ -3210,7 +3233,7 @@ async function setVehicle(v) {
   releaseFire();
   S.vehicle = v || null; $("vehpanel").hidden = !v;
   for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(!v && gunBtnOn(b, S.gun)));
-  if (v) { if (S.gun !== "GAT") { S.vehicle = null; setGun("GAT"); S.vehicle = v; for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", "false"); } useView("VEH"); showVehicle(); configVehPanel(v); msg(VIEWONLY[v] ? `${VIEWONLY[v].label}: loading its weapons. Pick weapon, ammunition and target in the panel under the view, then FIRE.` : "Tractor UA on the outdoor range: orbit it, raise or lower the blade, turn the turret, and fire the Tempest-6 at the target."); }
+  if (v) { if (S.gun !== "GAT") { S.vehicle = null; setGun("GAT"); S.vehicle = v; for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", "false"); } useView("VEH"); showVehicle(); configVehPanel(v); msg(VIEWONLY[v] && VIEWONLY[v].noFire ? `${VIEWONLY[v].label}: inspect-only model. Orbit, zoom, Maximize or Reset view.` : VIEWONLY[v] ? `${VIEWONLY[v].label}: loading its weapons. Pick weapon, ammunition and target in the panel under the view, then FIRE.` : "Tractor UA on the outdoor range: orbit it, raise or lower the blade, turn the turret, and fire the Tempest-6 at the target."); }
   else { useView(S.gun); showModel(); }
   updateAgeWarn();
 }
@@ -3298,16 +3321,19 @@ $("npcs").addEventListener("change", async () => {
 // The "Open in browser" link at the top carries the current asset hash, so a new tab opens on the same asset.
 const ASSET_KEYS = ["ak", "makarov", "gatling", "tempest7", "tractor", "t64"];
 const ASSET_RE = new RegExp("^(?:asset=)?(" + ASSET_KEYS.join("|") + ")$", "i");
-function keyFromHash(h) { for (const part of String(h || "").replace(/^[#?]/, "").split(/[&;]/)) { const m = ASSET_RE.exec(part.trim()); if (m) return m[1].toLowerCase(); } return null; }
-function keyFromSearch(s) { try { const v = new URLSearchParams(s || "").get("asset"); return v && ASSET_KEYS.includes(v.toLowerCase()) ? v.toLowerCase() : null; } catch { return null; } }
+// 4 Dec: any view-only model also opens by its manifest id (#asset=fort12-v51, #asset=veh:benz1886r) - the hub's "Open in range" links use it
+const voKey = (v) => { v = String(v || "").trim().toLowerCase().replace(/^asset=/, "").replace(/^veh:/, ""); return Object.prototype.hasOwnProperty.call(VIEWONLY, v) ? v : null; };
+function keyFromHash(h) { for (const part of String(h || "").replace(/^[#?]/, "").split(/[&;]/)) { const m = ASSET_RE.exec(part.trim()); if (m) return m[1].toLowerCase(); const vk = /^asset=/i.test(part.trim()) && voKey(part); if (vk) return vk; } return null; }
+function keyFromSearch(s) { try { const v = new URLSearchParams(s || "").get("asset"); return v && ASSET_KEYS.includes(v.toLowerCase()) ? v.toLowerCase() : voKey(v); } catch { return null; } }
 function assetFromReferrer(ref) { if (!ref) return null; try { const u = new URL(ref); return keyFromHash(u.hash) || keyFromSearch(u.search); } catch { return null; } }
 function assetFromLocation() { return keyFromHash(location.hash) || keyFromSearch(location.search) || assetFromReferrer(document.referrer); }
 let assetSeq = 0;
 async function applyAsset(key) {
-  key = String(key || "").toLowerCase(); if (!ASSET_KEYS.includes(key)) return;
+  key = String(key || "").toLowerCase(); const vo = voKey(key); if (!ASSET_KEYS.includes(key) && !vo) return;
   const seq = ++assetSeq;
   const wait = async (ok, ms = 240000) => { const t0 = performance.now(); while (!ok()) { if (seq !== assetSeq || performance.now() - t0 > ms) return false; await new Promise((r) => setTimeout(r, 120)); } return true; };
   if (!await wait(() => (window.__rangeModelsLoaded || []).length > 0)) return;     // the first model is up: the page is ready
+  if (vo) { await setVehicle(vo); syncVehSeg(); if (window.__syncModelPicker) window.__syncModelPicker(); return; }
   if (key === "t64") { await setVehicle("t64bv"); syncVehSeg(); return; }            // the v4 hero is in the range now
   userMoved = false;
   if (key === "tractor") { await setVehicle("tractor"); if (!await wait(() => activeRig === vehRig && vehRig)) return; }
@@ -3375,7 +3401,8 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
     const badgeEl = $("modelCountBadge");
     if (!tabsEl || !manifest || !Array.isArray(manifest.models)) return;
     const showWip = !!(wipEl && wipEl.checked);
-    const visibleModels = manifest.models.filter((m) => showWip || m.status === "passed");
+    // owner, 4 Dec 08:17Z: latest-only. Entries flagged superseded stay in the manifest (other orders' files) but are never listed.
+    const visibleModels = manifest.models.filter((m) => !m.superseded && (showWip || m.status === "passed"));
     const byProj = new Map();
     for (const m of visibleModels) {
       const p = m.project || "Other";
@@ -3425,7 +3452,8 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
     og.label = `${activeProject || "Models"} (${showWip ? "Passed + WIP" : "Passed"})`;
     for (const m of list) {
       const opt = document.createElement("option");
-      opt.value = m.range_key || "gun:AK";
+      // a view-only model loads by its own key; a manifest range_key of gun:AK on one of them used to load the AK instead
+      opt.value = VIEWONLY[m.id] ? "veh:" + m.id : (m.range_key || "gun:AK");
       opt.dataset.modelId = m.id;
       opt.textContent = m.status === "wip" ? `[WIP] ${m.label}` : m.label;
       og.appendChild(opt);
@@ -3873,6 +3901,7 @@ if (DEBUG) {
     return 30;
   }
   window.__staticReloadNow = (key) => {
+    if (VIEWONLY[key] && VIEWONLY[key].noFire) { msg(`${VIEWONLY[key].label}: inspect-only model (not a firearm).`); return false; }
     const rig = (S.vehicle ? activeRig : null) || vehRig;
     if (!rig || !rig.outer || /^drone-|^vortex/.test(key)) return false;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return false; }
@@ -3901,6 +3930,7 @@ if (DEBUG) {
   window.__staticFireNow = (key) => {
     const rig = (S.vehicle ? activeRig : null) || vehRig;
     if (!rig || !rig.outer) return;
+    if (VIEWONLY[key] && VIEWONLY[key].noFire) { msg(`${VIEWONLY[key].label}: inspect-only model (not a firearm). Orbit, zoom and Reset view.`); return; }
     const isDrone = /drone-|vortex/.test(key);
     if (isDrone) {
       // Drone munition drop handled by existing drone drop listener + boost visual feedback

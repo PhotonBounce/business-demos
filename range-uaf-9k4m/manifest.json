@@ -1,15 +1,19 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
- "order": "ORDER-81-PROJECT-TABS-PASSED-DEFAULT",
- "updated_utc": "2026-12-02T12:19:53Z",
+ "order": "ORDER-109-ARENA-REFRESH-LATEST-ONLY",
+ "updated_utc": "2026-12-04T08:46:49Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
  "counts": {
   "models": 111,
   "sound_groups": 2,
-  "passed": 10,
-  "wip": 101
+  "passed": 9,
+  "wip": 102,
+  "superseded_hidden": 21,
+  "models_in_manifest": 132,
+  "added_this_order": 21,
+  "latest_builds": 13
  },
  "models": [
   {
@@ -166,7 +170,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "wip",
-   "range_key": "veh:bm21"
+   "range_key": "veh:bm21",
+   "superseded": true,
+   "superseded_by": "bm21-hd-4k"
   },
   {
    "id": "bmp2-hd",
@@ -202,7 +208,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "wip",
-   "range_key": "veh:bmp3"
+   "range_key": "veh:bmp3",
+   "superseded": true,
+   "superseded_by": "bmp3-hd-4k"
   },
   {
    "id": "drone-fpv10-v5",
@@ -334,7 +342,9 @@
    "version": "published",
    "project": "Fort-12",
    "status": "wip",
-   "range_key": "gun:FORT12"
+   "range_key": "gun:FORT12",
+   "superseded": true,
+   "superseded_by": "Fort-12 v5.1 cutaway (3 Dec)"
   },
   {
    "id": "fort12-1m-hero",
@@ -346,7 +356,9 @@
    "version": "published",
    "project": "Fort-12",
    "status": "wip",
-   "range_key": "gun:FORT12"
+   "range_key": "gun:FORT12",
+   "superseded": true,
+   "superseded_by": "Fort-12 v5.1 (3 Dec)"
   },
   {
    "id": "fort12-cutaway-wip",
@@ -358,7 +370,9 @@
    "version": "published",
    "project": "Fort-12",
    "status": "wip",
-   "range_key": "gun:FORT12"
+   "range_key": "gun:FORT12",
+   "superseded": true,
+   "superseded_by": "Fort-12 v5.1 cutaway (3 Dec)"
   },
   {
    "id": "fort12-v41-rigged",
@@ -382,7 +396,9 @@
    "version": "published",
    "project": "Fort-12",
    "status": "wip",
-   "range_key": "gun:FORT12"
+   "range_key": "gun:FORT12",
+   "superseded": true,
+   "superseded_by": "Fort-12 v5.1 (3 Dec)"
   },
   {
    "id": "fort14tp-cut",
@@ -562,7 +578,9 @@
    "version": "published",
    "project": "Tempest-7",
    "status": "wip",
-   "range_key": "gun:GAT6"
+   "range_key": "gun:GAT6",
+   "superseded": true,
+   "superseded_by": "gatling-hd"
   },
   {
    "id": "gepard-cutaway",
@@ -658,7 +676,9 @@
    "version": "published",
    "project": "Special Arms",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "javelin-hd"
   },
   {
    "id": "km762-cut",
@@ -778,7 +798,9 @@
    "version": "published",
    "project": "Malyuk",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "malyuk-1m-hero-cutaway"
   },
   {
    "id": "malyuk-glass",
@@ -790,7 +812,9 @@
    "version": "published",
    "project": "Malyuk",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "malyuk-1m-hero"
   },
   {
    "id": "malyuk-reg",
@@ -802,7 +826,9 @@
    "version": "published",
    "project": "Malyuk",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "malyuk-1m-hero"
   },
   {
    "id": "mtlb-hd",
@@ -826,7 +852,9 @@
    "version": "published",
    "project": "NPCs",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "npc-ru-rifleman-r2 (3 Dec)"
   },
   {
    "id": "npc-ua-private",
@@ -838,7 +866,9 @@
    "version": "published",
    "project": "NPCs",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "npc-ua-rifleman-r2 (3 Dec)"
   },
   {
    "id": "pkm-8k",
@@ -946,7 +976,9 @@
    "version": "published",
    "project": "Special Arms",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "rpg7-hd"
   },
   {
    "id": "solothurn-s18-cut",
@@ -1018,7 +1050,9 @@
    "version": "published",
    "project": "SVD",
    "status": "passed",
-   "range_key": "gun:SVD"
+   "range_key": "gun:SVD",
+   "superseded": true,
+   "superseded_by": "svd-c147-glass-pso1 (the range's SVD)"
   },
   {
    "id": "svd-6x49-reg",
@@ -1054,7 +1088,9 @@
    "version": "published",
    "project": "SVD",
    "status": "wip",
-   "range_key": "gun:SVD"
+   "range_key": "gun:SVD",
+   "superseded": true,
+   "superseded_by": "svd-c147-glass-pso1 (identical file, duplicate entry)"
   },
   {
    "id": "svd-sm-sup-reg",
@@ -1078,7 +1114,9 @@
    "version": "published",
    "project": "SVD",
    "status": "wip",
-   "range_key": "gun:SVD"
+   "range_key": "gun:SVD",
+   "superseded": true,
+   "superseded_by": "svd-1m-hero-cutaway"
   },
   {
    "id": "svd-v6-ria",
@@ -1090,7 +1128,9 @@
    "version": "published",
    "project": "SVD",
    "status": "wip",
-   "range_key": "gun:SVD"
+   "range_key": "gun:SVD",
+   "superseded": true,
+   "superseded_by": "svd-1m-hero"
   },
   {
    "id": "svdk-cut",
@@ -1186,7 +1226,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "wip",
-   "range_key": "veh:t64bv"
+   "range_key": "veh:t64bv",
+   "superseded": true,
+   "superseded_by": "t64bv-hd-4k"
   },
   {
    "id": "t64bv",
@@ -1198,7 +1240,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "wip",
-   "range_key": "veh:t64bv"
+   "range_key": "veh:t64bv",
+   "superseded": true,
+   "superseded_by": "t64bv-hd-4k"
   },
   {
    "id": "t72b3-hd",
@@ -1246,7 +1290,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "wip",
-   "range_key": "veh:tractor"
+   "range_key": "veh:tractor",
+   "superseded": true,
+   "superseded_by": "tractor-hd"
   },
   {
    "id": "uar10-cut",
@@ -1343,6 +1389,359 @@
    "project": "Special Arms",
    "status": "wip",
    "range_key": "gun:AK"
+  },
+  {
+   "id": "fort12-v51",
+   "label": "FORT-12 V5.1 RIGGED",
+   "category": "weapon",
+   "url": "models/fort12-v51.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 18042632,
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "veh:fort12-v51",
+   "added_utc": "2026-12-03",
+   "source": "photonbounce main projects/ok-arena-k7x9/models/fort12-v51.glb.gz.b64.part0-9 (PR #3124)",
+   "note": "rigged: fire, slide lock, reload; fires in the range"
+  },
+  {
+   "id": "fort12-v51-cutaway",
+   "label": "FORT-12 V5.1 CUTAWAY",
+   "category": "weapon",
+   "url": "models/fort12-v51-cutaway.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 12940280,
+   "version": "published",
+   "project": "Fort-12",
+   "status": "wip",
+   "range_key": "veh:fort12-v51-cutaway",
+   "added_utc": "2026-12-03",
+   "source": "photonbounce main projects/ok-arena-k7x9/models/fort12-v51-cutaway.glb.gz.b64.part0-6 (PR #3124)",
+   "note": "cutaway of v5.1"
+  },
+  {
+   "id": "ak-acc-tripo-pso1",
+   "label": "PSO-1 SCOPE (TRIPO)",
+   "category": "accessory",
+   "url": "models/ak-acc-tripo-pso1.glb",
+   "format": "glb",
+   "size_bytes": 10695432,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-tripo-pso1",
+   "added_utc": "2026-12-04",
+   "source": "exacto/weapons/ak-accessories-tripo/pso1/pso1_tripo.glb.part000-001",
+   "note": "Tripo image-to-model; input CC BY 3.0 Herr chris (see LICENCE.md beside the source)",
+   "source_bytes": 63307328,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-tripo-gp25",
+   "label": "GP-25 LAUNCHER (TRIPO)",
+   "category": "accessory",
+   "url": "models/ak-acc-tripo-gp25.glb",
+   "format": "glb",
+   "size_bytes": 11122088,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-tripo-gp25",
+   "added_utc": "2026-12-04",
+   "source": "exacto/weapons/ak-accessories-tripo/gp25/gp25_tripo.glb.part000-001",
+   "note": "Tripo image-to-model",
+   "source_bytes": 64831860,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-tripo-bayonet6kh4",
+   "label": "6KH4 BAYONET (TRIPO)",
+   "category": "accessory",
+   "url": "models/ak-acc-tripo-bayonet6kh4.glb",
+   "format": "glb",
+   "size_bytes": 10984832,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-tripo-bayonet6kh4",
+   "added_utc": "2026-12-04",
+   "source": "exacto/weapons/ak-accessories-tripo/bayonet6kh4/bayonet6kh4_tripo.glb.part000-001",
+   "note": "Tripo image-to-model",
+   "source_bytes": 64589712,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-tripo-akmmag",
+   "label": "AKM MAGAZINE (TRIPO)",
+   "category": "accessory",
+   "url": "models/ak-acc-tripo-akmmag.glb",
+   "format": "glb",
+   "size_bytes": 11225800,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-tripo-akmmag",
+   "added_utc": "2026-12-04",
+   "source": "exacto/weapons/ak-accessories-tripo/akmmag/akmmag_tripo.glb.part000-001",
+   "note": "Tripo image-to-model",
+   "source_bytes": 67693288,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-pso1-r6",
+   "label": "PSO-1 SCOPE R6",
+   "category": "accessory",
+   "url": "models/ak-acc-pso1-r6.glb",
+   "format": "glb",
+   "size_bytes": 4940568,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-pso1-r6",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/pso1/r6/pso1_r6.glb.part000-001",
+   "note": "hand-built c401",
+   "source_bytes": 42336340,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-gp25-r7",
+   "label": "GP-25 LAUNCHER R7",
+   "category": "accessory",
+   "url": "models/ak-acc-gp25-r7.glb",
+   "format": "glb",
+   "size_bytes": 3432588,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-gp25-r7",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/gp25/r7/gp25_r7.glb",
+   "note": "hand-built c402",
+   "source_bytes": 29186840,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-bayonet6kh4-r2",
+   "label": "6KH4 BAYONET + SCABBARD R2",
+   "category": "accessory",
+   "url": "models/ak-acc-bayonet6kh4-r2.glb",
+   "format": "glb",
+   "size_bytes": 2407700,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-bayonet6kh4-r2",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/bayonet/r2/bayonet_r2.glb",
+   "note": "hand-built c404",
+   "source_bytes": 25358040,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-akmmag-r2",
+   "label": "AKM 30-RD STEEL MAGAZINE R2",
+   "category": "accessory",
+   "url": "models/ak-acc-akmmag-r2.glb",
+   "format": "glb",
+   "size_bytes": 1349460,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-akmmag-r2",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/akmmag/r2/akmmag_r2.glb",
+   "note": "hand-built c403",
+   "source_bytes": 13667336,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-plummag-r2",
+   "label": "PLUM BAKELITE MAGAZINE R2",
+   "category": "accessory",
+   "url": "models/ak-acc-plummag-r2.glb",
+   "format": "glb",
+   "size_bytes": 2385628,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-plummag-r2",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/plummag/r2/plummag_r2.glb",
+   "note": "hand-built c403",
+   "source_bytes": 25317028,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-rpk40-r1",
+   "label": "RPK 40-RD MAGAZINE R1",
+   "category": "accessory",
+   "url": "models/ak-acc-rpk40-r1.glb",
+   "format": "glb",
+   "size_bytes": 68320,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-rpk40-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/rpk40/r1/rpk40_r1.glb",
+   "note": "hand-built c403",
+   "source_bytes": 303872,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-rpk75-r2",
+   "label": "RPK 75-RD DRUM R2",
+   "category": "accessory",
+   "url": "models/ak-acc-rpk75-r2.glb",
+   "format": "glb",
+   "size_bytes": 1379352,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-rpk75-r2",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/rpk75/r2/rpk75_r2.glb",
+   "note": "hand-built c403; dimensions guessed (no free photo)",
+   "source_bytes": 13639940,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-akmbrake-r1",
+   "label": "AKM SLANT BRAKE R1",
+   "category": "accessory",
+   "url": "models/ak-acc-akmbrake-r1.glb",
+   "format": "glb",
+   "size_bytes": 1327160,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-akmbrake-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/akmbrake/r1/akmbrake_r1.glb",
+   "note": "hand-built c405",
+   "source_bytes": 13678168,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-pbs1-r1",
+   "label": "PBS-1 SUPPRESSOR R1",
+   "category": "accessory",
+   "url": "models/ak-acc-pbs1-r1.glb",
+   "format": "glb",
+   "size_bytes": 1357756,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-pbs1-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/pbs1/r1/pbs1_r1.glb",
+   "note": "hand-built c405",
+   "source_bytes": 13661788,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-pouch-r1",
+   "label": "MAGAZINE POUCH R1",
+   "category": "accessory",
+   "url": "models/ak-acc-pouch-r1.glb",
+   "format": "glb",
+   "size_bytes": 2651860,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-pouch-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/pouch/r1/pouch_r1.glb",
+   "note": "hand-built c406",
+   "source_bytes": 27121392,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-sling-r1",
+   "label": "AK SLING R1",
+   "category": "accessory",
+   "url": "models/ak-acc-sling-r1.glb",
+   "format": "glb",
+   "size_bytes": 1334888,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-sling-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/sling/r1/sling_r1.glb",
+   "note": "hand-built c406; shapes guessed (no free photo)",
+   "source_bytes": 13574604,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "ak-acc-cleaning-r1",
+   "label": "CLEANING KIT + OIL BOTTLE R1",
+   "category": "accessory",
+   "url": "models/ak-acc-cleaning-r1.glb",
+   "format": "glb",
+   "size_bytes": 1388636,
+   "version": "published",
+   "project": "AK Accessories",
+   "status": "wip",
+   "range_key": "veh:ak-acc-cleaning-r1",
+   "added_utc": "2026-12-03",
+   "source": "exacto/weapons/ak-accessories-real/cleaning/r1/cleaning_r1.glb",
+   "note": "hand-built c407",
+   "source_bytes": 14041712,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "npc-ua-rifleman-r2",
+   "label": "UA RIFLEMAN R2",
+   "category": "npc",
+   "url": "models/npc-ua-rifleman-r2.glb",
+   "format": "glb",
+   "size_bytes": 11924340,
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "veh:npc-ua-rifleman-r2",
+   "added_utc": "2026-12-04",
+   "source": "exacto/npc/2026-12-03-ua-rifleman-r2/model/npc_ua_rifleman_r2.glb.part000-001 (job 0-114b r10)",
+   "note": "Order 114 gear r2",
+   "source_bytes": 52102652,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "npc-ru-rifleman-r2",
+   "label": "RU RIFLEMAN R2",
+   "category": "npc",
+   "url": "models/npc-ru-rifleman-r2.glb",
+   "format": "glb",
+   "size_bytes": 9714736,
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "veh:npc-ru-rifleman-r2",
+   "added_utc": "2026-12-04",
+   "source": "exacto/npc/2026-12-03-ru-rifleman-16k-r2/model/npc_ru_rifleman_r2.glb.part000-001 (job 0-114a r9)",
+   "note": "Order 114 gear r2",
+   "source_bytes": 44434092,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "benz1886r",
+   "label": "BENZ PATENT-MOTORWAGEN 1886 (REAL)",
+   "category": "vehicle",
+   "url": "models/benz1886r.glb",
+   "format": "glb",
+   "size_bytes": 5640024,
+   "version": "published",
+   "project": "Benz 1886R",
+   "status": "wip",
+   "range_key": "veh:benz1886r",
+   "added_utc": "2026-12-03",
+   "source": "exacto/vehicles/2026-12-03-benz1886-real/benz1886r_pbr8192.glb.part000-015",
+   "note": "8K PBR source; web build textures 4096",
+   "source_bytes": 48073784,
+   "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
   }
  ],
  "sounds": [
@@ -1373,62 +1772,250 @@
   {
    "name": "Vehicles",
    "passed": 4,
-   "wip": 15
+   "wip": 10,
+   "superseded": 5
   },
   {
    "name": "SVD",
-   "passed": 2,
-   "wip": 12
-  },
-  {
-   "name": "AK-47",
    "passed": 1,
-   "wip": 1
+   "wip": 9,
+   "superseded": 4
   },
   {
    "name": "Fort-12",
    "passed": 1,
-   "wip": 4
-  },
-  {
-   "name": "Makarov",
-   "passed": 1,
-   "wip": 1
+   "wip": 2,
+   "superseded": 4
   },
   {
    "name": "Tempest-7",
    "passed": 1,
-   "wip": 3
+   "wip": 2,
+   "superseded": 1
   },
   {
-   "name": "Ammo",
-   "passed": 0,
-   "wip": 7
+   "name": "AK-47",
+   "passed": 1,
+   "wip": 1,
+   "superseded": 0
   },
   {
-   "name": "Drones",
-   "passed": 0,
-   "wip": 7
-  },
-  {
-   "name": "Malyuk",
-   "passed": 0,
-   "wip": 5
-  },
-  {
-   "name": "NPCs",
-   "passed": 0,
-   "wip": 2
-  },
-  {
-   "name": "PKM",
-   "passed": 0,
-   "wip": 4
+   "name": "Makarov",
+   "passed": 1,
+   "wip": 1,
+   "superseded": 0
   },
   {
    "name": "Special Arms",
    "passed": 0,
-   "wip": 40
+   "wip": 38,
+   "superseded": 2
+  },
+  {
+   "name": "AK Accessories",
+   "passed": 0,
+   "wip": 16,
+   "superseded": 0
+  },
+  {
+   "name": "Ammo",
+   "passed": 0,
+   "wip": 7,
+   "superseded": 0
+  },
+  {
+   "name": "Drones",
+   "passed": 0,
+   "wip": 7,
+   "superseded": 0
+  },
+  {
+   "name": "PKM",
+   "passed": 0,
+   "wip": 4,
+   "superseded": 0
+  },
+  {
+   "name": "Malyuk",
+   "passed": 0,
+   "wip": 2,
+   "superseded": 3
+  },
+  {
+   "name": "NPCs",
+   "passed": 0,
+   "wip": 2,
+   "superseded": 2
+  },
+  {
+   "name": "Benz 1886R",
+   "passed": 0,
+   "wip": 1,
+   "superseded": 0
+  }
+ ],
+ "latest_builds": [
+  {
+   "project": "AK-47",
+   "title": "AK-47 Type 2, photo-measured rebuild (c296) + cutaway",
+   "date_utc": "2026-12-04T06:26:17Z",
+   "status": "passed",
+   "kind": "renders",
+   "media": [
+    "hub-media/2026-12-04/ak_t2m3_left_8k.jpg",
+    "hub-media/2026-12-04/ak_t2m4_cut_left_8k.jpg"
+   ],
+   "note": "Reviewer passed the exterior on 4 Dec. Every exterior part modelled from the public-domain DoD side photo (870 mm overall). Renders only: the build job stores no GLB, so it cannot load in the range yet; the range keeps AK Claude until one is exported.",
+   "range_key": null
+  },
+  {
+   "project": "Fort-12",
+   "title": "Fort-12 v5.1 rigged + cutaway",
+   "date_utc": "2026-12-03T14:28:54Z",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "fort12-v51",
+    "fort12-v51-cutaway"
+   ],
+   "range_key": "veh:fort12-v51",
+   "note": "Loads and fires in the range (12 rounds, reload)."
+  },
+  {
+   "project": "AK Accessories",
+   "title": "PSO-1 hybrid r4/r5 (hand-built optics + Tripo bracket)",
+   "date_utc": "2026-12-04T08:17:47Z",
+   "status": "wip",
+   "kind": "renders",
+   "media": [
+    "hub-media/2026-12-04/pso1_hybrid_r4_side_left.jpg",
+    "hub-media/2026-12-04/pso1_handbuilt_vs_hybrid_vs_photo.jpg"
+   ],
+   "note": "r5 8K tiles rendering now; no hybrid GLB stored yet. The hand-built r6 and Tripo PSO-1 GLBs are in the range."
+  },
+  {
+   "project": "AK Accessories",
+   "title": "Tripo AK accessories (PSO-1, GP-25, 6Kh4 bayonet, AKM magazine)",
+   "date_utc": "2026-12-04T00:48:37Z",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "ak-acc-tripo-pso1",
+    "ak-acc-tripo-gp25",
+    "ak-acc-tripo-bayonet6kh4",
+    "ak-acc-tripo-akmmag"
+   ],
+   "range_key": "veh:ak-acc-tripo-pso1"
+  },
+  {
+   "project": "AK Accessories",
+   "title": "Hand-built real AK accessories (12 items, latest revision each)",
+   "date_utc": "2026-12-03T17:13:04Z",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "ak-acc-pso1-r6",
+    "ak-acc-gp25-r7",
+    "ak-acc-bayonet6kh4-r2",
+    "ak-acc-akmmag-r2",
+    "ak-acc-plummag-r2",
+    "ak-acc-rpk40-r1",
+    "ak-acc-rpk75-r2",
+    "ak-acc-akmbrake-r1",
+    "ak-acc-pbs1-r1",
+    "ak-acc-pouch-r1",
+    "ak-acc-sling-r1",
+    "ak-acc-cleaning-r1"
+   ],
+   "range_key": "veh:ak-acc-pso1-r6"
+  },
+  {
+   "project": "Benz 1886R",
+   "title": "Benz Patent-Motorwagen 1886, real-reference rebuild",
+   "date_utc": "2026-12-03",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "benz1886r"
+   ],
+   "media": [
+    "hub-media/2026-12-04/benz1886r_front34_3840.jpg"
+   ],
+   "range_key": "veh:benz1886r"
+  },
+  {
+   "project": "Hostomel",
+   "title": "Hostomel v4 squad on the apron, r2 (hero r14)",
+   "date_utc": "2026-12-04T00:39:04Z",
+   "status": "wip",
+   "kind": "renders",
+   "media": [
+    "hub-media/2026-12-04/hostomel_v4_squad_r2_hero.jpg",
+    "hub-media/2026-12-04/hostomel_v4_squad_r2_wide_apron.jpg"
+   ],
+   "note": "Renders only; the level GLB has not been re-exported since this pass."
+  },
+  {
+   "project": "NPCs",
+   "title": "UA and RU riflemen r2 (Order 114 gear)",
+   "date_utc": "2026-12-04T00:31:18Z",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "npc-ua-rifleman-r2",
+    "npc-ru-rifleman-r2"
+   ],
+   "range_key": "veh:npc-ua-rifleman-r2"
+  },
+  {
+   "project": "Grisha",
+   "title": "Grisha approved voice: Ep2 VPN (4 min 11 s) and Ep4 Shadow Fleet",
+   "date_utc": "2026-12-04T05:59:43Z",
+   "status": "wip",
+   "kind": "audio",
+   "media": [
+    "hub-media/2026-12-04/grisha_ep2_vpn_approved_voice_full.mp3",
+    "hub-media/2026-12-04/grisha_ep4_shadow_fleet_approved_voice_full.mp3"
+   ],
+   "note": "Full assembled voice tracks; Ep3 Midterms segments still rendering."
+  },
+  {
+   "project": "Nod",
+   "title": "Nod Kremlinoff lip-sync restore r5 (10 s test)",
+   "date_utc": "2026-12-03T23:44:36Z",
+   "status": "wip",
+   "kind": "video",
+   "media": [
+    "hub-media/2026-12-04/nod_qp10s_restore_r5_side_by_side.mp4"
+   ],
+   "note": "GFPGAN vs CodeFormer side by side; teeth stability SSIM 0.977 (was 0.901)."
+  },
+  {
+   "project": "TaleLoom",
+   "title": "TaleLoom Dracula ch. 26 re-voice (sf2), first 2 minutes",
+   "date_utc": "2026-12-03T23:21:09Z",
+   "status": "wip",
+   "kind": "audio",
+   "media": [
+    "hub-media/2026-12-04/taleloom_dracula_ch026_preview120s.mp3"
+   ],
+   "note": "Full chapter is 38 min 28 s; loudness passes, word-error check failed at 3.42 %."
+  },
+  {
+   "project": "Zona",
+   "title": "Zona Chronicles ch01 v4: 5 of 5 QA passes",
+   "date_utc": "2026-12-03T18:04:53Z",
+   "status": "wip",
+   "kind": "text",
+   "note": "AI Studio QA passes 1-5 completed on mudel-master. No audio or video build since."
+  },
+  {
+   "project": "Wakeborn",
+   "title": "Wakeborn: no build on 3-4 Dec",
+   "date_utc": null,
+   "status": "idle",
+   "kind": "none",
+   "note": "No Wakeborn asset was produced on 3 or 4 Dec; older November items are in the archive."
   }
  ]
 }
