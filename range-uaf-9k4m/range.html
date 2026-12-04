@@ -395,7 +395,9 @@ button.fire.safe{filter:grayscale(.7)}
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";   // 4 Dec: the Dec 3-4 builds ship meshopt-compressed with WebP textures
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";   // 4 Dec: the AK-47 Type 2 m5 bake is Draco-compressed
+const DRACO = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/");   // 4 Dec: the Dec 3-4 builds ship meshopt-compressed with WebP textures
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { AK, MAK, AKSession, MakSession, EXT, fmt, RNG as SessionRNG } from "./sim.js";
@@ -562,7 +564,7 @@ async function fetchGLB(url, label) {
     $("loading").textContent = `Unpacking ${label}...`;
     buf = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   }
-  return new Promise((ok, err) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf, "", ok, err));
+  return new Promise((ok, err) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(DRACO).parse(buf, "", ok, err));
 }
 
 // AK: the 30 rounds ship as one merged mesh per material. Find each round's slot from the primer discs (30 separate
@@ -1016,7 +1018,7 @@ function lightFreshModel(rig, r) {
 }
 // 4 Dec: the Dec 3-4 view-only builds are framed to their own world bounding box (centre + bounding sphere), not to the origin
 function fitStaticBox(rig) {
-  rig.outer.updateMatrixWorld(true);
+  refreshSkins(rig.outer);
   const box = new THREE.Box3().setFromObject(rig.outer); if (box.isEmpty()) return false;
   const c = box.getCenter(new THREE.Vector3()), r = Math.max(1e-3, box.getSize(new THREE.Vector3()).length() / 2);
   const t = Math.tan(camera.fov * Math.PI / 360), d = (r * 1.12) / Math.min(t, t * camera.aspect);
@@ -3108,11 +3110,55 @@ const VIEWONLY = {
   "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", fitBox: true, lenM: 1.1, noFire: true },
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
-  "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", fitBox: true, lenM: 2.7, noFire: true }
+  "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", fitBox: true, lenM: 2.7, noFire: true },
+  "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true },   // passed 4 Dec; muzzle at -X in the bake
+  // ---- the owner's own uploads (4 Dec 10:03Z, media-exacto exacto/owner-uploads/2026-12-04/); web builds: triangles, WebP, meshopt
+  "owner-ak-whole-rifle": { file: "models/owner-ak-whole-rifle.glb", label: "OWNER UPLOAD · AK Assault Rifle (whole)", fitBox: true, lenM: 2.3, flipX: true },
+  "owner-magnum-revolver": { file: "models/owner-magnum-revolver.glb", label: "OWNER UPLOAD · Magnum Revolver", fitBox: true, lenM: 1.6, revolver: true },
+  "owner-ua-soldier-rigged": { file: "models/owner-ua-soldier-rigged.glb", label: "OWNER UPLOAD · UA Soldier (rigged)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
+  "owner-ua-soldier-dancing-rigged": { file: "models/owner-ua-soldier-dancing-rigged.glb", label: "OWNER UPLOAD · UA Soldier (dancing rig)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
+  "owner-ru-soldier": { file: "models/owner-ru-soldier.glb", label: "OWNER UPLOAD · RU Soldier", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true }
 };
 window.__VIEWONLY = VIEWONLY;   // read by refresh() / fitCamera(), which run before this line on first paint
 const staticRigs = {}, staticLoading = {};
+// 4 Dec: the owner's revolver - pivots for the hammer (+ nose), the trigger and the cylinder, found from the parts' own boxes
+// (bore along +X: the cylinder turns about X through its centre; the hammer about Z at its lower front; the trigger about Z at its top)
+function setupRevolver(root) {
+  root.updateMatrixWorld(true);
+  const get = (n) => root.getObjectByName(n), box = (o) => new THREE.Box3().setFromObject(o);
+  const pivotAt = (obj, p) => { if (!obj) return null; const g = new THREE.Group(); g.name = obj.name + "_pivot"; g.position.copy(p); obj.parent.add(g); g.updateMatrixWorld(true); g.attach(obj); return g; };
+  const cyl = get("rev_cylinder"), ham = get("rev_hammer"), nose = get("rev_hammer_nose"), trg = get("rev_trigger");
+  if (!cyl || !ham || !trg) return null;
+  const cb = box(cyl), hb = box(ham), tb = box(trg);
+  const cylP = pivotAt(cyl, cb.getCenter(new THREE.Vector3()));
+  const hamP = pivotAt(ham, new THREE.Vector3(hb.max.x, hb.min.y, (hb.min.z + hb.max.z) / 2)); if (nose && hamP) hamP.attach(nose);
+  const trgP = pivotAt(trg, new THREE.Vector3((tb.min.x + tb.max.x) / 2, tb.max.y, (tb.min.z + tb.max.z) / 2));
+  return { cyl: cylP, ham: hamP, trg: trgP, shots: 0, anim: null };
+}
+// one double-action shot: trigger back, hammer up and the cylinder turns 60 deg together, then the hammer falls and the trigger resets
+function animateRevolver(rv) {
+  if (!rv) return; const t0 = performance.now(), c0 = rv.shots * Math.PI / 3; rv.shots++; let frames = 0; window.__revolverTrace = [];
+  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  // time capped at 40 ms per drawn frame, so a slow device still shows every phase instead of skipping to the end
+  const step = () => { const t = Math.min(performance.now() - t0, 40 * frames++);
+    const pull = ease(t / 70), fall = ease((t - 70) / 25), back = ease((t - 110) / 110);
+    rv.trg.rotation.z = -0.32 * pull * (1 - back);
+    rv.ham.rotation.z = 0.6 * pull * (1 - fall);
+    rv.cyl.rotation.x = c0 + (Math.PI / 3) * pull;
+    window.__revolverState = { hammer: +rv.ham.rotation.z.toFixed(3), trigger: +rv.trg.rotation.z.toFixed(3), cylinderDeg: Math.round(rv.cyl.rotation.x * 180 / Math.PI), shots: rv.shots, t: Math.round(t) }; window.__revolverTrace.push(window.__revolverState);
+    dirty = true; if (t < 230) requestAnimationFrame(step); };
+  step();
+}
+// skinned meshes (the owner's rigged soldiers): bone matrices are only computed at render time, so bounds taken before the first
+// frame use the bind pose of nothing - update the skeletons and recompute the skinned bounding boxes first
+function refreshSkins(root) {
+  root.updateMatrixWorld(true);
+  root.traverse((o) => { if (o.isSkinnedMesh) { o.skeleton.update(); o.boundingBox = null; o.boundingSphere = null; o.computeBoundingBox(); o.computeBoundingSphere(); o.frustumCulled = false; } });
+}
 function buildStaticRig(gltf, key) {
+  refreshSkins(gltf.scene);
+  if (VIEWONLY[key].revolver && !gltf.scene.userData.rev) gltf.scene.userData.rev = setupRevolver(gltf.scene);
+  if (VIEWONLY[key].heightM && !gltf.scene.userData.hScaled) { const h = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3()).y; if (h > 0) gltf.scene.scale.multiplyScalar(VIEWONLY[key].heightM / h); gltf.scene.userData.hScaled = true; refreshSkins(gltf.scene); }
   const outer = new THREE.Group(), orient = new THREE.Group(); outer.add(orient); orient.add(gltf.scene);
   if (!window.__ak4kTex) {
     const tl = new THREE.TextureLoader();
@@ -3126,6 +3172,7 @@ function buildStaticRig(gltf, key) {
   const L = Math.max(sz.x, sz.z), sc = VIEWONLY[key].lenM / L; if (!VIEWONLY[key].noScale && Math.abs(sc - 1) > 0.15) gltf.scene.scale.multiplyScalar(sc);   // a vehicle is metres long; the arena exports are not always
   outer.updateMatrixWorld(true); box = new THREE.Box3().setFromObject(gltf.scene); sz = box.getSize(new THREE.Vector3());
   if (sz.z > sz.x) orient.rotation.y = -Math.PI / 2;   // the long axis points down the range (+x)
+  if (VIEWONLY[key].flipX) orient.rotation.y += Math.PI;   // a model authored muzzle-to--X (the owner's AK) turns to face down the range
   outer.updateMatrixWorld(true); box = new THREE.Box3().setFromObject(gltf.scene); const c = box.getCenter(new THREE.Vector3()); orient.position.sub(c); outer.updateMatrixWorld(true);
   const flash = new THREE.Group(); flash.visible = false; outer.add(flash); const light = new THREE.PointLight(0xffa040, 0, 1); flash.add(light);
   const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
@@ -3495,7 +3542,7 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
         b.setAttribute("aria-selected", String(b.dataset.project === activeProject));
       }
     }
-    const list = ((activeProject && byProj.get(activeProject)) || []).slice().sort((a, b) => String(b.added_utc || "").localeCompare(String(a.added_utc || "")));   // newest build first
+    const list = ((activeProject && byProj.get(activeProject)) || []).slice().sort((a, b) => (b.pin_first ? 1 : 0) - (a.pin_first ? 1 : 0) || String(b.added_utc || "").localeCompare(String(a.added_utc || "")));   // pinned, then newest build first
     mp.innerHTML = "";
     const og = document.createElement("optgroup");
     og.label = `${activeProject || "Models"} (${showWip ? "Passed + WIP" : "Passed"})`;
@@ -3946,6 +3993,7 @@ if (DEBUG) {
   function staticCapFor(key) {
     if (/svd/i.test(key)) return 10;
     if (/fort12|fort14|fort17/i.test(key)) return 12;
+    if (/revolver/i.test(key)) return 6;
     if (/pkm|km762/i.test(key)) return 100;
     if (/elephant/i.test(key)) return 2;
     if (/ptrd/i.test(key)) return 1;
@@ -3959,16 +4007,16 @@ if (DEBUG) {
     const rig = (S.vehicle ? activeRig : null) || vehRig;
     if (!rig || !rig.outer || /^drone-|^vortex/.test(key)) return false;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return false; }
-    const isPistol = /fort12|fort14|fort17|mak/i.test(key);
+    const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const g = isPistol ? "MAK" : "AK";
     const cap = staticCapFor(key);
     reloadAnimStart = performance.now();
     reloadAnimEnd = reloadAnimStart + 1650;
     try { audio.magOut(g); } catch {}
-    msg(`${VIEWONLY[key]?.label || key}: Reloading — ${/pkm|km762/i.test(key) ? "ammo box & belt out" : "mag out"}...`);
+    msg(`${VIEWONLY[key]?.label || key}: Reloading — ${/pkm|km762/i.test(key) ? "ammo box & belt out" : /revolver/i.test(key) ? "cylinder out, empties ejected" : "mag out"}...`);
     setTimeout(() => {
       try { audio.magIn(g); } catch {}
-      msg(`${VIEWONLY[key]?.label || key}: ${/pkm|km762/i.test(key) ? "100-rd belt seated on feed tray" : "Fresh magazine seated"}...`);
+      msg(`${VIEWONLY[key]?.label || key}: ${/pkm|km762/i.test(key) ? "100-rd belt seated on feed tray" : /revolver/i.test(key) ? "Six fresh rounds in the cylinder" : "Fresh magazine seated"}...`);
     }, 700);
     setTimeout(() => {
       try { if (audio.bolt) audio.bolt(g); else audio.event("bolt", g); } catch {}
@@ -3998,7 +4046,8 @@ if (DEBUG) {
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return; }
     if (staticAmmo[key] <= 0) { window.__staticReloadNow(key); return; }
     staticAmmo[key]--;
-    const isPistol = /fort12|fort14|fort17|mak/i.test(key);
+    { const rv = rig.gltf && rig.gltf.scene && rig.gltf.scene.userData.rev; if (rv) animateRevolver(rv); }
+    const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const isPkm = /pkm|km762/i.test(key);
     if (isPkm) syncPkmHud(key);
     try { audio.shot(isPistol ? "MAK" : "AK"); } catch {}

@@ -1,19 +1,20 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
- "order": "ORDER-109-ARENA-REFRESH-LATEST-ONLY",
- "updated_utc": "2026-12-04T08:46:49Z",
+ "order": "ORDER-109-ARENA-REFRESH-LATEST-ONLY+OWNER-UPLOADS+AK-T2-M5",
+ "updated_utc": "2026-12-04T10:54:37Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
  "counts": {
-  "models": 111,
+  "models": 115,
   "sound_groups": 2,
   "passed": 9,
-  "wip": 102,
-  "superseded_hidden": 21,
-  "models_in_manifest": 132,
+  "wip": 106,
+  "superseded_hidden": 23,
+  "models_in_manifest": 138,
   "added_this_order": 21,
-  "latest_builds": 13
+  "latest_builds": 14,
+  "owner_uploads": 5
  },
  "models": [
   {
@@ -38,7 +39,9 @@
    "version": "published",
    "project": "AK-47",
    "status": "wip",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "ak47-type2-m5 (4 Dec)"
   },
   {
    "id": "ak-claude",
@@ -50,7 +53,9 @@
    "version": "published",
    "project": "AK-47",
    "status": "passed",
-   "range_key": "gun:AK"
+   "range_key": "gun:AK",
+   "superseded": true,
+   "superseded_by": "ak47-type2-m5 (4 Dec)"
   },
   {
    "id": "alligator-cut",
@@ -1742,6 +1747,112 @@
    "note": "8K PBR source; web build textures 4096",
    "source_bytes": 48073784,
    "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+  },
+  {
+   "id": "owner-ak-whole-rifle",
+   "label": "OWNER UPLOAD · AK ASSAULT RIFLE (WHOLE)",
+   "category": "weapon",
+   "url": "models/owner-ak-whole-rifle.glb",
+   "format": "glb",
+   "size_bytes": 8108584,
+   "version": "published",
+   "project": "AK-47",
+   "status": "wip",
+   "range_key": "veh:owner-ak-whole-rifle",
+   "added_utc": "2026-12-04T10:03:00Z",
+   "owner_upload": true,
+   "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) ak-whole-assault-rifle-3d-model.glb.part001-002 (sha256 b03b7f24... verified)",
+   "source_bytes": 144658992,
+   "note": "Tripo single mesh, 4.9M tris; web build simplified to 1.48M tris, FB_ngon_encoding and the unused KHR_materials_volume dropped, WebP + meshopt; fires in the range (30 rounds, AK sound)",
+   "web_build": "WebP textures <=4096 px + meshopt geometry"
+  },
+  {
+   "id": "owner-magnum-revolver",
+   "label": "OWNER UPLOAD · MAGNUM REVOLVER",
+   "category": "weapon",
+   "url": "models/owner-magnum-revolver.glb",
+   "format": "glb",
+   "size_bytes": 9464044,
+   "version": "published",
+   "project": "Special Arms",
+   "status": "wip",
+   "range_key": "veh:owner-magnum-revolver",
+   "added_utc": "2026-12-04T10:03:00Z",
+   "owner_upload": true,
+   "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) completed-parts-magnum-revolver-handgun-3d-model-2.glb",
+   "source_bytes": 41378900,
+   "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds",
+   "web_build": "WebP textures <=4096 px + meshopt geometry"
+  },
+  {
+   "id": "owner-ua-soldier-rigged",
+   "label": "OWNER UPLOAD · UA SOLDIER (RIGGED)",
+   "category": "npc",
+   "url": "models/owner-ua-soldier-rigged.glb",
+   "format": "glb",
+   "size_bytes": 3605592,
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "veh:owner-ua-soldier-rigged",
+   "added_utc": "2026-12-04T10:03:00Z",
+   "owner_upload": true,
+   "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) rigged-ua-soldier-character-3d-model.glb",
+   "source_bytes": 7213208,
+   "note": "79-joint rig, no animation clips; inspect-only, shown at 1.8 m",
+   "web_build": "WebP textures <=4096 px + meshopt geometry"
+  },
+  {
+   "id": "owner-ua-soldier-dancing-rigged",
+   "label": "OWNER UPLOAD · UA SOLDIER (DANCING RIG)",
+   "category": "npc",
+   "url": "models/owner-ua-soldier-dancing-rigged.glb",
+   "format": "glb",
+   "size_bytes": 3605592,
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "veh:owner-ua-soldier-dancing-rigged",
+   "added_utc": "2026-12-04T10:03:00Z",
+   "owner_upload": true,
+   "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) dancing-rigged-ua-soldier-character-3d-model.glb",
+   "source_bytes": 7213208,
+   "note": "79-joint rig, no animation clips in the file; inspect-only, shown at 1.8 m",
+   "web_build": "WebP textures <=4096 px + meshopt geometry"
+  },
+  {
+   "id": "owner-ru-soldier",
+   "label": "OWNER UPLOAD · RU SOLDIER",
+   "category": "npc",
+   "url": "models/owner-ru-soldier.glb",
+   "format": "glb",
+   "size_bytes": 112888,
+   "version": "published",
+   "project": "NPCs",
+   "status": "wip",
+   "range_key": "veh:owner-ru-soldier",
+   "added_utc": "2026-12-04T10:03:00Z",
+   "owner_upload": true,
+   "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) ru-soldier-character-3d-model.zip (Tripo OBJ with vertex colours, no MTL or textures)",
+   "source_bytes": 329903,
+   "note": "OBJ converted to GLB with its vertex colours; inspect-only, shown at 1.8 m",
+   "web_build": "WebP textures <=4096 px + meshopt geometry"
+  },
+  {
+   "id": "ak47-type2-m5",
+   "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M5)",
+   "category": "weapon",
+   "url": "models/ak47-type2-m5.glb",
+   "format": "glb",
+   "size_bytes": 8662392,
+   "version": "published",
+   "project": "AK-47",
+   "status": "passed",
+   "range_key": "veh:ak47-type2-m5",
+   "added_utc": "2026-12-04T10:09:57Z",
+   "pin_first": true,
+   "source": "photonbounce media-exacto exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m5_factory_baked4k.glb (job 0-2965g, copied unchanged)",
+   "note": "Draco-compressed, 4K baked atlases; the reviewer passed its stills on 4 Dec. Fires in the range (30 rounds, AK sound)."
   }
  ],
  "sounds": [
@@ -1797,7 +1908,7 @@
    "name": "AK-47",
    "passed": 1,
    "wip": 1,
-   "superseded": 0
+   "superseded": 2
   },
   {
    "name": "Makarov",
@@ -1808,7 +1919,7 @@
   {
    "name": "Special Arms",
    "passed": 0,
-   "wip": 38,
+   "wip": 39,
    "superseded": 2
   },
   {
@@ -1830,6 +1941,12 @@
    "superseded": 0
   },
   {
+   "name": "NPCs",
+   "passed": 0,
+   "wip": 5,
+   "superseded": 2
+  },
+  {
    "name": "PKM",
    "passed": 0,
    "wip": 4,
@@ -1842,12 +1959,6 @@
    "superseded": 3
   },
   {
-   "name": "NPCs",
-   "passed": 0,
-   "wip": 2,
-   "superseded": 2
-  },
-  {
    "name": "Benz 1886R",
    "passed": 0,
    "wip": 1,
@@ -1857,16 +1968,35 @@
  "latest_builds": [
   {
    "project": "AK-47",
-   "title": "AK-47 Type 2, photo-measured rebuild (c296) + cutaway",
-   "date_utc": "2026-12-04T06:26:17Z",
+   "title": "Owner uploads: AK rifle, Magnum revolver, UA soldier x2, RU soldier",
+   "date_utc": "2026-12-04T10:03:00Z",
+   "status": "wip",
+   "kind": "model",
+   "models": [
+    "owner-ak-whole-rifle",
+    "owner-magnum-revolver",
+    "owner-ua-soldier-rigged",
+    "owner-ua-soldier-dancing-rigged",
+    "owner-ru-soldier"
+   ],
+   "range_key": "veh:owner-ak-whole-rifle",
+   "note": "The owner's own models. The AK and the revolver fire in the range; the three soldiers are inspect-only (no animation clips in the files)."
+  },
+  {
+   "project": "AK-47",
+   "title": "AK-47 Type 2, photo-measured (m5 bake) + cutaway renders",
+   "date_utc": "2026-12-04T10:09:57Z",
    "status": "passed",
-   "kind": "renders",
+   "kind": "model",
    "media": [
     "hub-media/2026-12-04/ak_t2m3_left_8k.jpg",
     "hub-media/2026-12-04/ak_t2m4_cut_left_8k.jpg"
    ],
-   "note": "Reviewer passed the exterior on 4 Dec. Every exterior part modelled from the public-domain DoD side photo (870 mm overall). Renders only: the build job stores no GLB, so it cannot load in the range yet; the range keeps AK Claude until one is exported.",
-   "range_key": null
+   "note": "Reviewer passed on 4 Dec. The m5 GLB (Draco, 4K atlases) loads and fires in the range; the cutaway is renders only.",
+   "range_key": "veh:ak47-type2-m5",
+   "models": [
+    "ak47-type2-m5"
+   ]
   },
   {
    "project": "Fort-12",
