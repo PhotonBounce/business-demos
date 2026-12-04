@@ -1004,8 +1004,19 @@ function restPose() {
   return p;
 }
 
+// 4 Dec: the Dec 3-4 view-only builds are framed to their own world bounding box (centre + bounding sphere), not to the origin
+function fitStaticBox(rig) {
+  rig.outer.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(rig.outer); if (box.isEmpty()) return false;
+  const c = box.getCenter(new THREE.Vector3()), r = Math.max(1e-3, box.getSize(new THREE.Vector3()).length() / 2);
+  const t = Math.tan(camera.fov * Math.PI / 360), d = (r * 1.12) / Math.min(t, t * camera.aspect);
+  camera.position.copy(c).addScaledVector(new THREE.Vector3(0.22, 0.16, 1).normalize(), d);
+  camera.near = Math.max(0.001, d / 100); camera.far = Math.max(1200, d * 30); camera.updateProjectionMatrix();
+  controls.target.copy(c); controls.update(); dirty = true; return true;
+}
 function fitCamera() {
   if (!activeRig) return;
+  { const VO = S.vehicle && window.__VIEWONLY && window.__VIEWONLY[S.vehicle]; if (VO && VO.fitBox && activeRig.viewOnly && fitStaticBox(activeRig)) return; }
   const b = activeRig.box, t = Math.tan(camera.fov * Math.PI / 360);
   const d = Math.max(b.y / (2 * t), b.x / (2 * t * camera.aspect)) * 1.32 + b.z / 2;
   camera.position.set(0.04 * d, 0.1 * d, d); camera.near = d / 100; camera.far = d * 30; camera.updateProjectionMatrix();
@@ -1661,6 +1672,16 @@ function refresh() {
   $("hamtxt").textContent = st.hammer === "cocked" ? "cocked (next pull SA)" : "down (next pull DA)";
   $("tempWrap").hidden = S.gun === "MAK";
   if (S.gun !== "MAK") $("temp").textContent = `${fmt(st.barrel_c, 0)} C`;
+  // 4 Dec: a view-only gun shows ITS magazine (Fort-12 12, AK family 30, ...), not the hidden Tempest's 120-round box;
+  // inspect-only models (accessories, people, cars) and drones show no magazine at all
+  { const k = S.vehicle, VOh = k && window.__VIEWONLY && window.__VIEWONLY[k], vfLive = !!(window.__vf && window.__vf.W && window.__vf.key === k);
+    const magPill = $("magc").closest(".pill"), chPill = $("chdot").closest(".pill");
+    if (VOh && !isPkmV && !vfLive) {
+      const noMag = !!VOh.noFire || /^drone-|^vortex/.test(k) || !window.__staticCapFor;
+      magPill.hidden = noMag; chPill.hidden = !!VOh.noFire; $("tempWrap").hidden = true; $("hamWrap").hidden = true;
+      if (!noMag) { const cap = window.__staticCapFor(k), rem = (window.__staticAmmo && window.__staticAmmo[k] != null) ? window.__staticAmmo[k] : cap;
+        $("magc").textContent = `${rem}/${cap}`; $("chdot").className = "dot" + (rem > 0 ? " on" : ""); $("chtxt").textContent = rem > 0 ? "loaded" : "empty"; }
+    } else { magPill.hidden = false; chPill.hidden = false; } }
   $("clear").classList.toggle("needed", !!st.jam);
   $("clear").classList.toggle("random", !!(S.session.jam && S.session.jam.random));
   { const t = S.session.jam && S.session.jam.random ? ({ misfire: "TAP-RACK", stovepipe: "RACK", double_feed: "DBL FEED" })[S.session.jam.random] : "CLEAR"; setLbl($("clear"), t); $("clear").setAttribute("aria-label", t === "CLEAR" ? "Clear jam" : "Clear jam: " + t); $("clear").title = $("clear").getAttribute("aria-label"); }
@@ -2077,6 +2098,8 @@ function simStats(gun, cond, lot, seed, n) {
 }
 let condToken = 0;
 function condEffects(announce = false) {
+  { const k = S.vehicle, VOh = k && window.__VIEWONLY && window.__VIEWONLY[k];
+    if (VOh && !/pkm|km762/i.test(k)) { condToken++; $("condfx").innerHTML = '<div class="stat"><div class="k">Condition effects</div><div class="v sm">' + (VOh.noFire ? "Inspect-only model: orbit, zoom and Reset view. It has no firing simulation." : "View-only range gun: it fires, reloads and plays its sound with a target downrange. Dirt, ammo lot and jams are simulated only on the AK, Makarov and Tempest guns.") + "</div></div>"; return; } }
   if (/pkm|km762/i.test(S.vehicle || "")) { condToken++; $("condfx").innerHTML = '<div class="stat"><div class="k">Condition effects</div><div class="v sm">Dirt and grit slow the gas-operated PKM bolt carrier and increase short-stroke stoppage risk; barrel heat shifts point of impact over long bursts.</div></div>'; S.condFx = null; return; }
   if (S.gun === "GAT") { condToken++; $("condfx").innerHTML = '<div class="stat"><div class="k">Condition effects</div><div class="v sm">Dirt and grit are shown on the gun; the rotary gun\'s rate is set by its motor, so the cyclic rate does not change.</div></div>'; S.condFx = null; return; }
   const token = ++condToken, gun = S.gun, cond = S.cond, lot = S.lot, n = gun === "AK" ? 300 : 300;
@@ -3054,28 +3077,29 @@ const VIEWONLY = {
   "solothurn-s18-cut": { file: "models/solothurn-s18-cut.glb", label: "Swiss Solothurn S-18/1000 Cutaway [CUTAWAY]", lenM: 3.65 },
   "solothurn-s18-gls": { file: "models/solothurn-s18-gls.glb", label: "Swiss Solothurn S-18/1000 Full Glass Skin [GLASS]", lenM: 3.65 },
   // ---- 4 Dec 2026 refresh (Dec 3-4 builds; manifest ORDER-109-ARENA-REFRESH). noFire = inspect only (accessories, people, cars); noScale = already in metres
-  "fort12-v51": { file: "models/fort12-v51.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Rigged (9x18mm) [NEW 3 Dec]", lenM: 1.65 },
-  "fort12-v51-cutaway": { file: "models/fort12-v51-cutaway.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Cutaway [NEW 3 Dec]", lenM: 1.65 },
-  "ak-acc-tripo-pso1": { file: "models/ak-acc-tripo-pso1.glb", label: "PSO-1 Scope (Tripo) [NEW 4 Dec]", lenM: 0.94, noFire: true },
-  "ak-acc-tripo-gp25": { file: "models/ak-acc-tripo-gp25.glb", label: "GP-25 Launcher (Tripo) [NEW 4 Dec]", lenM: 0.81, noFire: true },
-  "ak-acc-tripo-bayonet6kh4": { file: "models/ak-acc-tripo-bayonet6kh4.glb", label: "6Kh4 Bayonet (Tripo) [NEW 4 Dec]", lenM: 0.7, noFire: true },
-  "ak-acc-tripo-akmmag": { file: "models/ak-acc-tripo-akmmag.glb", label: "AKM 30-rd Magazine (Tripo) [NEW 4 Dec]", lenM: 0.6, noFire: true },
-  "ak-acc-pso1-r6": { file: "models/ak-acc-pso1-r6.glb", label: "PSO-1 Scope r6 (hand-built) [NEW 3 Dec]", lenM: 0.94, noFire: true },
-  "ak-acc-gp25-r7": { file: "models/ak-acc-gp25-r7.glb", label: "GP-25 Launcher r7 (hand-built) [NEW 3 Dec]", lenM: 0.81, noFire: true },
-  "ak-acc-bayonet6kh4-r2": { file: "models/ak-acc-bayonet6kh4-r2.glb", label: "6Kh4 Bayonet + Scabbard r2 (hand-built) [NEW 3 Dec]", lenM: 0.7, noFire: true },
-  "ak-acc-akmmag-r2": { file: "models/ak-acc-akmmag-r2.glb", label: "AKM 30-rd Steel Magazine r2 [NEW 3 Dec]", lenM: 0.6, noFire: true },
-  "ak-acc-plummag-r2": { file: "models/ak-acc-plummag-r2.glb", label: "AK Plum Bakelite Magazine r2 [NEW 3 Dec]", lenM: 0.6, noFire: true },
-  "ak-acc-rpk40-r1": { file: "models/ak-acc-rpk40-r1.glb", label: "RPK 40-rd Magazine r1 [NEW 3 Dec]", lenM: 0.7, noFire: true },
-  "ak-acc-rpk75-r2": { file: "models/ak-acc-rpk75-r2.glb", label: "RPK 75-rd Drum r2 [NEW 3 Dec]", lenM: 0.5, noFire: true },
-  "ak-acc-akmbrake-r1": { file: "models/ak-acc-akmbrake-r1.glb", label: "AKM Slant Muzzle Brake r1 [NEW 3 Dec]", lenM: 0.5, noFire: true },
-  "ak-acc-pbs1-r1": { file: "models/ak-acc-pbs1-r1.glb", label: "PBS-1 Suppressor r1 [NEW 3 Dec]", lenM: 0.6, noFire: true },
-  "ak-acc-pouch-r1": { file: "models/ak-acc-pouch-r1.glb", label: "AK Magazine Pouch r1 [NEW 3 Dec]", lenM: 0.6, noFire: true },
-  "ak-acc-sling-r1": { file: "models/ak-acc-sling-r1.glb", label: "AK Sling r1 [NEW 3 Dec]", lenM: 1.2, noFire: true },
-  "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", lenM: 1.1, noFire: true },
-  "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", lenM: 1, noScale: true, noFire: true },
-  "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", lenM: 1, noScale: true, noFire: true },
-  "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", lenM: 2.7, noFire: true }
+  "fort12-v51": { file: "models/fort12-v51.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Rigged (9x18mm) [NEW 3 Dec]", fitBox: true, lenM: 1.65 },
+  "fort12-v51-cutaway": { file: "models/fort12-v51-cutaway.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Cutaway [NEW 3 Dec]", fitBox: true, lenM: 1.65 },
+  "ak-acc-tripo-pso1": { file: "models/ak-acc-tripo-pso1.glb", label: "PSO-1 Scope (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.94, noFire: true },
+  "ak-acc-tripo-gp25": { file: "models/ak-acc-tripo-gp25.glb", label: "GP-25 Launcher (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.81, noFire: true },
+  "ak-acc-tripo-bayonet6kh4": { file: "models/ak-acc-tripo-bayonet6kh4.glb", label: "6Kh4 Bayonet (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.7, noFire: true },
+  "ak-acc-tripo-akmmag": { file: "models/ak-acc-tripo-akmmag.glb", label: "AKM 30-rd Magazine (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-pso1-r6": { file: "models/ak-acc-pso1-r6.glb", label: "PSO-1 Scope r6 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.94, noFire: true },
+  "ak-acc-gp25-r7": { file: "models/ak-acc-gp25-r7.glb", label: "GP-25 Launcher r7 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.81, noFire: true },
+  "ak-acc-bayonet6kh4-r2": { file: "models/ak-acc-bayonet6kh4-r2.glb", label: "6Kh4 Bayonet + Scabbard r2 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.7, noFire: true },
+  "ak-acc-akmmag-r2": { file: "models/ak-acc-akmmag-r2.glb", label: "AKM 30-rd Steel Magazine r2 [NEW 3 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-plummag-r2": { file: "models/ak-acc-plummag-r2.glb", label: "AK Plum Bakelite Magazine r2 [NEW 3 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-rpk40-r1": { file: "models/ak-acc-rpk40-r1.glb", label: "RPK 40-rd Magazine r1 [NEW 3 Dec]", fitBox: true, lenM: 0.7, noFire: true },
+  "ak-acc-rpk75-r2": { file: "models/ak-acc-rpk75-r2.glb", label: "RPK 75-rd Drum r2 [NEW 3 Dec]", fitBox: true, lenM: 0.5, noFire: true },
+  "ak-acc-akmbrake-r1": { file: "models/ak-acc-akmbrake-r1.glb", label: "AKM Slant Muzzle Brake r1 [NEW 3 Dec]", fitBox: true, lenM: 0.5, noFire: true },
+  "ak-acc-pbs1-r1": { file: "models/ak-acc-pbs1-r1.glb", label: "PBS-1 Suppressor r1 [NEW 3 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-pouch-r1": { file: "models/ak-acc-pouch-r1.glb", label: "AK Magazine Pouch r1 [NEW 3 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-sling-r1": { file: "models/ak-acc-sling-r1.glb", label: "AK Sling r1 [NEW 3 Dec]", fitBox: true, lenM: 1.2, noFire: true },
+  "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", fitBox: true, lenM: 1.1, noFire: true },
+  "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", fitBox: true, lenM: 2.7, noFire: true }
 };
+window.__VIEWONLY = VIEWONLY;   // read by refresh() / fitCamera(), which run before this line on first paint
 const staticRigs = {}, staticLoading = {};
 function buildStaticRig(gltf, key) {
   const outer = new THREE.Group(), orient = new THREE.Group(); outer.add(orient); orient.add(gltf.scene);
@@ -3206,7 +3230,7 @@ async function showVehicle() {
     camera.far = 1200; camera.updateProjectionMatrix();
     if (PHONE) for (const v of Object.values(VIEWS)) v.hq.renderer.setPixelRatio(0.75);
     window.__rangeModelsLoaded = Object.keys(models).concat(["VEH:" + key]);
-    refresh(); dirty = true; return;
+    refresh(); condEffects(false); dirty = true; return;
   }
   if (!vehRig) {
     $("loading").hidden = false;
@@ -3319,6 +3343,7 @@ $("npcs").addEventListener("change", async () => {
 //     claude.ai settles it (open the artifact with #asset=gatling and read the console). postMessage from the parent
 //     is the one method that does not depend on how the iframe URL is built, so the board should use it if the hash does not arrive.
 // The "Open in browser" link at the top carries the current asset hash, so a new tab opens on the same asset.
+const DEFAULT_ASSET = "fort12-v51";   // newest gun build (owner rule 4 Dec 08:17Z); change it when a newer gun lands
 const ASSET_KEYS = ["ak", "makarov", "gatling", "tempest7", "tractor", "t64"];
 const ASSET_RE = new RegExp("^(?:asset=)?(" + ASSET_KEYS.join("|") + ")$", "i");
 // 4 Dec: any view-only model also opens by its manifest id (#asset=fort12-v51, #asset=veh:benz1886r) - the hub's "Open in range" links use it
@@ -3333,7 +3358,7 @@ async function applyAsset(key) {
   const seq = ++assetSeq;
   const wait = async (ok, ms = 240000) => { const t0 = performance.now(); while (!ok()) { if (seq !== assetSeq || performance.now() - t0 > ms) return false; await new Promise((r) => setTimeout(r, 120)); } return true; };
   if (!await wait(() => (window.__rangeModelsLoaded || []).length > 0)) return;     // the first model is up: the page is ready
-  if (vo) { await setVehicle(vo); syncVehSeg(); if (window.__syncModelPicker) window.__syncModelPicker(); return; }
+  if (vo) { await setVehicle(vo); syncVehSeg(); if (window.__pickerShowModel) window.__pickerShowModel(vo); else if (window.__syncModelPicker) window.__syncModelPicker(); return; }
   if (key === "t64") { await setVehicle("t64bv"); syncVehSeg(); return; }            // the v4 hero is in the range now
   userMoved = false;
   if (key === "tractor") { await setVehicle("tractor"); if (!await wait(() => activeRig === vehRig && vehRig)) return; }
@@ -3394,7 +3419,7 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
   window.__syncModelPicker = syncPicker;
 
   // ---- Order 81: Manifest-driven Project Tabs (one tab per project, passed-only default + WIP toggle) ----
-  let activeProject = null;
+  let activeProject = "Fort-12";
   function buildProjectUI(manifest) {
     const tabsEl = $("projectTabs");
     const wipEl = $("showWipToggle");
@@ -3446,7 +3471,7 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
         b.setAttribute("aria-selected", String(b.dataset.project === activeProject));
       }
     }
-    const list = (activeProject && byProj.get(activeProject)) || [];
+    const list = ((activeProject && byProj.get(activeProject)) || []).slice().sort((a, b) => String(b.added_utc || "").localeCompare(String(a.added_utc || "")));   // newest build first
     mp.innerHTML = "";
     const og = document.createElement("optgroup");
     og.label = `${activeProject || "Models"} (${showWip ? "Passed + WIP" : "Passed"})`;
@@ -3475,6 +3500,10 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
     });
   }
   window.addEventListener("arena:manifest-ready", (e) => buildProjectUI(e.detail));
+  window.__pickerShowModel = (id) => {   // put the picker on the loaded model's project tab and select it (no reload)
+    const M = window.ARENA_MANIFEST; const m = M && M.models.find((x) => x.id === id && !x.superseded); if (!m) return;
+    activeProject = m.project; buildProjectUI(M); mp.value = "veh:" + id; window.CURRENT_ASSET_ID = id;
+  };
   if (window.ARENA_MANIFEST) buildProjectUI(window.ARENA_MANIFEST);
 })();
 
@@ -3482,7 +3511,7 @@ syncOpenLink();
 console.log("[range] startup", { href: location.href, referrer: document.referrer, hash: location.hash, search: location.search, framed: window.self !== window.top, asset: assetFromLocation() });
 addEventListener("hashchange", () => { const k = keyFromHash(location.hash); if (k) applyAsset(k); });
 addEventListener("message", (e) => { const d = e && e.data; if (d && d.type === "range-asset" && typeof d.key === "string") { console.log("[range] postMessage range-asset", d.key, "from", e.origin); applyAsset(d.key); } });
-{ const k = assetFromLocation(); if (k) applyAsset(k); }
+{ const k = assetFromLocation(); applyAsset(k || DEFAULT_ASSET); }   // 4 Dec: the range opens on the newest gun build
 
 // ================================================================== BLACKWELL STREAM
 // The 3D view rendered on the studio's Blackwell GPU and streamed here as live video (WebRTC).
@@ -3900,6 +3929,7 @@ if (DEBUG) {
     if (/fort500/i.test(key)) return 6;
     return 30;
   }
+  window.__staticCapFor = staticCapFor;
   window.__staticReloadNow = (key) => {
     if (VIEWONLY[key] && VIEWONLY[key].noFire) { msg(`${VIEWONLY[key].label}: inspect-only model (not a firearm).`); return false; }
     const rig = (S.vehicle ? activeRig : null) || vehRig;
@@ -3920,7 +3950,7 @@ if (DEBUG) {
       try { if (audio.bolt) audio.bolt(g); else audio.event("bolt", g); } catch {}
       staticAmmo[key] = cap;
       if (/pkm|km762/i.test(key)) syncPkmHud(key);
-      msg(`${VIEWONLY[key]?.label || key}: Reloaded & chambered (${cap}/${cap})`);
+      msg(`${VIEWONLY[key]?.label || key}: Reloaded & chambered (${cap}/${cap})`); refresh();
       dirty = true;
     }, 1350);
     dirty = true;
@@ -3996,7 +4026,7 @@ if (DEBUG) {
         if (tgt3.hit) tgt3.hit(sx, sy);
       }
     } catch {}
-    msg(`${VIEWONLY[key]?.label || key}: FIRED (${staticAmmo[key]}/${cap}) -> ${dist.toFixed(0)} m target hit!`);
+    msg(`${VIEWONLY[key]?.label || key}: FIRED (${staticAmmo[key]}/${cap}) -> ${dist.toFixed(0)} m target hit!`); refresh();
     dirty = true;
   };
 
