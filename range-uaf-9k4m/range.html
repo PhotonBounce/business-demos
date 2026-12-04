@@ -1993,7 +1993,12 @@ function pressFire0() {
     if (VF && window.__vf && window.__vf.W && window.__vf.key === S.vehicle) {
       S.holding = true; S.pressAt = CLOCK.t; $("fire").classList.add("held"); $("fsfire").classList.add("held"); VF.press(); return;
     }
-    if (window.__staticFireNow) { window.__staticFireNow(S.vehicle); return; }
+    if (window.__staticFireNow) {
+      window.__staticFireNow(S.vehicle);
+      const rpm = VIEWONLY[S.vehicle].autoRpm;   // 4 Dec: rapid fire while FIRE is held (the AK-47 Type 2), like the simulated AK
+      if (rpm) { const key = S.vehicle; S.holding = true; $("fire").classList.add("held"); $("fsfire").classList.add("held"); clearInterval(window.__staticAuto); window.__staticAuto = setInterval(() => { if (!S.holding || S.vehicle !== key) return clearInterval(window.__staticAuto); window.__staticFireNow(key); }, 60000 / rpm); }
+      return;
+    }
     if (VF) { S.holding = true; S.pressAt = CLOCK.t; $("fire").classList.add("held"); $("fsfire").classList.add("held"); VF.press(); }
     return;
   }   // VEHICLE FIRE hook
@@ -2014,6 +2019,7 @@ function scheduleAuto(ev, token) {
 }
 function releaseFire() { if (BW.role === "host" && BW.hostPc && !BW.replaying && window.event) return; releaseFire0(); BW.tx({ op: "release" }); }
 function releaseFire0() {
+  clearInterval(window.__staticAuto);
   if (VF && S.vehicle && VIEWONLY[S.vehicle]) { VF.release(); S.holding = false; $("fire").classList.remove("held"); $("fsfire").classList.remove("held"); return; }   // VEHICLE FIRE hook
   if (S.gun === "GAT" && S.holding) gatRelease();
   if (S.holding && (S.autoCount || 0) >= 2) {   // after a string: the range rolls it back; a hot barrel ticks as it settles
@@ -3013,9 +3019,12 @@ try {
   updateAgeWarn();
 } catch (e) { console.warn("age marks", e); }
 const VIEWONLY = {
-  t64bv: { file: "models/t64bv-hd-4k.glb", label: "T-64BV", lenM: 9.225 },
-  bmp3: { file: "models/bmp3-hd-4k.glb", label: "BMP-3", lenM: 7.1 },
-  bm21: { file: "models/bm21-hd-4k.glb", label: "BM-21 Grad", lenM: 7.4 },
+  // 4 Dec (owner QA): the HD-4K swaps (t64bv-hd-4k, bmp3-hd-4k, bm21-hd-4k) are decimated bake meshes with only three merged nodes
+  // (gun / hull / turret), so vehfire.js found none of the named barrels, coax guns or the 40 Grad tubes and fell back to ONE default
+  // muzzle. The rigged builds carry those names; they are the ones that fired from their real barrels and tubes.
+  t64bv: { file: "models/t64bv-v4.glb.gz.b64.txt", label: "T-64BV", lenM: 9.225 },
+  bmp3: { file: "models/bmp3.glb.gz.b64.txt", label: "BMP-3", lenM: 7.1 },
+  bm21: { file: "models/bm21.glb.gz.b64.txt", label: "BM-21 Grad", lenM: 7.4 },
   "fort12-wip": { file: "models/fort12-wip.glb", label: "RPC Fort-12 (Ukraine, 9x18mm) [WIP]", lenM: 1.65 },
   "fort12-cutaway-wip": { file: "models/fort12-cutaway-wip.glb", label: "RPC Fort-12 Cutaway [WIP]", lenM: 1.65 },
   "svd-v6-ria": { file: "models/svd-v6-ria.glb", label: "SVD Dragunov v6 RIA + PSO-1", lenM: 2.6 },
@@ -3091,8 +3100,8 @@ const VIEWONLY = {
   "solothurn-s18-cut": { file: "models/solothurn-s18-cut.glb", label: "Swiss Solothurn S-18/1000 Cutaway [CUTAWAY]", lenM: 3.65 },
   "solothurn-s18-gls": { file: "models/solothurn-s18-gls.glb", label: "Swiss Solothurn S-18/1000 Full Glass Skin [GLASS]", lenM: 3.65 },
   // ---- 4 Dec 2026 refresh (Dec 3-4 builds; manifest ORDER-109-ARENA-REFRESH). noFire = inspect only (accessories, people, cars); noScale = already in metres
-  "fort12-v51": { file: "models/fort12-v51.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Rigged (9x18mm) [NEW 3 Dec]", fitBox: true, lenM: 1.65 },
-  "fort12-v51-cutaway": { file: "models/fort12-v51-cutaway.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Cutaway [NEW 3 Dec]", fitBox: true, lenM: 1.65 },
+  "fort12-v51": { file: "models/fort12-v51.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Rigged (9x18mm) [NEW 3 Dec]", fitBox: true, lenM: 1.65, doubleSide: true },
+  "fort12-v51-cutaway": { file: "models/fort12-v51-cutaway.glb.gz.b64.txt", label: "RPC Fort-12 v5.1 Cutaway [NEW 3 Dec]", fitBox: true, lenM: 1.65, doubleSide: true },
   "ak-acc-tripo-pso1": { file: "models/ak-acc-tripo-pso1.glb", label: "PSO-1 Scope (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.94, noFire: true },
   "ak-acc-tripo-gp25": { file: "models/ak-acc-tripo-gp25.glb", label: "GP-25 Launcher (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.81, noFire: true },
   "ak-acc-tripo-bayonet6kh4": { file: "models/ak-acc-tripo-bayonet6kh4.glb", label: "6Kh4 Bayonet (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.7, noFire: true },
@@ -3112,7 +3121,7 @@ const VIEWONLY = {
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r-rigged.glb", label: "Benz Patent-Motorwagen 1886 (rigged: drive loop) [NEW 4 Dec]", fitBox: true, lenM: 2.7, noFire: true, autoClip: "drive_loop" },   // 4 Dec (CC-W): wheels, tiller + fork, flywheel/crank, piston + conrod, shafts and belt joints on pivots; clips drive_loop / steer / engine_idle
-  "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true },   // re-bake with real blued-steel albedo: its own maps, no override
+  "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8 },   // re-bake with real blued-steel albedo: its own maps, no override
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
     // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
@@ -3178,6 +3187,18 @@ window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig
 (function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0;
   if (r && r.mixer && performance.now() < r.clipUntil) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +(r.mixer.time || 0).toFixed(2) }; }
   clipTick(t); }); })();
+// 4 Dec (owner QA): view-only guns that ship their own rig (Fort-12 v5.1: "fire", "fire_last", "reload", "reload_empty" clips and a
+// "muzzle_point" empty) play those clips on FIRE / RELOAD (attachClips mixer) and flash from the muzzle node; doubleSide fixes single-sided exports
+function setupStaticGun(rig, VO) {
+  const g = rig && rig.gltf; if (!g || !g.scene || rig._gunSetup) return; rig._gunSetup = true;
+  rig.muzzleNode = g.scene.getObjectByName("muzzle_point") || g.scene.getObjectByName("muzzle") || null;
+  if (!rig.muzzleNode && VO.muzzleLocal) { const m = new THREE.Object3D(); m.name = "muzzle_point_from_manifest"; m.position.fromArray(VO.muzzleLocal); g.scene.add(m); rig.muzzleNode = m; }   // the ok-arena builds publish muzzlePoint in model space
+  if (VO.doubleSide) g.scene.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) { m.side = THREE.DoubleSide; m.needsUpdate = true; } });
+}
+function playStaticClip(rig, name) {   // through attachClips' mixer (one mixer per rig)
+  if (!rig || !rig.playClip || !rig.clips || !rig.clips[name]) return false;
+  rig.playClip(name, false); if (rig.clips[name]) rig.clips[name].clampWhenFinished = true; window.__staticClipPlayed = name; return true;
+}
 function buildStaticRig(gltf, key) {
   refreshSkins(gltf.scene);
   if (VIEWONLY[key].revolver && !gltf.scene.userData.rev) gltf.scene.userData.rev = setupRevolver(gltf.scene);
@@ -3313,13 +3334,14 @@ async function showVehicle() {
     const key = S.vehicle;
     if (!staticRigs[key]) {
       $("loading").hidden = false;
-      try { staticLoading[key] ||= (VO.build ? VO.build() : fetchGLB(VO.file, VO.label)); staticRigs[key] = buildStaticRig(await staticLoading[key], key); }   // VO.build: vehfire.js support weapons
+      try { staticLoading[key] ||= (VO.build ? VO.build() : fetchGLB(VO.file, VO.label)); staticRigs[key] = buildStaticRig(await staticLoading[key], key); setupStaticGun(staticRigs[key], VO); }   // VO.build: vehfire.js support weapons
       catch (e) { staticLoading[key] = null; $("loading").textContent = "Model failed to load: " + e.message; console.warn(e); return; }
     }
     if (token !== loadToken) return;
     $("loading").hidden = true;
     activeRig = staticRigs[key]; scene.add(activeRig.outer); look.catcher.visible = false; configVehPanel(key); placeRange();
     if (VO.fitBox) lightFreshModel(activeRig, renderer);
+    window.__qaNodePos = (n) => { const o = activeRig && activeRig.gltf && activeRig.gltf.scene.getObjectByName(n); if (!o) return null; o.updateWorldMatrix(true, false); const v = o.getWorldPosition(new THREE.Vector3()); return [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; };   // QA hook
     window.__qaMaterials = () => { const out = []; activeRig && activeRig.outer.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) out.push({ mesh: o.name, name: m.name, type: m.type, env: !!m.envMap, envI: m.envMapIntensity, metal: m.metalness, rough: m.roughness, mr: !!m.metalnessMap, color: m.color && m.color.getHexString(), emissive: m.emissive && m.emissive.getHexString(), clearcoat: m.clearcoat, transmission: m.transmission, opacity: m.opacity }); }); return out; };   // QA hook
     S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = true; $("autorot").checked = true; S.autoRotate = true;
     camera.far = 1200; camera.updateProjectionMatrix();
@@ -3971,6 +3993,7 @@ if (DEBUG) {
   tracerMesh.visible = false;
   scene.add(tracerMesh);
   let flashFrames = 0, recoilV = 0, tracerT = -1, tracerStart = new THREE.Vector3(), tracerEnd = new THREE.Vector3();
+  window.__qaFlash = () => ({ visible: flashMesh.visible, frames: flashFrames, tracerT });   // QA hook
   let pkmCycleStart = 0, pkmCycleDur = 92; // 650 RPM PKM bolt + belt feed cycle (DUET-024)
   function ensurePkmParts(rig) {
     if (!rig || !rig.container || rig._pkmParts) return rig ? rig._pkmParts : null;
@@ -4018,6 +4041,7 @@ if (DEBUG) {
     if (/svd/i.test(key)) return 10;
     if (/fort12|fort14|fort17/i.test(key)) return 12;
     if (/revolver/i.test(key)) return 6;
+    if (/makarov/i.test(key)) return 8;
     if (/pkm|km762/i.test(key)) return 100;
     if (/elephant/i.test(key)) return 2;
     if (/ptrd/i.test(key)) return 1;
@@ -4031,6 +4055,7 @@ if (DEBUG) {
     const rig = (S.vehicle ? activeRig : null) || vehRig;
     if (!rig || !rig.outer || /^drone-|^vortex/.test(key)) return false;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return false; }
+    if (!/revolver/i.test(key)) playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.reload_empty ? "reload_empty" : "reload");
     const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const g = isPistol ? "MAK" : "AK";
     const cap = staticCapFor(key);
@@ -4071,6 +4096,7 @@ if (DEBUG) {
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return; }
     if (staticAmmo[key] <= 0) { window.__staticReloadNow(key); return; }
     staticAmmo[key]--;
+    playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.fire_last ? "fire_last" : "fire");
     { const rv = rig.gltf && rig.gltf.scene && rig.gltf.scene.userData.rev; if (rv) animateRevolver(rv); }
     const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const isPkm = /pkm|km762/i.test(key);
@@ -4092,9 +4118,14 @@ if (DEBUG) {
         muz = new THREE.Vector3(dirX < 0 ? fb.min.x : fb.max.x, fc.y, fc.z);
       }
     }
-    if (!muz) {
-      muz = new THREE.Vector3(box.max.x, ctr.y + (box.max.y - box.min.y) * 0.12, ctr.z);
+    if (!muz && rig.muzzleNode) {   // the model's own muzzle empty
+      rig.muzzleNode.updateWorldMatrix(true, false); muz = rig.muzzleNode.getWorldPosition(new THREE.Vector3()); dirX = muz.x < ctr.x ? -1 : 1;
     }
+    if (!muz) {
+      const fy = VIEWONLY[key] && VIEWONLY[key].muzzleYFrac;   // bore height as a fraction of the model's height (the AK's bore sits high: the magazine hangs below)
+      muz = new THREE.Vector3(box.max.x, fy != null ? box.min.y + (box.max.y - box.min.y) * fy : ctr.y + (box.max.y - box.min.y) * 0.12, ctr.z);
+    }
+    window.__staticLastMuzzle = { x: +muz.x.toFixed(3), y: +muz.y.toFixed(3), z: +muz.z.toFixed(3), dirX, boxMinY: +box.min.y.toFixed(3), boxMaxY: +box.max.y.toFixed(3), boxMaxX: +box.max.x.toFixed(3), fromNode: !!rig.muzzleNode };
     flashCone.rotation.z = dirX > 0 ? -Math.PI / 2 : Math.PI / 2;
     flashCone.position.x = dirX * 0.07;
     flashMesh.position.copy(muz);
@@ -4102,6 +4133,7 @@ if (DEBUG) {
     flashMesh.visible = true;
     flashLight.intensity = isPkm ? 2.6 : 1.8;
     flashFrames = 1; // single rendered frame when running; held while CLOCK.paused (DUET-025/028)
+    if (VIEWONLY[key] && VIEWONLY[key].fitBox) { flashFrames = 3; flashMesh.scale.setScalar(Math.max(1, (rig.size || 1) * 0.35)); }   // 4 Dec: the new guns are drawn larger; a flash you can see
     if (rig.flash && rig.flashLight) {
       rig.flash.position.copy(rig.outer.worldToLocal(muz.clone()));
       rig.flash.visible = true;
