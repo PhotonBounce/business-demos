@@ -108,7 +108,7 @@
 
 <section id="pane-range" class="pane active">
   <div class="drawer-bar">
-    <span><b>3D Range (29 Nov):</b> Fort-12 (4K Rigged) &amp; SVD (4K Rigged) live in gun switcher + TurboSquid downloads: <a href="hub-media/2026-11-29/fort12_v41_4k_rigged_turbosquid.glb" download>Fort-12 GLB</a> &middot; <a href="hub-media/2026-11-29/svd_4k_rigged_turbosquid.glb" download>SVD GLB</a> &nbsp;|&nbsp; Earlier: GPU work cancelled, all builds on CPU &nbsp;|&nbsp; AK-47 parts being rebuilt hard-surface (geometry check found 49 of 53 parts still voxel-built) &nbsp;|&nbsp; Fort-12 v4.1 built to real dimensions, no stand</span>
+    <span id="range-ticker">Loading the latest builds from the manifest…</span>
     <button class="btn-pri" onclick="document.getElementById('range-drawer').classList.toggle('open')">Project Overview / Bugs / Leave Order &#9662;</button>
   </div>
   <div id="range-drawer">
@@ -898,4 +898,5 @@ if (location.hash) {
 }
 </script>
   <script src="manifest-loader.js"></script>
+  <script src="latest.js"></script>
 </body></html>

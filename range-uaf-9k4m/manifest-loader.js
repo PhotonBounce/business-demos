@@ -17,8 +17,9 @@
       "### Feedback / Issue",
       ""
     ].join("\n");
-    const params = new URLSearchParams({ title, body, labels: FEEDBACK_LABEL });
-    return `${ISSUE_BASE}?${params.toString()}`;
+    const params = new URLSearchParams({ title, body, labels: (window.ARENA_MANIFEST && window.ARENA_MANIFEST.feedback_label) || FEEDBACK_LABEL });
+    const base = (window.ARENA_MANIFEST && window.ARENA_MANIFEST.feedback_issue_base) || ISSUE_BASE;   // the manifest owns the feedback target
+    return `${base}?${params.toString()}`;
   }
 
   window.openArenaFeedback = function (tab, assetId, version) {
