@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Maya — AI Receptionist for Affordable Optical (Private Preview)</title>
+<style>
+  :root{
+    --ink:#17252b; --ink2:#3d545e; --paper:#faf8f4; --card:#ffffff;
+    --teal:#0e6e6b; --teal-dark:#0a4f4d; --gold:#c9a35c; --line:#e7e0d2;
+    --soft:#f1ebdd; --shadow:0 18px 50px rgba(23,37,43,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  .preview-bar{background:var(--ink);color:#f3ead6;text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
+  .preview-bar b{color:var(--gold);font-weight:600}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 30px}
+  .eyebrow{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:52px;line-height:1.08;margin-bottom:16px}
+  .hero h1 em{font-style:italic;color:var(--teal-dark)}
+  .hero p.lede{font-size:19px;color:var(--ink2);max-width:34em;margin-bottom:22px}
+  .langs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .langs span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink2)}
+  .hero-photo{position:relative}
+  .hero-photo img.main{width:100%;border-radius:22px;box-shadow:var(--shadow);display:block;aspect-ratio:4/4.6;object-fit:cover;object-position:top}
+  .hero-photo img.small{position:absolute;left:-26px;bottom:-26px;width:44%;border-radius:16px;border:6px solid var(--paper);box-shadow:var(--shadow);aspect-ratio:1/1;object-fit:cover;object-position:top}
+  .voice-note{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--gold);padding-left:12px;max-width:36em}
+  /* sections */
+  section{padding:44px 0}
+  .sec-head{max-width:44em;margin-bottom:24px}
+  .sec-head h2{font-size:34px;margin-bottom:8px}
+  .sec-head p{color:var(--ink2);font-size:17px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  /* language tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .tabs button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .18s}
+  .tabs button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .tabs button:hover{border-color:var(--teal)}
+  /* call player */
+  .call-card{padding:26px}
+  .call-top{display:flex;gap:20px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  .call-top img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--soft)}
+  .call-top .who{font-size:18px;font-weight:700}
+  .call-top .sub{color:var(--ink2);font-size:14.5px}
+  audio{width:100%;height:44px}
+  .transcript{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+  .turn{display:flex;gap:12px;padding:11px 14px;border-radius:14px;background:var(--paper);border:1px solid transparent;transition:all .25s}
+  .turn .tag{flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-top:3px;width:58px;color:var(--teal)}
+  .turn.caller .tag{color:#9a7b2d}
+  .turn.active{background:#eaf4f2;border-color:var(--teal)}
+  .turn p{font-size:15.5px}
+  /* ask grid */
+  .ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ask-card{padding:20px 22px}
+  .ask-card h3{font-size:19px;margin-bottom:6px}
+  .ask-card p{color:var(--ink2);font-size:15px;margin-bottom:12px}
+  .ask-card audio{height:38px}
+  /* interactive demo */
+  .demo-card{padding:28px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{appearance:none;font:inherit;font-size:14.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:all .15s}
+  .chips button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .step input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+  .confirm{margin-top:22px;border:1.5px dashed var(--teal);border-radius:14px;padding:18px 20px;background:#f2f8f6;display:none}
+  .confirm.show{display:block}
+  .confirm .t{font-weight:700;color:var(--teal-dark);margin-bottom:4px}
+  /* handles */
+  .handles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .handle{padding:22px}
+  .handle .ic{font-size:24px;margin-bottom:8px}
+  .handle h3{font-size:19px;margin-bottom:6px}
+  .handle p{color:var(--ink2);font-size:15px}
+  /* test offer */
+  .offer{background:var(--ink);color:#f5efe0;border-radius:22px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px;box-shadow:var(--shadow)}
+  .offer h2{color:#fff;font-size:30px;margin-bottom:10px}
+  .offer p{color:#cfd8d3;font-size:16px}
+  .offer ol{margin:6px 0 0 20px;color:#e9e2cf;font-size:16px}
+  .offer ol li{margin-bottom:10px}
+  .offer .big{font-family:Georgia,serif;font-size:64px;color:var(--gold);line-height:1}
+  footer{padding:34px 0 44px;color:var(--ink2);font-size:14px;text-align:center}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    .hero h1{font-size:40px}
+    .hero-photo img.small{left:auto;right:-8px}
+    .ask-grid,.handles,.steps,.offer{grid-template-columns:1fr}
+    section{padding:32px 0}
+  }
+</style>
+</head>
+<body>
+<div class="preview-bar">Private preview — prepared for <b>Affordable Optical</b> · Not a public page</div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Affordable Optical · AI Phone Receptionist</div>
+      <h1>Meet <em>Maya</em> — she answers every call, in three languages.</h1>
+      <p class="lede">Maya is an AI receptionist built for Affordable Optical. She picks up on the first ring, books eye exams, checks orders, and answers everyday questions — so no caller ever reaches a busy signal or a voicemail box again.</p>
+      <div class="langs"><span>English</span><span>Русский</span><span>Español</span><span>24 / 7</span><span>Gurnee &amp; Wheeling</span></div>
+      <p class="voice-note">Every clip on this page is Maya's real voice — a premium ElevenLabs voice, the same voice your callers would hear on a live test.</p>
+    </div>
+    <div class="hero-photo">
+      <img class="main" src="img/maya-hero.webp" alt="Maya, AI receptionist for Affordable Optical, at her desk wearing a headset">
+      <img class="small" src="img/maya-portrait.webp" alt="Maya, AI receptionist for Affordable Optical">
+    </div>
+  </div>
+
+  <!-- SAMPLE CALLS -->
+  <section id="calls">
+    <div class="sec-head">
+      <h2>Hear a real sample call</h2>
+      <p>Press play and follow the transcript — each line lights up as it is spoken. Switch languages to hear the same Maya greet your Russian- and Spanish-speaking callers.</p>
+    </div>
+    <div class="tabs" id="callTabs"></div>
+    <div class="card call-card">
+      <div class="call-top">
+        <img src="img/maya-headset.webp" alt="Maya">
+        <div>
+          <div class="who">Maya · Affordable Optical</div>
+          <div class="sub" id="callSub">Sample call — a customer books an eye exam</div>
+        </div>
+      </div>
+      <audio id="callAudio" controls preload="metadata"></audio>
+      <div class="transcript" id="transcript"></div>
+    </div>
+  </section>
+
+  <!-- MAYA ANSWERS -->
+  <section id="answers">
+    <div class="sec-head">
+      <h2>Maya answers, on her own</h2>
+      <p>The questions your front desk hears all day — answered instantly, in the caller's own language.</p>
+    </div>
+    <div class="tabs" id="askTabs"></div>
+    <div class="ask-grid" id="askGrid"></div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="try">
+    <div class="sec-head">
+      <h2>Try booking with Maya</h2>
+      <p>A quick taste of the live experience: pick a store, a time, and your name — Maya confirms the way she would on the phone, and the office follows up by text.</p>
+    </div>
+    <div class="card demo-card">
+      <div class="steps">
+        <div class="step"><label>1 · Store</label><div class="chips" id="storeChips"></div></div>
+        <div class="step"><label>2 · Day &amp; time</label><div class="chips" id="timeChips"></div></div>
+        <div class="step"><label>3 · Your name</label><input id="visitorName" type="text" placeholder="e.g. Anna" autocomplete="off"></div>
+      </div>
+      <div class="confirm" id="confirmBox">
+        <div class="t">Maya:</div>
+        <div id="confirmText"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT SHE HANDLES -->
+  <section id="handles">
+    <div class="sec-head"><h2>What Maya handles for you</h2></div>
+    <div class="handles">
+      <div class="card handle"><div class="ic">📅</div><h3>Appointments</h3><p>Books eye exams at Gurnee or Wheeling, takes the caller's details, and passes the request to the office for a confirmation text.</p></div>
+      <div class="card handle"><div class="ic">👓</div><h3>Orders &amp; refills</h3><p>Checks whether glasses are ready and reorders contact lenses when the prescription is still current.</p></div>
+      <div class="card handle"><div class="ic">🕙</div><h3>Hours &amp; directions</h3><p>Both stores' hours and addresses, from memory, in the caller's language — no hold music, no transfers.</p></div>
+      <div class="card handle"><div class="ic">🛡️</div><h3>Insurance questions</h3><p>Answers the common ones on the spot — VSP, EyeMed, Medicare, Medicaid and more — and takes details for anything unusual.</p></div>
+      <div class="card handle"><div class="ic">🌙</div><h3>After-hours calls</h3><p>Evenings, Sundays, holidays: Maya still answers, helps, and logs the call so the team sees it in the morning.</p></div>
+      <div class="card handle"><div class="ic">📝</div><h3>A note for your team</h3><p>Every call leaves a short summary — who called, what they needed, what Maya promised — so nothing falls through the cracks.</p></div>
+    </div>
+  </section>
+
+  <!-- 7-DAY TEST -->
+  <section id="test">
+    <div class="offer">
+      <div>
+        <div class="big">7 days</div>
+        <h2>Try Maya live — free</h2>
+        <p>Put Maya on your real phone line for one week. No new hardware, no contract, and your team can listen to every call she takes.</p>
+      </div>
+      <ol>
+        <li>We connect Maya to your store number (Gurnee, Wheeling, or both).</li>
+        <li>She answers real calls for 7 days — booking, orders, hours, insurance.</li>
+        <li>You get a daily summary of every call and can stop the test any time.</li>
+        <li>After the week, you decide — keep her, or walk away owing nothing.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Private preview prepared by Photon Bounce for Affordable Optical · Voice: Maya (ElevenLabs) · This page is a demonstration; sample calls use recorded voices.
+  </footer>
+</div>
+
+<script>
+const DATA = {"mayaVoice": "Sarah - Mature, Reassuring, Confident", "model": "eleven_multilingual_v2", "calls": {"en": {"file": "call-en.mp3", "seconds": 27.12, "turns": [{"who": "caller", "text": "Hi, are you open this Sunday at the Gurnee store?", "start": 0.0}, {"who": "maya", "text": "Hello, thank you for calling Affordable Optical, this is Maya. Yes, our Gurnee store at Gurnee Mills is open on Sunday from eleven to six. How can I help you?", "start": 3.1}, {"who": "caller", "text": "Great. I'd like to book an eye exam for my daughter.", "start": 13.21}, {"who": "maya", "text": "Of course. Which day works best for you, and may I have your name and a phone number? I'll pass your request to the Gurnee office, and they'll confirm the exact time with you by text.", "start": 17.0}]}, "ru": {"file": "call-ru.mp3", "seconds": 29.49, "turns": [{"who": "caller", "text": "Здравствуйте! Вы говорите по-русски?", "start": 0.0}, {"who": "maya", "text": "Здравствуйте! Да, конечно. Спасибо за звонок в Affordable Optical, это Майя. Чем могу помочь?", "start": 2.77}, {"who": "caller", "text": "Я заказывал очки в Уилинге. Как узнать, готовы ли они? И до скольки вы работаете в субботу?", "start": 10.0}, {"who": "maya", "text": "Я проверю ваш заказ. Назовите, пожалуйста, вашу фамилию и дату рождения. Наш салон в Уилинге в субботу работает с десяти до четырёх. Когда очки будут готовы, мы пришлём вам сообщение.", "start": 16.58}]}, "es": {"file": "call-es.mp3", "seconds": 34.55, "turns": [{"who": "caller", "text": "Hola, ¿hablan español? Quiero pedir más lentes de contacto.", "start": 0.0}, {"who": "maya", "text": "Hola, sí, claro. Gracias por llamar a Affordable Optical, soy Maya. Con gusto le ayudo. Si su receta sigue vigente, puedo hacer el pedido ahora. ¿Me dice su nombre y su fecha de nacimiento, por favor?", "start": 3.98}, {"who": "caller", "text": "Sí. ¿Y aceptan mi seguro, VSP?", "start": 18.31}, {"who": "maya", "text": "Sí, aceptamos VSP, y también EyeMed, Medicare, Medicaid y otros planes. Traiga su tarjeta del seguro cuando venga a recoger sus lentes. ¿Los recoge en Gurnee o en Wheeling?", "start": 21.27}]}}, "ask": {"en": {"hours": {"file": "ask-hours-en.mp3", "text": "Our Gurnee store at Gurnee Mills is open Monday to Saturday from ten to seven, and Sunday from eleven to six. Our Wheeling store is open Monday to Wednesday from ten to six, Thursday from ten to seven, Friday from ten to five, Saturday from ten to four, and it is closed on Sunday.", "seconds": 17.18}, "locations": {"file": "ask-locations-en.mp3", "text": "We have two stores. In Gurnee, we are at Gurnee Mills, sixty-one seventy Grand Avenue, suite four fifty-one, by Entrance B. In Wheeling, we are at ninety-two South Milwaukee Avenue.", "seconds": 12.4}, "appointment": {"file": "ask-appointment-en.mp3", "text": "I can book an eye exam for you at either store. Tell me which store you prefer, the day that suits you, and your name and phone number. The office will confirm the time with you by phone or by text.", "seconds": 11.1}, "orders": {"file": "ask-orders-en.mp3", "text": "For glasses and contact lens orders, I can check whether your order is ready, or reorder your contact lenses if your prescription is still current. May I have your name and date of birth, please?", "seconds": 11.15}}, "ru": {"hours": {"file": "ask-hours-ru.mp3", "text": "Наш салон в Гёрни, в торговом центре Gurnee Mills, работает с понедельника по субботу с десяти до семи, а в воскресенье с одиннадцати до шести. Салон в Уилинге работает с понедельника по среду с десяти до шести, в четверг с десяти до семи, в пятницу с десяти до пяти, в субботу с десяти до четырёх, а в воскресенье выходной.", "seconds": 22.01}, "locations": {"file": "ask-locations-ru.mp3", "text": "У нас два салона. В Гёрни мы находимся в торговом центре Gurnee Mills, Grand Avenue, шесть тысяч сто семьдесят, у входа B. В Уилинге мы находимся по адресу South Milwaukee Avenue, девяносто два.", "seconds": 14.26}, "appointment": {"file": "ask-appointment-ru.mp3", "text": "Я могу записать вас на проверку зрения в любом из наших салонов. Скажите, пожалуйста, какой салон вам удобнее, в какой день, и ваше имя и номер телефона. Офис подтвердит время по телефону или сообщением.", "seconds": 14.63}, "orders": {"file": "ask-orders-ru.mp3", "text": "По заказам очков и контактных линз я могу проверить, готов ли ваш заказ, или оформить повторный заказ линз, если ваш рецепт ещё действует. Назовите, пожалуйста, ваше имя и дату рождения.", "seconds": 13.84}}, "es": {"hours": {"file": "ask-hours-es.mp3", "text": "Nuestra tienda de Gurnee, en Gurnee Mills, abre de lunes a sábado de diez a siete, y el domingo de once a seis. La tienda de Wheeling abre de lunes a miércoles de diez a seis, el jueves de diez a siete, el viernes de diez a cinco, el sábado de diez a cuatro, y el domingo está cerrada.", "seconds": 20.06}, "locations": {"file": "ask-locations-es.mp3", "text": "Tenemos dos tiendas. En Gurnee estamos en Gurnee Mills, seis mil ciento setenta Grand Avenue, local cuatrocientos cincuenta y uno, junto a la entrada B. En Wheeling estamos en noventa y dos South Milwaukee Avenue.", "seconds": 17.0}, "appointment": {"file": "ask-appointment-es.mp3", "text": "Puedo reservarle un examen de la vista en cualquiera de nuestras dos tiendas. Dígame qué tienda le queda mejor, qué día prefiere, y su nombre y teléfono. La oficina le confirma la hora por teléfono o por mensaje de texto.", "seconds": 13.75}, "orders": {"file": "ask-orders-es.mp3", "text": "Para pedidos de anteojos y de lentes de contacto, puedo ver si su pedido ya está listo, o pedir de nuevo sus lentes de contacto si su receta sigue vigente. ¿Me dice su nombre y su fecha de nacimiento, por favor?", "seconds": 14.44}}}};
+const LANGS = [
+  {code:'en', label:'English', callSub:'Sample call — a customer books an eye exam'},
+  {code:'ru', label:'Русский', callSub:'Пример звонка — клиент записывается на проверку зрения'},
+  {code:'es', label:'Español', callSub:'Llamada de ejemplo — una clienta pide más lentes de contacto'},
+];
+const ASK_TITLES = {
+  en:{hours:'Opening hours', locations:'Where are you?', appointment:'Booking an eye exam', orders:'Glasses & contact orders'},
+  ru:{hours:'Часы работы', locations:'Где вы находитесь?', appointment:'Запись на проверку зрения', orders:'Заказы очков и линз'},
+  es:{hours:'Horario', locations:'¿Dónde están?', appointment:'Reservar un examen de la vista', orders:'Pedidos de gafas y lentes'},
+};
+let callLang = 'en', askLang = 'en';
+
+function buildTabs(el, langs, current, cb){
+  el.innerHTML='';
+  langs.forEach(L=>{
+    const b=document.createElement('button');
+    b.textContent=L.label; if(L.code===current) b.className='active';
+    b.onclick=()=>cb(L.code); el.appendChild(b);
+  });
+}
+/* ---- sample call ---- */
+const callAudio=document.getElementById('callAudio');
+function renderCall(){
+  buildTabs(document.getElementById('callTabs'), LANGS, callLang, c=>{callLang=c; renderCall();});
+  const call=DATA.calls[callLang];
+  document.getElementById('callSub').textContent=LANGS.find(l=>l.code===callLang).callSub;
+  callAudio.src='audio/'+call.file;
+  const tr=document.getElementById('transcript'); tr.innerHTML='';
+  call.turns.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='turn '+t.who; d.dataset.start=t.start;
+    d.innerHTML='<div class="tag">'+(t.who==='maya'?'Maya':'Caller')+'</div><p></p>';
+    d.querySelector('p').textContent=t.text;
+    tr.appendChild(d);
+  });
+}
+callAudio.addEventListener('timeupdate',()=>{
+  const call=DATA.calls[callLang]; const turns=[...document.querySelectorAll('#transcript .turn')];
+  let idx=0; call.turns.forEach((t,i)=>{ if(callAudio.currentTime>=t.start) idx=i; });
+  turns.forEach((el,i)=>el.classList.toggle('active', i===idx && !callAudio.paused));
+});
+callAudio.addEventListener('ended',()=>document.querySelectorAll('#transcript .turn').forEach(el=>el.classList.remove('active')));
+/* ---- ask grid ---- */
+function renderAsk(){
+  buildTabs(document.getElementById('askTabs'), LANGS, askLang, c=>{askLang=c; renderAsk();});
+  const grid=document.getElementById('askGrid'); grid.innerHTML='';
+  Object.keys(DATA.ask[askLang]).forEach(topic=>{
+    const a=DATA.ask[askLang][topic];
+    const card=document.createElement('div'); card.className='card ask-card';
+    const h=document.createElement('h3'); h.textContent=ASK_TITLES[askLang][topic];
+    const p=document.createElement('p'); p.textContent=a.text;
+    const au=document.createElement('audio'); au.controls=true; au.preload='none'; au.src='audio/'+a.file;
+    au.addEventListener('play',()=>document.querySelectorAll('#askGrid audio').forEach(o=>{if(o!==au)o.pause();}));
+    card.append(h,p,au); grid.appendChild(card);
+  });
+}
+/* ---- booking demo ---- */
+let store=null, slot=null;
+const STORES=['Gurnee — Gurnee Mills','Wheeling — 92 S Milwaukee Ave'];
+const SLOTS=['Tomorrow · 10:30 AM','Tomorrow · 2:00 PM','Saturday · 11:00 AM','Saturday · 3:30 PM'];
+function chips(el, items, cb){
+  items.forEach(it=>{
+    const b=document.createElement('button'); b.textContent=it;
+    b.onclick=()=>{ [...el.children].forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); cb(it); };
+    el.appendChild(b);
+  });
+}
+function updateConfirm(){
+  const name=document.getElementById('visitorName').value.trim();
+  const box=document.getElementById('confirmBox');
+  if(store && slot && name){
+    document.getElementById('confirmText').textContent=
+      `“Perfect, ${name} — I have you down for an eye exam at our ${store.split(' — ')[0]} store, ${slot.toLowerCase()}. The office will confirm the exact time by text shortly. Anything else I can help with?”`;
+    box.classList.add('show');
+  } else box.classList.remove('show');
+}
+chips(document.getElementById('storeChips'), STORES, v=>{store=v; updateConfirm();});
+chips(document.getElementById('timeChips'), SLOTS, v=>{slot=v; updateConfirm();});
+document.getElementById('visitorName').addEventListener('input', updateConfirm);
+
+renderCall(); renderAsk();
+</script>
+</body>
+</html>
