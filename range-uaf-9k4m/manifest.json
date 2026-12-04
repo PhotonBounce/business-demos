@@ -1,7 +1,7 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
- "order": "ORDER-109-ARENA-REFRESH-LATEST-ONLY+OWNER-UPLOADS+AK-T2-M5",
- "updated_utc": "2026-12-04T10:54:37Z",
+ "order": "ORDER-109-ARENA-REFRESH-LATEST-ONLY+OWNER-UPLOADS+AK-T2-M7",
+ "updated_utc": "2026-12-04T12:04:57Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
@@ -10,8 +10,8 @@
   "sound_groups": 2,
   "passed": 9,
   "wip": 106,
-  "superseded_hidden": 23,
-  "models_in_manifest": 138,
+  "superseded_hidden": 24,
+  "models_in_manifest": 139,
   "added_this_order": 21,
   "latest_builds": 14,
   "owner_uploads": 5
@@ -1850,9 +1850,26 @@
    "status": "passed",
    "range_key": "veh:ak47-type2-m5",
    "added_utc": "2026-12-04T10:09:57Z",
-   "pin_first": true,
    "source": "photonbounce media-exacto exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m5_factory_baked4k.glb (job 0-2965g, copied unchanged)",
-   "note": "Draco-compressed, 4K baked atlases; the reviewer passed its stills on 4 Dec. Fires in the range (30 rounds, AK sound)."
+   "note": "Draco-compressed, 4K baked atlases; the reviewer passed its stills on 4 Dec. Fires in the range (30 rounds, AK sound).",
+   "superseded": true,
+   "superseded_by": "ak47-type2-m7 (4 Dec, re-baked steel albedo)"
+  },
+  {
+   "id": "ak47-type2-m7",
+   "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M7)",
+   "category": "weapon",
+   "url": "models/ak47-type2-m7.glb",
+   "format": "glb",
+   "size_bytes": 9422004,
+   "version": "published",
+   "project": "AK-47",
+   "status": "passed",
+   "range_key": "veh:ak47-type2-m7",
+   "added_utc": "2026-12-04T12:02:27Z",
+   "pin_first": true,
+   "source": "photonbounce media-exacto exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m7_factory_baked4k.glb (copied unchanged)",
+   "note": "Re-bake of m5 with a real blued-steel albedo (~0.045/0.050/0.065 linear); Draco, 4K atlases; rendered with its own maps. Fires in the range (30 rounds, AK sound)."
   }
  ],
  "sounds": [
@@ -1908,7 +1925,7 @@
    "name": "AK-47",
    "passed": 1,
    "wip": 1,
-   "superseded": 2
+   "superseded": 3
   },
   {
    "name": "Makarov",
@@ -1984,18 +2001,18 @@
   },
   {
    "project": "AK-47",
-   "title": "AK-47 Type 2, photo-measured (m5 bake) + cutaway renders",
-   "date_utc": "2026-12-04T10:09:57Z",
+   "title": "AK-47 Type 2, photo-measured (m7 re-bake) + cutaway renders",
+   "date_utc": "2026-12-04T12:02:27Z",
    "status": "passed",
    "kind": "model",
    "media": [
     "hub-media/2026-12-04/ak_t2m3_left_8k.jpg",
     "hub-media/2026-12-04/ak_t2m4_cut_left_8k.jpg"
    ],
-   "note": "Reviewer passed on 4 Dec. The m5 GLB (Draco, 4K atlases) loads and fires in the range; the cutaway is renders only.",
-   "range_key": "veh:ak47-type2-m5",
+   "note": "Reviewer passed on 4 Dec. The m7 GLB (blued-steel albedo, Draco, 4K atlases) loads and fires in the range; the cutaway is renders only.",
+   "range_key": "veh:ak47-type2-m7",
    "models": [
-    "ak47-type2-m5"
+    "ak47-type2-m7"
    ]
   },
   {
