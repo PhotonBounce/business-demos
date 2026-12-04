@@ -3030,7 +3030,9 @@ const VIEWONLY = {
   "svd-v6-ria": { file: "models/svd-v6-ria.glb", label: "SVD Dragunov v6 RIA + PSO-1", lenM: 2.6 },
   "svd-v6-cutaway": { file: "models/svd-v6-cutaway.glb", label: "SVD Dragunov v6 RIA Cutaway", lenM: 2.6 },
   "svd-1m-hero": { label: "SVD Dragunov WIP Prototype", file: "models/svd-1m-hero.glb" }, "svd-1m-hero-cutaway": { label: "SVD Dragunov Cutaway WIP Prototype", file: "models/svd-1m-hero-cutaway.glb" }, "fort12-1m-hero": { label: "Fort-12 WIP Prototype", file: "models/fort12-1m-hero.glb", lenM: 1.55 }, "fort12-1m-hero-cutaway": { label: "Fort-12 Cutaway WIP Prototype", file: "models/fort12-1m-hero-cutaway.glb", lenM: 1.55 }, "malyuk-1m-hero": { label: "Malyuk (Vulcan-M) WIP Prototype", file: "models/malyuk-1m-hero.glb", lenM: 2.1 }, "malyuk-1m-hero-cutaway": { label: "Malyuk (Vulcan-M) Cutaway WIP Prototype", file: "models/malyuk-1m-hero-cutaway.glb", lenM: 2.1 }, "svd-glass-pso1": { file: "models/svd-glass-pso1.glb.gz.b64.txt", label: "SVD Dragunov Glass + PSO-1", lenM: 2.6 },
-  "pkm-8k": { file: "models/pkm-8k.glb.gz.b64.txt", label: "PKM GPMG 8K Benchmark", lenM: 2.55 },
+  "pkm-8k": { file: "models/pkm-8k.glb.gz.b64.txt", label: "PKM v5 8K (correct thumbhole stock, ribbed 100-rd box)", lenM: 2.55, fitBox: true, autoRpm: 650,
+    // 4 Dec (CC-W QA): its baked steel (metallic ~1 over a mid-grey albedo) drew as black blocks in the range; less metal, more reflection
+    matTune: (m) => { m.metalness = Math.min(m.metalness, 1) * 0.55; m.envMapIntensity = 1.6; } },
   "t64bv-cutaway-32k": { file: "models/t64bv-cutaway-32k.glb.gz.b64.txt", label: "T-64BV Cutaway Interior", lenM: 9.225 },
   "t72b3-hd": { file: "models/t72b3-hd.glb", label: "T-72B3 Main Battle Tank", lenM: 9.53 },
   "leopard2a4-hd": { file: "models/leopard2a4-hd.glb", label: "Leopard 2A4 Main Battle Tank", lenM: 9.67 },

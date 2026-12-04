@@ -1,7 +1,7 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
- "updated_utc": "2026-12-04T23:24:51Z",
+ "updated_utc": "2026-12-04T23:47:43Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
@@ -951,7 +951,7 @@
   },
   {
    "id": "pkm-8k",
-   "label": "PKM 8K",
+   "label": "PKM V5 8K (THUMBHOLE STOCK, RIBBED 100-RD BOX)",
    "category": "weapon",
    "url": "models/pkm-8k.glb.gz.b64.txt",
    "format": "glb-gz-b64",
@@ -960,8 +960,8 @@
    "project": "PKM",
    "status": "wip",
    "range_key": "gun:AK",
-   "superseded": true,
-   "superseded_by": "pkm-hd (finalized ok-arena build, 4 Dec owner QA)"
+   "pin_first": true,
+   "note": "PKM v5 8K bake (media-exacto exacto/hd/2026-11-21-pkm-v5-8k-r2); the shape matches the 16K hero render. Full-auto 650 rpm, 100-round belt."
   },
   {
    "id": "ptrd41-cut",
@@ -2042,9 +2042,10 @@
    "status": "wip",
    "range_key": "veh:pkm-hd",
    "added_utc": "2026-12-04T23:00:00Z",
-   "pin_first": true,
    "source": "photonbounce main projects/ok-arena-k7x9/models/pkm-hd.glb.gz.b64.part* (ok-arena catalogue entry PKM); web build: WebP textures <=4096 px + meshopt",
-   "note": "Finalized PKM with 4K PBR baked textures (r3); full-auto 650 rpm, 100-round belt, muzzle from the catalogue muzzlePoint"
+   "note": "Finalized PKM with 4K PBR baked textures (r3); full-auto 650 rpm, 100-round belt, muzzle from the catalogue muzzlePoint",
+   "superseded": true,
+   "superseded_by": "pkm-8k (v5: correct thumbhole stock; r3 has a crude stock, CC-W QA 4 Dec)"
   },
   {
    "id": "svd-16k-hd",
