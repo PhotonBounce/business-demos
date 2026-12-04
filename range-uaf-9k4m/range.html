@@ -3121,6 +3121,10 @@ const VIEWONLY = {
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r-rigged.glb", label: "Benz Patent-Motorwagen 1886 (rigged: drive loop) [NEW 4 Dec]", fitBox: true, lenM: 2.7, noFire: true, autoClip: "drive_loop" },   // 4 Dec (CC-W): wheels, tiller + fork, flywheel/crank, piston + conrod, shafts and belt joints on pivots; clips drive_loop / steer / engine_idle
+  // 4 Dec (owner QA): the finalized builds from the ok-arena catalogue (projects/ok-arena-k7x9, PBR baked; 16K atlases cut to 4K for the web)
+  "pkm-hd": { file: "models/pkm-hd.glb", label: "PKM 7.62x54R (finalized 4K HD, r3)", fitBox: true, lenM: 2.55, muzzleLocal: [0, 0, -0.585], autoRpm: 650 },
+  "svd-16k-hd": { file: "models/svd-16k-hd.glb", label: "SVD Dragunov (finalized 16K HD, r3)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
+  "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094] },
   "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8 },   // re-bake with real blued-steel albedo: its own maps, no override
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
@@ -4050,6 +4054,28 @@ if (DEBUG) {
     return 30;
   }
   window.__staticCapFor = staticCapFor;
+  // 4 Dec: shell-casing drops for the view-only guns from sounds/casings (lacquered steel by default for these Soviet-pattern guns,
+  // as the "Cases" control says; brass when it is set to brass). Calibre from the gun: 9x18 pistols, 7.62x54R PKM / SVD, else 7.62x39.
+  const CAS = { map: null, bufs: {}, pending: {} };
+  async function playCasing(key) {
+    try {
+      const ctx = audio._ctx && audio._ctx(); if (!ctx || audio.volume <= 0) return;
+      CAS.map ||= fetch("sounds/casings/MANIFEST.json").then((r) => r.json()).then((j) => j.files || {}).catch(() => ({}));
+      const map = await CAS.map;
+      const cal = /fort12|fort14|fort17|mak|revolver/i.test(key) ? "9x18" : /pkm|km762|svd/i.test(key) ? "762x54r" : "762x39";
+      const want = ($("casemat") && $("casemat").value) || "", steel = want !== "brass";
+      const surfs = ["concrete", "dirt", "wood", "gravel", "grass", "puddle", "metal"], sf = String(($("surface") && $("surface").value) || S.floor || "concrete").toLowerCase();
+      const surface = surfs.includes(sf) ? sf : "concrete", fam = `brass_${steel ? "steel_" : ""}${cal}_${surface}_`;
+      const names = Object.keys(map).filter((k) => k.startsWith(fam)); if (!names.length) return;
+      const n = names[Math.floor(Math.random() * names.length)];
+      CAS.bufs[n] ||= fetch("sounds/casings/" + map[n]).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b));
+      const buf = await CAS.bufs[n], src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buf; src.playbackRate.value = (audio.rate || 1) * (0.94 + Math.random() * 0.12); g.gain.value = 0.8;
+      src.connect(g); g.connect(audio.bus || ctx.destination); src.start();
+      window.__casingPlayed = { name: n, calibre: cal, steel, surface, at: Math.round(performance.now()) };
+    } catch (e) { console.warn("casing", e); }
+  }
+  window.__playCasing = playCasing;
   window.__staticReloadNow = (key) => {
     if (VIEWONLY[key] && VIEWONLY[key].noFire) { msg(`${VIEWONLY[key].label}: inspect-only model (not a firearm).`); return false; }
     const rig = (S.vehicle ? activeRig : null) || vehRig;
@@ -4102,7 +4128,7 @@ if (DEBUG) {
     const isPkm = /pkm|km762/i.test(key);
     if (isPkm) syncPkmHud(key);
     try { audio.shot(isPistol ? "MAK" : "AK"); } catch {}
-    setTimeout(() => { try { audio.caseHit(isPistol ? "MAK" : "AK", S.floor || "concrete"); } catch {} }, isPkm ? 180 : 300);
+    setTimeout(() => playCasing(key), isPkm ? 180 : 300);   // 4 Dec: audio.caseHit never existed, so view-only guns dropped no case sound
 
     rig.outer.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(rig.outer);
