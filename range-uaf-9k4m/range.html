@@ -1013,7 +1013,8 @@ const roomEnvByRenderer = new WeakMap();
 function roomEnvFor(r) { let t = roomEnvByRenderer.get(r); if (!t) { const pm = new THREE.PMREMGenerator(r); t = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); roomEnvByRenderer.set(r, t); } return t; }
 function lightFreshModel(rig, r) {
   if (!rig || !r || rig._envR === r) return; const env = roomEnvFor(r);
-  rig.outer.traverse((o) => { if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial) { m.envMap = env; m.envMapIntensity = Math.max(1.0, m.envMapIntensity || 0); m.needsUpdate = true; } });
+  const tune = (window.__VIEWONLY && window.__VIEWONLY[S.vehicle] || {}).matTune;
+  rig.outer.traverse((o) => { if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial) { m.envMap = env; m.envMapIntensity = Math.max(1.0, m.envMapIntensity || 0); if (tune) tune(m, o); m.needsUpdate = true; } });
   rig._envR = r; dirty = true;
 }
 // 4 Dec: the Dec 3-4 view-only builds are framed to their own world bounding box (centre + bounding sphere), not to the origin
@@ -3111,10 +3112,15 @@ const VIEWONLY = {
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r.glb", label: "Benz Patent-Motorwagen 1886 (real) [NEW 3 Dec]", fitBox: true, lenM: 2.7, noFire: true },
-  "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true },   // passed 4 Dec; muzzle at -X in the bake
+  "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
+    // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
+    // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
+    matTune: (m) => { if (/wood/i.test(m.name)) { m.envMapIntensity = 1.35; return; } if (!m.userData.tuned) { m.userData.tuned = true; m.map = null; m.color.setRGB(0.055, 0.058, 0.066); } m.envMapIntensity = 1.6; } },   // the near-black albedo carries no detail; normal + roughness/metal maps keep the bake's edges and wear   // passed 4 Dec; muzzle at -X in the bake
   // ---- the owner's own uploads (4 Dec 10:03Z, media-exacto exacto/owner-uploads/2026-12-04/); web builds: triangles, WebP, meshopt
   "owner-ak-whole-rifle": { file: "models/owner-ak-whole-rifle.glb", label: "OWNER UPLOAD · AK Assault Rifle (whole)", fitBox: true, lenM: 2.3, flipX: true },
-  "owner-magnum-revolver": { file: "models/owner-magnum-revolver.glb", label: "OWNER UPLOAD · Magnum Revolver", fitBox: true, lenM: 1.6, revolver: true },
+  "owner-magnum-revolver": { file: "models/owner-magnum-revolver.glb", label: "OWNER UPLOAD · Magnum Revolver", fitBox: true, lenM: 1.6, revolver: true,
+    // one white-ish Tripo material: rendered as brushed stainless (metal, mid gloss, colour down) so it stays under the bloom threshold; the grip stays rubber
+    matTune: (m, o) => { if (!m.userData.tuned) { m.userData.tuned = true; m.color.multiplyScalar(0.8); } m.metalness = 0.55; m.roughness = 0.42; m.envMapIntensity = 0.55; } },
   "owner-ua-soldier-rigged": { file: "models/owner-ua-soldier-rigged.glb", label: "OWNER UPLOAD · UA Soldier (rigged)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
   "owner-ua-soldier-dancing-rigged": { file: "models/owner-ua-soldier-dancing-rigged.glb", label: "OWNER UPLOAD · UA Soldier (dancing rig)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
   "owner-ru-soldier": { file: "models/owner-ru-soldier.glb", label: "OWNER UPLOAD · RU Soldier", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true }
@@ -3297,6 +3303,7 @@ async function showVehicle() {
     $("loading").hidden = true;
     activeRig = staticRigs[key]; scene.add(activeRig.outer); look.catcher.visible = false; configVehPanel(key); placeRange();
     if (VO.fitBox) lightFreshModel(activeRig, renderer);
+    window.__qaMaterials = () => { const out = []; activeRig && activeRig.outer.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) out.push({ mesh: o.name, name: m.name, type: m.type, env: !!m.envMap, envI: m.envMapIntensity, metal: m.metalness, rough: m.roughness, mr: !!m.metalnessMap, color: m.color && m.color.getHexString(), emissive: m.emissive && m.emissive.getHexString(), clearcoat: m.clearcoat, transmission: m.transmission, opacity: m.opacity }); }); return out; };   // QA hook
     S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = true; $("autorot").checked = true; S.autoRotate = true;
     camera.far = 1200; camera.updateProjectionMatrix();
     if (PHONE) for (const v of Object.values(VIEWS)) v.hq.renderer.setPixelRatio(0.75);
