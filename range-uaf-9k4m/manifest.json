@@ -1,17 +1,17 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
- "updated_utc": "2026-12-04T23:47:43Z",
+ "updated_utc": "2026-12-05T03:20:00Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
  "counts": {
-  "models": 50,
+  "models": 51,
   "sound_groups": 3,
   "passed": 6,
-  "wip": 44,
+  "wip": 45,
   "superseded_hidden": 92,
-  "models_in_manifest": 142,
+  "models_in_manifest": 143,
   "added_this_order": 21,
   "latest_builds": 14,
   "owner_uploads": 5
@@ -2091,6 +2091,21 @@
    "pin_first": true,
    "source": "photonbounce main projects/ok-arena-k7x9/models/makarov-hd.glb.gz.b64.part* (ok-arena catalogue entry MAKAROV); web build: WebP textures <=4096 px + meshopt",
    "note": "Finalized Makarov PM with 4K PBR baked textures (r6d); 8 rounds; replaces the makarov-claude pair (misaligned magazine rounds)"
+  },
+  {
+   "id": "makarov-hd-cutaway",
+   "label": "MAKAROV PM CUTAWAY (R6D)",
+   "category": "weapon",
+   "url": "models/makarov-hd-cutaway.glb",
+   "format": "glb",
+   "size_bytes": 5299360,
+   "version": "published",
+   "project": "Makarov",
+   "status": "wip",
+   "range_key": "veh:makarov-hd-cutaway",
+   "added_utc": "2026-12-05",
+   "source": "media-exacto exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_web.glb (WebP + meshopt)",
+   "note": "cutaway of the accepted makarov-hd r6d: cut faces in red, 8 rounds + the chambered round"
   }
  ],
  "sounds": [
