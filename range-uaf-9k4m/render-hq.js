@@ -383,6 +383,7 @@ export class Look {
     scene.add(this.key, this.key.target);
     // contact shadow catcher just under the gun (the "display" shadow in the gun view)
     this.catcher = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.28 }));
+    this.catcher.material.depthWrite = false;   // a shadow overlay only: it must never hide smoke or muzzle-flash sprites behind its square
     this.catcher.rotation.x = -Math.PI / 2; this.catcher.receiveShadow = true; scene.add(this.catcher);
   }
   async useEnv(renderer) { const env = await loadEnv(renderer); if (env) { this.scene.environment = env; this.scene.environmentIntensity = 1.15; } return !!env; }
