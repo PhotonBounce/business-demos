@@ -3137,15 +3137,15 @@ const VIEWONLY = {
   "ak-acc-pouch-r1": { file: "models/ak-acc-pouch-r1.glb", label: "AK Magazine Pouch r1 [NEW 3 Dec]", fitBox: true, lenM: 0.6, noFire: true },
   "ak-acc-sling-r1": { file: "models/ak-acc-sling-r1.glb", label: "AK Sling r1 [NEW 3 Dec]", fitBox: true, lenM: 1.2, noFire: true },
   "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", fitBox: true, lenM: 1.1, noFire: true },
-  "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
-  "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 3 Dec]", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r-rigged.glb", label: "Benz Patent-Motorwagen 1886 (rigged: drive loop) [NEW 4 Dec]", fitBox: true, lenM: 2.7, noFire: true, autoClip: "drive_loop" },   // 4 Dec (CC-W): wheels, tiller + fork, flywheel/crank, piston + conrod, shafts and belt joints on pivots; clips drive_loop / steer / engine_idle
   // 4 Dec (owner QA): the finalized builds from the ok-arena catalogue (projects/ok-arena-k7x9, PBR baked; 16K atlases cut to 4K for the web)
   "pkm-hd": { file: "models/pkm-hd.glb", label: "PKM 7.62x54R (finalized 4K HD, r3)", fitBox: true, lenM: 2.55, muzzleLocal: [0, 0, -0.585], autoRpm: 650 },
-  "svd-16k-hd": { file: "models/svd-16k-hd.glb", label: "SVD Dragunov (finalized 16K HD, r3)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
+  "svd-16k-hd": { file: "models/svd-c127-fix1-scope.glb", label: "SVD Dragunov c127 fix1 + PSO-1 r6 (5 Dec)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
   "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094], cutKey: "makarov-hd-cutaway" },
   "makarov-hd-cutaway": { file: "models/makarov-hd-cutaway.glb", label: "Makarov PM cutaway (r6d, c440: 8 + 1 sectioned rounds)", fitBox: true, lenM: 1.6, doubleSide: true, noFire: true, asmKey: "makarov-hd", viewSide: -1, fitScale: 0.78, prep: (sc) => cutawayReadable(sc) },   // 5 Dec: the accepted r6d, cut faces in red; WebP + meshopt 5.3 MB
-  "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // re-bake with real blued-steel albedo: its own maps, no override
+  "ak47-type2-m7": { file: "models/ak47-type2-m8r2.glb", label: "AK-47 TYPE 2 (photo-measured, m8r2 — 5 Dec)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // re-bake with real blued-steel albedo: its own maps, no override
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
     // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
