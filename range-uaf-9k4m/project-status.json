@@ -1,15 +1,127 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-05T23:05:59Z",
+ "generated_utc": "2026-12-05T23:51:14Z",
  "source": {
   "branch": "mudel-master",
-  "commit": "4924447121",
-  "commit_time": "2026-12-05T17:05:09-06:00"
+  "commit": "2bad8e0387",
+  "commit_time": "2026-12-05T23:50:05Z"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
  "projects": {
   "range": {
    "running": [
+    {
+     "id": "0-956086-2026-12-05-fort12-cine-final1080-0567-0570-cpu",
+     "title": "fort12 cine final1080 0567 0570",
+     "runtime": "cpu-b-7",
+     "started_utc": "2026-12-05T23:49:08Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956085-2026-12-05-fort12-cine-final1080-0563-0566-cpu",
+     "title": "fort12 cine final1080 0563 0566",
+     "runtime": "cpu-c-4",
+     "started_utc": "2026-12-05T23:47:27Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956084-2026-12-05-fort12-cine-final1080-0559-0562-cpu",
+     "title": "fort12 cine final1080 0559 0562",
+     "runtime": "cpu-a-1",
+     "started_utc": "2026-12-05T23:46:32Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956083-2026-12-05-fort12-cine-final1080-0555-0558-cpu",
+     "title": "fort12 cine final1080 0555 0558",
+     "runtime": "cpu-b-6",
+     "started_utc": "2026-12-05T23:43:58Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956082-2026-12-05-fort12-cine-final1080-0551-0554-cpu",
+     "title": "fort12 cine final1080 0551 0554",
+     "runtime": "cpu-b-4",
+     "started_utc": "2026-12-05T23:43:16Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956081-2026-12-05-fort12-cine-final1080-0547-0550-cpu",
+     "title": "fort12 cine final1080 0547 0550",
+     "runtime": "cpu-a-2",
+     "started_utc": "2026-12-05T23:43:03Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956080-2026-12-05-fort12-cine-final1080-0543-0546-cpu",
+     "title": "fort12 cine final1080 0543 0546",
+     "runtime": "cpu-c-5",
+     "started_utc": "2026-12-05T23:37:45Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956079-2026-12-05-fort12-cine-final1080-0539-0542-cpu",
+     "title": "fort12 cine final1080 0539 0542",
+     "runtime": "cpu-c-3",
+     "started_utc": "2026-12-05T23:36:33Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956078-2026-12-05-fort12-cine-final1080-0535-0538-cpu",
+     "title": "fort12 cine final1080 0535 0538",
+     "runtime": "cpu-b-3",
+     "started_utc": "2026-12-05T23:33:44Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956077-2026-12-05-fort12-cine-final1080-0531-0534-cpu",
+     "title": "fort12 cine final1080 0531 0534",
+     "runtime": "cpu-a-5",
+     "started_utc": "2026-12-05T23:21:40Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956076-2026-12-05-fort12-cine-final1080-0527-0530-cpu",
+     "title": "fort12 cine final1080 0527 0530",
+     "runtime": "cpu-a-3",
+     "started_utc": "2026-12-05T23:19:26Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956075-2026-12-05-fort12-cine-final1080-0523-0526-cpu",
+     "title": "fort12 cine final1080 0523 0526",
+     "runtime": "cpu-c-1",
+     "started_utc": "2026-12-05T23:19:12Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956074-2026-12-05-fort12-cine-final1080-0519-0522-cpu",
+     "title": "fort12 cine final1080 0519 0522",
+     "runtime": "cpu-c-2",
+     "started_utc": "2026-12-05T23:12:25Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956073-2026-12-05-fort12-cine-final1080-0515-0518-cpu",
+     "title": "fort12 cine final1080 0515 0518",
+     "runtime": "cpu-b-2",
+     "started_utc": "2026-12-05T23:09:27Z",
+     "lane": "cpu",
+     "overdue": false
+    },
     {
      "id": "0-956072-2026-12-05-fort12-cine-final1080-0511-0514-cpu",
      "title": "fort12 cine final1080 0511 0514",
@@ -23,70 +135,6 @@
      "title": "fort12 cine final1080 0507 0510",
      "runtime": "cpu-a-4",
      "started_utc": "2026-12-05T23:00:34Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956070-2026-12-05-fort12-cine-final1080-0503-0506-cpu",
-     "title": "fort12 cine final1080 0503 0506",
-     "runtime": "cpu-b-7",
-     "started_utc": "2026-12-05T23:00:02Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r3",
-     "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r3",
-     "runtime": "cpu-a-8",
-     "started_utc": "2026-12-05T22:56:08Z",
-     "lane": "cpu-cpu-a-8",
-     "overdue": false
-    },
-    {
-     "id": "0-956069-2026-12-05-fort12-cine-final1080-0499-0502-cpu",
-     "title": "fort12 cine final1080 0499 0502",
-     "runtime": "cpu-b-6",
-     "started_utc": "2026-12-05T22:53:06Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956068-2026-12-05-fort12-cine-final1080-0495-0498-cpu",
-     "title": "fort12 cine final1080 0495 0498",
-     "runtime": "cpu-c-5",
-     "started_utc": "2026-12-05T22:52:35Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956067-2026-12-05-fort12-cine-final1080-0491-0494-cpu",
-     "title": "fort12 cine final1080 0491 0494",
-     "runtime": "cpu-c-3",
-     "started_utc": "2026-12-05T22:51:26Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956066-2026-12-05-fort12-cine-final1080-0487-0490-cpu",
-     "title": "fort12 cine final1080 0487 0490",
-     "runtime": "cpu-a-2",
-     "started_utc": "2026-12-05T22:48:03Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956065-2026-12-05-fort12-cine-final1080-0483-0486-cpu",
-     "title": "fort12 cine final1080 0483 0486",
-     "runtime": "cpu-b-3",
-     "started_utc": "2026-12-05T22:47:47Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956064-2026-12-05-fort12-cine-final1080-0479-0482-cpu",
-     "title": "fort12 cine final1080 0479 0482",
-     "runtime": "cpu-a-1",
-     "started_utc": "2026-12-05T22:41:54Z",
      "lane": "cpu",
      "overdue": false
     },
@@ -121,70 +169,6 @@
      "started_utc": "2026-12-05T22:38:01Z",
      "lane": "cpu",
      "overdue": false
-    },
-    {
-     "id": "0-956059-2026-12-05-fort12-cine-final1080-0459-0462-cpu",
-     "title": "fort12 cine final1080 0459 0462",
-     "runtime": "cpu-c-4",
-     "started_utc": "2026-12-05T22:37:44Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956058-2026-12-05-fort12-cine-final1080-0455-0458-cpu",
-     "title": "fort12 cine final1080 0455 0458",
-     "runtime": "cpu-b-4",
-     "started_utc": "2026-12-05T22:30:41Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956057-2026-12-05-fort12-cine-final1080-0451-0454-cpu",
-     "title": "fort12 cine final1080 0451 0454",
-     "runtime": "cpu-c-1",
-     "started_utc": "2026-12-05T22:23:03Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956056-2026-12-05-fort12-cine-final1080-0447-0450-cpu",
-     "title": "fort12 cine final1080 0447 0450",
-     "runtime": "cpu-c-2",
-     "started_utc": "2026-12-05T22:19:54Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956055-2026-12-05-fort12-cine-final1080-0443-0446-cpu",
-     "title": "fort12 cine final1080 0443 0446",
-     "runtime": "cpu-a-5",
-     "started_utc": "2026-12-05T22:18:35Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956054-2026-12-05-fort12-cine-final1080-0439-0442-cpu",
-     "title": "fort12 cine final1080 0439 0442",
-     "runtime": "cpu-a-3",
-     "started_utc": "2026-12-05T22:18:21Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-956053-2026-12-05-fort12-cine-final1080-0435-0438-cpu",
-     "title": "fort12 cine final1080 0435 0438",
-     "runtime": "cpu-b-2",
-     "started_utc": "2026-12-05T22:18:11Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-445b-2026-12-05-magnum-r3-hollow-bore-4k-web-cpu",
-     "title": "magnum r3 hollow bore 4k web",
-     "runtime": "cpu-b-5",
-     "started_utc": "2026-12-05T21:45:30Z",
-     "lane": "cpu",
-     "overdue": false
     }
    ],
    "queued": [
@@ -192,104 +176,6 @@
      "id": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu",
      "title": "Dependent of the 217 0-956a* chunk jobs",
      "queued_utc": "2026-12-05T04:42:24Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956073-2026-12-05-fort12-cine-final1080-0515-0518-cpu",
-     "title": "fort12 cine final1080 0515 0518",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956074-2026-12-05-fort12-cine-final1080-0519-0522-cpu",
-     "title": "fort12 cine final1080 0519 0522",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956075-2026-12-05-fort12-cine-final1080-0523-0526-cpu",
-     "title": "fort12 cine final1080 0523 0526",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956076-2026-12-05-fort12-cine-final1080-0527-0530-cpu",
-     "title": "fort12 cine final1080 0527 0530",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956077-2026-12-05-fort12-cine-final1080-0531-0534-cpu",
-     "title": "fort12 cine final1080 0531 0534",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956078-2026-12-05-fort12-cine-final1080-0535-0538-cpu",
-     "title": "fort12 cine final1080 0535 0538",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956079-2026-12-05-fort12-cine-final1080-0539-0542-cpu",
-     "title": "fort12 cine final1080 0539 0542",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956080-2026-12-05-fort12-cine-final1080-0543-0546-cpu",
-     "title": "fort12 cine final1080 0543 0546",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956081-2026-12-05-fort12-cine-final1080-0547-0550-cpu",
-     "title": "fort12 cine final1080 0547 0550",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956082-2026-12-05-fort12-cine-final1080-0551-0554-cpu",
-     "title": "fort12 cine final1080 0551 0554",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956083-2026-12-05-fort12-cine-final1080-0555-0558-cpu",
-     "title": "fort12 cine final1080 0555 0558",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956084-2026-12-05-fort12-cine-final1080-0559-0562-cpu",
-     "title": "fort12 cine final1080 0559 0562",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956085-2026-12-05-fort12-cine-final1080-0563-0566-cpu",
-     "title": "fort12 cine final1080 0563 0566",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956086-2026-12-05-fort12-cine-final1080-0567-0570-cpu",
-     "title": "fort12 cine final1080 0567 0570",
-     "queued_utc": "2026-12-05T04:42:50Z",
      "lane": "cpu",
      "priority": 2
     },
@@ -362,9 +248,348 @@
      "queued_utc": "2026-12-05T04:42:50Z",
      "lane": "cpu",
      "priority": 2
+    },
+    {
+     "id": "0-956097-2026-12-05-fort12-cine-final1080-0611-0614-cpu",
+     "title": "fort12 cine final1080 0611 0614",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956098-2026-12-05-fort12-cine-final1080-0615-0618-cpu",
+     "title": "fort12 cine final1080 0615 0618",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956099-2026-12-05-fort12-cine-final1080-0619-0622-cpu",
+     "title": "fort12 cine final1080 0619 0622",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956100-2026-12-05-fort12-cine-final1080-0623-0626-cpu",
+     "title": "fort12 cine final1080 0623 0626",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956101-2026-12-05-fort12-cine-final1080-0627-0630-cpu",
+     "title": "fort12 cine final1080 0627 0630",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956102-2026-12-05-fort12-cine-final1080-0631-0634-cpu",
+     "title": "fort12 cine final1080 0631 0634",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956103-2026-12-05-fort12-cine-final1080-0635-0638-cpu",
+     "title": "fort12 cine final1080 0635 0638",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956104-2026-12-05-fort12-cine-final1080-0639-0642-cpu",
+     "title": "fort12 cine final1080 0639 0642",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956105-2026-12-05-fort12-cine-final1080-0643-0646-cpu",
+     "title": "fort12 cine final1080 0643 0646",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956106-2026-12-05-fort12-cine-final1080-0647-0650-cpu",
+     "title": "fort12 cine final1080 0647 0650",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956107-2026-12-05-fort12-cine-final1080-0651-0654-cpu",
+     "title": "fort12 cine final1080 0651 0654",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956108-2026-12-05-fort12-cine-final1080-0655-0658-cpu",
+     "title": "fort12 cine final1080 0655 0658",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956109-2026-12-05-fort12-cine-final1080-0659-0662-cpu",
+     "title": "fort12 cine final1080 0659 0662",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956110-2026-12-05-fort12-cine-final1080-0663-0666-cpu",
+     "title": "fort12 cine final1080 0663 0666",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
     }
    ],
    "done_24h": [
+    {
+     "id": "0-956070-2026-12-05-fort12-cine-final1080-0503-0506-cpu",
+     "title": "fort12 cine final1080 0503 0506",
+     "finished_utc": "2026-12-05T23:48:55Z",
+     "ok": true,
+     "minutes": 48.8,
+     "runtime": "cpu-b-7",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0503.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0503_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0503_still_0505.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956059-2026-12-05-fort12-cine-final1080-0459-0462-cpu",
+     "title": "fort12 cine final1080 0459 0462",
+     "finished_utc": "2026-12-05T23:47:12Z",
+     "ok": true,
+     "minutes": 69.3,
+     "runtime": "cpu-c-4",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0459.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0459_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0459_still_0461.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956064-2026-12-05-fort12-cine-final1080-0479-0482-cpu",
+     "title": "fort12 cine final1080 0479 0482",
+     "finished_utc": "2026-12-05T23:46:24Z",
+     "ok": true,
+     "minutes": 64.5,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0479.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0479_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0479_still_0481.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956069-2026-12-05-fort12-cine-final1080-0499-0502-cpu",
+     "title": "fort12 cine final1080 0499 0502",
+     "finished_utc": "2026-12-05T23:43:43Z",
+     "ok": true,
+     "minutes": 50.6,
+     "runtime": "cpu-b-6",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0499.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0499_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0499_still_0501.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956058-2026-12-05-fort12-cine-final1080-0455-0458-cpu",
+     "title": "fort12 cine final1080 0455 0458",
+     "finished_utc": "2026-12-05T23:43:07Z",
+     "ok": true,
+     "minutes": 72.4,
+     "runtime": "cpu-b-4",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0455.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0455_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0455_still_0457.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956066-2026-12-05-fort12-cine-final1080-0487-0490-cpu",
+     "title": "fort12 cine final1080 0487 0490",
+     "finished_utc": "2026-12-05T23:42:52Z",
+     "ok": true,
+     "minutes": 54.8,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0487.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0487_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0487_still_0489.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956068-2026-12-05-fort12-cine-final1080-0495-0498-cpu",
+     "title": "fort12 cine final1080 0495 0498",
+     "finished_utc": "2026-12-05T23:37:35Z",
+     "ok": true,
+     "minutes": 44.9,
+     "runtime": "cpu-c-5",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0495.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0495_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0495_still_0497.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956067-2026-12-05-fort12-cine-final1080-0491-0494-cpu",
+     "title": "fort12 cine final1080 0491 0494",
+     "finished_utc": "2026-12-05T23:36:22Z",
+     "ok": true,
+     "minutes": 44.8,
+     "runtime": "cpu-c-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0491.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0491_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0491_still_0493.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r5",
+     "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r5",
+     "finished_utc": "2026-12-05T23:35:45Z",
+     "ok": true,
+     "minutes": 7.6,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/ak_m8r2_pso1_hybrid_r6_left.jpg",
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/ak_m8r2_pso1_hybrid_r6_threequarter.jpg",
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/AK-M8R2-PSO1-HYBRID-R6-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956065-2026-12-05-fort12-cine-final1080-0483-0486-cpu",
+     "title": "fort12 cine final1080 0483 0486",
+     "finished_utc": "2026-12-05T23:33:32Z",
+     "ok": true,
+     "minutes": 45.7,
+     "runtime": "cpu-b-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0483.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0483_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0483_still_0485.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-445b-2026-12-05-magnum-r3-hollow-bore-4k-web-cpu",
+     "title": "magnum r3 hollow bore 4k web",
+     "finished_utc": "2026-12-05T23:25:46Z",
+     "ok": true,
+     "minutes": 100.2,
+     "runtime": "cpu-b-5",
+     "outputs": [
+      "renders-current/owner-magnum-revolver-2026-12-05-r3-4k/magnum_r3_4k_after_side_right.jpg",
+      "renders-current/owner-magnum-revolver-2026-12-05-r3-4k/magnum_r3_4k_after_cylinder_right34.jpg",
+      "renders-current/owner-magnum-revolver-2026-12-05-r3-4k/magnum_r3_4k_after_cylinder_left34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-05-r3-4k/magnum_r3_4k_web4096.glb.part000",
+      "exacto/weapons/owner-magnum-revolver/2026-12-05-r3-4k/magnum_r3_4k_web4096.glb.part001",
+      "exacto/weapons/owner-magnum-revolver/2026-12-05-r3-4k/MAGNUM-R3-HOLLOW-4K-WEB.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r4",
+     "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r4",
+     "finished_utc": "2026-12-05T23:22:58Z",
+     "ok": true,
+     "minutes": 8.5,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/ak_m8r2_pso1_hybrid_r6_left.jpg",
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/ak_m8r2_pso1_hybrid_r6_threequarter.jpg",
+      "renders-current/ak-m8r2-pso1-hybrid-r6-2026-12-05/AK-M8R2-PSO1-HYBRID-R6-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956055-2026-12-05-fort12-cine-final1080-0443-0446-cpu",
+     "title": "fort12 cine final1080 0443 0446",
+     "finished_utc": "2026-12-05T23:21:32Z",
+     "ok": true,
+     "minutes": 62.9,
+     "runtime": "cpu-a-5",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0443.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0443_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0443_still_0445.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956054-2026-12-05-fort12-cine-final1080-0439-0442-cpu",
+     "title": "fort12 cine final1080 0439 0442",
+     "finished_utc": "2026-12-05T23:19:12Z",
+     "ok": true,
+     "minutes": 60.7,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0439.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0439_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0439_still_0441.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956057-2026-12-05-fort12-cine-final1080-0451-0454-cpu",
+     "title": "fort12 cine final1080 0451 0454",
+     "finished_utc": "2026-12-05T23:19:02Z",
+     "ok": true,
+     "minutes": 55.9,
+     "runtime": "cpu-c-1",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0451.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0451_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0451_still_0453.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956056-2026-12-05-fort12-cine-final1080-0447-0450-cpu",
+     "title": "fort12 cine final1080 0447 0450",
+     "finished_utc": "2026-12-05T23:12:14Z",
+     "ok": true,
+     "minutes": 52.3,
+     "runtime": "cpu-c-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0447.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0447_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0447_still_0449.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956053-2026-12-05-fort12-cine-final1080-0435-0438-cpu",
+     "title": "fort12 cine final1080 0435 0438",
+     "finished_utc": "2026-12-05T23:09:17Z",
+     "ok": true,
+     "minutes": 51.1,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0435.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0435_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0435_still_0437.jpg"
+     ],
+     "reason": null
+    },
     {
      "id": "0-956052-2026-12-05-fort12-cine-final1080-0431-0434-cpu",
      "title": "fort12 cine final1080 0431 0434",
@@ -545,245 +770,19 @@
       "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0387_still_0391.jpg"
      ],
      "reason": null
-    },
-    {
-     "id": "0-956045-2026-12-05-fort12-cine-final1080-0396-0404-cpu",
-     "title": "fort12 cine final1080 0396 0404",
-     "finished_utc": "2026-12-05T22:37:32Z",
-     "ok": true,
-     "minutes": 34.1,
-     "runtime": "cpu-c-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0396.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0396_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0396_still_0400.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956040-2026-12-05-fort12-cine-final1080-0351-0359-cpu",
-     "title": "fort12 cine final1080 0351 0359",
-     "finished_utc": "2026-12-05T22:30:34Z",
-     "ok": true,
-     "minutes": 37.1,
-     "runtime": "cpu-b-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0351.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0351_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0351_still_0355.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-2970a-2026-12-04-ak-t2m8r3-left-8k-cpu",
-     "title": "pinned to cpu-c-1 (vm-a pip env broken); supersedes the 0-2968 output for this view",
-     "finished_utc": "2026-12-05T22:22:53Z",
-     "ok": true,
-     "minutes": 53.8,
-     "runtime": "cpu-c-1",
-     "outputs": [
-      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m8r3_factory_left_8k_left.jpg",
-      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m8r3_factory_left_8k_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-2970b-2026-12-04-ak-t2m8r3-right-8k-cpu",
-     "title": "pinned to cpu-c-2 (vm-a pip env broken); supersedes the 0-2968 output for this view",
-     "finished_utc": "2026-12-05T22:19:42Z",
-     "ok": true,
-     "minutes": 50.5,
-     "runtime": "cpu-c-2",
-     "outputs": [
-      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m8r3_factory_right_8k_right.jpg",
-      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m8r3_factory_right_8k_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956038-2026-12-05-fort12-cine-final1080-0333-0341-cpu",
-     "title": "fort12 cine final1080 0333 0341",
-     "finished_utc": "2026-12-05T22:18:20Z",
-     "ok": true,
-     "minutes": 37.8,
-     "runtime": "cpu-a-5",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0333.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0333_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0333_still_0337.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956037-2026-12-05-fort12-cine-final1080-0324-0332-cpu",
-     "title": "fort12 cine final1080 0324 0332",
-     "finished_utc": "2026-12-05T22:18:15Z",
-     "ok": true,
-     "minutes": 38.0,
-     "runtime": "cpu-a-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0324.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0324_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0324_still_0328.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956039-2026-12-05-fort12-cine-final1080-0342-0350-cpu",
-     "title": "fort12 cine final1080 0342 0350",
-     "finished_utc": "2026-12-05T22:18:01Z",
-     "ok": true,
-     "minutes": 37.3,
-     "runtime": "cpu-b-2",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0342.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0342_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0342_still_0346.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956036-2026-12-05-fort12-cine-final1080-0315-0323-cpu",
-     "title": "fort12 cine final1080 0315 0323",
-     "finished_utc": "2026-12-05T22:13:44Z",
-     "ok": true,
-     "minutes": 37.4,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0315.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0315_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0315_still_0319.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956035-2026-12-05-fort12-cine-final1080-0306-0314-cpu",
-     "title": "fort12 cine final1080 0306 0314",
-     "finished_utc": "2026-12-05T22:13:20Z",
-     "ok": true,
-     "minutes": 37.3,
-     "runtime": "cpu-b-7",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0306.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0306_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0306_still_0310.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956033-2026-12-05-fort12-cine-final1080-0288-0296-cpu",
-     "title": "fort12 cine final1080 0288 0296",
-     "finished_utc": "2026-12-05T22:09:03Z",
-     "ok": true,
-     "minutes": 39.1,
-     "runtime": "cpu-b-6",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0288.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0288_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0288_still_0292.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956029-2026-12-05-fort12-cine-final1080-0252-0260-cpu",
-     "title": "fort12 cine final1080 0252 0260",
-     "finished_utc": "2026-12-05T22:04:44Z",
-     "ok": true,
-     "minutes": 37.8,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0252.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0252_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0252_still_0256.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956034-2026-12-05-fort12-cine-final1080-0297-0305-cpu",
-     "title": "fort12 cine final1080 0297 0305",
-     "finished_utc": "2026-12-05T22:04:04Z",
-     "ok": true,
-     "minutes": 32.3,
-     "runtime": "cpu-c-8",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0297.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0297_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0297_still_0301.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956028-2026-12-05-fort12-cine-final1080-0243-0251-cpu",
-     "title": "fort12 cine final1080 0243 0251",
-     "finished_utc": "2026-12-05T22:03:47Z",
-     "ok": true,
-     "minutes": 37.2,
-     "runtime": "cpu-a-2",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0243.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0243_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0243_still_0247.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956030-2026-12-05-fort12-cine-final1080-0261-0269-cpu",
-     "title": "fort12 cine final1080 0261 0269",
-     "finished_utc": "2026-12-05T22:02:58Z",
-     "ok": true,
-     "minutes": 34.0,
-     "runtime": "cpu-c-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0261.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0261_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0261_still_0265.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956031-2026-12-05-fort12-cine-final1080-0270-0278-cpu",
-     "title": "fort12 cine final1080 0270 0278",
-     "finished_utc": "2026-12-05T22:02:53Z",
-     "ok": true,
-     "minutes": 33.7,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0270.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0270_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0270_still_0274.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956032-2026-12-05-fort12-cine-final1080-0279-0287-cpu",
-     "title": "fort12 cine final1080 0279 0287",
-     "finished_utc": "2026-12-05T22:02:46Z",
-     "ok": true,
-     "minutes": 33.4,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0279.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0279_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0279_still_0283.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-956027-2026-12-05-fort12-cine-final1080-0234-0242-cpu",
-     "title": "fort12 cine final1080 0234 0242",
-     "finished_utc": "2026-12-05T22:01:37Z",
-     "ok": true,
-     "minutes": 37.3,
-     "runtime": "cpu-a-1",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0234.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0234_RESULT.json",
-      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0234_still_0238.jpg"
-     ],
-     "reason": null
     }
    ],
    "failed_24h": [
+    {
+     "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r3",
+     "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r3",
+     "finished_utc": "2026-12-05T23:11:16Z",
+     "ok": false,
+     "minutes": 15.1,
+     "runtime": "cpu-a-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
     {
      "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r2",
      "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r2",
@@ -923,19 +922,199 @@
      "runtime": "vm-a-4",
      "outputs": [],
      "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-c420a-2026-12-04-arena-skin-bm21-albedo-cpu-r2",
-     "title": "arena skin bm21 albedo",
-     "finished_utc": "2026-12-05T00:15:45Z",
-     "ok": false,
-     "minutes": 0.3,
-     "runtime": "vm-a-2",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
     }
    ],
    "archive": [
+    {
+     "id": "0-2968g-2026-12-04-ak-t2m8-glb-bake-4k-cpu",
+     "title": "ak t2m8 glb bake 4k",
+     "finished_utc": "2026-12-04T23:50:11Z",
+     "ok": true,
+     "minutes": 49.5,
+     "runtime": "cpu-c-3",
+     "outputs": [
+      "exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m8_factory_baked4k.glb",
+      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m8_glb_preview_left_4k.jpg",
+      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m8_glb_bake_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-642d-2026-12-04-magnum-r2-bake8k-metal-cpu",
+     "title": "8K master of the clean metal map, cut into exactly 8 parts. r2 of r1",
+     "finished_utc": "2026-12-04T23:44:00Z",
+     "ok": true,
+     "minutes": 28.8,
+     "runtime": "cpu-c-6",
+     "outputs": [
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part000",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part001",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part002",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part003",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part004",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part005",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part006",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_metal_8192.png.part007"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-641d-2026-12-04-magnum-r1-bake8k-metal-cpu-r2",
+     "title": "magnum r1 bake8k metal",
+     "finished_utc": "2026-12-04T23:38:50Z",
+     "ok": true,
+     "minutes": 31.6,
+     "runtime": "cpu-c-2",
+     "outputs": [
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part000",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part001",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part002",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part003",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part004",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part005",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part006",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_metal_8192.png.part007"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-641f-2026-12-04-magnum-r1-web4k-glb-after-stills-cpu",
+     "title": "magnum r1 web4k glb after stills",
+     "finished_utc": "2026-12-04T23:37:04Z",
+     "ok": false,
+     "minutes": 35.6,
+     "runtime": "cpu-c-4",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-2968a-2026-12-04-ak-t2m8-left-8k-cpu",
+     "title": "ak t2m8 left 8k",
+     "finished_utc": "2026-12-04T23:35:07Z",
+     "ok": true,
+     "minutes": 34.8,
+     "runtime": "cpu-c-8",
+     "outputs": [
+      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m8_factory_left_8k_left.jpg",
+      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m8_factory_left_8k_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-641a-2026-12-04-magnum-r1-before-stills-cpu-r3",
+     "title": "magnum r1 before stills",
+     "finished_utc": "2026-12-04T23:32:21Z",
+     "ok": true,
+     "minutes": 25.6,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "renders-current/owner-magnum-revolver-2026-12-04/magnum_r1_before_side_right.jpg",
+      "renders-current/owner-magnum-revolver-2026-12-04/magnum_r1_before_cylinder_right34.jpg",
+      "renders-current/owner-magnum-revolver-2026-12-04/magnum_r1_before_cylinder_left34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/MAGNUM-R1-BEFORE.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-2968b-2026-12-04-ak-t2m8-right-8k-cpu-r3",
+     "title": "r3",
+     "finished_utc": "2026-12-04T23:30:10Z",
+     "ok": true,
+     "minutes": 14.3,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m8_factory_right_8k_right.jpg",
+      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m8_factory_right_8k_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-640a-2026-12-04-magnum-r2-preview-cpu-r3",
+     "title": "magnum r2 preview",
+     "finished_utc": "2026-12-04T23:24:43Z",
+     "ok": true,
+     "minutes": 8.2,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/MAGNUM-R2-PREVIEW.json",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_before_side_right.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_before_cylinder_right34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_before_cylinder_left34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_after_side_right.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_after_cylinder_right34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_after_cylinder_left34.jpg",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/preview/magnum_p2_web1024.glb.part000"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-642f-2026-12-04-magnum-r2-web4k-glb-after-stills-cpu",
+     "title": "magnum r2 web4k glb after stills",
+     "finished_utc": "2026-12-04T23:24:43Z",
+     "ok": false,
+     "minutes": 10.9,
+     "runtime": "cpu-a-6",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-2968b-2026-12-04-ak-t2m8-right-8k-cpu-r2",
+     "title": "r2",
+     "finished_utc": "2026-12-04T23:14:07Z",
+     "ok": false,
+     "minutes": 0.0,
+     "runtime": "vm-a-1",
+     "outputs": [],
+     "reason": "HANDLER_ERROR"
+    },
+    {
+     "id": "1-640a-2026-12-04-magnum-r1-preview-cpu-r2",
+     "title": "Requeue",
+     "finished_utc": "2026-12-04T23:13:45Z",
+     "ok": false,
+     "minutes": 12.9,
+     "runtime": "cpu-b-7",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "1-641e-2026-12-04-magnum-r1-bake8k-normal-cpu-r2",
+     "title": "magnum r1 bake8k normal",
+     "finished_utc": "2026-12-04T23:12:15Z",
+     "ok": true,
+     "minutes": 5.8,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part000",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part001",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part002",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part003",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part004",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part005",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part006",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_normal_8192.png.part007"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-641b-2026-12-04-magnum-r1-bake8k-albedo-cpu",
+     "title": "magnum r1 bake8k albedo",
+     "finished_utc": "2026-12-04T23:06:51Z",
+     "ok": true,
+     "minutes": 5.7,
+     "runtime": "cpu-a-5",
+     "outputs": [
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part000",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part001",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part002",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part003",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part004",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part005",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part006",
+      "exacto/weapons/owner-magnum-revolver/2026-12-04-r1/magnum_r1_albedo_8192.png.part007"
+     ],
+     "reason": null
+    },
     {
      "id": "1-641a-2026-12-04-magnum-r1-before-stills-cpu-r2",
      "title": "magnum r1 before stills",
@@ -1269,201 +1448,129 @@
       "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m5_cut_left_8k_RESULT.json"
      ],
      "reason": null
-    },
+    }
+   ],
+   "latest_done": {
+    "id": "0-956070-2026-12-05-fort12-cine-final1080-0503-0506-cpu",
+    "title": "fort12 cine final1080 0503 0506",
+    "finished_utc": "2026-12-05T23:48:55Z",
+    "ok": true,
+    "minutes": 48.8,
+    "runtime": "cpu-b-7",
+    "outputs": [
+     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0503.mp4",
+     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0503_RESULT.json",
+     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0503_still_0505.jpg"
+    ],
+    "reason": null
+   },
+   "queued_total": 132,
+   "done_24h_total": 157,
+   "failed_24h_total": 32,
+   "archive_total": 131,
+   "state": "running"
+  },
+  "wakeborn": {
+   "running": [
     {
-     "id": "0-946b3-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-right-bl-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:57:13Z",
+     "id": "0-055-3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r3",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "runtime": "cpu-b-5",
+     "started_utc": "2026-12-05T23:25:53Z",
+     "lane": "cpu",
+     "overdue": false
+    }
+   ],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+     "finished_utc": "2026-12-05T02:59:35Z",
      "ok": true,
-     "minutes": 60.6,
-     "runtime": "cpu-b-3",
+     "minutes": 44.9,
+     "runtime": "vm-a-3",
      "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_right_bl.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_right_bl_RESULT.json"
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
      ],
      "reason": null
     },
     {
-     "id": "0-946a4-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-left-br-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:57:03Z",
+     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
+     "finished_utc": "2026-12-05T02:14:09Z",
      "ok": true,
-     "minutes": 61.0,
-     "runtime": "cpu-b-1",
+     "minutes": 0.1,
+     "runtime": "vm-a-2",
      "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_left_br.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_left_br_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946a3-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-left-bl-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:56:57Z",
-     "ok": true,
-     "minutes": 61.1,
-     "runtime": "cpu-c-8",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_left_bl.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_left_bl_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-2965a-2026-12-04-ak-t2-factory-left-8k-cpu",
-     "title": "ak t2 factory left 8k",
-     "finished_utc": "2026-12-04T09:56:38Z",
-     "ok": true,
-     "minutes": 68.2,
-     "runtime": "cpu-c-2",
-     "outputs": [
-      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m5_factory_left_8k_left.jpg",
-      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m5_factory_left_8k_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946c2-2026-12-04-ak-acc-pso1-hybrid-8k-r6-front34-left-tr-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:54:47Z",
-     "ok": true,
-     "minutes": 57.6,
-     "runtime": "cpu-c-4",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_front34_left_tr.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_front34_left_tr_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946b2-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-right-tr-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:36:14Z",
-     "ok": true,
-     "minutes": 39.8,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_right_tr.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_right_tr_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946c4-2026-12-04-ak-acc-pso1-hybrid-8k-r6-front34-left-br-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:30:08Z",
-     "ok": true,
-     "minutes": 32.6,
-     "runtime": "cpu-a-5",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_front34_left_br.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_front34_left_br_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946b4-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-right-br-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:29:38Z",
-     "ok": true,
-     "minutes": 32.8,
-     "runtime": "cpu-a-6",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_right_br.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_right_br_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-946a2-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-left-tr-cpu",
-     "title": "r6 (owner 08",
-     "finished_utc": "2026-12-04T09:16:03Z",
-     "ok": true,
-     "minutes": 20.4,
-     "runtime": "cpu-a-1",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r6/pso1_hybrid_side_left_tr.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r6_pso1_hybrid_side_left_tr_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-945-2026-12-04-ak-acc-pso1-hybrid-8k-r5-stitch-sheet-cpu",
-     "title": "queued after its producers 0-944a1..c4 are in done/",
-     "finished_utc": "2026-12-04T08:28:21Z",
-     "ok": true,
-     "minutes": 0.5,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/renders/pso1_hybrid_side_left.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/renders/pso1_hybrid_side_right.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/renders/pso1_hybrid_front34_left.jpg",
-      "exacto/weapons/ak-accessories-tripo/compare/pso1_handbuilt_vs_hybrid_vs_photo.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-944b3-2026-12-04-ak-acc-pso1-hybrid-8k-r5-side-right-bl-cpu",
-     "title": "r5 (welded legend meshes so the yery engraves whole) + r4 (CC-W 100% QA",
-     "finished_utc": "2026-12-04T08:17:49Z",
-     "ok": true,
-     "minutes": 46.4,
-     "runtime": "cpu-c-8",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r5/pso1_hybrid_side_right_bl.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r5_pso1_hybrid_side_right_bl_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-944a3-2026-12-04-ak-acc-pso1-hybrid-8k-r5-side-left-bl-cpu",
-     "title": "r5 (welded legend meshes so the yery engraves whole) + r4 (CC-W 100% QA",
-     "finished_utc": "2026-12-04T08:17:32Z",
-     "ok": true,
-     "minutes": 46.7,
-     "runtime": "cpu-c-5",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r5/pso1_hybrid_side_left_bl.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r5_pso1_hybrid_side_left_bl_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-944a4-2026-12-04-ak-acc-pso1-hybrid-8k-r5-side-left-br-cpu",
-     "title": "r5 (welded legend meshes so the yery engraves whole) + r4 (CC-W 100% QA",
-     "finished_utc": "2026-12-04T08:17:22Z",
-     "ok": true,
-     "minutes": 46.4,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/tiles-r5/pso1_hybrid_side_left_br.jpg",
-      "exacto/weapons/ak-accessories-tripo/pso1-hybrid/qa/r5_pso1_hybrid_side_left_br_RESULT.json"
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
      ],
      "reason": null
     }
    ],
+   "failed_24h": [
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T14:32:53Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-c-2",
+     "outputs": [],
+     "reason": "INPUT_MISSING"
+    },
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T02:14:23Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "vm-a-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    }
+   ],
+   "archive": [],
    "latest_done": {
-    "id": "0-956052-2026-12-05-fort12-cine-final1080-0431-0434-cpu",
-    "title": "fort12 cine final1080 0431 0434",
-    "finished_utc": "2026-12-05T23:02:03Z",
+    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+    "finished_utc": "2026-12-05T02:59:35Z",
     "ok": true,
-    "minutes": 48.0,
-    "runtime": "cpu-b-1",
+    "minutes": 44.9,
+    "runtime": "vm-a-3",
     "outputs": [
-     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0431.mp4",
-     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0431_RESULT.json",
-     "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0431_still_0433.jpg"
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
     ],
     "reason": null
    },
-   "queued_total": 146,
-   "done_24h_total": 149,
-   "failed_24h_total": 35,
-   "archive_total": 118,
+   "queued_total": 0,
+   "done_24h_total": 2,
+   "failed_24h_total": 2,
+   "archive_total": 0,
    "state": "running"
   },
   "taleloom": {
-   "running": [],
+   "running": [
+    {
+     "id": "0-052-9-515-2026-12-05-taleloom-the-haunted-man-ch002-mp4v2-cpu-a-8",
+     "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch002",
+     "runtime": "cpu-a-8",
+     "started_utc": "2026-12-05T23:50:04Z",
+     "lane": "cpu-cpu-a-8",
+     "overdue": false
+    },
+    {
+     "id": "0-051-9-514-2026-12-05-taleloom-the-haunted-man-ch001-mp4v2-cpu-a-7",
+     "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch001",
+     "runtime": "cpu-a-7",
+     "started_utc": "2026-12-05T23:49:50Z",
+     "lane": "cpu-cpu-a-7",
+     "overdue": false
+    }
+   ],
    "queued": [
     {
      "id": "9-514-2026-12-05-taleloom-the-haunted-man-ch001-mp4v2-cpu-r2",
@@ -1511,20 +1618,6 @@
      "id": "9-521-2026-12-05-taleloom-cricket-on-the-hearth-ch003-mp4v2-cpu-r2",
      "title": "TaleLoom The Cricket on the Hearth ch003",
      "queued_utc": "2026-12-05T02:30:00Z",
-     "lane": "cpu",
-     "priority": 0
-    },
-    {
-     "id": "0-051-9-514-2026-12-05-taleloom-the-haunted-man-ch001-mp4v2-cpu-r2",
-     "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch001",
-     "queued_utc": "2026-12-05T22:32:00Z",
-     "lane": "cpu",
-     "priority": 0
-    },
-    {
-     "id": "0-052-9-515-2026-12-05-taleloom-the-haunted-man-ch002-mp4v2-cpu-r2",
-     "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch002",
-     "queued_utc": "2026-12-05T22:32:00Z",
      "lane": "cpu",
      "priority": 0
     },
@@ -2097,11 +2190,11 @@
     ],
     "reason": null
    },
-   "queued_total": 18,
+   "queued_total": 16,
    "done_24h_total": 10,
    "failed_24h_total": 10,
    "archive_total": 18,
-   "state": "queued"
+   "state": "running"
   },
   "kalshi": {
    "running": [],
@@ -2849,137 +2942,6 @@
    "archive_total": 0,
    "state": "finished today"
   },
-  "zona": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "3-501-2026-12-05-zona-s1-v21-ch01-voice-cpu",
-     "title": "zona s1 v21 ch01 voice",
-     "finished_utc": "2026-12-05T03:22:20Z",
-     "ok": true,
-     "minutes": 68.2,
-     "runtime": "vm-a-4",
-     "outputs": [
-      "audiobooks/zona-chronicles-s1-v21-c501/00-opening.mp3",
-      "audiobooks/zona-chronicles-s1-v21-c501/99-closing.mp3",
-      "audiobooks/zona-chronicles-s1-v21-c501/sample-60s.mp3",
-      "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
-      "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-502-2026-12-05-zona-s1-v21-manuscript-check-cpu",
-     "title": "Zona Chronicles Storyline 1 DRAFT v2.1",
-     "finished_utc": "2026-12-05T02:14:04Z",
-     "ok": true,
-     "minutes": 0.2,
-     "runtime": "cpu-b-7",
-     "outputs": [
-      "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.json",
-      "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.md"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [],
-   "archive": [],
-   "latest_done": {
-    "id": "3-501-2026-12-05-zona-s1-v21-ch01-voice-cpu",
-    "title": "zona s1 v21 ch01 voice",
-    "finished_utc": "2026-12-05T03:22:20Z",
-    "ok": true,
-    "minutes": 68.2,
-    "runtime": "vm-a-4",
-    "outputs": [
-     "audiobooks/zona-chronicles-s1-v21-c501/00-opening.mp3",
-     "audiobooks/zona-chronicles-s1-v21-c501/99-closing.mp3",
-     "audiobooks/zona-chronicles-s1-v21-c501/sample-60s.mp3",
-     "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
-     "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 0,
-   "archive_total": 0,
-   "state": "finished today"
-  },
-  "wakeborn": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-     "finished_utc": "2026-12-05T02:59:35Z",
-     "ok": true,
-     "minutes": 44.9,
-     "runtime": "vm-a-3",
-     "outputs": [
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
-     "finished_utc": "2026-12-05T02:14:09Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-     "finished_utc": "2026-12-05T14:32:53Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "cpu-c-2",
-     "outputs": [],
-     "reason": "INPUT_MISSING"
-    },
-    {
-     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-     "finished_utc": "2026-12-05T02:14:23Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "vm-a-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    }
-   ],
-   "archive": [],
-   "latest_done": {
-    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-    "finished_utc": "2026-12-05T02:59:35Z",
-    "ok": true,
-    "minutes": 44.9,
-    "runtime": "vm-a-3",
-    "outputs": [
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 2,
-   "archive_total": 0,
-   "state": "finished today"
-  },
   "occupant": {
    "running": [],
    "queued": [],
@@ -3053,6 +3015,64 @@
    "queued_total": 0,
    "done_24h_total": 3,
    "failed_24h_total": 1,
+   "archive_total": 0,
+   "state": "finished today"
+  },
+  "zona": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "3-501-2026-12-05-zona-s1-v21-ch01-voice-cpu",
+     "title": "zona s1 v21 ch01 voice",
+     "finished_utc": "2026-12-05T03:22:20Z",
+     "ok": true,
+     "minutes": 68.2,
+     "runtime": "vm-a-4",
+     "outputs": [
+      "audiobooks/zona-chronicles-s1-v21-c501/00-opening.mp3",
+      "audiobooks/zona-chronicles-s1-v21-c501/99-closing.mp3",
+      "audiobooks/zona-chronicles-s1-v21-c501/sample-60s.mp3",
+      "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
+      "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-502-2026-12-05-zona-s1-v21-manuscript-check-cpu",
+     "title": "Zona Chronicles Storyline 1 DRAFT v2.1",
+     "finished_utc": "2026-12-05T02:14:04Z",
+     "ok": true,
+     "minutes": 0.2,
+     "runtime": "cpu-b-7",
+     "outputs": [
+      "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.json",
+      "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.md"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [],
+   "latest_done": {
+    "id": "3-501-2026-12-05-zona-s1-v21-ch01-voice-cpu",
+    "title": "zona s1 v21 ch01 voice",
+    "finished_utc": "2026-12-05T03:22:20Z",
+    "ok": true,
+    "minutes": 68.2,
+    "runtime": "vm-a-4",
+    "outputs": [
+     "audiobooks/zona-chronicles-s1-v21-c501/00-opening.mp3",
+     "audiobooks/zona-chronicles-s1-v21-c501/99-closing.mp3",
+     "audiobooks/zona-chronicles-s1-v21-c501/sample-60s.mp3",
+     "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
+     "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 2,
+   "failed_24h_total": 0,
    "archive_total": 0,
    "state": "finished today"
   }
