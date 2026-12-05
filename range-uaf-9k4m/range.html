@@ -82,6 +82,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .vbar>*{pointer-events:auto}
 .vbar label{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .vbar button{font-size:13px;min-height:32px;padding:4px 10px}
+#speedBadge{position:absolute;left:10px;top:10px;z-index:4;padding:4px 9px;border-radius:6px;font:600 13px/1.2 system-ui,sans-serif;color:#fff;background:rgba(20,24,28,.72);pointer-events:none}
 #loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 32px));padding:12px 16px 14px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);text-align:center;z-index:5;overflow-wrap:anywhere}
 #loading::after{content:"";display:block;height:5px;margin-top:9px;border-radius:3px;background:linear-gradient(90deg,var(--accent) calc(var(--p,0.03) * 100%),var(--line) 0)}   /* a visible card with a progress bar: a slow first load must not read as "not loading" (20 Nov) */
 .status{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:14px}
@@ -322,6 +323,7 @@ button.fire.safe{filter:grayscale(.7)}
         <div class="tbar" id="tbar" hidden><button type="button" id="pause" aria-pressed="false">Pause</button><button type="button" id="step" disabled>Step frame</button></div>
         <button type="button" class="fire fsfire" id="fsfire" aria-label="Fire">FIRE</button>
         <div class="mtools" id="mtools"><div class="mrow" id="mrow"><button type="button" class="mkeep" id="mcollapse" aria-expanded="true">Hide controls</button><button type="button" class="mkeep" id="mcomment" hidden>Add comment</button><button type="button" class="mkeep" id="mrestore">Restore layout</button></div></div>
+        <div id="speedBadge" role="status" aria-live="polite" hidden>Speed 1x</div>
         <div id="loading">Loading model...</div>
       </div>
       <p id="agewarn" role="status" hidden style="margin:6px 0 0;font-size:13px;font-weight:700;color:#e0261c"></p>
@@ -446,6 +448,12 @@ const rangeBus = new EventTarget();
 window.rangeBus = rangeBus;
 const emit = (type, detail) => { try { rangeBus.dispatchEvent(new CustomEvent(type, { detail })); } catch (e) { console.error(e); } };
 const audio = new RangeAudio({ volume: prefs.vol ?? 0.35, surface: prefs.surface || "concrete", space: prefs.space || "outdoor", caseMat: prefs.casemat || null });
+window.__audioLog = [];   // QA hook: every sound actually handed to the mixer, with its planned length (0 = silent plan)
+{ const play0 = audio._play.bind(audio); audio._play = (plan) => { try { window.__audioLog.push({ t: performance.now(), dur: plan ? +(plan.dur || 0) : 0, cues: plan && plan.cues ? plan.cues.length : 0, samples: plan && plan.samples ? plan.samples.length : 0 }); if (window.__audioLog.length > 300) window.__audioLog.shift(); } catch {} return play0(plan); }; }
+// View-only guns have no ballistic session, so their shots need a nominal event: audio.shot("MAK") (a bare string) planned
+// NOTHING - GUNS[undefined] - which is why the Fort-12 v5.1 and every other view-only gun fired in silence (owner QA, 5 Dec).
+let staticShotN = 0;
+function staticShotEv(gun) { const g = AUDIO_GUNS[gun] || AUDIO_GUNS.MAK; return { gun, type: "ok", kind: "ok", mv: g.nominal.mv, pmax: g.nominal.pmax, round: { serial: ++staticShotN } }; }
 for (const m of ["shot", "event", "dry", "reload", "rack", "contact", "magOut", "magIn"]) {   // every sound also goes on the bus
   const f = audio[m].bind(audio); audio[m] = (...args) => { emit("sound", { name: m === "event" ? args[0] : m, gun: m === "shot" ? args[0] && args[0].gun : (m === "event" ? args[1] : args[0] && args[0].gun || args[0]), t: CLOCK.t }); return f(...args); };
 }
@@ -477,7 +485,7 @@ const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [120, 1000] };   // standard, ex
 const VIEW_IDS = { AK: ["gl", "view-ak47"], MAK: ["gl-makarov", "view-makarov"], GAT: ["gl-gatling", "view-gatling"], VEH: ["gl-vehicle", "view-vehicle"] };
 let GAME = prefs.game === true;   // game controls (click-to-fire): OFF by default again (owner, 18 Nov): left-drag orbits, wheel/pinch zooms, right-drag/two-finger pans, a click never fires
 const S = { cam: "gun", contactLog: [], casingLog: [], jamRate: 0, clearing: false, gun: "AK", vehicle: null, mode: { AK: "auto", MAK: "semi", GAT: "med" }, dist: { AK: 1.5, MAK: 1.5, GAT: 1.5 }, cond: "clean", lot: "surplus",
-  speed: 1, seed: 0, reloading: false, reloadToken: 0, autoToken: 0, autoNext: 0, shotLog: [], autoRotate: !!prefs.autorot, animTrace: null, session: null, cut: false, impacts: [], shotNo: 0, lastShotAt: 0, busy: false, holding: false,
+  speed: 1, seed: 0, reloading: false, reloadToken: 0, autoToken: 0, autoNext: 0, shotLog: [], autoRotate: false,   /* owner 5 Dec: never auto-rotate by default (an old saved pref no longer turns it on) */ animTrace: null, session: null, cut: false, impacts: [], shotNo: 0, lastShotAt: 0, busy: false, holding: false,
   stats: null, lastEv: null, zero: {} };
 const BW = { role: null, fires: 0, remoteFires: 0, elQ: [], seedQ: [], replaying: false, live: false, tx: () => {} };   // Blackwell stream (see the end of this script)
 
@@ -1996,7 +2004,7 @@ function pressFire0() {
     if (window.__staticFireNow) {
       window.__staticFireNow(S.vehicle);
       const rpm = VIEWONLY[S.vehicle].autoRpm;   // 4 Dec: rapid fire while FIRE is held (the AK-47 Type 2), like the simulated AK
-      if (rpm) { const key = S.vehicle; S.holding = true; $("fire").classList.add("held"); $("fsfire").classList.add("held"); clearInterval(window.__staticAuto); window.__staticAuto = setInterval(() => { if (!S.holding || S.vehicle !== key) return clearInterval(window.__staticAuto); window.__staticFireNow(key); }, 60000 / rpm); }
+      if (rpm) { const key = S.vehicle; S.holding = true; $("fire").classList.add("held"); $("fsfire").classList.add("held"); clearInterval(window.__staticAuto); window.__staticAuto = setInterval(() => { if (!S.holding || S.vehicle !== key) return clearInterval(window.__staticAuto); window.__staticFireNow(key); }, 60000 / rpm * (S.speed || 1)); }
       return;
     }
     if (VF) { S.holding = true; S.pressAt = CLOCK.t; $("fire").classList.add("held"); $("fsfire").classList.add("held"); VF.press(); }
@@ -2147,6 +2155,8 @@ function setSpeed(f) {
   if (room) room.setTimeScale(1 / f);
   $("slowmuteWrap").hidden = f <= 10; if ($("tbar")) $("tbar").hidden = f < 50;
   const sb = $("tb-speed"); if (sb) setLbl(sb, f === 1 ? "1x" : "1/" + f);
+  const bd = $("speedBadge"); if (bd) { bd.textContent = "Speed " + (f === 1 ? "1x (real time)" : "1/" + f + " (slow motion)"); bd.hidden = f === 1; }   // owner 5 Dec: the view says what speed it is running at
+  dirty = true;
 }
 function togglePause(on = !CLOCK.paused) {
   if (on === CLOCK.paused) return;
@@ -2190,7 +2200,7 @@ $("ambience").addEventListener("change", () => { savePref("ambience", $("ambienc
 // skin per gun, remembered per viewer
 const skinFor = (g) => (["factory", "worn", "glass", "gold", "chrome", "black", "pink", "camo", "damascus"].includes(prefs["skin_" + g]) ? prefs["skin_" + g] : "factory");
 $("skin").value = skinFor(S.gun);
-$("skin").addEventListener("change", () => { const sk = $("skin").value; savePref("skin_" + S.gun, sk); for (const [k, r] of Object.entries(models)) if (k.startsWith(S.gun + ":")) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); } const vRig = (S.vehicle ? activeRig : null) || vehRig; if (vRig && vRig.outer && look.setStaticSkin) look.setStaticSkin(vRig.outer, sk); applySelector3D(); dirty = true; });
+$("skin").addEventListener("change", () => { const sk = $("skin").value; savePref("skin_" + S.gun, sk); for (const [k, r] of Object.entries(models)) if (k.startsWith(S.gun + ":")) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); } const vRig = (S.vehicle ? activeRig : null) || vehRig; if (vRig && vRig.outer && look.setStaticSkin) { look.setStaticSkin(vRig.outer, sk); litSkins(vRig.outer); } applySelector3D(); dirty = true; });
 // Voxel is its own toggle now (owner, 18 Nov), saved apart from the skin; the blocks take the chosen skin's material. (An old saved skin "voxel" turns the toggle on.)
 if (["AK", "MAK", "GAT"].some((g) => prefs["skin_" + g] === "voxel")) { savePref("voxel", true); for (const g of ["AK", "MAK", "GAT"]) if (prefs["skin_" + g] === "voxel") savePref("skin_" + g, "factory"); }
 $("voxel").checked = !!prefs.voxel; $("voxel").addEventListener("change", () => { savePref("voxel", $("voxel").checked); $("voxWrap").hidden = !$("voxel").checked; });
@@ -2338,7 +2348,7 @@ function stepVehicleSkin() {
   const sk = $("skin").value, want = ["glass", "gold", "chrome", "black", "pink", "camo", "damascus"].includes(sk) ? sk : "";
   if ((rig.vskin || "") === want) return;
   rig.container.traverse((o) => { if (!o.isMesh || o.userData.voxel || o.isInstancedMesh) return; if (!o.userData.vOrig) o.userData.vOrig = o.material; o.material = want ? skinForPart(want, o.name || "") : o.userData.vOrig; if (want === "glass") { o.castShadow = false; o.renderOrder = 4; } else o.renderOrder = 0; });
-  rig.vskin = want; dirty = true;
+  rig.vskin = want; litSkins(rig.outer || rig.container); dirty = true;
 }
 function stepVoxel() {
   const rig = activeRig; if (!rig || !rig.container) return;
@@ -2599,7 +2609,7 @@ $("pop").addEventListener("keydown", (e) => {
 });
 document.addEventListener("pointerdown", (e) => { if (!$("pop").hidden && !$("pop").contains(e.target) && e.target !== popOwner && !(popOwner && popOwner.contains(e.target))) closePop(); });
 function selectPop(sel, title) {   // a <select> as an icon button + popover menu
-  return (btn) => openPop(btn, title, (p) => menuItems(p, [...sel.options].filter((o) => !o.hidden).map((o) => ({ text: o.textContent + (o.disabled ? "" : ""), checked: o.value === sel.value, pick: () => { if (o.disabled) return; sel.value = o.value; sel.dispatchEvent(new Event("change")); } })).map((it, k) => ({ ...it, disabled: sel.options[k] && sel.options[k].disabled }))));
+  return (btn) => openPop(btn, title, (p) => menuItems(p, [...sel.options].filter((o) => !o.hidden).map((o) => ({ text: o.textContent, checked: o.value === sel.value, disabled: o.disabled, pick: () => { if (o.disabled) return; sel.value = o.value; sel.dispatchEvent(new Event("change")); } }))));
 }
 // ================================================================== indoor room (room.js; loaded only when chosen)
 // The room's frame is turned so its shooter stands at the gun (room -z = the bore's +x), so the gun view, the 3D
@@ -3163,7 +3173,7 @@ function animateRevolver(rv) {
   if (!rv) return; const t0 = performance.now(), c0 = rv.shots * Math.PI / 3; rv.shots++; let frames = 0; window.__revolverTrace = [];
   const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
   // time capped at 40 ms per drawn frame, so a slow device still shows every phase instead of skipping to the end
-  const step = () => { const t = Math.min(performance.now() - t0, 40 * frames++);
+  const step = () => { const t = Math.min((performance.now() - t0) / (S.speed || 1), 40 * frames++);
     const pull = ease(t / 70), fall = ease((t - 70) / 25), back = ease((t - 110) / 110);
     rv.trg.rotation.z = -0.32 * pull * (1 - back);
     rv.ham.rotation.z = 0.6 * pull * (1 - fall);
@@ -3191,7 +3201,7 @@ function attachClips(key, rig) {
   return rig;
 }
 window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig.playClip(name, loop) : 0);
-(function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0;
+(function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev && !CLOCK.paused ? Math.min(0.1, (t - prev) / 1000) / (S.speed || 1) : 0;   // owner 5 Dec: the Speed control scales model clips too (and Pause holds them)
   if (r && r.mixer && r.clipUntil && (r.clipUntil === Infinity || (r.clipAct && r.clipAct.isRunning()) || r.clipUntil-- > 0)) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +((r.clipAct ? r.clipAct.time : r.mixer.time) || 0).toFixed(2) }; }
   else if (r && r.mixer && r.clipUntil === 0 && r.clipAct && VIEWONLY[r.vehicle] && VIEWONLY[r.vehicle].autoClip) r.playClip(VIEWONLY[r.vehicle].autoClip, true);   // a one-shot (Benz steer) hands back to the loop
   clipTick(t); }); })();
@@ -3299,8 +3309,43 @@ function isVehicleKey(k) {
   const m = window.ARENA_MODELS_BY_ID && window.ARENA_MODELS_BY_ID[k]; if (m) return m.category === "vehicle" && !(VO && VO.noFire && /benz/.test(k));
   return /^(t64bv|bmp[23]|bm21|t72|leopard|m113|mtlb|pzh2000|gepard)/.test(k);
 }
+// Owner QA, 5 Dec: "skins don't work except the glass". Two causes. (a) The skin materials are metals with no environment map,
+// so on the view-only models (which are lit by a per-renderer room environment, not the scene's) gold and chrome came out
+// black: litSkins() hands every skin material on a model that renderer's environment. (b) Every model offered the same nine
+// finishes; now each model offers only the finishes that make sense for it, the revolver's chrome / black read as Stainless /
+// Blued, and a model with a single finish disables the Skin button with a tooltip instead of a silent no-op.
+function skinLabel0(v) { const L = window.__skinLabel0 || (window.__skinLabel0 = Object.fromEntries([...document.getElementById("skin").options].map((o) => [o.value, o.textContent]))); return L[v] || v; }   // hoisted (refresh() can run before this line)
+function finishesFor(key) {
+  if (!key) return null;                                                     // the AK / Makarov / Tempest sims: all finishes
+  const VO = VIEWONLY[key] || {};
+  if (VO.finishes) return VO.finishes;
+  if (/drone-|vortex/.test(key)) return [["factory"]];
+  if (/revolver|magnum/i.test(key)) return [["factory", "Factory (as built)"], ["chrome", "Stainless"], ["black", "Blued"], ["gold", "Gold"], ["worn", "Old gun (battle-worn)"]];
+  if (isVehicleKey(key) || /benz|tractor/.test(key)) return [["factory", "Factory paint"], ["camo", "Camo (woodland)"], ["black", "Onyx black"], ["worn", "Weathered"], ["glass", "Full glass"]];
+  if (VO.noFire) return [["factory"]];
+  return null;
+}
+function syncSkinOptions() {
+  const key = S.vehicle || ""; if (key === window.__skinOptsKey) return; skinLabel0("factory"); window.__skinOptsKey = key;
+  const sel = $("skin"), list = finishesFor(key), allow = list ? new Map(list.map(([v, l]) => [v, l || skinLabel0(v)])) : null;
+  for (const o of sel.options) { o.hidden = !!allow && !allow.has(o.value); o.textContent = allow && allow.has(o.value) ? allow.get(o.value) : skinLabel0(o.value); }
+  if (allow && !allow.has(sel.value)) { sel.value = "factory"; sel.dispatchEvent(new Event("change")); }
+  const b = $("tb-skin"), one = !!allow && allow.size <= 1;
+  if (b) { b.disabled = one; b.setAttribute("aria-disabled", String(one)); b.title = one ? "This model has a single finish" : "Skin (finish)"; }
+}
+function litSkins(root) {
+  if (!root || !renderer) return; const env = roomEnvFor(renderer), cache = root.userData.__litSkin || (root.userData.__litSkin = new Map());
+  root.traverse((o) => { if (!o.isMesh || o.isInstancedMesh) return; const m = o.material;
+    if (!m || Array.isArray(m) || !m.isMeshStandardMaterial || m === o.userData.__origMat || m === o.userData.vOrig || m.envMap === env) return;
+    let c = cache.get(m); if (!c) { c = m.clone(); c.envMap = env; c.envMapIntensity = Math.max(1.0, m.envMapIntensity || 1); c.needsUpdate = true; cache.set(m, c); }
+    o.material = c; });
+  dirty = true;
+}
+window.__camPose = () => ({ p: camera ? camera.position.toArray().map((v) => +v.toFixed(4)) : null, auto: !!(controls && controls.autoRotate), box: $("autorot").checked });   // QA hook (no auto-spin)
+window.__skinState = () => ({ key: S.vehicle || null, value: $("skin").value, offered: [...$("skin").options].filter((o) => !o.hidden).map((o) => o.value), disabled: !!($("tb-skin") && $("tb-skin").disabled) });
 function syncVehicleUi() {
   const veh = isVehicleKey(S.vehicle), sw = $("supSeg");
+  syncSkinOptions();
   if (sw) sw.hidden = !veh;
   if (S.vehicle && !veh) $("vehpanel").hidden = true;
 }
@@ -3351,7 +3396,7 @@ async function showVehicle() {
     if (VO.fitBox) lightFreshModel(activeRig, renderer);
     window.__qaNodePos = (n) => { const o = activeRig && activeRig.gltf && activeRig.gltf.scene.getObjectByName(n); if (!o) return null; o.updateWorldMatrix(true, false); const v = o.getWorldPosition(new THREE.Vector3()); return [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; };   // QA hook
     window.__qaMaterials = () => { const out = []; activeRig && activeRig.outer.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) out.push({ mesh: o.name, name: m.name, type: m.type, env: !!m.envMap, envI: m.envMapIntensity, metal: m.metalness, rough: m.roughness, mr: !!m.metalnessMap, color: m.color && m.color.getHexString(), emissive: m.emissive && m.emissive.getHexString(), clearcoat: m.clearcoat, transmission: m.transmission, opacity: m.opacity }); }); return out; };   // QA hook
-    S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = true; $("autorot").checked = true; S.autoRotate = true;
+    S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = false; $("autorot").checked = false; S.autoRotate = false;   // owner, 5 Dec: no auto-spin on any gun or vehicle; drag to orbit
     camera.far = 1200; camera.updateProjectionMatrix();
     if (PHONE) for (const v of Object.values(VIEWS)) v.hq.renderer.setPixelRatio(0.75);
     window.__rangeModelsLoaded = Object.keys(models).concat(["VEH:" + key]);
@@ -3367,7 +3412,7 @@ async function showVehicle() {
   activeRig = vehRig; scene.add(vehRig.outer); vehPose();
   look.catcher.visible = false;
   placeRange();
-  S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = true; $("autorot").checked = true; S.autoRotate = true;
+  S.cam = "gun"; userMoved = false; fitCamera(); controls.autoRotate = false; $("autorot").checked = false; S.autoRotate = false;   // owner, 5 Dec: no auto-spin on any gun or vehicle; drag to orbit
   camera.far = 1200; camera.updateProjectionMatrix();
   if (PHONE) for (const v of Object.values(VIEWS)) v.hq.renderer.setPixelRatio(0.75);   // phones: 0.75x on the vehicle view
   window.__rangeModelsLoaded = Object.keys(models).concat(["VEH:tractor"]);
@@ -4091,20 +4136,20 @@ if (DEBUG) {
     const cap = staticCapFor(key);
     reloadAnimStart = performance.now();
     const clipSec = /revolver/i.test(key) && rig.playClip ? rig.playClip("reload") : 0;   // 4 Dec r1: crane out, empties out, six rounds in, crane shut
-    reloadAnimEnd = reloadAnimStart + Math.max(1650, clipSec * 1000 + 50);
+    reloadAnimEnd = reloadAnimStart + Math.max(1650 * (S.speed || 1), clipSec * 1000 * (S.speed || 1) + 50);
     try { audio.magOut(g); } catch {}
     msg(`${VIEWONLY[key]?.label || key}: Reloading — ${/pkm|km762/i.test(key) ? "ammo box & belt out" : /revolver/i.test(key) ? "cylinder out, empties ejected" : "mag out"}...`);
     setTimeout(() => {
       try { audio.magIn(g); } catch {}
       msg(`${VIEWONLY[key]?.label || key}: ${/pkm|km762/i.test(key) ? "100-rd belt seated on feed tray" : /revolver/i.test(key) ? "Six fresh rounds in the cylinder" : "Fresh magazine seated"}...`);
-    }, 700);
+    }, 700 * (S.speed || 1));
     setTimeout(() => {
-      try { if (audio.bolt) audio.bolt(g); else audio.event("bolt", g); } catch {}
+      try { audio.rack(g, { eject: null }); } catch (e) { console.warn("rack", e); }   // there is no "bolt" event in audio.js (it planned silence): the rack is the chambering sound
       staticAmmo[key] = cap;
       if (/pkm|km762/i.test(key)) syncPkmHud(key);
       msg(`${VIEWONLY[key]?.label || key}: Reloaded & chambered (${cap}/${cap})`); refresh();
       dirty = true;
-    }, 1350);
+    }, 1350 * (S.speed || 1));
     dirty = true;
     return true;
   };
@@ -4117,22 +4162,22 @@ if (DEBUG) {
     if (isDrone) {
       // Drone munition drop handled by existing drone drop listener + boost visual feedback
       if (window.__droneDropNow) window.__droneDropNow();
-      try { audio.shot("MAK"); } catch {}
+      try { audio.shot(staticShotEv("MAK"), { noDrop: true }); } catch (e) { console.warn("drone shot audio", e); }
       msg(`${VIEWONLY[key]?.label || key}: payload released!`);
       return;
     }
     const cap = staticCapFor(key);
     if (staticAmmo[key] == null) staticAmmo[key] = cap;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return; }
-    if (staticAmmo[key] <= 0) { window.__staticReloadNow(key); return; }
+    if (staticAmmo[key] <= 0) { try { audio.dry(/fort12|fort14|fort17|mak|revolver/i.test(key) ? "MAK" : "AK"); } catch (e) { console.warn("dry", e); } msg(`${VIEWONLY[key]?.label || key}: click - empty. Reloading...`); setTimeout(() => window.__staticReloadNow(key), 350 * (S.speed || 1)); return; }
     staticAmmo[key]--;
     playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.fire_last ? "fire_last" : "fire");
     { const rv = rig.gltf && rig.gltf.scene && rig.gltf.scene.userData.rev; if (rv) animateRevolver(rv); }
     const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const isPkm = /pkm|km762/i.test(key);
     if (isPkm) syncPkmHud(key);
-    try { audio.shot(isPistol ? "MAK" : "AK"); } catch {}
-    setTimeout(() => playCasing(key), isPkm ? 180 : 300);   // 4 Dec: audio.caseHit never existed, so view-only guns dropped no case sound
+    try { audio.shot(staticShotEv(isPistol ? "MAK" : "AK"), { noDrop: true }); } catch (e) { console.warn("static shot audio", e); }   // noDrop: playCasing below drops the case
+    setTimeout(() => playCasing(key), (isPkm ? 180 : 300) * (S.speed || 1));   // 4 Dec: audio.caseHit never existed, so view-only guns dropped no case sound
 
     rig.outer.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(rig.outer);
@@ -4162,8 +4207,8 @@ if (DEBUG) {
     flashMesh.scale.setScalar(isPkm ? 2.2 : 1.0);
     flashMesh.visible = true;
     flashLight.intensity = isPkm ? 2.6 : 1.8;
-    flashFrames = 1; // single rendered frame when running; held while CLOCK.paused (DUET-025/028)
-    if (VIEWONLY[key] && VIEWONLY[key].fitBox) { flashFrames = 3; flashMesh.scale.setScalar(Math.max(1, (rig.size || 1) * 0.35)); }   // 4 Dec: the new guns are drawn larger; a flash you can see
+    flashFrames = Math.round(1 * (S.speed || 1)); // one rendered frame at 1x, stretched by the time scale; held while CLOCK.paused (DUET-025/028)
+    if (VIEWONLY[key] && VIEWONLY[key].fitBox) { flashFrames = Math.round(3 * (S.speed || 1)); flashMesh.scale.setScalar(Math.max(1, (rig.size || 1) * 0.35)); }   // 4 Dec: the new guns are drawn larger; a flash you can see
     if (rig.flash && rig.flashLight) {
       rig.flash.position.copy(rig.outer.worldToLocal(muz.clone()));
       rig.flash.visible = true;
@@ -4194,7 +4239,7 @@ if (DEBUG) {
   let lastTs = performance.now();
   function rcTick(now) {
     requestAnimationFrame(rcTick);
-    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    const dtReal = Math.min(0.05, (now - lastTs) / 1000), dt = CLOCK.paused ? 0 : dtReal / (S.speed || 1);   // tracer, recoil and cycle follow the time scale
     lastTs = now;
 
     if ((S.vehicle || "") !== lastHudVeh) syncPkmHud(S.vehicle || "");
@@ -4219,7 +4264,7 @@ if (DEBUG) {
     }
     // PKM bolt carrier + gas piston + charging handle + belt feed animation (DUET-024)
     if (pkmCycleStart > 0 && rig && rig._pkmParts && /pkm|km762/i.test(S.vehicle || "")) {
-      const u = (now - pkmCycleStart) / pkmCycleDur;
+      const u = (now - pkmCycleStart) / (pkmCycleDur * (S.speed || 1));
       const pp = rig._pkmParts;
       if (u < 1.0) {
         const stroke = Math.sin(u * Math.PI); // 0 -> 1 (full rear) -> 0 (battery)
