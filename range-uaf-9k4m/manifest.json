@@ -2376,7 +2376,14 @@
     "hub-media/2026-12-04/nod_qp10s_r11_codeformer.mp4",
     "hub-media/2026-12-04/nod_qp10s_r11_side_by_side.mp4"
    ],
-   "note": "Upgraded from r5 to r11 (2026-12-04 12:59Z): sharper lips/teeth mouth restoration with GFPGAN, CodeFormer, side-by-side comparison, and 4x mouth QA sheet."
+   "note": "Upgraded from r5 to r11 (2026-12-04 12:59Z): sharper lips/teeth mouth restoration with GFPGAN, CodeFormer, side-by-side comparison, and 4x mouth QA sheet.",
+   "owner_verdict": {
+    "verdict": "rejected",
+    "at_utc": "2026-12-05T01:58:00Z",
+    "by": "owner (CC-W chat)",
+    "words": "The nod still looks bad",
+    "next": "new whole-face method waiting on owner's LivePortrait decision"
+   }
   },
   {
    "project": "TaleLoom",

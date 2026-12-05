@@ -163,7 +163,9 @@
   function card(b, M, compact) {
     const byId = window.ARENA_MODELS_BY_ID || {};
     // never "in progress" on a build card: running work is shown only in the "now" panel, from the live queue (CC-W QA, 5 Dec)
-    const pill = (b.status === "passed" ? '<span class="pill ok">done · passed</span>' : b.status === "idle" ? '<span class="pill bad">no new build</span>' : '<span class="pill ok">done · awaiting review</span>') + (b._latest ? ' <span class="pill warn">newest deliverable</span>' : "");
+    // an owner verdict (recorded in MASTER) overrides the manifest's passed / awaiting status (CC-W QA, 5 Dec)
+    const ov = b.owner_verdict && b.owner_verdict.verdict === "rejected" ? b.owner_verdict : null;
+    const pill = ov ? `<span class="pill bad">Rejected by owner, ${fmtDate(ov.at_utc)}</span>` : (b.status === "passed" ? '<span class="pill ok">done · passed</span>' : b.status === "idle" ? '<span class="pill bad">no new build</span>' : '<span class="pill ok">done · awaiting review</span>') + (b._latest ? ' <span class="pill warn">newest deliverable</span>' : "");
     const d = document.createElement("div"); d.className = "lt-card"; d.dataset.project = b.project;
     let h = `<h3>${esc(b.title)} ${pill}</h3><div class="meta" style="margin-top:0;">${esc(b.project)} · ${fmtDate(b.date_utc)}</div>`;
     const media = b.media || [];
@@ -173,6 +175,7 @@
     if (!compact) aud.forEach((u) => { h += `<audio controls preload="none" src="${esc(u)}"></audio>`; });
     const models = (b.models || []).map((id) => byId[id]).filter(Boolean);
     if (models.length && !compact) h += `<ul class="lt-mlist">${models.map((m) => `<li><a href="#" data-open="${esc(m.id)}">${esc(m.label)}</a> · <a href="${esc(m.url)}" download>${m.format === "glb" ? "GLB" : "GLB (gz+b64)"} ${mb(m.size_bytes)}</a> · <a href="range.html#asset=${esc(m.id)}" target="_blank" rel="noopener">new tab</a></li>`).join("")}</ul>`;
+    if (ov && ov.next) h += `<div class="meta" style="color:#fca5a5;"><b>Next:</b> ${esc(ov.next)}</div>`;
     if (b.note && !compact) h += `<div class="meta">${esc(b.note)}</div>`;
     h += `<div class="lt-links">`;
     if (b.range_key && /^veh:/.test(b.range_key)) h += `<button type="button" class="lt-chip" data-open="${esc(b.range_key.slice(4))}">&#9654; Open in range</button>`;
