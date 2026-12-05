@@ -101,6 +101,7 @@
     <option value="cinema">4K Weapon Cinema</option>
     <option value="kalshi">Kalshi Sentinel (PAPER)</option>
     <option value="kdp">Calendars &amp; CPU Fleet</option>
+    <option value="websites">Websites, Client Sites &amp; Links</option>
     <option value="fleet">FLEET MEMBERS (Live Wall)</option>
   </select>
   </div>
@@ -702,6 +703,71 @@ window.openInRange = function(val){
       </div>
       <textarea class="o-text" rows="2" placeholder="Leave a fleet order or machine directive..."></textarea>
       <div class="o-list" id="orders-fleet"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pane-websites" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div>
+        <h2 style="margin:0;font-size:18px;">Websites, Client Sites &amp; Master Links</h2>
+        <div class="sub">All live client deployments, PhotonBounce web properties, active repos, asset drives, and one-click jumps to every current project.</div>
+      </div>
+      <span class="pill ok">LIVE DIRECTORY</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+      <div class="card">
+        <h3>SOS Physio Rehab <span class="pill ok">LIVE</span></h3>
+        <div class="meta">Client website &amp; intake portal (HTTP 200 verified).</div>
+        <p style="margin:8px 0 0;"><a href="https://sosphysiorehab.com/" target="_blank" rel="noopener">https://sosphysiorehab.com/ &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>PhotonBounce Main Site <span class="pill warn">WP-ADMIN LOCKED</span></h3>
+        <div class="meta">Agency portfolio site (awaiting wp-admin email reset / App Password to add SOS Physio &amp; Beautiful Homes Wisconsin).</div>
+        <p style="margin:8px 0 0;"><a href="https://photon-bounce.com/" target="_blank" rel="noopener">https://photon-bounce.com/ &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>Six-Domain Website Variants <span class="pill ok">PLAN APPROVED</span></h3>
+        <div class="meta">Variant E first (live receptionist phone on E/F, form-only A–D, ElevenLabs v4 + Maya toggle, strict noindex/domain isolation).</div>
+      </div>
+      <div class="card">
+        <h3>3D Shooting Range (Direct) <span class="pill ok">DEC 5 UPDATED</span></h3>
+        <div class="meta">AK-47 Type 2 m8r2 (4K), SVD c127 fix1 + PSO-1 r6, RU/UA NPC r2 fixes, BM-21 / BMP-3 / T-64BV HD skins, collapsed per-project archives.</div>
+        <p style="margin:8px 0 0;"><a href="range.html" target="_blank" rel="noopener">Open Fullscreen 3D Range &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>Active Production Repo <span class="pill ok">5/5 SEATS LIVE</span></h3>
+        <div class="meta">Slim production repo (<code>mudel-master</code>, 32/32 live runners; zero-large-binary <code>MEDIA-POLICY.md</code>).</div>
+        <p style="margin:8px 0 0;"><a href="https://github.com/PhotonBounce/photonbounce-prod" target="_blank" rel="noopener">PhotonBounce/photonbounce-prod &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>Fleet Coordination Thread #2246 <span class="pill ok">ACTIVE</span></h3>
+        <div class="meta">Live fleet orders, 15-min lane self-checks, QA reports, and Kramer sweeps.</div>
+        <p style="margin:8px 0 0;"><a href="https://github.com/PhotonBounce/photonbounce/issues/2246" target="_blank" rel="noopener">GitHub Issue #2246 &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>Owner 3D Models Drive Folder <span class="pill ok">SHARED</span></h3>
+        <div class="meta">Owner-uploaded 3D models and multi-part assets for Arena implementation.</div>
+        <p style="margin:8px 0 0;"><a href="https://drive.google.com/drive/folders/1sSMUIjMKAQje-4nAKJCIx_HbK0oWEFw4" target="_blank" rel="noopener">Open Google Drive Folder &rarr;</a></p>
+      </div>
+      <div class="card">
+        <h3>Quick Jump — All Projects</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+          <button class="btn-sec" onclick="openTab('range')">3D Range</button>
+          <button class="btn-sec" onclick="openTab('occupant')">Occupant Killer</button>
+          <button class="btn-sec" onclick="openTab('nod')">Nod</button>
+          <button class="btn-sec" onclick="openTab('grisha')">Grisha</button>
+          <button class="btn-sec" onclick="openTab('wakeborn')">Wakeborn</button>
+          <button class="btn-sec" onclick="openTab('zona')">Zona</button>
+          <button class="btn-sec" onclick="openTab('taleloom')">TaleLoom</button>
+          <button class="btn-sec" onclick="openTab('patents')">Benz 1886R</button>
+          <button class="btn-sec" onclick="openTab('cinema')">4K Cinema</button>
+          <button class="btn-sec" onclick="openTab('kalshi')">Kalshi</button>
+          <button class="btn-sec" onclick="openTab('kdp')">KDP &amp; Calendars</button>
+          <button class="btn-sec" onclick="openTab('fleet')">Fleet Wall</button>
+        </div>
+      </div>
     </div>
   </div>
 </div></section>
