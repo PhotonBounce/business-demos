@@ -260,9 +260,55 @@ export function installVehicleFire(A) {
   }
 
   // ---------------------------------------------------------------- muzzle flash meshes and the explosion light
-  const flashMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.3, 0.8), transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-  function makeFlash() { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.2, 14, 1, true), flashMat); c.rotation.x = -Math.PI / 2; c.position.z = -1.1; const b = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), flashMat); g.add(c, b); g.visible = false; root.add(g); return g; }
+  // Layered, soft muzzle flash: no geometry with edges. Each flash is a camera-facing core sprite (hot white-yellow
+  // centre, radial falloff to nothing), an axial billboard plume along the bore (orange petals, soft on every side)
+  // and an orange fireball sprite just ahead of it, all additive and fading over a few frames, plus a
+  // point-light pop and a separate slow smoke puff (in muzzleFx). Sized per calibre with a per-shot flicker.
+  const flashTex = (draw, w = 128, h = 128) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const coreTex = flashTex((g, w) => { const r = w / 2, gr = g.createRadialGradient(r, r, 0, r, r, r);
+    gr.addColorStop(0, "rgba(255,255,240,1)"); gr.addColorStop(0.18, "rgba(255,236,160,0.95)"); gr.addColorStop(0.45, "rgba(255,160,50,0.45)"); gr.addColorStop(0.75, "rgba(255,110,20,0.12)"); gr.addColorStop(1, "rgba(255,90,10,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+  const plumeTex = flashTex((g, w, h) => {   // a teardrop, per pixel: long ahead of the hot point, short behind it, zero alpha on every edge
+    const img = g.createImageData(w, h), yc = h * 0.8, stops = [[0, 255, 250, 215, 1], [0.22, 255, 214, 120, 0.85], [0.55, 255, 140, 40, 0.4], [1, 255, 90, 10, 0]];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = (x + 0.5 - w / 2) / (w / 2), v = (y + 0.5 - yc) / (y < yc ? yc : h - yc), r = Math.min(1, Math.hypot(u, v));
+      let k = 0; while (k < stops.length - 2 && r > stops[k + 1][0]) k++; const A = stops[k], B = stops[k + 1], f = (r - A[0]) / (B[0] - A[0]), o = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) img.data[o + c] = A[c + 1] + (B[c + 1] - A[c + 1]) * f; img.data[o + 3] = 255 * (A[4] + (B[4] - A[4]) * f) * (1 - r * r * 0.15);
+    }
+    g.putImageData(img, 0, 0); }, 64, 256);
+  const fxMat = (map) => new THREE.MeshBasicMaterial({ map, color: 0xffffff, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const plumeGeo = new THREE.PlaneGeometry(1, 1).translate(0, 0.3, 0);   // the texture's hot point (20% up) sits on the muzzle, the plume runs +y (turned onto the bore below)
+  function makeFlash() {
+    const g = new THREE.Group(); g.visible = false; g.renderOrder = 13;
+    const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: coreTex, color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    const plume = new THREE.Mesh(plumeGeo, fxMat(plumeTex)), petal = new THREE.Sprite(new THREE.SpriteMaterial({ map: coreTex, color: 0xffa24a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));   // the orange fireball just ahead of the muzzle
+    for (const o of [core, plume, petal]) { o.renderOrder = 13; o.frustumCulled = false; g.add(o); }
+    g.userData = { core, plume, petal, t0: -1, life: 0.05, size: 1, dir: new THREE.Vector3(0, 0, -1), roll: 0, len: 1, wid: 1 };
+    root.add(g); return g;
+  }
   const flashes = [makeFlash(), makeFlash()];
+  let muzzleLight = null;
+  const _fa = new THREE.Vector3(), _fv = new THREE.Vector3(), _fn = new THREE.Vector3(), _fs = new THREE.Vector3(), _fm = new THREE.Matrix4();
+  function axialBillboard(o, origin, axis, len, wid, roll) {   // long axis on the bore, face turned to the camera about it (soft from any angle)
+    _fv.copy(A.camera.position).sub(origin); _fn.copy(_fv).addScaledVector(axis, -_fv.dot(axis)); if (_fn.lengthSq() < 1e-8) _fn.set(0, 1, 0); _fn.normalize();
+    if (roll) _fn.applyAxisAngle(axis, roll); _fs.crossVectors(axis, _fn).normalize();
+    _fm.makeBasis(_fs.multiplyScalar(wid), _fa.copy(axis).multiplyScalar(len), _fn); o.matrixAutoUpdate = false; o.matrix.copy(_fm); o.matrix.setPosition(0, 0, 0);
+  }
+  function stepFlashes(now) {
+    let any = false;
+    for (const f of flashes) {
+      if (!f.visible) continue; const u = f.userData, t = Math.max(0, (now - u.t0) / u.life);   // a shot fired later in this same frame (auto weapons) reads t < 0: show it at full
+      if (t >= 1) { f.visible = false; any = true; continue; }
+      const k = (1 - t) * (1 - t), gs = 1 + 0.35 * t;   // fast fall-off, slight bloom outwards
+      u.core.material.opacity = k; u.core.scale.setScalar(u.size * 1.2 * gs);
+      u.plume.material.opacity = 0.9 * k; u.petal.material.opacity = 0.75 * k;
+      axialBillboard(u.plume, f.position, u.dir, u.len * gs, u.wid * gs, 0);
+      u.petal.position.copy(u.dir).multiplyScalar(u.len * (0.35 + 0.25 * t)); u.petal.scale.setScalar(u.wid * 1.9 * gs); u.petal.material.rotation = u.roll;
+      any = true;
+    }
+    if (muzzleLight && muzzleLight.intensity > 0) { muzzleLight.intensity *= Math.exp(-Math.max(0, now - muzzleLight.userData.t) * 40 / S.speed); muzzleLight.userData.t = Math.max(now, muzzleLight.userData.t); if (muzzleLight.intensity < 2) muzzleLight.intensity = 0; any = true; }
+    return any;
+  }
   let boomLight = null;
 
   // ---------------------------------------------------------------- sounds: synthesised once into buffers, played through the page's audio bus (its volume, its room)
@@ -564,7 +610,13 @@ export function installVehicleFire(A) {
   function orient(P) { const b = P.body; if (!b) return; b.obj.position.copy(P.p); tmp.copy(P.v); if (tmp.lengthSq() < 1e-6) tmp.copy(P.dir); b.obj.quaternion.setFromUnitVectors(NZ, tmp.normalize()); if (P.spin) { qO.setFromAxisAngle(NZ, P.spin); b.obj.quaternion.multiply(qO); } }
   function muzzleFx(w, a, m, d) {
     const big = a.cal >= 100, f = flashes[big ? 0 : 1], sc = a === AMMO.grad ? 0.9 : a.cal >= 120 ? 1.3 : a.cal >= 100 ? 1 : a.cal >= 30 ? 0.35 : a.cal >= 12 ? 0.16 : 0.1;
-    if (a !== AMMO.grad) { f.position.copy(m); f.quaternion.setFromUnitVectors(NZ, d); f.scale.setScalar(sc * (0.8 + Math.random() * 0.4)); f.visible = true; f.userData.off = CLOCK.t + (big ? 0.07 : 0.03) * S.speed; }
+    if (a !== AMMO.grad) { const u = f.userData, fl = 0.8 + Math.random() * 0.45;   // per-shot flicker
+      f.position.copy(m); f.quaternion.identity(); f.scale.setScalar(1); u.dir.copy(d).normalize(); u.t0 = CLOCK.t; u.life = (big ? 0.065 : a.cal >= 30 ? 0.05 : 0.035) * S.speed;
+      u.size = sc * fl; u.len = sc * 2.6 * (0.85 + Math.random() * 0.4); u.wid = sc * 0.9 * fl; u.roll = (Math.random() - 0.5) * 1.0; f.visible = true;
+      if (muzzleLight) { muzzleLight.position.copy(m).addScaledVector(d, sc * 1.6); muzzleLight.intensity = (big ? 35 : a.cal >= 30 ? 2.5 : 0.8) * fl; muzzleLight.distance = big ? 25 : 10; muzzleLight.userData.t = CLOCK.t; }
+      for (let i = 0, n = LOW() ? 2 : (big ? 6 : a.cal >= 30 ? 3 : 1); i < n; i++)   // the separate soft puff: slow, expands and fades over about a second
+        emitP(smoke, m.x + d.x * sc * 0.8, m.y + d.y * sc * 0.8, m.z + d.z * sc * 0.8, d.x * (big ? 5 : 2) + rnd(0.8), d.y * 2 + 0.6 + rnd(0.4), d.z * (big ? 5 : 2) + rnd(0.8), sc * 0.9, sc * 2.2, 1.0 + Math.random() * 0.25, 0.86, 0.84, 0.8, big ? 0.32 : 0.22, 2.2, 0.4);
+      }
     const n = a === AMMO.grad ? (LOW() ? 2 : 5) : LOW() ? (big ? 6 : 2) : (big ? 16 : 4);   // a ripple fires 40: keep each rocket's launch puff small
     if (a === AMMO.grad) { for (let i = 0; i < n; i++) emitP(smoke, m.x - d.x * 3 + rnd(1.5), m.y + rnd(0.6), m.z - d.z * 3 + rnd(1.5), -d.x * 6 + rnd(2), 2.5 + Math.random() * 2, -d.z * 6 + rnd(2), 0.9, 1.6, 1.4 + Math.random() * 0.6, 0.85, 0.83, 0.8, 0.22, 1.6, 2.2); }
     else for (let i = 0; i < n; i++) {   // blast smoke ring and the dust it kicks off the ground
@@ -952,7 +1004,7 @@ export function installVehicleFire(A) {
     st.key = key; st.rig = rig; st.W = rigFor(key, rig); root.visible = true; panel.hidden = false;
     for (const w of WEAP[key]) if (!st.weapons[w.id]) st.weapons[w.id] = { left: w.load ? { ...w.load } : { all: w.cap }, readyAt: 0, reloadUntil: 0, fired: 0, recoilT: 0 };
     for (const w of WEAP[key]) for (const am of w.ammo) if (AMMO[am].model) loadModel(AMMO[am].model);
-    if (!boomLight && !LOW()) { boomLight = new THREE.PointLight(0xffa860, 0, 300, 1.6); root.add(boomLight); }
+    if (!boomLight && !LOW()) { boomLight = new THREE.PointLight(0xffa860, 0, 300, 1.6); root.add(boomLight); } if (!muzzleLight && !LOW()) { muzzleLight = new THREE.PointLight(0xffb060, 0, 40, 2); muzzleLight.userData.t = 0; root.add(muzzleLight); }
     $("yaw").step = "0.01"; $("elev").step = "0.01";
     if (SUPPORT[key]) { const r = SUPPORT[key].ranges, set = (id, a, b, v) => { const e = $(id); e.min = a; e.max = b; e.value = v; }; set("yaw", r[0], r[1], r[2]); set("elev", r[3], r[4], r[5]); $("yawlbl").textContent = "Traverse"; $("elvlbl").textContent = "Elevation"; }
     if (!st.sel[key]) st.sel[key] = WEAP[key][0].id;
@@ -988,7 +1040,7 @@ export function installVehicleFire(A) {
     stepTracers();
     const ls = stepP(smoke, dt), lf = stepP(fire, dt); if (ls || lf) any = true;
     const r = A.hqHeight ? A.hqHeight() : 600; smoke.pts.material.uniforms.uScale.value = fire.pts.material.uniforms.uScale.value = r * 0.5 / Math.tan(A.camera.fov * D2R / 2);
-    for (const f of flashes) if (f.visible && now > f.userData.off) { f.visible = false; any = true; }
+    if (stepFlashes(now)) any = true;
     if (boomLight && boomLight.intensity > 0) { boomLight.intensity *= Math.exp(-dt * 9); if (boomLight.intensity < 5) boomLight.intensity = 0; any = true; }
     // recoil and the hull rocking on its suspension (a damped spring)
     for (const w of WEAP[st.key]) { const s = st.weapons[w.id], R = st.W.recoil[w.id]; if (!R || !s.recoilT) continue; s.recoilT += dt; const u = s.recoilT, x = u < 0.012 ? w.recoil * u / 0.012 : w.recoil * Math.exp(-(u - 0.012) / 0.12); R.position.z = x; if (u > 1.2) { s.recoilT = 0; R.position.z = 0; } any = true; }
@@ -1013,7 +1065,7 @@ export function installVehicleFire(A) {
     setTarget: (id) => { st.target = id; fillPanel(); startLay(); }, setCam: (c) => { st.cam = c; $("vfCam").value = c; },
     cam: (p, t, fov) => { const c = A.getControls(), cam = A.camera; if (!p) { cam.fov = 32; cam.updateProjectionMatrix(); return; } if (fov) cam.fov = fov; cam.position.set(p[0], groundY + p[1], p[2]); if (c) { c.autoRotate = false; c.target.set(t[0], groundY + t[1], t[2]); c.update(); } cam.lookAt(c ? c.target : new THREE.Vector3(t[0], groundY + t[1], t[2])); cam.far = 6000; cam.updateProjectionMatrix(); A.markDirty(); },
     hulks: () => tgts.map((t) => ({ id: t.id, model: !!t.model, hp: t.hp ?? 2400, dead: !!t.dead })), frameLauncher, smokeAlpha: () => smoke.alphaSum,
-    get build() { return BLD && BLD.api; },
+    get build() { return BLD && BLD.api; }, fx: () => ({ flashes, light: muzzleLight }),
     tof: () => st.tof, javAlt: () => { const P = proj.find((p) => p.on && p.a === AMMO.jav); return P ? { y: P.p.y - groundY, dive: P.dive, age: P.age } : null; },
     finAngles: () => { const P = proj.find((p) => p.on && p.a === AMMO.grad && p.body); return P ? { age: P.age, finAt: P.finAt, inTube: P.inTube, fins: P.body.fins.map((f) => f.ang), real: P.body.real, s: P.s } : null; },
     finReach: () => { const b = bodies.find((x) => x.key === "grad" && x.real); if (!b) return null; const out = []; b.obj.updateMatrixWorld(true); const ax = new THREE.Vector3(0, 0, -1).transformDirection(b.obj.matrixWorld), o = b.obj.getWorldPosition(V3());
