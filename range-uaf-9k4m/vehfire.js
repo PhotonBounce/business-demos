@@ -208,7 +208,8 @@ export function installVehicleFire(A) {
     for (let i = 0; i < cap; i++) P.life[i] = 0;
     return P;
   }
-  const smoke = makePoints(1400, false), fire = makePoints(700, false);   // flames are drawn opaque-ish, not additive: they must read against the light sky and haze smoke.isSmoke = true; smoke.alphaSum = 0;
+  const smoke = makePoints(1400, false), fire = makePoints(700, false);   // flames are drawn opaque-ish, not additive: they must read against the light sky and haze
+  smoke.isSmoke = true; smoke.alphaSum = 0;   // the smoke opacity budget in emitP (was inside the comment above, so the cap never ran)
   function emitP(P, x, y, z, vx, vy, vz, size, grow, life, r, g, b, a, drag = 1.5, lift = 0) {
     if (P.isSmoke) { const capA = LOW() ? 18 : 42; if (P.alphaSum > capA) { a *= capA / P.alphaSum; if (a < 0.02) return; } P.alphaSum += a; }   // a budget on the total smoke opacity: a ripple never whites out the view
     const cap = LOW() ? (P === smoke ? 350 : 180) : P.cap, i = P.head % cap; P.head = (P.head + 1) % cap;
