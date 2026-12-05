@@ -20,8 +20,8 @@ SPEND_FILE = STATE_DIR / "spend.jsonl"
 REPO = "PhotonBounce/photonbounce"
 ISSUE = 2246
 POLL_SEC = 60
-FLASH_MODEL = "gemini-2.5-flash"
-PRO_MODEL = "gemini-2.5-pro"
+FLASH_MODEL = "gemini-3.5-flash-lite"
+PRO_MODEL = "gemini-3.5-pro"
 MAX_CALLS_PER_HOUR = 12
 SELF_TAG = "[GEMINI-API-BRAIN]"
 
@@ -190,12 +190,12 @@ def discover_models(api_key):
             if "generateContent" in (m.get("supportedGenerationMethods") or [])
         ]
         gen = [m for m in gen if not any(x in m.lower() for x in ("image", "tts", "audio", "embedding", "aqa", "robotics", "computer"))]
-        for pref in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest", "gemini-1.5-flash"):
+        for pref in ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash", "gemini-flash-latest"):
             hits = [m for m in gen if m == pref or m.startswith(pref + "-")]
             if hits:
                 flash = hits[0]
                 break
-        for pref in ("gemini-2.5-pro", "gemini-pro-latest", "gemini-1.5-pro"):
+        for pref in ("gemini-3.5-pro", "gemini-3-pro", "gemini-pro-latest"):
             hits = [m for m in gen if m == pref or m.startswith(pref + "-")]
             if hits:
                 pro = hits[0]
