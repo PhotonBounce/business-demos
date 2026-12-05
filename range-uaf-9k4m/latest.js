@@ -237,7 +237,37 @@
   }
   const pillFor = (state) => state === "running" ? '<span class="pill ok">running now</span>' : state === "queued" ? '<span class="pill warn">queued</span>'
     : state === "finished today" ? '<span class="pill ok">finished today</span>' : '<span class="pill bad">idle: nothing running or queued</span>';
-  const jobLi = (j, when, extra) => `<li class="lt-task-item" data-job-id="${esc(j.id)}" data-job-title="${esc(j.title)}">${tsTag(when)} · ${esc(j.title)} <code style="font-size:10.5px;color:#64748b;">${esc(j.id)}</code>${extra || ""}` +
+  const taskAssetLink = (j) => {
+    const s = `${j.id || ""} ${j.title || ""} ${(j.outputs || []).join(" ")}`.toLowerCase();
+    const rangeMap = [
+      [/makarov/, "makarov-hd-cutaway", "Open Makarov in Range"],
+      [/ak-?47|ak47|ak_t2|t2m8|t2m7/, "ak47-type2-m7", "Open AK-47 in Range"],
+      [/svd|dragunov/, "svd-16k-hd", "Open SVD in Range"],
+      [/fort-?12|fort12/, "fort12-v51", "Open Fort-12 in Range"],
+      [/magnum|revolver/, "owner-magnum-revolver", "Open Magnum in Range"],
+      [/pkm|km762/, "pkm-8k", "Open PKM in Range"],
+      [/hostomel/, "hostomel-l1-hangar-r2", "Open Hostomel L1 in Range"],
+      [/npc[-_]?ru/, "npc-ru-rifleman-r2", "Open RU NPC in Range"],
+      [/npc[-_]?ua/, "npc-ua-rifleman-r2", "Open UA NPC in Range"],
+      [/bm-?21|grad/, "bm21-hdskin", "Open BM-21 in Range"],
+      [/bmp-?3|bmp3/, "bmp3-hdskin", "Open BMP-3 in Range"],
+      [/t-?64|t64/, "t64bv-hdskin", "Open T-64BV in Range"],
+      [/benz|1886/, "benz1886r", "Open Benz 1886R in Range"],
+      [/drone|fpv|shahed|vampire|vykhor/, "drone-fpv10-v5", "Open Drones in Range"],
+    ];
+    for (const [rx, key, lbl] of rangeMap) {
+      if (rx.test(s)) return ` <a class="lt-tbtn cmt" href="range.html#veh:${key}" target="_blank" rel="noopener" style="text-decoration:none;">&#127919; ${lbl}</a>`;
+    }
+    if (/grisha/.test(s)) return ` <a class="lt-tbtn cmt" href="https://drive.google.com/drive/folders/1uTvuJR6AGlf5cG94gqBKzYXsuKcEqInC" target="_blank" rel="noopener" style="text-decoration:none;">&#128194; Grisha Drive Assets</a>`;
+    const out0 = j.outputs && j.outputs[0];
+    if (out0) {
+      const ghUrl = `https://github.com/PhotonBounce/photonbounce/blob/media-exacto/${out0}`;
+      return ` <a class="lt-tbtn cmt" href="${esc(ghUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">&#8599; Open Output</a>`;
+    }
+    const jobUrl = `https://github.com/PhotonBounce/photonbounce-prod/search?q=${encodeURIComponent(j.id || "")}`;
+    return ` <a class="lt-tbtn" href="${esc(jobUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">&#8599; Repo</a>`;
+  };
+  const jobLi = (j, when, extra) => `<li class="lt-task-item" data-job-id="${esc(j.id)}" data-job-title="${esc(j.title)}">${tsTag(when)} · ${esc(j.title)} <code style="font-size:10.5px;color:#64748b;">${esc(j.id)}</code>${extra || ""}${taskAssetLink(j)}` +
     `<span class="lt-tctrl">` +
     `<button type="button" class="lt-tbtn ok" data-task-act="APPROVE" title="Approve task &amp; notify Fleet Brain">&#10003; Approve</button>` +
     `<button type="button" class="lt-tbtn warn" data-task-act="PAUSE" title="Pause task &amp; notify Fleet Brain">&#10074;&#10074; Pause</button>` +

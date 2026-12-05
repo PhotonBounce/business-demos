@@ -1,112 +1,15 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-05T12:27:50Z",
+ "generated_utc": "2026-12-05T17:43:22Z",
  "source": {
   "branch": "mudel-master",
-  "commit": "194bb81d54",
-  "commit_time": "2026-12-05T06:23:42-06:00"
+  "commit": "f0a83ed0b2",
+  "commit_time": "2026-12-05T11:42:27-06:00"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
  "projects": {
   "range": {
-   "running": [
-    {
-     "id": "0-440i-2026-12-05-makarov-cutaway-8k-close-slide-clean-rounds-cpu",
-     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
-     "runtime": "vm-a-1",
-     "started_utc": "2026-12-05T04:46:48Z",
-     "lane": "cpu",
-     "overdue": true
-    },
-    {
-     "id": "0-955a02y-2026-12-05-fort12-cine-animatic-0135-0179-cpu-r2",
-     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
-     "runtime": "cpu-a-6",
-     "started_utc": "2026-12-05T04:46:44Z",
-     "lane": "cpu-cpu-a-6",
-     "overdue": true
-    },
-    {
-     "id": "0-440h-2026-12-05-makarov-cutaway-8k-close-mag-clean-rounds-cpu",
-     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
-     "runtime": "cpu-c-6",
-     "started_utc": "2026-12-05T04:45:32Z",
-     "lane": "cpu",
-     "overdue": true
-    },
-    {
-     "id": "0-440g-2026-12-05-makarov-cutaway-8k-front34-clean-rounds-cpu",
-     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
-     "runtime": "vm-a-3",
-     "started_utc": "2026-12-05T04:43:34Z",
-     "lane": "cpu",
-     "overdue": true
-    },
-    {
-     "id": "0-955a02x-2026-12-05-fort12-cine-animatic-0090-0134-cpu-r2",
-     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
-     "runtime": "cpu-a-5",
-     "started_utc": "2026-12-05T04:42:00Z",
-     "lane": "cpu-cpu-a-5",
-     "overdue": true
-    },
-    {
-     "id": "0-955a01y-2026-12-05-fort12-cine-animatic-0045-0089-cpu-r2",
-     "title": "r2 split of 0-955a01-2026-12-05-fort12-cine-animatic-0000-0089-cpu",
-     "runtime": "cpu-a-4",
-     "started_utc": "2026-12-05T04:40:48Z",
-     "lane": "cpu-cpu-a-4",
-     "overdue": true
-    },
-    {
-     "id": "0-955a21y-2026-12-05-fort12-cine-animatic-0847-0884-cpu-r2",
-     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
-     "runtime": "cpu-a-3",
-     "started_utc": "2026-12-05T04:39:29Z",
-     "lane": "cpu-cpu-a-3",
-     "overdue": true
-    },
-    {
-     "id": "0-955a26x-2026-12-05-fort12-cine-animatic-1245-1289-cpu-r2",
-     "title": "r2 split of 0-955a26-2026-12-05-fort12-cine-animatic-1245-1334-cpu",
-     "runtime": "cpu-b-6",
-     "started_utc": "2026-12-05T04:37:14Z",
-     "lane": "cpu-cpu-b-6",
-     "overdue": true
-    },
-    {
-     "id": "0-955a04x-2026-12-05-fort12-cine-animatic-0270-0314-cpu-r2",
-     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
-     "runtime": "cpu-b-3",
-     "started_utc": "2026-12-05T04:36:40Z",
-     "lane": "cpu-cpu-b-3",
-     "overdue": true
-    },
-    {
-     "id": "0-440f-2026-12-05-makarov-cutaway-8k-side-clean-rounds-cpu",
-     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
-     "runtime": "vm-a-4",
-     "started_utc": "2026-12-05T04:35:24Z",
-     "lane": "cpu",
-     "overdue": true
-    },
-    {
-     "id": "0-955a21x-2026-12-05-fort12-cine-animatic-0810-0846-cpu-r2",
-     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
-     "runtime": "cpu-a-2",
-     "started_utc": "2026-12-05T04:35:23Z",
-     "lane": "cpu-cpu-a-2",
-     "overdue": true
-    },
-    {
-     "id": "0-955a03x-2026-12-05-fort12-cine-animatic-0180-0224-cpu-r2",
-     "title": "r2 split of 0-955a03-2026-12-05-fort12-cine-animatic-0180-0269-cpu",
-     "runtime": "cpu-b-1",
-     "started_utc": "2026-12-05T04:31:17Z",
-     "lane": "cpu-cpu-b-1",
-     "overdue": true
-    }
-   ],
+   "running": [],
    "queued": [
     {
      "id": "0-955a07x-2026-12-05-fort12-cine-animatic-0446-0458-cpu-r2",
@@ -1402,19 +1305,81 @@
    "done_24h_total": 55,
    "failed_24h_total": 36,
    "archive_total": 111,
-   "state": "running"
+   "state": "queued"
   },
-  "taleloom": {
-   "running": [
+  "occupant": {
+   "running": [],
+   "queued": [
     {
-     "id": "9-513-2026-12-05-taleloom-the-chimes-ch004-mp4v2-cpu-r2",
-     "title": "TaleLoom The Chimes ch004",
-     "runtime": "cpu-c-4",
-     "started_utc": "2026-12-05T04:31:10Z",
+     "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
+     "title": "released",
+     "queued_utc": "2026-12-05T03:48:00Z",
      "lane": "cpu",
-     "overdue": true
+     "priority": 0
     }
    ],
+   "done_24h": [
+    {
+     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
+     "title": "hostomel l1 fix hangar drop",
+     "finished_utc": "2026-12-05T04:35:13Z",
+     "ok": true,
+     "minutes": 2.5,
+     "runtime": "vm-a-4",
+     "outputs": [
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu",
+     "title": "Proven locally",
+     "finished_utc": "2026-12-05T04:01:03Z",
+     "ok": true,
+     "minutes": 15.6,
+     "runtime": "vm-a-2",
+     "outputs": [
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar.glb",
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [
+    {
+     "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
+     "title": "Local proof (1280x720)",
+     "finished_utc": "2026-12-05T04:03:27Z",
+     "ok": false,
+     "minutes": 60.4,
+     "runtime": "cpu-c-1",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    }
+   ],
+   "archive": [],
+   "latest_done": {
+    "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
+    "title": "hostomel l1 fix hangar drop",
+    "finished_utc": "2026-12-05T04:35:13Z",
+    "ok": true,
+    "minutes": 2.5,
+    "runtime": "vm-a-4",
+    "outputs": [
+     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
+     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 1,
+   "done_24h_total": 2,
+   "failed_24h_total": 1,
+   "archive_total": 0,
+   "state": "queued"
+  },
+  "taleloom": {
+   "running": [],
    "queued": [
     {
      "id": "9-514-2026-12-05-taleloom-the-haunted-man-ch001-mp4v2-cpu-r2",
@@ -2001,19 +1966,10 @@
    "done_24h_total": 8,
    "failed_24h_total": 10,
    "archive_total": 18,
-   "state": "running"
+   "state": "queued"
   },
   "kalshi": {
-   "running": [
-    {
-     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8-r2",
-     "title": "r2",
-     "runtime": "cpu-b-8",
-     "started_utc": "2026-12-05T04:45:34Z",
-     "lane": "cpu-cpu-b-8",
-     "overdue": true
-    }
-   ],
+   "running": [],
    "queued": [
     {
      "id": "2-112-2026-12-05-kalshi-slm-eval-cpu-b-8",
@@ -2126,77 +2082,6 @@
    "done_24h_total": 2,
    "failed_24h_total": 1,
    "archive_total": 4,
-   "state": "running"
-  },
-  "occupant": {
-   "running": [],
-   "queued": [
-    {
-     "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
-     "title": "released",
-     "queued_utc": "2026-12-05T03:48:00Z",
-     "lane": "cpu",
-     "priority": 0
-    }
-   ],
-   "done_24h": [
-    {
-     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
-     "title": "hostomel l1 fix hangar drop",
-     "finished_utc": "2026-12-05T04:35:13Z",
-     "ok": true,
-     "minutes": 2.5,
-     "runtime": "vm-a-4",
-     "outputs": [
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu",
-     "title": "Proven locally",
-     "finished_utc": "2026-12-05T04:01:03Z",
-     "ok": true,
-     "minutes": 15.6,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar.glb",
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR.json"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
-     "title": "Local proof (1280x720)",
-     "finished_utc": "2026-12-05T04:03:27Z",
-     "ok": false,
-     "minutes": 60.4,
-     "runtime": "cpu-c-1",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    }
-   ],
-   "archive": [],
-   "latest_done": {
-    "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
-    "title": "hostomel l1 fix hangar drop",
-    "finished_utc": "2026-12-05T04:35:13Z",
-    "ok": true,
-    "minutes": 2.5,
-    "runtime": "vm-a-4",
-    "outputs": [
-     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
-     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 1,
-   "done_24h_total": 2,
-   "failed_24h_total": 1,
-   "archive_total": 0,
    "state": "queued"
   },
   "kdp": {
@@ -2443,24 +2328,46 @@
   },
   "fleet": {
    "running": [],
-   "queued": [
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
+     "title": "drive offload classify",
+     "finished_utc": "2026-12-05T14:41:44Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
+    },
     {
      "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
      "title": "drive offload classify",
-     "queued_utc": null,
-     "lane": "open",
-     "priority": null
+     "finished_utc": "2026-12-05T14:41:35Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
     }
    ],
-   "done_24h": [],
    "failed_24h": [],
    "archive": [],
-   "latest_done": null,
-   "queued_total": 1,
-   "done_24h_total": 0,
+   "latest_done": {
+    "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
+    "title": "drive offload classify",
+    "finished_utc": "2026-12-05T14:41:44Z",
+    "ok": true,
+    "minutes": 0.1,
+    "runtime": "cpu-b-3",
+    "outputs": [],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 2,
    "failed_24h_total": 0,
    "archive_total": 0,
-   "state": "queued"
+   "state": "finished today"
   },
   "grisha": {
    "running": [],
@@ -2681,6 +2588,79 @@
    "archive_total": 0,
    "state": "finished today"
   },
+  "wakeborn": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+     "finished_utc": "2026-12-05T02:59:35Z",
+     "ok": true,
+     "minutes": 44.9,
+     "runtime": "vm-a-3",
+     "outputs": [
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
+     "finished_utc": "2026-12-05T02:14:09Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "vm-a-2",
+     "outputs": [
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T14:32:53Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-c-2",
+     "outputs": [],
+     "reason": "INPUT_MISSING"
+    },
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T02:14:23Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "vm-a-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    }
+   ],
+   "archive": [],
+   "latest_done": {
+    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+    "finished_utc": "2026-12-05T02:59:35Z",
+    "ok": true,
+    "minutes": 44.9,
+    "runtime": "vm-a-3",
+    "outputs": [
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 2,
+   "failed_24h_total": 2,
+   "archive_total": 0,
+   "state": "finished today"
+  },
   "zona": {
    "running": [],
    "queued": [],
@@ -2736,69 +2716,6 @@
    "queued_total": 0,
    "done_24h_total": 2,
    "failed_24h_total": 0,
-   "archive_total": 0,
-   "state": "finished today"
-  },
-  "wakeborn": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-     "finished_utc": "2026-12-05T02:59:35Z",
-     "ok": true,
-     "minutes": 44.9,
-     "runtime": "vm-a-3",
-     "outputs": [
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
-     "finished_utc": "2026-12-05T02:14:09Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-     "finished_utc": "2026-12-05T02:14:23Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "vm-a-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    }
-   ],
-   "archive": [],
-   "latest_done": {
-    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-    "finished_utc": "2026-12-05T02:59:35Z",
-    "ok": true,
-    "minutes": 44.9,
-    "runtime": "vm-a-3",
-    "outputs": [
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 1,
    "archive_total": 0,
    "state": "finished today"
   }
