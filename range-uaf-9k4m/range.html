@@ -3192,7 +3192,7 @@ try {
   for (const [id, attr] of [["gunSeg", "gun"], ["vehSeg", "veh"]]) { const g = $(id); if (!g) continue; for (const b of g.querySelectorAll("button")) { const a = MODEL_AGE[b.dataset[attr]]; if (a) { b.dataset.age = a; b.title = (b.title ? b.title + " \u00b7 " : "") + a; } } }
   updateAgeWarn();
 } catch (e) { console.warn("age marks", e); }
-const PSO1_ON_AK = { url: "models/pso1-r6.glb", pos: [0.70, 0.11, -0.017], yaw: Math.PI, fov: 6 };
+const PSO1_ON_AK = { url: "models/pso1-hybrid-r6.glb", pos: [0.70, 0.11, -0.017], yaw: Math.PI, fov: 6, revFov: 100 };
 const VIEWONLY = {
   // 4 Dec (owner QA): the HD-4K swaps (t64bv-hd-4k, bmp3-hd-4k, bm21-hd-4k) are decimated bake meshes with only three merged nodes
   // (gun / hull / turret), so vehfire.js found none of the named barrels, coax guns or the 40 Grad tubes and fell back to ONE default
@@ -3283,6 +3283,7 @@ const VIEWONLY = {
   "ak-acc-tripo-gp25": { file: "models/ak-acc-tripo-gp25.glb", label: "GP-25 Launcher (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.81, noFire: true },
   "ak-acc-tripo-bayonet6kh4": { file: "models/ak-acc-tripo-bayonet6kh4.glb", label: "6Kh4 Bayonet (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.7, noFire: true },
   "ak-acc-tripo-akmmag": { file: "models/ak-acc-tripo-akmmag.glb", label: "AKM 30-rd Magazine (Tripo) [NEW 4 Dec]", fitBox: true, lenM: 0.6, noFire: true },
+  "ak-acc-pso1-hybrid-r6": { file: "models/pso1-hybrid-r6.glb", label: "PSO-1 Hybrid r6 See-Through Optic (0 floating islands) [NEW 5 Dec]", fitBox: true, lenM: 0.94, noFire: true },
   "ak-acc-pso1-r6": { file: "models/ak-acc-pso1-r6.glb", label: "PSO-1 Scope r6 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.94, noFire: true },
   "ak-acc-gp25-r7": { file: "models/ak-acc-gp25-r7.glb", label: "GP-25 Launcher r7 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.81, noFire: true },
   "ak-acc-bayonet6kh4-r2": { file: "models/ak-acc-bayonet6kh4-r2.glb", label: "6Kh4 Bayonet + Scabbard r2 (hand-built) [NEW 3 Dec]", fitBox: true, lenM: 0.7, noFire: true },
@@ -3311,7 +3312,7 @@ const VIEWONLY = {
   "svd-16k-hd": { file: "models/svd-c127-fix1-scope.glb", label: "SVD Dragunov c127 fix1 + PSO-1 r6 (5 Dec)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
   "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094], cutKey: "makarov-hd-cutaway" },
   "makarov-hd-cutaway": { file: "models/makarov-hd-cutaway.glb", label: "Makarov PM cutaway (r6d, c440: 8 + 1 sectioned rounds)", fitBox: true, lenM: 1.6, doubleSide: true, noFire: true, asmKey: "makarov-hd", viewSide: -1, fitScale: 0.78, prep: (sc) => cutawayReadable(sc) },   // 5 Dec: the accepted r6d, cut faces in red; WebP + meshopt 5.3 MB
-  "ak47-type2-m7": { file: "models/ak47-type2-m8r2.glb", label: "AK-47 TYPE 2 (photo-measured, m8r2 — 5 Dec, iron sights)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8 },   // detached bad 2026-12-03 PSO1_ON_AK scope until PSO-1 Hybrid r6 web GLB is built
+  "ak47-type2-m7": { file: "models/ak47-type2-m8r2.glb", label: "AK-47 TYPE 2 (m8r2 + PSO-1 Hybrid r6 See-Through 4x — 5 Dec)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // 5 Dec: mounted PSO-1 Hybrid r6 (0 floating islands, bidirectional see-through optics)
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
     // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
@@ -3390,7 +3391,7 @@ window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig
 // The objective reads as coated glass; the eyepiece shows a live render from a second camera (6 deg field = PSO-1 4x) aimed down
 // the scope axis, under a circular vignette and the PSO-1 chevrons, windage scale and rangefinder. That camera renders only while
 // the eyepiece is on screen (or in Scope view), at 256 px on Low quality and 512 px otherwise.
-const SCOPE = { gltf: null, loading: null, mount: null, rig: null, rt: null, cam: new THREE.PerspectiveCamera(6, 1, 0.05, 6000), eye: null, front: null, lensR: 0.016, view: null, overlay: null, frames: 0 };
+const SCOPE = { gltf: null, loading: null, mount: null, rig: null, rt: null, rtBack: null, cam: new THREE.PerspectiveCamera(6, 1, 0.05, 6000), camBack: new THREE.PerspectiveCamera(100, 1, 0.05, 6000), eye: null, front: null, objImg: null, lensR: 0.016, objR: 0.018, view: null, overlay: null, frames: 0 };
 function scopeOn(key) { return !!(VIEWONLY[key] && VIEWONLY[key].scope) && prefs["scope_" + key] !== false; }
 function pso1Overlay() {   // the PSO-1 reticle (black), the circular field stop and a soft vignette, on a transparent disc
   if (SCOPE.overlay) return SCOPE.overlay;
@@ -3427,15 +3428,21 @@ async function mountScope(rig, VO) {
     if (obj) obj.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshPhysicalMaterial({ name: "pso1_objective_glass", color: 0x9d96c8, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.5, envMap: env, envMapIntensity: 2.4, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }); });
     if (eyeL) eyeL.visible = false;
     const q = (S.quality === "low") ? 256 : 512; SCOPE.rt = SCOPE.rt || new THREE.WebGLRenderTarget(q, q, { samples: 0 });
+    SCOPE.rtBack = SCOPE.rtBack || new THREE.WebGLRenderTarget(q, q, { samples: 0 });
     const disc = new THREE.CircleGeometry(SCOPE.lensR, 64); disc.rotateY(-Math.PI / 2);         // faces the eye (-x); its +u runs along +z = the viewer's right
     const img = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ name: "pso1_eyepiece_image", map: SCOPE.rt.texture }));
     const ov = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ name: "pso1_reticle", map: pso1Overlay(), transparent: true, depthWrite: false, toneMapped: false }));
     img.position.set(0.0149, 0, 0); ov.position.set(0.0146, 0, 0); img.renderOrder = 5; ov.renderOrder = 6; img.name = "pso1_eyepiece_image"; ov.name = "pso1_reticle_disc";
+    // Objective reverse-view disc (faces +x): shows zoomed-out / minified reverse view when looking from objective end
+    const objDisc = new THREE.CircleGeometry(SCOPE.objR, 64); objDisc.rotateY(Math.PI / 2);
+    const objImg = new THREE.Mesh(objDisc, new THREE.MeshBasicMaterial({ name: "pso1_objective_reverse_image", map: SCOPE.rtBack.texture, transparent: true, opacity: 0.85 }));
+    objImg.position.set(0.354, 0, 0); objImg.renderOrder = 4; objImg.name = "pso1_objective_reverse_image";
     const front = new THREE.Object3D(); front.position.set(0.362, 0, 0); front.name = "pso1_objective_eye";
     const eye = new THREE.Object3D(); eye.position.set(-0.075, 0, 0); eye.name = "pso1_shooter_eye";
-    mount.add(img, ov, front, eye); sc.add(img, ov, front, eye); img.position.set(0.0149, 0, 0);
-    rig.gltf.scene.add(mount); rig._scope = mount; SCOPE.mount = mount; SCOPE.rig = rig; SCOPE.front = front; SCOPE.eye = eye; SCOPE.img = img; SCOPE.ov = ov;
+    mount.add(img, ov, objImg, front, eye); sc.add(img, ov, objImg, front, eye); img.position.set(0.0149, 0, 0);
+    rig.gltf.scene.add(mount); rig._scope = mount; SCOPE.mount = mount; SCOPE.rig = rig; SCOPE.front = front; SCOPE.eye = eye; SCOPE.img = img; SCOPE.ov = ov; SCOPE.objImg = objImg;
     SCOPE.cam.fov = cfg.fov || 6; SCOPE.cam.updateProjectionMatrix();
+    SCOPE.camBack.fov = cfg.revFov || 100; SCOPE.camBack.updateProjectionMatrix();
     mount.visible = scopeOn(S.vehicle); syncScopeUi(); dirty = true;
   } catch (e) { rig._scope = null; console.warn("PSO-1 scope", e); msg("PSO-1 scope failed to load: " + e.message, true); }
 }
@@ -3449,9 +3456,19 @@ window.__scopeRender = () => {   // called just before the main view draws
   if (SCOPE.view) placeScopeEye();
   else { camera.updateMatrixWorld(); _sm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _sfr.setFromProjectionMatrix(_sm); SCOPE.img.getWorldPosition(_sp); if (!_sfr.containsPoint(_sp)) return false; }
   const want = (S.quality === "low") ? 256 : 512; if (SCOPE.rt.width !== want) SCOPE.rt.setSize(want, want);
+  if (SCOPE.rtBack && SCOPE.rtBack.width !== want) SCOPE.rtBack.setSize(want, want);
   const a = scopeAxisWorld(), cam = SCOPE.cam; cam.position.copy(a.p); cam.quaternion.copy(a.q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2)); cam.updateMatrixWorld(true);
   const vis = [m.visible]; m.visible = false;                                                    // the scope never sees itself
-  const prevT = r.getRenderTarget(), prevXr = r.xr.enabled; r.xr.enabled = false; r.setRenderTarget(SCOPE.rt); r.clear(); r.render(scene, cam); r.setRenderTarget(prevT); r.xr.enabled = prevXr;
+  const prevT = r.getRenderTarget(), prevXr = r.xr.enabled; r.xr.enabled = false;
+  r.setRenderTarget(SCOPE.rt); r.clear(); r.render(scene, cam);
+  if (SCOPE.rtBack && SCOPE.camBack && SCOPE.eye) {
+    const camB = SCOPE.camBack;
+    SCOPE.eye.getWorldPosition(camB.position);
+    camB.quaternion.copy(a.q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2));
+    camB.updateMatrixWorld(true);
+    r.setRenderTarget(SCOPE.rtBack); r.clear(); r.render(scene, camB);
+  }
+  r.setRenderTarget(prevT); r.xr.enabled = prevXr;
   m.visible = vis[0]; SCOPE.frames++; return true;
 };
 function placeScopeEye() {   // Scope view: the main camera on the scope axis behind the eyepiece. The lens image (6 deg of the world) is
@@ -4738,7 +4755,6 @@ if (DEBUG) {
 (function () {
   "use strict";
   const PLANNED_ASSETS = [
-    { label: "PSO-1 Hybrid r6 See-Through Optic [IN PROGRESS]", status: "IN PROGRESS" },
     { label: "T-64BV 64K Master + Full Interior (4 Cores) [IN PROGRESS]", status: "IN PROGRESS" },
     { label: "PKM Full Mechanical Rig + Reload [IN PROGRESS]", status: "IN PROGRESS" },
     { label: "SVD Full Mechanical Rig + Optics [IN PROGRESS]", status: "IN PROGRESS" },
@@ -4752,9 +4768,8 @@ if (DEBUG) {
 
   const ACCESSORIES_BY_GUN = {
     ak: [
-      { value: "none", label: "ACC: IRON SIGHTS (ACTIVE)", disabled: false },
-      { value: "pso1_legacy", label: "ACC: PSO-1 LEGACY PREVIEW (NO SEE-THROUGH)", disabled: false },
-      { value: "pso1_hybrid_r6", label: "ACC: PSO-1 HYBRID R6 SEE-THROUGH [IN PROGRESS]", disabled: true },
+      { value: "pso1_hybrid_r6", label: "ACC: PSO-1 HYBRID R6 SEE-THROUGH 4x (ACTIVE)", disabled: false },
+      { value: "none", label: "ACC: IRON SIGHTS (DETACH SCOPE)", disabled: false },
       { value: "pbs1", label: "ACC: PBS-1 SUPPRESSOR [IN PROGRESS]", disabled: true },
       { value: "gp25", label: "ACC: GP-25 GRENADE LAUNCHER [PLANNED]", disabled: true },
       { value: "drum75", label: "ACC: 75-RD DRUM MAG [PLANNED]", disabled: true }
@@ -4886,6 +4901,18 @@ if (DEBUG) {
         mp.value = ep.value;
         mp.dispatchEvent(new Event("change", { bubbles: true }));
         populateAccessories(ep.value);
+      });
+    }
+
+    const acc = document.getElementById("eveAccPicker");
+    if (acc) {
+      acc.addEventListener("change", () => {
+        const wantScope = acc.value === "pso1_hybrid_r6";
+        const attBtn = document.getElementById("att-pso1");
+        if (attBtn) {
+          const isOn = attBtn.getAttribute("aria-checked") === "true";
+          if (isOn !== wantScope) attBtn.click();
+        }
       });
     }
 
