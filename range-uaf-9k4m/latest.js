@@ -162,7 +162,8 @@
   window.arenaOpenInRange = openInRange;
   function card(b, M, compact) {
     const byId = window.ARENA_MODELS_BY_ID || {};
-    const pill = b.status === "passed" ? '<span class="pill ok">passed</span>' : b.status === "idle" ? '<span class="pill bad">no new build</span>' : '<span class="pill warn">in progress</span>';
+    // never "in progress" on a build card: running work is shown only in the "now" panel, from the live queue (CC-W QA, 5 Dec)
+    const pill = (b.status === "passed" ? '<span class="pill ok">done · passed</span>' : b.status === "idle" ? '<span class="pill bad">no new build</span>' : '<span class="pill ok">done · awaiting review</span>') + (b._latest ? ' <span class="pill warn">newest deliverable</span>' : "");
     const d = document.createElement("div"); d.className = "lt-card"; d.dataset.project = b.project;
     let h = `<h3>${esc(b.title)} ${pill}</h3><div class="meta" style="margin-top:0;">${esc(b.project)} · ${fmtDate(b.date_utc)}</div>`;
     const media = b.media || [];
@@ -183,9 +184,9 @@
     return d;
   }
   // ---------------------------------------------------------------- current / archive split (owner, 5 Dec ~02:30Z)
-  // current = running or queued now, finished in the last 24 h (queue), builds of the last 72 h, plus the newest
+  // current = running or queued now, finished in the last 24 h (queue), builds of the last 24 h, else the single newest
   // deliverable; everything older or superseded goes into ONE closed "Archive" fold at the bottom of each page.
-  const CURRENT_MS = 72 * 3600 * 1000;
+  const CURRENT_MS = 24 * 3600 * 1000;
   const PANE_EXTRA = { "Vehicles": "range", "SVD": "range", "Makarov": "range", "PKM": "range", "Special Arms": "range", "Malyuk": "range",
     "Tempest-7": "range", "Drones": "range", "Ammo": "range" };
   const paneOfProject = (p) => PANE_OF[p] || PANE_EXTRA[p] || null;
@@ -309,7 +310,8 @@
   function splitBuilds(list) {
     const now = Date.now(), cur = [], old = [];
     const sorted = list.slice().sort((a, b) => String(b.date_utc || "").localeCompare(String(a.date_utc || "")));
-    sorted.forEach((b, i) => { const t = Date.parse(b.date_utc || ""); if (b.status === "idle") return; ((!isNaN(t) && now - t <= CURRENT_MS) || (i === 0 && !cur.length) ? cur : old).push(b); });
+    sorted.forEach((b) => { const t = Date.parse(b.date_utc || ""); if (b.status === "idle") return; (!isNaN(t) && now - t <= CURRENT_MS ? cur : old).push(b); });
+    if (!cur.length && old.length) cur.push(Object.assign({}, old.shift(), { _latest: true }));   // nothing in 24 h: the single newest finished deliverable
     return [cur, old];
   }
   function buildGrid(title, sub, list, M) {
@@ -345,9 +347,9 @@
       const drawer = document.getElementById("range-drawer"), panel = drawer && drawer.querySelector(".proj-panel");
       if (panel) {
         const legacy = Array.from(panel.children).filter((el) => !el.classList.contains("order-box"));
-        panel.insertBefore(buildGrid("Current builds: 3D Range &amp; Armory", `Builds of the last 72 h and the newest deliverable, from manifest ${esc(M.order)} (${fmtDate(M.updated_utc)}).`, cur, M), panel.firstChild);
+        panel.insertBefore(buildGrid("Current builds: 3D Range &amp; Armory", `Builds of the last 24 h, or else the single newest finished deliverable, from manifest ${esc(M.order)} (${fmtDate(M.updated_utc)}).`, cur, M), panel.firstChild);
         panel.insertBefore(nowSection("range", nameOf("range"), S, cur), panel.firstChild);
-        archiveFold(panel, "3D Range & Armory", [old.length ? buildGrid("Older builds", "More than 72 h old.", old, M) : null, archivedJobs(S && S.projects.range), supersededModels(M, "range")], legacy);
+        archiveFold(panel, "3D Range & Armory", [old.length ? buildGrid("Older builds", "More than 24 h old.", old, M) : null, archivedJobs(S && S.projects.range), supersededModels(M, "range")], legacy);
       }
       document.getElementById("range-drawer")?.classList.add("open");
     }
@@ -379,8 +381,8 @@
         if (old.length) { const o = document.createElement("div"); o.innerHTML = `<h3 class="lt-ah">Earlier cinema stills (superseded or before 3 Dec)</h3><div class="lt-cine"></div>`; old.forEach((x) => o.querySelector(".lt-cine").appendChild(cinemaCard(x))); extra.push(o); }
       } else {
         const [cur, old] = splitBuilds(panes[id] || []);
-        if (cur.length) top.appendChild(buildGrid(`Current: ${esc(name)}`, `Builds of the last 72 h and the newest deliverable, from the manifest (${fmtDate(M.updated_utc)}).`, cur, M));
-        if (old.length) extra.push(buildGrid("Older builds", "More than 72 h old.", old, M));
+        if (cur.length) top.appendChild(buildGrid(`Current: ${esc(name)}`, `Builds of the last 24 h, or else the single newest finished deliverable, from the manifest (${fmtDate(M.updated_utc)}).`, cur, M));
+        if (old.length) extra.push(buildGrid("Older builds", "More than 24 h old.", old, M));
       }
       orderBoxes.forEach((ob) => top.appendChild(ob));
       c.insertBefore(top, c.firstChild);
