@@ -1030,7 +1030,7 @@ function fitStaticBox(rig) {
   refreshSkins(rig.outer);
   const box = new THREE.Box3().setFromObject(rig.outer); if (box.isEmpty()) return false;
   const c = box.getCenter(new THREE.Vector3()), r = Math.max(1e-3, box.getSize(new THREE.Vector3()).length() / 2);
-  const t = Math.tan(camera.fov * Math.PI / 360), d = (r * 1.12) / Math.min(t, t * camera.aspect);
+  const t = Math.tan(camera.fov * Math.PI / 360), d = (r * 1.12 * ((VIEWONLY[rig.vehicle] && VIEWONLY[rig.vehicle].fitScale) || 1)) / Math.min(t, t * camera.aspect);
   const side = (VIEWONLY[rig.vehicle] && VIEWONLY[rig.vehicle].viewSide) || 1;   // -1: frame from the far side (a cutaway whose section faces -z)
   camera.position.copy(c).addScaledVector(new THREE.Vector3(0.22 * side, 0.16, side).normalize(), d);
   camera.near = Math.max(0.001, d / 100); camera.far = Math.max(1200, d * 30); camera.updateProjectionMatrix();
@@ -3144,7 +3144,7 @@ const VIEWONLY = {
   "pkm-hd": { file: "models/pkm-hd.glb", label: "PKM 7.62x54R (finalized 4K HD, r3)", fitBox: true, lenM: 2.55, muzzleLocal: [0, 0, -0.585], autoRpm: 650 },
   "svd-16k-hd": { file: "models/svd-16k-hd.glb", label: "SVD Dragunov (finalized 16K HD, r3)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
   "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094], cutKey: "makarov-hd-cutaway" },
-  "makarov-hd-cutaway": { file: "models/makarov-hd-cutaway.glb", label: "Makarov PM cutaway (r6d, c440: 8 + 1 sectioned rounds)", fitBox: true, lenM: 1.6, doubleSide: true, noFire: true, asmKey: "makarov-hd", viewSide: -1 },   // 5 Dec: the accepted r6d, cut faces in red; WebP + meshopt 5.3 MB
+  "makarov-hd-cutaway": { file: "models/makarov-hd-cutaway.glb", label: "Makarov PM cutaway (r6d, c440: 8 + 1 sectioned rounds)", fitBox: true, lenM: 1.6, doubleSide: true, noFire: true, asmKey: "makarov-hd", viewSide: -1, fitScale: 0.78, prep: (sc) => cutawayReadable(sc) },   // 5 Dec: the accepted r6d, cut faces in red; WebP + meshopt 5.3 MB
   "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // re-bake with real blued-steel albedo: its own maps, no override
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
@@ -3321,8 +3321,25 @@ window.__scopeDbg = () => { const w = (o) => { const v = new THREE.Vector3(); o.
   return { eye: w(SCOPE.eye), img: w(SCOPE.img), front: w(SCOPE.front), cam: camera.position.toArray().map((x) => +x.toFixed(3)), scale: sc.toArray().map((x) => +x.toFixed(3)), axis: scopeAxisWorld().x.toArray().map((x) => +x.toFixed(3)), tgt: tgt3.group.position.toArray(), tgtVis: tgt3.group.visible, dirty }; };
 window.__scopeNudgeTarget = (dz) => { tgt3.group.position.z += dz; dirty = true; };   // QA hook: move the target, the lens must change
 window.__scopePlaceTarget = (dist, side = 0) => { if (!SCOPE.front) return null; const a = scopeAxisWorld(); tgt3.group.position.copy(a.p).addScaledVector(a.x, dist); tgt3.group.position.z += side; dirty = true; return tgt3.group.position.toArray(); };   // QA hook: stand the target on the scope axis
+// CC-W QA 5 Dec: the Makarov cutaway read near-black inside (the blued 4K albedo, two-sided, in the cavities the key light cannot
+// reach). For a cutaway: steel parts get a mid-grey satin steel floor (albedo ~0.25 under the texture) and a stronger environment,
+// the rounds get real brass / copper jacket / lead / powder, and a soft fill light rides with the model from the cut side.
+function cutawayReadable(sc) {
+  const mk = (name, rgb, metal, rough) => new THREE.MeshStandardMaterial({ name, color: new THREE.Color().setRGB(...rgb), metalness: metal, roughness: rough, side: THREE.DoubleSide, envMapIntensity: 1.8 });
+  const brass = mk("cut_brass", [0.80, 0.56, 0.23], 1, 0.28), jacket = mk("cut_jacket", [0.78, 0.47, 0.30], 1, 0.3), lead = mk("cut_lead", [0.33, 0.33, 0.35], 0.6, 0.55), powder = mk("cut_powder", [0.16, 0.17, 0.12], 0, 0.95);
+  const steel = new Map();
+  sc.traverse((o) => { if (!o.isMesh) return; const n = o.name || (o.parent && o.parent.name) || "";
+    if (/__case|primer_cup/.test(n)) o.material = brass; else if (/bullet_jacket/.test(n)) o.material = jacket; else if (/bullet_core/.test(n)) o.material = lead; else if (/powder|primer_mix/.test(n)) o.material = powder;
+    else for (const [i, m] of [].concat(o.material).entries()) { if (!m || !m.isMeshStandardMaterial || /section/.test(m.name)) continue;
+      let c = steel.get(m); if (!c) { c = m.clone(); c.name = m.name + "_cutaway_lit"; c.color.setRGB(2.6, 2.6, 2.7); c.metalness = Math.min(c.metalness, 0.55); c.metalnessMap = null; c.roughness = 0.5; c.envMapIntensity = 2.2; c.side = THREE.DoubleSide; steel.set(m, c); }
+      if (Array.isArray(o.material)) o.material[i] = c; else o.material = c; } });
+  const box = new THREE.Box3().setFromObject(sc), ctr = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length();
+  const fill = new THREE.DirectionalLight(0xfff4e6, 1.6); fill.name = "cutaway_fill"; fill.position.copy(ctr).add(new THREE.Vector3(0.3 * r, 0.5 * r, -2 * r)); fill.target.position.copy(ctr); sc.add(fill, fill.target);
+  const rim = new THREE.PointLight(0xffffff, 0.6, 0, 2); rim.name = "cutaway_rim"; rim.position.copy(ctr).add(new THREE.Vector3(-0.4 * r, 0.2 * r, -0.8 * r)); sc.add(rim);
+}
 function setupStaticGun(rig, VO) {
   const g = rig && rig.gltf; if (!g || !g.scene || rig._gunSetup) return; rig._gunSetup = true;
+  if (VO.prep) try { VO.prep(g.scene); } catch (e) { console.warn("prep", e); }
   rig.muzzleNode = g.scene.getObjectByName("muzzle_point") || g.scene.getObjectByName("muzzle") || null;
   if (!rig.muzzleNode && VO.muzzleLocal) { const m = new THREE.Object3D(); m.name = "muzzle_point_from_manifest"; m.position.fromArray(VO.muzzleLocal); g.scene.add(m); rig.muzzleNode = m; }   // the ok-arena builds publish muzzlePoint in model space
   if (VO.doubleSide) g.scene.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) { m.side = THREE.DoubleSide; m.needsUpdate = true; } });
