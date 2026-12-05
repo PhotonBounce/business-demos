@@ -3040,7 +3040,7 @@ const VIEWONLY = {
   // (gun / hull / turret), so vehfire.js found none of the named barrels, coax guns or the 40 Grad tubes and fell back to ONE default
   // muzzle. The rigged builds carry those names; they are the ones that fired from their real barrels and tubes.
   t64bv: { file: "models/t64bv-v4.glb.gz.b64.txt", label: "T-64BV", lenM: 9.225 },
-  bmp3: { file: "models/bmp3.glb.gz.b64.txt", label: "BMP-3", lenM: 7.1 },
+  bmp3: { file: "models/bmp3-hdskin.glb.gz.b64.txt", label: "BMP-3", lenM: 7.1, prep: (sc) => vehGlass(sc) },   // 5 Dec: HD skin (c420) on the rigged mesh: albedo + roughness (uv_sha 7a1f3e4b); the metal / normal bakes came out on a different UV layout and are left out until rebaked. Previous build: models/bmp3.glb.gz.b64.txt
   bm21: { file: "models/bm21-hdskin.glb.gz.b64.txt", label: "BM-21 Grad", lenM: 7.4, prep: (sc) => vehGlass(sc) },   // 5 Dec: the HD 8K skin baked onto the RIGGED mesh (c420, selected-to-active, uv_sha be7f9072): 4K albedo + ORM + normal, all 282 named parts kept for vehfire. Previous unskinned build: models/bm21.glb.gz.b64.txt
   "fort12-wip": { file: "models/fort12-wip.glb", label: "RPC Fort-12 (Ukraine, 9x18mm) [WIP]", lenM: 1.65 },
   "fort12-cutaway-wip": { file: "models/fort12-cutaway-wip.glb", label: "RPC Fort-12 Cutaway [WIP]", lenM: 1.65 },
