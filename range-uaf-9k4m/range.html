@@ -3041,7 +3041,7 @@ const VIEWONLY = {
   // muzzle. The rigged builds carry those names; they are the ones that fired from their real barrels and tubes.
   t64bv: { file: "models/t64bv-v4.glb.gz.b64.txt", label: "T-64BV", lenM: 9.225 },
   bmp3: { file: "models/bmp3.glb.gz.b64.txt", label: "BMP-3", lenM: 7.1 },
-  bm21: { file: "models/bm21-hdskin.glb.gz.b64.txt", label: "BM-21 Grad", lenM: 7.4 },   // 5 Dec: the HD 8K skin baked onto the RIGGED mesh (c420, selected-to-active, uv_sha be7f9072): 4K albedo + ORM + normal, all 282 named parts kept for vehfire. Previous unskinned build: models/bm21.glb.gz.b64.txt
+  bm21: { file: "models/bm21-hdskin.glb.gz.b64.txt", label: "BM-21 Grad", lenM: 7.4, prep: (sc) => vehGlass(sc) },   // 5 Dec: the HD 8K skin baked onto the RIGGED mesh (c420, selected-to-active, uv_sha be7f9072): 4K albedo + ORM + normal, all 282 named parts kept for vehfire. Previous unskinned build: models/bm21.glb.gz.b64.txt
   "fort12-wip": { file: "models/fort12-wip.glb", label: "RPC Fort-12 (Ukraine, 9x18mm) [WIP]", lenM: 1.65 },
   "fort12-cutaway-wip": { file: "models/fort12-cutaway-wip.glb", label: "RPC Fort-12 Cutaway [WIP]", lenM: 1.65 },
   "svd-v6-ria": { file: "models/svd-v6-ria.glb", label: "SVD Dragunov v6 RIA + PSO-1", lenM: 2.6 },
@@ -3324,6 +3324,16 @@ window.__scopePlaceTarget = (dist, side = 0) => { if (!SCOPE.front) return null;
 // CC-W QA 5 Dec: the Makarov cutaway read near-black inside (the blued 4K albedo, two-sided, in the cavities the key light cannot
 // reach). For a cutaway: steel parts get a mid-grey satin steel floor (albedo ~0.25 under the texture) and a stronger environment,
 // the rounds get real brass / copper jacket / lead / powder, and a soft fill light rides with the model from the cut side.
+// CC-W QA 5 Dec: the HD vehicle bakes paint the glass white (the bake has no glass under it). Window, sight and lamp glass get a dark
+// tinted glass: albedo 0.02, roughness 0.05, clear coat and a strong environment reflection. Lamp lenses stay a little lighter.
+function vehGlass(sc) {
+  const win = new THREE.MeshPhysicalMaterial({ name: "veh_glass_tinted", color: new THREE.Color().setRGB(0.02, 0.022, 0.024), metalness: 0, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.0, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+  const lens = new THREE.MeshPhysicalMaterial({ name: "veh_lamp_lens", color: new THREE.Color().setRGB(0.10, 0.10, 0.09), metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6 });
+  let n = 0; sc.traverse((o) => { if (!o.isMesh) return; const nm = (o.name || "") + " " + ((o.parent && o.parent.name) || "");
+    if (/(_glass|windscreen|windshield|window_glass|vision_block|periscope_glass|sight_glass)/i.test(nm) && !/frame/i.test(nm)) { o.material = win; n++; }
+    else if (/_lens\b|_lens_|lens_[lr]\b/i.test(nm)) { o.material = lens; n++; } });
+  sc.userData.glassParts = n;
+}
 function cutawayReadable(sc) {
   const mk = (name, rgb, metal, rough) => new THREE.MeshStandardMaterial({ name, color: new THREE.Color().setRGB(...rgb), metalness: metal, roughness: rough, side: THREE.DoubleSide, envMapIntensity: 1.8 });
   const brass = mk("cut_brass", [0.80, 0.56, 0.23], 1, 0.28), jacket = mk("cut_jacket", [0.78, 0.47, 0.30], 1, 0.3), lead = mk("cut_lead", [0.33, 0.33, 0.35], 0.6, 0.55), powder = mk("cut_powder", [0.16, 0.17, 0.12], 0, 0.95);
