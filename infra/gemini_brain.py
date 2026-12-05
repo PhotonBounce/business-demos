@@ -177,6 +177,35 @@ def should_respond(comment):
     return any(t in low for t in TRIGGERS)
 
 
+def discover_models(api_key):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    req = urllib.request.Request(url, headers={"User-Agent": "photonbounce-gemini-brain"})
+    flash, pro = FLASH_MODEL, PRO_MODEL
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            items = json.loads(r.read().decode("utf-8")).get("models", [])
+        gen = [
+            m.get("name", "").replace("models/", "")
+            for m in items
+            if "generateContent" in (m.get("supportedGenerationMethods") or [])
+        ]
+        gen = [m for m in gen if not any(x in m.lower() for x in ("image", "tts", "audio", "embedding", "aqa", "robotics", "computer"))]
+        for pref in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest", "gemini-1.5-flash"):
+            hits = [m for m in gen if m == pref or m.startswith(pref + "-")]
+            if hits:
+                flash = hits[0]
+                break
+        for pref in ("gemini-2.5-pro", "gemini-pro-latest", "gemini-1.5-pro"):
+            hits = [m for m in gen if m == pref or m.startswith(pref + "-")]
+            if hits:
+                pro = hits[0]
+                break
+        log(f"discovered flash={flash} pro={pro} (from {len(gen)} gen models)")
+    except Exception as e:
+        log(f"model discovery fallback: {e}")
+    return flash, pro
+
+
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     gh_tok = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -186,8 +215,11 @@ def main():
 
     st = load_state()
     st["boot_count"] = int(st.get("boot_count", 0)) + 1
+    flash_m, pro_m = discover_models(api_key)
+    st["flash_model"] = flash_m
+    st["pro_model"] = pro_m
     save_state(st)
-    log(f"started boot=#{st['boot_count']} flash={FLASH_MODEL} pro={PRO_MODEL} last_id={st['last_comment_id']}")
+    log(f"started boot=#{st['boot_count']} flash={flash_m} pro={pro_m} last_id={st['last_comment_id']}")
 
     if not st.get("bootstrap_done"):
         try:
@@ -201,7 +233,7 @@ def main():
                 "reserving Pro for complex reviews, and list 3 concise ways you can offload triage/review "
                 "from PC Antigravity while the PhotonBounce repo quota freeze is resolved.\n\n" + ctx
             )
-            reply, usd, _ = call_gemini(api_key, FLASH_MODEL, prompt, "bootstrap_first_task")
+            reply, usd, _ = call_gemini(api_key, flash_m, prompt, "bootstrap_first_task")
             if reply:
                 posted = post_comment(gh_tok, f"{SELF_TAG} ONLINE (persistent VM `fleet-nudger-micro`, `gemini-api-brain.service`)\n\n{reply}")
                 st["last_comment_id"] = max(st["last_comment_id"], int(posted["id"]))
@@ -223,7 +255,7 @@ def main():
                 save_state(st)
                 if should_respond(c):
                     body_txt = c.get("body") or ""
-                    model = PRO_MODEL if any(p in body_txt.lower() for p in PRO_TRIGGERS) else FLASH_MODEL
+                    model = pro_m if any(p in body_txt.lower() for p in PRO_TRIGGERS) else flash_m
                     log(f"trigger matched on #{cid}; calling {model}")
                     reply, usd, _ = call_gemini(api_key, model, f"New #2246 comment #{cid}:\n\n{body_txt[:6000]}", f"comment_{cid}")
                     if reply:
