@@ -3134,9 +3134,10 @@ const VIEWONLY = {
     matTune: (m) => { if (/wood/i.test(m.name)) { m.envMapIntensity = 1.35; return; } if (!m.userData.tuned) { m.userData.tuned = true; m.map = null; m.color.setRGB(0.055, 0.058, 0.066); } m.envMapIntensity = 1.6; } },   // the near-black albedo carries no detail; normal + roughness/metal maps keep the bake's edges and wear   // passed 4 Dec; muzzle at -X in the bake
   // ---- the owner's own uploads (4 Dec 10:03Z, media-exacto exacto/owner-uploads/2026-12-04/); web builds: triangles, WebP, meshopt
   "owner-ak-whole-rifle": { file: "models/owner-ak-whole-rifle.glb", label: "OWNER UPLOAD · AK Assault Rifle (whole)", fitBox: true, lenM: 2.3, flipX: true },
-  "owner-magnum-revolver": { file: "models/owner-magnum-revolver.glb", label: "OWNER UPLOAD · Magnum Revolver", fitBox: true, lenM: 1.6, revolver: true,
-    // one white-ish Tripo material: rendered as brushed stainless (metal, mid gloss, colour down) so it stays under the bloom threshold; the grip stays rubber
-    matTune: (m, o) => { if (!m.userData.tuned) { m.userData.tuned = true; m.color.multiplyScalar(0.8); } m.metalness = 0.55; m.roughness = 0.42; m.envMapIntensity = 0.55; } },
+  "owner-magnum-revolver": { file: "models/owner-magnum-revolver-r1.glb", label: "OWNER UPLOAD · Magnum Revolver (r1: clean PBR, reload)", fitBox: true, lenM: 1.6, revolver: true,
+    // 4 Dec r1 (CC-W): baked shadows/checker atlas replaced by clean 4K PBR (8K masters on media-exacto), smoothed parts, 6 cartridges
+    // + 6 spent cases, crane pivot and a "reload" clip; its own maps carry metal/rough, so only the reflection strength is set here
+    matTune: (m) => { if (m.name === "rev_PBR" && !m.userData.tuned) { m.userData.tuned = true; m.color.setScalar(0.78); m.roughness = 1.6; } m.envMapIntensity = m.name === "rev_PBR" ? 0.45 : 0.6; } },   // satin stainless in the arena (roughness map x1.6): the sun highlight on a 0.2-rough barrel crossed the bloom threshold
   "owner-ua-soldier-rigged": { file: "models/owner-ua-soldier-rigged.glb", label: "OWNER UPLOAD · UA Soldier (rigged)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
   "owner-ua-soldier-dancing-rigged": { file: "models/owner-ua-soldier-dancing-rigged.glb", label: "OWNER UPLOAD · UA Soldier (dancing rig)", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true },
   "owner-ru-soldier": { file: "models/owner-ru-soldier.glb", label: "OWNER UPLOAD · RU Soldier", fitBox: true, lenM: 1, heightM: 1.8, noScale: true, noFire: true }
@@ -3192,6 +3193,7 @@ function attachClips(key, rig) {
 window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig.playClip(name, loop) : 0);
 (function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0;
   if (r && r.mixer && performance.now() < r.clipUntil) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +(r.mixer.time || 0).toFixed(2) }; }
+  else if (r && r.mixer && r.clipUntil && r.clipUntil !== Infinity && VIEWONLY[r.vehicle] && VIEWONLY[r.vehicle].autoClip) r.playClip(VIEWONLY[r.vehicle].autoClip, true);   // a one-shot (Benz steer) hands back to the loop
   clipTick(t); }); })();
 // 4 Dec (owner QA): view-only guns that ship their own rig (Fort-12 v5.1: "fire", "fire_last", "reload", "reload_empty" clips and a
 // "muzzle_point" empty) play those clips on FIRE / RELOAD (attachClips mixer) and flash from the muzzle node; doubleSide fixes single-sided exports
