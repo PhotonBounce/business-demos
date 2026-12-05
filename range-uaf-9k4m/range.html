@@ -3832,6 +3832,35 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
         mp.dispatchEvent(new Event("change"));
       }
     }
+    // Collapsed accordion at the bottom of each project tab for archived/outdated models
+    let archFold = document.getElementById("archivedProjAccordion");
+    if (!archFold) {
+      archFold = document.createElement("details");
+      archFold.id = "archivedProjAccordion";
+      archFold.className = "about";
+      archFold.style.cssText = "margin:14px 0 6px;padding:8px 12px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.25);border-radius:8px;";
+      const host = document.querySelector("details.about")?.parentElement || document.body;
+      host.appendChild(archFold);
+    }
+    const archivedList = (manifest.models || []).filter((m) => m.superseded && (m.project || "Other") === activeProject);
+    archFold.open = false;
+    if (archivedList.length) {
+      archFold.style.display = "";
+      archFold.innerHTML = `<summary style="cursor:pointer;color:#94a3b8;font-size:13px;font-weight:600;">&#128230; Archived / Outdated ${activeProject || "Project"} Models (${archivedList.length}) — click to expand</summary>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">` +
+        archivedList.map((m) => {
+          const val = VIEWONLY[m.id] ? "veh:" + m.id : (m.range_key || "veh:" + m.id);
+          return `<button type="button" class="arch-model-btn" data-val="${val}" data-id="${m.id}" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer;">${m.label}</button>`;
+        }).join("") + `</div>`;
+      archFold.querySelectorAll(".arch-model-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (typeof applyAsset === "function") applyAsset(btn.dataset.val);
+        });
+      });
+    } else {
+      archFold.style.display = "none";
+      archFold.innerHTML = "";
+    }
   }
 
   const wipToggle = $("showWipToggle");

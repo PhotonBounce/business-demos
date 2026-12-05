@@ -1,16 +1,16 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
   "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
-  "updated_utc": "2026-12-05T05:20:00Z",
+  "updated_utc": "2026-12-05T12:25:48Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
   "counts": {
-    "models": 51,
+    "models": 45,
     "sound_groups": 3,
-    "passed": 6,
-    "wip": 45,
-    "superseded_hidden": 95,
+    "passed": 4,
+    "wip": 41,
+    "superseded_hidden": 101,
     "models_in_manifest": 146,
     "added_this_order": 21,
     "latest_builds": 14,
@@ -437,7 +437,10 @@
       "version": "published",
       "project": "Fort-12",
       "status": "passed",
-      "range_key": "gun:FORT12"
+      "range_key": "gun:FORT12",
+      "superseded": true,
+      "superseded_by": "fort12-v51",
+      "archived_reason": "Superseded by Fort-12 v5.1"
     },
     {
       "id": "fort12-wip",
@@ -1217,7 +1220,10 @@
       "version": "published",
       "project": "SVD",
       "status": "passed",
-      "range_key": "gun:SVD"
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "superseded_by": "svd-16k-hd",
+      "archived_reason": "Superseded by SVD c127 fix1 + PSO-1 r6 (5 Dec)"
     },
     {
       "id": "svd-glass-pso1",
@@ -1627,7 +1633,10 @@
       "source": "exacto/weapons/ak-accessories-tripo/pso1/pso1_tripo.glb.part000-001",
       "note": "Tripo image-to-model; input CC BY 3.0 Herr chris (see LICENCE.md beside the source)",
       "source_bytes": 63307328,
-      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto",
+      "superseded": true,
+      "superseded_by": "ak-acc-pso1-r6",
+      "archived_reason": "Early Tripo prototype; superseded by measured/hybrid PSO-1"
     },
     {
       "id": "ak-acc-tripo-gp25",
@@ -1644,7 +1653,10 @@
       "source": "exacto/weapons/ak-accessories-tripo/gp25/gp25_tripo.glb.part000-001",
       "note": "Tripo image-to-model",
       "source_bytes": 64831860,
-      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto",
+      "superseded": true,
+      "superseded_by": "ak-acc-gp25-r7",
+      "archived_reason": "Early Tripo prototype; superseded by GP-25 r7"
     },
     {
       "id": "ak-acc-tripo-bayonet6kh4",
@@ -1661,7 +1673,10 @@
       "source": "exacto/weapons/ak-accessories-tripo/bayonet6kh4/bayonet6kh4_tripo.glb.part000-001",
       "note": "Tripo image-to-model",
       "source_bytes": 64589712,
-      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto",
+      "superseded": true,
+      "superseded_by": "ak-acc-bayonet6kh4-r2",
+      "archived_reason": "Early Tripo prototype; superseded by 6Kh4 r2"
     },
     {
       "id": "ak-acc-tripo-akmmag",
@@ -1678,7 +1693,10 @@
       "source": "exacto/weapons/ak-accessories-tripo/akmmag/akmmag_tripo.glb.part000-001",
       "note": "Tripo image-to-model",
       "source_bytes": 67693288,
-      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto"
+      "web_build": "web build: textures WebP <=4096 px + meshopt geometry (EXT_meshopt_compression); source GLB unchanged on media-exacto",
+      "superseded": true,
+      "superseded_by": "ak-acc-akmmag-r2",
+      "archived_reason": "Early Tripo prototype; superseded by AKM mag r2"
     },
     {
       "id": "ak-acc-pso1-r6",
@@ -2279,6 +2297,33 @@
     }
   ],
   "latest_builds": [
+    {
+      "title": "AK-47 Type 2 m8r2 (4K Baked \u2014 5 Dec)",
+      "project": "AK-47",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:25:48Z",
+      "status": "passed",
+      "range_key": "veh:ak47-type2-m7",
+      "note": "Deployed ak47-type2-m8r2.glb (11.70 MB, 4K baked; magazine depth, handguard & stock bevel fixes)"
+    },
+    {
+      "title": "SVD Dragunov c127 fix1 + PSO-1 r6 (5 Dec)",
+      "project": "SVD",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:25:48Z",
+      "status": "passed",
+      "range_key": "veh:svd-16k-hd",
+      "note": "Deployed svd-c127-fix1-scope.glb (47.49 MB; bipod snap + PSO-1 r6 scope)"
+    },
+    {
+      "title": "RU & UA Rifleman r2 NPCs (5 Dec Loco/Seams/AK Fix)",
+      "project": "NPCs",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:25:48Z",
+      "status": "passed",
+      "range_key": "veh:npc-ua-rifleman-r2",
+      "note": "Deployed Dec 5 npc_ru_r2_game.glb (24.87 MB) & npc_ua_r2_game.glb (27.49 MB)"
+    },
     {
       "project": "AK-47",
       "title": "Owner Drive models (5): AK rifle, 11-part Magnum revolver, UA soldier x2, RU soldier",
