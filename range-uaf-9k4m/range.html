@@ -1652,7 +1652,7 @@ function frame(now) {
   if (flying.length && rawDt > 0) { stepPhysics(Math.min(1, rawDt) / S.speed); dirty = true; }
   stepTracers(now / 1000);
   if (laser.line && laser.line.visible) { stepLaser(); dirty = true; }
-  if (dirty && hqView && !window.__NORENDER) { hqView.render(); dirty = false; S.frames = (S.frames || 0) + 1; fpsWatch(now); }
+  if (dirty && hqView && !window.__NORENDER) { if (window.__scopeRender) window.__scopeRender(); hqView.render(); dirty = false; S.frames = (S.frames || 0) + 1; fpsWatch(now); }
 }
 requestAnimationFrame(frame);
 
@@ -2699,14 +2699,16 @@ function buildToolbar() {
   sep();
   // view
   tog("tb-cut", "cut", "Cutaway", $("cut")); tog("tb-glass", "glass", "Glass side", $("glass")); pop("tb-skin", "skin", "Skin (finish)", $("skin")); tog("tb-voxel", "voxel", "Voxel (blocks, any skin)", $("voxel"));
-  mk("tb-att", "att", "Attachments", (b) => openPop(b, "Attachments (" + GUNS[S.gun].name + ")", (p) => {
+  mk("tb-att", "att", "Attachments", (b) => openPop(b, "Attachments (" + (S.vehicle && VIEWONLY[S.vehicle] ? VIEWONLY[S.vehicle].label : GUNS[S.gun].name) + ")", (p) => {
+    if (S.vehicle && VIEWONLY[S.vehicle] && VIEWONLY[S.vehicle].scope) { const key = S.vehicle, b2 = document.createElement("button"); b2.type = "button"; b2.setAttribute("role", "menuitemcheckbox"); b2.id = "att-pso1"; b2.textContent = "PSO-1 4x scope (side rail)";
+      b2.setAttribute("aria-checked", String(scopeOn(key))); b2.addEventListener("click", () => { const on = !scopeOn(key); setScopeMounted(key, on); b2.setAttribute("aria-checked", String(on)); }); p.appendChild(b2); return; }
     const a = attOf(S.gun);
     const items = [["laser", "Laser: off / red / green"], ["light", "Flashlight"], ["supp", "Suppressor"], ["reddot", "Red-dot optic"], ["extmag", S.gun === "AK" ? "75-round drum" : S.gun === "GAT" ? "1,000-round backpack feed" : "12-round magazine"], ["brake", "Muzzle brake"]].filter(([k]) => S.gun !== "GAT" || !["supp", "brake"].includes(k));   // a six-barrel cluster takes no single suppressor or brake
     for (const [k, label] of items) { const b2 = document.createElement("button"); b2.type = "button"; b2.setAttribute("role", "menuitemcheckbox"); b2.id = "att-" + k;
       const txt = () => (k === "laser" ? `Laser: ${a.laser || "off"}` : label) ; b2.textContent = txt(); b2.setAttribute("aria-checked", String(!!a[k]));
       b2.addEventListener("click", () => { if (k === "laser") a.laser = a.laser === "red" ? "green" : a.laser === "green" ? null : "red"; else a[k] = !a[k]; setAtt(S.gun, a); b2.textContent = txt(); b2.setAttribute("aria-checked", String(!!a[k])); });
       p.appendChild(b2); }
-  })).setAttribute("aria-haspopup", "menu"); pop("tb-cam", "cam", "Camera: gun / target / over the shoulder", $("cam"));
+  })).setAttribute("aria-haspopup", "menu"); mk("tb-scope", "cam", "Scope view: look through the PSO-1 (4x)", () => setScopeView(!SCOPE.view), "4x").hidden = true; pop("tb-cam", "cam", "Camera: gun / target / over the shoulder", $("cam"));
   mk("tb-room", "quality", "Range: outdoor, or the indoor room and its setup", (b) => roomMenu(b), "ROOM").setAttribute("aria-haspopup", "menu");
   pop("tb-veh", "quality", "Vehicles: T-64BV, Tractor UA with the Tempest-6, BMP-3 v5, BM-21 Grad v5", $("vehicle"));
   tog("tb-npc", "npc", "NPCs: a Ukrainian and a Russian private downrange (they aim when you fire)", $("npcs")); tog("tb-autorot", "autorot", "Auto-rotate", $("autorot")); pop("tb-quality", "quality", "Render quality", $("quality")); adopt($("resetView"), "resetView", "Reset view");
@@ -3028,6 +3030,7 @@ try {
   for (const [id, attr] of [["gunSeg", "gun"], ["vehSeg", "veh"]]) { const g = $(id); if (!g) continue; for (const b of g.querySelectorAll("button")) { const a = MODEL_AGE[b.dataset[attr]]; if (a) { b.dataset.age = a; b.title = (b.title ? b.title + " \u00b7 " : "") + a; } } }
   updateAgeWarn();
 } catch (e) { console.warn("age marks", e); }
+const PSO1_ON_AK = { url: "models/pso1-r6.glb", pos: [0.70, 0.11, -0.017], yaw: Math.PI, fov: 6 };
 const VIEWONLY = {
   // 4 Dec (owner QA): the HD-4K swaps (t64bv-hd-4k, bmp3-hd-4k, bm21-hd-4k) are decimated bake meshes with only three merged nodes
   // (gun / hull / turret), so vehfire.js found none of the named barrels, coax guns or the 40 Grad tubes and fell back to ONE default
@@ -3137,7 +3140,7 @@ const VIEWONLY = {
   "pkm-hd": { file: "models/pkm-hd.glb", label: "PKM 7.62x54R (finalized 4K HD, r3)", fitBox: true, lenM: 2.55, muzzleLocal: [0, 0, -0.585], autoRpm: 650 },
   "svd-16k-hd": { file: "models/svd-16k-hd.glb", label: "SVD Dragunov (finalized 16K HD, r3)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
   "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094] },
-  "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8 },   // re-bake with real blued-steel albedo: its own maps, no override
+  "ak47-type2-m7": { file: "models/ak47-type2-m7.glb", label: "AK-47 TYPE 2 (photo-measured, m7)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // re-bake with real blued-steel albedo: its own maps, no override
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
     // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
@@ -3207,6 +3210,107 @@ window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig
   clipTick(t); }); })();
 // 4 Dec (owner QA): view-only guns that ship their own rig (Fort-12 v5.1: "fire", "fire_last", "reload", "reload_empty" clips and a
 // "muzzle_point" empty) play those clips on FIRE / RELOAD (attachClips mixer) and flash from the muzzle node; doubleSide fixes single-sided exports
+// ================================================================== PSO-1 4x scope on the AK Type 2 (owner, 5 Dec 2026)
+// "allow the newly built scope to be on it as a default and make sure you can see through the glass in the scope ... a magnified
+// version of whatever". The PSO-1 r6 (exacto/weapons/ak-accessories-real/pso1/r6, 76 named parts, WebP + meshopt for the web) is
+// authored eyepiece at x = 0, objective at +x 0.356 m, bore on the x axis, bracket hanging to -y / -z. On the AK m7 (muzzle at
+// model x = 0, stock to +x, receiver x 0.368-0.677 m, top y 0.036, sides z = +-0.020) it turns 180 deg about y so the objective
+// faces the muzzle, the eyepiece sits over the rear of the receiver and the side-rail jaw lands on the receiver wall.
+// The objective reads as coated glass; the eyepiece shows a live render from a second camera (6 deg field = PSO-1 4x) aimed down
+// the scope axis, under a circular vignette and the PSO-1 chevrons, windage scale and rangefinder. That camera renders only while
+// the eyepiece is on screen (or in Scope view), at 256 px on Low quality and 512 px otherwise.
+const SCOPE = { gltf: null, loading: null, mount: null, rig: null, rt: null, cam: new THREE.PerspectiveCamera(6, 1, 0.05, 6000), eye: null, front: null, lensR: 0.016, view: null, overlay: null, frames: 0 };
+function scopeOn(key) { return !!(VIEWONLY[key] && VIEWONLY[key].scope) && prefs["scope_" + key] !== false; }
+function pso1Overlay() {   // the PSO-1 reticle (black), the circular field stop and a soft vignette, on a transparent disc
+  if (SCOPE.overlay) return SCOPE.overlay;
+  const N = 1024, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), C = N / 2, R = N / 2;
+  const vg = g.createRadialGradient(C, C, R * 0.78, C, C, R * 0.985); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(0.7, "rgba(0,0,0,0.55)"); vg.addColorStop(1, "rgba(0,0,0,1)");
+  g.fillStyle = vg; g.fillRect(0, 0, N, N);
+  g.strokeStyle = "#0b0b0b"; g.fillStyle = "#0b0b0b"; g.lineWidth = N * 0.0045; g.lineCap = "round";
+  const u = N * 0.0105;                                                                       // one division (1 thousandth) at this scale
+  const chev = (y, w) => { g.beginPath(); g.moveTo(C - w, y + w * 1.15); g.lineTo(C, y); g.lineTo(C + w, y + w * 1.15); g.stroke(); };
+  chev(C, u * 1.6); for (let k = 1; k <= 3; k++) chev(C + k * u * 3.4, u * 1.15);              // aim chevron + 1100 / 1200 / 1300 m chevrons below
+  g.beginPath(); g.moveTo(C, C + u * 13); g.lineTo(C, C + u * 24); g.stroke();                  // the post under the chevrons
+  g.beginPath(); g.moveTo(C - u * 10.5, C); g.lineTo(C - u * 2.2, C); g.moveTo(C + u * 2.2, C); g.lineTo(C + u * 10.5, C); g.stroke();   // windage line
+  for (let k = 1; k <= 10; k++) { const h = (k % 5 === 0 ? 1.3 : 0.7) * u; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(C + sx * k * u, C); g.lineTo(C + sx * k * u, C - h); g.stroke(); } }
+  g.font = `600 ${Math.round(u * 1.5)}px system-ui, sans-serif`; g.textAlign = "center"; g.fillText("10", C - u * 10, C - u * 1.8); g.fillText("10", C + u * 10, C - u * 1.8);
+  const bx = C - u * 18, by = C + u * 15;                                                      // the stadiametric rangefinder, lower left: a 1.7 m man between the lines
+  g.lineWidth = N * 0.0035; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + u * 12, by); g.stroke();
+  g.beginPath(); for (let i = 0; i <= 40; i++) { const t = i / 40, x = bx + t * u * 12, y = by - u * (1.7 * 10 / (2 + 8 * t)); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  g.font = `600 ${Math.round(u * 1.25)}px system-ui, sans-serif`; ["2", "4", "6", "8", "10"].forEach((t, i) => g.fillText(t, bx + (i / 4) * u * 12, by - u * (1.7 * 10 / (2 + 8 * (i / 4))) - u * 0.7));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (SCOPE.overlay = t);
+}
+async function mountScope(rig, VO) {
+  if (!rig || !rig.gltf || rig._scope) return; const cfg = VO.scope; rig._scope = "loading";
+  try {
+    SCOPE.loading ||= fetchGLB(cfg.url, "PSO-1 4x scope"); const gl = await SCOPE.loading;
+    const mount = new THREE.Group(); mount.name = "pso1_mount"; mount.position.fromArray(cfg.pos); mount.rotation.y = cfg.yaw || 0;
+    const sc = gl.scene.clone(true); mount.add(sc); const env = renderer ? roomEnvFor(renderer) : null;
+    sc.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.material = [].concat(o.material).map((m) => { const c = m.clone(); if (env && c.isMeshStandardMaterial) { c.envMap = env; c.envMapIntensity = Math.max(1, c.envMapIntensity || 1); } return c; }); if (o.material.length === 1) o.material = o.material[0]; });
+    const obj = sc.getObjectByName("objective_lens"), eyeL = sc.getObjectByName("eyepiece_lens");
+    if (obj) obj.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshPhysicalMaterial({ name: "pso1_objective_glass", color: 0x9d96c8, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.5, envMap: env, envMapIntensity: 2.4, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }); });
+    if (eyeL) eyeL.visible = false;
+    const q = (S.quality === "low") ? 256 : 512; SCOPE.rt = SCOPE.rt || new THREE.WebGLRenderTarget(q, q, { samples: 0 });
+    const disc = new THREE.CircleGeometry(SCOPE.lensR, 64); disc.rotateY(-Math.PI / 2);         // faces the eye (-x); its +u runs along +z = the viewer's right
+    const img = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ name: "pso1_eyepiece_image", map: SCOPE.rt.texture }));
+    const ov = new THREE.Mesh(disc, new THREE.MeshBasicMaterial({ name: "pso1_reticle", map: pso1Overlay(), transparent: true, depthWrite: false, toneMapped: false }));
+    img.position.set(0.0149, 0, 0); ov.position.set(0.0146, 0, 0); img.renderOrder = 5; ov.renderOrder = 6; img.name = "pso1_eyepiece_image"; ov.name = "pso1_reticle_disc";
+    const front = new THREE.Object3D(); front.position.set(0.362, 0, 0); front.name = "pso1_objective_eye";
+    const eye = new THREE.Object3D(); eye.position.set(-0.075, 0, 0); eye.name = "pso1_shooter_eye";
+    mount.add(img, ov, front, eye); sc.add(img, ov, front, eye); img.position.set(0.0149, 0, 0);
+    rig.gltf.scene.add(mount); rig._scope = mount; SCOPE.mount = mount; SCOPE.rig = rig; SCOPE.front = front; SCOPE.eye = eye; SCOPE.img = img; SCOPE.ov = ov;
+    SCOPE.cam.fov = cfg.fov || 6; SCOPE.cam.updateProjectionMatrix();
+    mount.visible = scopeOn(S.vehicle); syncScopeUi(); dirty = true;
+  } catch (e) { rig._scope = null; console.warn("PSO-1 scope", e); msg("PSO-1 scope failed to load: " + e.message, true); }
+}
+const _sp = new THREE.Vector3(), _sq = new THREE.Quaternion(), _ss = new THREE.Vector3(), _sx = new THREE.Vector3(), _sfr = new THREE.Frustum(), _sm = new THREE.Matrix4();
+function scopeAxisWorld() {   // the objective point and the scope's +x (toward the target), in the world
+  SCOPE.front.updateWorldMatrix(true, false); SCOPE.front.matrixWorld.decompose(_sp, _sq, _ss);
+  _sx.set(1, 0, 0).applyQuaternion(_sq).normalize(); return { p: _sp.clone(), q: _sq.clone(), x: _sx.clone() };
+}
+window.__scopeRender = () => {   // called just before the main view draws
+  const m = SCOPE.mount, r = hqView && hqView.renderer; if (!m || !r || !m.visible || !SCOPE.rig || activeRig !== SCOPE.rig || !SCOPE.rig.outer.parent) return false;
+  if (SCOPE.view) placeScopeEye();
+  else { camera.updateMatrixWorld(); _sm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _sfr.setFromProjectionMatrix(_sm); SCOPE.img.getWorldPosition(_sp); if (!_sfr.containsPoint(_sp)) return false; }
+  const want = (S.quality === "low") ? 256 : 512; if (SCOPE.rt.width !== want) SCOPE.rt.setSize(want, want);
+  const a = scopeAxisWorld(), cam = SCOPE.cam; cam.position.copy(a.p); cam.quaternion.copy(a.q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2)); cam.updateMatrixWorld(true);
+  const vis = [m.visible]; m.visible = false;                                                    // the scope never sees itself
+  const prevT = r.getRenderTarget(), prevXr = r.xr.enabled; r.xr.enabled = false; r.setRenderTarget(SCOPE.rt); r.clear(); r.render(scene, cam); r.setRenderTarget(prevT); r.xr.enabled = prevXr;
+  m.visible = vis[0]; SCOPE.frames++; return true;
+};
+function placeScopeEye() {   // Scope view: the main camera on the scope axis behind the eyepiece. The lens image (6 deg of the world) is
+  // made to fill a 24 deg apparent field on screen - the PSO-1's own 4x (24 / 6) - inside a 26 deg view, with the eyecup around it.
+  SCOPE.img.updateWorldMatrix(true, false); SCOPE.img.matrixWorld.decompose(_sp, _sq, _ss); const discP = _sp.clone(), s = _ss.x;   // copy: scopeAxisWorld() reuses _sp
+  const a = scopeAxisWorld(), rW = SCOPE.lensR * s, d = rW / Math.tan(12 * Math.PI / 180), eyeP = discP.addScaledVector(a.x, -d);
+  camera.position.copy(eyeP); camera.up.set(0, 1, 0).applyQuaternion(a.q); camera.lookAt(eyeP.clone().addScaledVector(a.x, 1));
+  if (Math.abs(camera.fov - 26) > 0.01) { camera.fov = 26; camera.updateProjectionMatrix(); }
+}
+window.__scopeLookAtObjective = () => { if (!SCOPE.front || SCOPE.view) return false; const a = scopeAxisWorld(), up = new THREE.Vector3(0, 1, 0); const side = new THREE.Vector3().crossVectors(a.x, up).normalize(); camera.position.copy(a.p).addScaledVector(a.x, 0.9).addScaledVector(side, -0.55).addScaledVector(up, 0.22); if (controls) { controls.target.copy(a.p).addScaledVector(a.x, -0.25); controls.update(); } camera.lookAt(a.p.clone().addScaledVector(a.x, -0.25)); dirty = true; return true; };   // QA hook: a close look at the objective glass and the mount
+window.__scopeUnaided = (on) => { if (SCOPE.mount) SCOPE.mount.visible = !on; dirty = true; };   // QA hook: the same view with the scope taken away (magnification check)
+function scopeDiscOnTop(on) {   // the r6 eyecup is a closed solid: in Scope view the lens image is drawn over it (it is all the eye sees there)
+  for (const o of [SCOPE.img, SCOPE.ov]) if (o) { o.material.depthTest = !on; o.renderOrder = on ? 40 + (o === SCOPE.ov ? 1 : 0) : (o === SCOPE.ov ? 6 : 5); o.material.needsUpdate = true; }
+}
+function setScopeView(on) {
+  if (on && !(SCOPE.mount && SCOPE.mount.visible && activeRig === SCOPE.rig)) { msg("Scope view needs the PSO-1 mounted on the AK (Attach)."); return; }
+  if (on && !SCOPE.view) { SCOPE.view = { p: camera.position.clone(), q: camera.quaternion.clone(), up: camera.up.clone(), fov: camera.fov, t: controls ? controls.target.clone() : null, en: controls ? controls.enabled : true, near: camera.near };
+    if (controls) controls.enabled = false; camera.near = 0.001; scopeDiscOnTop(true); placeScopeEye(); camera.updateProjectionMatrix(); msg("Scope view: PSO-1 4x. Esc or the Scope button to leave."); }
+  else if (!on && SCOPE.view) { const v = SCOPE.view; SCOPE.view = null; scopeDiscOnTop(false); camera.position.copy(v.p); camera.quaternion.copy(v.q); camera.up.copy(v.up); camera.fov = v.fov; camera.near = v.near; camera.updateProjectionMatrix(); if (controls) { controls.enabled = v.en; if (v.t) controls.target.copy(v.t); controls.update(); } }
+  const b = $("tb-scope"); if (b) b.setAttribute("aria-pressed", String(!!SCOPE.view)); dirty = true;
+}
+function syncScopeUi() {
+  const has = !!(S.vehicle && VIEWONLY[S.vehicle] && VIEWONLY[S.vehicle].scope), b = $("tb-scope");
+  if (b) { b.hidden = !has; b.disabled = !(has && SCOPE.mount && SCOPE.mount.visible); b.title = b.disabled ? "Scope view (mount the PSO-1 first: Attach)" : "Scope view: look through the PSO-1 (4x)"; }
+  if (SCOPE.view && (!has || !SCOPE.mount || !SCOPE.mount.visible || activeRig !== SCOPE.rig)) setScopeView(false);
+}
+function setScopeMounted(key, on) { savePref("scope_" + key, !!on); if (SCOPE.mount && SCOPE.rig === activeRig) SCOPE.mount.visible = !!on; if (on && activeRig && !activeRig._scope) mountScope(activeRig, VIEWONLY[key]); syncScopeUi(); dirty = true; }
+addEventListener("keydown", (e) => { if (e.key === "Escape" && SCOPE.view) setScopeView(false); });
+window.__scopeState = () => { const r = hqView && hqView.renderer; let sig = null;
+  if (SCOPE.rt && r) { const W = SCOPE.rt.width, buf = new Uint8Array(W * W * 4); r.readRenderTargetPixels(SCOPE.rt, 0, 0, W, W, buf); let h = 0, sum = 0; for (let i = 0; i < buf.length; i += 4 * 97) { h = (h * 31 + buf[i] + buf[i + 1] * 3 + buf[i + 2] * 7) >>> 0; sum += buf[i] + buf[i + 1] + buf[i + 2]; } sig = { h, mean: +(sum / (buf.length / (4 * 97)) / 3).toFixed(1), size: W }; }
+  return { mounted: !!(SCOPE.mount && SCOPE.mount.visible), onRig: !!SCOPE.rig && SCOPE.rig === activeRig, fov: SCOPE.cam.fov, mainFov: camera.fov, frames: SCOPE.frames, view: !!SCOPE.view, sig, parts: SCOPE.mount ? (() => { let n = 0; SCOPE.mount.traverse((o) => { if (o.isMesh) n++; }); return n; })() : 0 }; };
+window.__scopeDbg = () => { const w = (o) => { const v = new THREE.Vector3(); o.updateWorldMatrix(true, false); o.getWorldPosition(v); return v.toArray().map((x) => +x.toFixed(3)); }; const sc = new THREE.Vector3(); SCOPE.eye.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), sc);
+  return { eye: w(SCOPE.eye), img: w(SCOPE.img), front: w(SCOPE.front), cam: camera.position.toArray().map((x) => +x.toFixed(3)), scale: sc.toArray().map((x) => +x.toFixed(3)), axis: scopeAxisWorld().x.toArray().map((x) => +x.toFixed(3)), tgt: tgt3.group.position.toArray(), tgtVis: tgt3.group.visible, dirty }; };
+window.__scopeNudgeTarget = (dz) => { tgt3.group.position.z += dz; dirty = true; };   // QA hook: move the target, the lens must change
+window.__scopePlaceTarget = (dist, side = 0) => { if (!SCOPE.front) return null; const a = scopeAxisWorld(); tgt3.group.position.copy(a.p).addScaledVector(a.x, dist); tgt3.group.position.z += side; dirty = true; return tgt3.group.position.toArray(); };   // QA hook: stand the target on the scope axis
 function setupStaticGun(rig, VO) {
   const g = rig && rig.gltf; if (!g || !g.scene || rig._gunSetup) return; rig._gunSetup = true;
   rig.muzzleNode = g.scene.getObjectByName("muzzle_point") || g.scene.getObjectByName("muzzle") || null;
@@ -3375,7 +3479,7 @@ window.__camPose = () => ({ p: camera ? camera.position.toArray().map((v) => +v.
 window.__skinState = () => ({ key: S.vehicle || null, value: $("skin").value, offered: [...$("skin").options].filter((o) => !o.hidden).map((o) => o.value), disabled: !!($("tb-skin") && $("tb-skin").disabled) });
 function syncVehicleUi() {
   const veh = isVehicleKey(S.vehicle), sw = $("supSeg");
-  syncSkinOptions();
+  syncSkinOptions(); if (typeof syncScopeUi === "function") try { syncScopeUi(); } catch {}
   if (sw) sw.hidden = !veh;
   if (S.vehicle && !veh) $("vehpanel").hidden = true;
 }
@@ -3417,7 +3521,7 @@ async function showVehicle() {
     const key = S.vehicle;
     if (!staticRigs[key]) {
       $("loading").hidden = false;
-      try { staticLoading[key] ||= (VO.build ? VO.build() : fetchGLB(VO.file, VO.label)); staticRigs[key] = buildStaticRig(await staticLoading[key], key); setupStaticGun(staticRigs[key], VO); }   // VO.build: vehfire.js support weapons
+      try { staticLoading[key] ||= (VO.build ? VO.build() : fetchGLB(VO.file, VO.label)); staticRigs[key] = buildStaticRig(await staticLoading[key], key); setupStaticGun(staticRigs[key], VO); if (VO.scope) mountScope(staticRigs[key], VO); }   // VO.build: vehfire.js support weapons
       catch (e) { staticLoading[key] = null; $("loading").textContent = "Model failed to load: " + e.message; console.warn(e); return; }
     }
     if (token !== loadToken) return;
