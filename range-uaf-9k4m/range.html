@@ -3140,6 +3140,13 @@ const VIEWONLY = {
   "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", fitBox: true, lenM: 1.1, noFire: true },
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "hostomel-l1-hangar-r2": { file: "models/hostomel-l1-fix1-hangar-r2.glb", label: "Hostomel L1 Hangar Fix r2 (5 Dec)", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "9m22-rocket": { file: "models/9m22-rocket.glb.gz.b64.txt", label: "9M22 Grad 122mm Rocket", fitBox: true, lenM: 2.2, noFire: true },
+  "ammo-bmp3-100-atgm": { file: "models/ammo-bmp3-100-atgm.glb.gz.b64.txt", label: "BMP-3 100mm 9M117 ATGM", fitBox: true, lenM: 1.8, noFire: true },
+  "ammo-bmp3-100-hefrag": { file: "models/ammo-bmp3-100-hefrag.glb.gz.b64.txt", label: "BMP-3 100mm HE-Frag Shell", fitBox: true, lenM: 1.6, noFire: true },
+  "ammo-t64-apfsds": { file: "models/ammo-t64-apfsds.glb.gz.b64.txt", label: "T-64BV 125mm APFSDS Dart", fitBox: true, lenM: 1.8, noFire: true },
+  "ammo-t64-heat": { file: "models/ammo-t64-heat.glb.gz.b64.txt", label: "T-64BV 125mm HEAT Shell", fitBox: true, lenM: 1.6, noFire: true },
+  "ammo-t64-hefrag": { file: "models/ammo-t64-hefrag.glb.gz.b64.txt", label: "T-64BV 125mm HE-Frag Shell", fitBox: true, lenM: 1.6, noFire: true },
+  "javelin-missile": { file: "models/javelin-missile.glb.gz.b64.txt", label: "FGM-148 Javelin Missile", fitBox: true, lenM: 1.9, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r-rigged.glb", label: "Benz Patent-Motorwagen 1886 (rigged: drive loop) [NEW 4 Dec]", fitBox: true, lenM: 2.7, noFire: true, autoClip: "drive_loop" },   // 4 Dec (CC-W): wheels, tiller + fork, flywheel/crank, piston + conrod, shafts and belt joints on pivots; clips drive_loop / steer / engine_idle
   // 4 Dec (owner QA): the finalized builds from the ok-arena catalogue (projects/ok-arena-k7x9, PBR baked; 16K atlases cut to 4K for the web)
@@ -3154,7 +3161,7 @@ const VIEWONLY = {
     matTune: (m) => { if (/wood/i.test(m.name)) { m.envMapIntensity = 1.35; return; } if (!m.userData.tuned) { m.userData.tuned = true; m.map = null; m.color.setRGB(0.055, 0.058, 0.066); } m.envMapIntensity = 1.6; } },   // the near-black albedo carries no detail; normal + roughness/metal maps keep the bake's edges and wear   // passed 4 Dec; muzzle at -X in the bake
   // ---- the owner's own uploads (4 Dec 10:03Z, media-exacto exacto/owner-uploads/2026-12-04/); web builds: triangles, WebP, meshopt
   "owner-ak-whole-rifle": { file: "models/owner-ak-whole-rifle.glb", label: "OWNER UPLOAD · AK Assault Rifle (whole)", fitBox: true, lenM: 2.3, flipX: true },
-  "owner-magnum-revolver": { file: "models/owner-magnum-revolver-r2.glb", label: "OWNER UPLOAD · Magnum Revolver (r1: clean PBR, reload)", fitBox: true, lenM: 1.6, revolver: true,
+  "owner-magnum-revolver": { file: "models/owner-magnum-revolver-r2.glb", label: "OWNER UPLOAD · Magnum Revolver (r2: 4K PBR, reload)", fitBox: true, lenM: 1.6, revolver: true,
     // 4 Dec r1 (CC-W): baked shadows/checker atlas replaced by clean 4K PBR (8K masters on media-exacto), smoothed parts, 6 cartridges
     // + 6 spent cases, crane pivot and a "reload" clip; its own maps carry metal/rough, so only the reflection strength is set here
     matTune: (m) => { if (m.name === "rev_PBR" && !m.userData.tuned) { m.userData.tuned = true; m.color.setScalar(0.78); m.roughness = 1.6; } m.envMapIntensity = m.name === "rev_PBR" ? 0.45 : 0.6; } },   // satin stainless in the arena (roughness map x1.6): the sun highlight on a 0.2-rough barrel crossed the bloom threshold
@@ -4373,14 +4380,16 @@ if (DEBUG) {
     const cap = staticCapFor(key);
     if (staticAmmo[key] == null) staticAmmo[key] = cap;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return; }
-    if (staticAmmo[key] <= 0) { try { audio.dry(/fort12|fort14|fort17|mak|revolver/i.test(key) ? "MAK" : "AK"); } catch (e) { console.warn("dry", e); } msg(`${VIEWONLY[key]?.label || key}: click - empty. Reloading...`); setTimeout(() => window.__staticReloadNow(key), 350 * (S.speed || 1)); return; }
+    const audioGunFor = (k) => /revolver|magnum/i.test(k) ? "MAGNUM" : /pkm|km762/i.test(k) ? "PKM" : /svd/i.test(k) ? "SVD" : /fort12|fort14|fort17|mak/i.test(k) ? "MAK" : "AK";
+    const gAudio = audioGunFor(key);
+    if (staticAmmo[key] <= 0) { try { audio.dry(gAudio); } catch (e) { console.warn("dry", e); } msg(`${VIEWONLY[key]?.label || key}: click - empty. Reloading...`); setTimeout(() => window.__staticReloadNow(key), 350 * (S.speed || 1)); return; }
     staticAmmo[key]--;
     playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.fire_last ? "fire_last" : "fire");
     { const rv = rig.gltf && rig.gltf.scene && rig.gltf.scene.userData.rev; if (rv) animateRevolver(rv); }
     const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const isPkm = /pkm|km762/i.test(key);
     if (isPkm) syncPkmHud(key);
-    try { audio.shot(staticShotEv(isPistol ? "MAK" : "AK"), { noDrop: true }); } catch (e) { console.warn("static shot audio", e); }   // noDrop: playCasing below drops the case
+    try { audio.shot(staticShotEv(gAudio), { noDrop: true }); } catch (e) { console.warn("static shot audio", e); }   // noDrop: playCasing below drops the case
     setTimeout(() => playCasing(key), (isPkm ? 180 : 300) * (S.speed || 1));   // 4 Dec: audio.caseHit never existed, so view-only guns dropped no case sound
 
     rig.outer.updateMatrixWorld(true);

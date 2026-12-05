@@ -27,7 +27,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:9m22-rocket"
     },
     {
       "id": "ak-claude-cutaway",
@@ -109,7 +109,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:ammo-bmp3-100-atgm"
     },
     {
       "id": "ammo-bmp3-100-hefrag",
@@ -121,7 +121,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:ammo-bmp3-100-hefrag"
     },
     {
       "id": "ammo-t64-apfsds",
@@ -133,7 +133,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:ammo-t64-apfsds"
     },
     {
       "id": "ammo-t64-heat",
@@ -145,7 +145,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:ammo-t64-heat"
     },
     {
       "id": "ammo-t64-hefrag",
@@ -157,7 +157,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:ammo-t64-hefrag"
     },
     {
       "id": "bm21-hdskin",
@@ -760,7 +760,7 @@
       "version": "published",
       "project": "Ammo",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:javelin-missile"
     },
     {
       "id": "javelin",
@@ -996,7 +996,7 @@
       "version": "published",
       "project": "PKM",
       "status": "wip",
-      "range_key": "gun:AK",
+      "range_key": "veh:pkm-8k",
       "pin_first": true,
       "note": "PKM v5 8K bake (media-exacto exacto/hd/2026-11-21-pkm-v5-8k-r2); the shape matches the 16K hero render. Full-auto 650 rpm, 100-round belt."
     },
