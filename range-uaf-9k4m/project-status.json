@@ -1,13 +1,407 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-05T02:31:10Z",
+ "generated_utc": "2026-12-05T02:49:21Z",
  "source": {
   "branch": "mudel-master",
-  "commit": "9c24889dee",
-  "commit_time": "2026-12-04T20:31:07-06:00"
+  "commit": "2ccda154b2",
+  "commit_time": "2026-12-05T02:49:18+00:00"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
  "projects": {
+  "kalshi": {
+   "running": [
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p020",
+     "title": "FINANCE CORE part 20, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "runtime": "cpu-c-7",
+     "started_utc": "2026-12-05T02:00:46Z",
+     "lane": "cpu-cpu-c-7",
+     "overdue": false
+    },
+    {
+     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8",
+     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
+     "runtime": "cpu-b-8",
+     "started_utc": "2026-12-05T01:39:08Z",
+     "lane": "cpu-cpu-b-8",
+     "overdue": false
+    }
+   ],
+   "queued": [
+    {
+     "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
+     "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
+     "queued_utc": "2026-12-05T02:13:53Z",
+     "lane": "cpu-cpu-c-4",
+     "priority": 1
+    },
+    {
+     "id": "2-112-2026-12-03-kalshi-slm-eval-cpu-b-8",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "queued_utc": "2026-12-03T10:33:06Z",
+     "lane": "cpu-cpu-b-8",
+     "priority": 2
+    },
+    {
+     "id": "2-112-2026-12-05-kalshi-slm-eval-cpu-b-8",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "queued_utc": "2026-12-05T00:27:31Z",
+     "lane": "cpu-cpu-b-8",
+     "priority": 2
+    }
+   ],
+   "done_24h": [
+    {
+     "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
+     "title": "kalshi slm data cpu b 8",
+     "finished_utc": "2026-12-05T01:39:03Z",
+     "ok": true,
+     "minutes": 0.3,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p019",
+     "title": "FINANCE CORE part 19, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-05T00:30:05Z",
+     "ok": true,
+     "minutes": 114.4,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p019-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p018",
+     "title": "FINANCE CORE part 18, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T22:35:37Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p018-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p017",
+     "title": "FINANCE CORE part 17, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T20:41:12Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p017-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p016",
+     "title": "FINANCE CORE part 16, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T18:46:48Z",
+     "ok": true,
+     "minutes": 114.4,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p016-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p015",
+     "title": "FINANCE CORE part 15, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T16:52:19Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p015-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p014",
+     "title": "FINANCE CORE part 14, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T14:57:55Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p014-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p013",
+     "title": "FINANCE CORE part 13, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T13:03:28Z",
+     "ok": true,
+     "minutes": 114.4,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p013-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p012",
+     "title": "FINANCE CORE part 12, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T11:08:54Z",
+     "ok": true,
+     "minutes": 114.5,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p012-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p011",
+     "title": "FINANCE CORE part 11, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T09:13:45Z",
+     "ok": true,
+     "minutes": 114.5,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p011-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p010",
+     "title": "FINANCE CORE part 10, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T07:18:54Z",
+     "ok": true,
+     "minutes": 114.5,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p010-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p009",
+     "title": "FINANCE CORE part 9, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T05:24:04Z",
+     "ok": true,
+     "minutes": 114.4,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p009-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p008",
+     "title": "FINANCE CORE part 8, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T03:29:33Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p008-result.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [
+    {
+     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8-r2",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "finished_utc": "2026-12-04T02:44:13Z",
+     "ok": true,
+     "minutes": 26.0,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-EVAL.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "finished_utc": "2026-12-04T02:10:29Z",
+     "ok": false,
+     "minutes": 60.1,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "2-111-2026-12-04-kalshi-slm-train-cpu-b-8",
+     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
+     "finished_utc": "2026-12-04T01:10:10Z",
+     "ok": true,
+     "minutes": 68.0,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-TRAIN.json",
+      "exacto/slm/kalshi/2026-12-04/kalshi-slm-adapter.zip"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p007",
+     "title": "FINANCE CORE part 7, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-04T00:04:02Z",
+     "ok": true,
+     "minutes": 114.5,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p007-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-110-2026-12-04-kalshi-slm-data-cpu-b-8",
+     "title": "kalshi slm data cpu b 8",
+     "finished_utc": "2026-12-04T00:02:02Z",
+     "ok": true,
+     "minutes": 0.3,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/kalshi-slm-MANIFEST.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p006",
+     "title": "FINANCE CORE part 6, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-03T22:09:15Z",
+     "ok": true,
+     "minutes": 114.6,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p006-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p005",
+     "title": "FINANCE CORE part 5, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-03T20:14:20Z",
+     "ok": true,
+     "minutes": 114.1,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p005-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p004",
+     "title": "FINANCE CORE part 4, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-03T18:19:49Z",
+     "ok": true,
+     "minutes": 114.7,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p004-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p003",
+     "title": "FINANCE CORE part 3, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-03T16:24:20Z",
+     "ok": true,
+     "minutes": 114.8,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p003-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p002",
+     "title": "FINANCE CORE part 2, PAPER ONLY (cpu-c-7 = finance core). One process",
+     "finished_utc": "2026-12-03T14:28:15Z",
+     "ok": true,
+     "minutes": 114.8,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p002-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p001",
+     "title": "kalshi paper run3 cpu c 7 p001",
+     "finished_utc": "2026-12-03T12:33:09Z",
+     "ok": true,
+     "minutes": 114.3,
+     "runtime": "cpu-c-7",
+     "outputs": [
+      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p001-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-119-2026-12-03-kalshi-slm-data-r2-cpu-b-8",
+     "title": "kalshi slm data r2 cpu b 8",
+     "finished_utc": "2026-12-03T12:04:32Z",
+     "ok": true,
+     "minutes": 0.4,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-03/kalshi-slm-MANIFEST.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-111-2026-12-03-kalshi-slm-train-cpu-b-8",
+     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
+     "finished_utc": "2026-12-03T12:03:56Z",
+     "ok": false,
+     "minutes": 90.1,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "2-110-2026-12-03-kalshi-slm-data-cpu-b-8",
+     "title": "kalshi slm data cpu b 8",
+     "finished_utc": "2026-12-03T10:33:32Z",
+     "ok": false,
+     "minutes": 0.3,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "BAD_JOB"
+    },
+    {
+     "id": "0-109-3-2026-12-03-kalshi-paper-restart",
+     "title": "3 2026 12 03 kalshi paper restart",
+     "finished_utc": "2026-12-03T06:00:13Z",
+     "ok": true,
+     "minutes": null,
+     "runtime": null,
+     "outputs": [],
+     "reason": null
+    }
+   ],
+   "latest_done": {
+    "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
+    "title": "kalshi slm data cpu b 8",
+    "finished_utc": "2026-12-05T01:39:03Z",
+    "ok": true,
+    "minutes": 0.3,
+    "runtime": "cpu-b-8",
+    "outputs": [
+     "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 3,
+   "done_24h_total": 13,
+   "failed_24h_total": 0,
+   "archive_total": 15,
+   "state": "running"
+  },
   "taleloom": {
    "running": [
     {
@@ -964,402 +1358,48 @@
     "next": "Battle of Life part 2 (one part failed its word check) re-voice; then the long books' MP4s."
    }
   },
-  "kalshi": {
-   "running": [
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p020",
-     "title": "FINANCE CORE part 20, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "runtime": "cpu-c-7",
-     "started_utc": "2026-12-05T02:00:46Z",
-     "lane": "cpu-cpu-c-7",
-     "overdue": false
-    },
-    {
-     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8",
-     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
-     "runtime": "cpu-b-8",
-     "started_utc": "2026-12-05T01:39:08Z",
-     "lane": "cpu-cpu-b-8",
-     "overdue": false
-    }
-   ],
-   "queued": [
-    {
-     "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
-     "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
-     "queued_utc": "2026-12-05T02:13:53Z",
-     "lane": "cpu-cpu-c-4",
-     "priority": 1
-    },
-    {
-     "id": "2-112-2026-12-03-kalshi-slm-eval-cpu-b-8",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "queued_utc": "2026-12-03T10:33:06Z",
-     "lane": "cpu-cpu-b-8",
-     "priority": 2
-    },
-    {
-     "id": "2-112-2026-12-05-kalshi-slm-eval-cpu-b-8",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "queued_utc": "2026-12-05T00:27:31Z",
-     "lane": "cpu-cpu-b-8",
-     "priority": 2
-    }
-   ],
-   "done_24h": [
-    {
-     "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
-     "title": "kalshi slm data cpu b 8",
-     "finished_utc": "2026-12-05T01:39:03Z",
-     "ok": true,
-     "minutes": 0.3,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p019",
-     "title": "FINANCE CORE part 19, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-05T00:30:05Z",
-     "ok": true,
-     "minutes": 114.4,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p019-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p018",
-     "title": "FINANCE CORE part 18, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T22:35:37Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p018-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p017",
-     "title": "FINANCE CORE part 17, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T20:41:12Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p017-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p016",
-     "title": "FINANCE CORE part 16, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T18:46:48Z",
-     "ok": true,
-     "minutes": 114.4,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p016-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p015",
-     "title": "FINANCE CORE part 15, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T16:52:19Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p015-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p014",
-     "title": "FINANCE CORE part 14, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T14:57:55Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p014-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p013",
-     "title": "FINANCE CORE part 13, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T13:03:28Z",
-     "ok": true,
-     "minutes": 114.4,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p013-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p012",
-     "title": "FINANCE CORE part 12, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T11:08:54Z",
-     "ok": true,
-     "minutes": 114.5,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p012-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p011",
-     "title": "FINANCE CORE part 11, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T09:13:45Z",
-     "ok": true,
-     "minutes": 114.5,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p011-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p010",
-     "title": "FINANCE CORE part 10, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T07:18:54Z",
-     "ok": true,
-     "minutes": 114.5,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p010-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p009",
-     "title": "FINANCE CORE part 9, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T05:24:04Z",
-     "ok": true,
-     "minutes": 114.4,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p009-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p008",
-     "title": "FINANCE CORE part 8, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T03:29:33Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p008-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8-r2",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "finished_utc": "2026-12-04T02:44:13Z",
-     "ok": true,
-     "minutes": 26.0,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-EVAL.json"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [],
-   "archive": [
-    {
-     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "finished_utc": "2026-12-04T02:10:29Z",
-     "ok": false,
-     "minutes": 60.1,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "2-111-2026-12-04-kalshi-slm-train-cpu-b-8",
-     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
-     "finished_utc": "2026-12-04T01:10:10Z",
-     "ok": true,
-     "minutes": 68.0,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-TRAIN.json",
-      "exacto/slm/kalshi/2026-12-04/kalshi-slm-adapter.zip"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p007",
-     "title": "FINANCE CORE part 7, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-04T00:04:02Z",
-     "ok": true,
-     "minutes": 114.5,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p007-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-110-2026-12-04-kalshi-slm-data-cpu-b-8",
-     "title": "kalshi slm data cpu b 8",
-     "finished_utc": "2026-12-04T00:02:02Z",
-     "ok": true,
-     "minutes": 0.3,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/kalshi-slm-MANIFEST.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p006",
-     "title": "FINANCE CORE part 6, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-03T22:09:15Z",
-     "ok": true,
-     "minutes": 114.6,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p006-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p005",
-     "title": "FINANCE CORE part 5, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-03T20:14:20Z",
-     "ok": true,
-     "minutes": 114.1,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p005-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p004",
-     "title": "FINANCE CORE part 4, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-03T18:19:49Z",
-     "ok": true,
-     "minutes": 114.7,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p004-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p003",
-     "title": "FINANCE CORE part 3, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-03T16:24:20Z",
-     "ok": true,
-     "minutes": 114.8,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p003-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p002",
-     "title": "FINANCE CORE part 2, PAPER ONLY (cpu-c-7 = finance core). One process",
-     "finished_utc": "2026-12-03T14:28:15Z",
-     "ok": true,
-     "minutes": 114.8,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p002-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p001",
-     "title": "kalshi paper run3 cpu c 7 p001",
-     "finished_utc": "2026-12-03T12:33:09Z",
-     "ok": true,
-     "minutes": 114.3,
-     "runtime": "cpu-c-7",
-     "outputs": [
-      "exacto/kalshi/run3/0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p001-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-119-2026-12-03-kalshi-slm-data-r2-cpu-b-8",
-     "title": "kalshi slm data r2 cpu b 8",
-     "finished_utc": "2026-12-03T12:04:32Z",
-     "ok": true,
-     "minutes": 0.4,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-03/kalshi-slm-MANIFEST.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-111-2026-12-03-kalshi-slm-train-cpu-b-8",
-     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
-     "finished_utc": "2026-12-03T12:03:56Z",
-     "ok": false,
-     "minutes": 90.1,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "2-110-2026-12-03-kalshi-slm-data-cpu-b-8",
-     "title": "kalshi slm data cpu b 8",
-     "finished_utc": "2026-12-03T10:33:32Z",
-     "ok": false,
-     "minutes": 0.3,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "BAD_JOB"
-    },
-    {
-     "id": "0-109-3-2026-12-03-kalshi-paper-restart",
-     "title": "3 2026 12 03 kalshi paper restart",
-     "finished_utc": "2026-12-03T06:00:13Z",
-     "ok": true,
-     "minutes": null,
-     "runtime": null,
-     "outputs": [],
-     "reason": null
-    }
-   ],
-   "latest_done": {
-    "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
-    "title": "kalshi slm data cpu b 8",
-    "finished_utc": "2026-12-05T01:39:03Z",
-    "ok": true,
-    "minutes": 0.3,
-    "runtime": "cpu-b-8",
-    "outputs": [
-     "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 3,
-   "done_24h_total": 14,
-   "failed_24h_total": 0,
-   "archive_total": 14,
-   "state": "running"
-  },
   "range": {
    "running": [
+    {
+     "id": "0-440e-2026-12-05-makarov-cutaway-8k-close-slide-cpu",
+     "title": "Local proofs at 1280x720/16 spp framed and clean; 8K time on CPU is an estimate (~45-70 min); timeout 7200.",
+     "runtime": "cpu-a-1",
+     "started_utc": "2026-12-05T02:49:00Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-440d-2026-12-05-makarov-cutaway-8k-close-mag-cpu",
+     "title": "Local proofs at 1280x720/16 spp framed and clean; 8K time on CPU is an estimate (~45-70 min); timeout 7200.",
+     "runtime": "cpu-b-1",
+     "started_utc": "2026-12-05T02:48:04Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-440c-2026-12-05-makarov-cutaway-8k-front34-cpu",
+     "title": "Local proofs at 1280x720/16 spp framed and clean; 8K time on CPU is an estimate (~45-70 min); timeout 7200.",
+     "runtime": "cpu-a-3",
+     "started_utc": "2026-12-05T02:47:23Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-440b-2026-12-05-makarov-cutaway-8k-side-cpu",
+     "title": "Local proofs at 1280x720/16 spp framed and clean; 8K time on CPU is an estimate (~45-70 min); timeout 7200.",
+     "runtime": "cpu-a-6",
+     "started_utc": "2026-12-05T02:46:23Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-440a-2026-12-05-makarov-cutaway-build-webglb-cpu",
+     "title": "Proven locally on bpy 5.0.1",
+     "runtime": "cpu-b-4",
+     "started_utc": "2026-12-05T02:45:02Z",
+     "lane": "cpu",
+     "overdue": false
+    },
     {
      "id": "0-2969b-2026-12-04-ak-t2m8r2-right-8k-cpu",
      "title": "pinned to cpu-c-2 (vm-a pip env broken); supersedes the 0-2968 output for this view",
@@ -1369,19 +1409,19 @@
      "overdue": false
     },
     {
-     "id": "0-2969a-2026-12-04-ak-t2m8r2-left-8k-cpu",
-     "title": "pinned to cpu-c-1 (vm-a pip env broken); supersedes the 0-2968 output for this view",
-     "runtime": "cpu-c-1",
-     "started_utc": "2026-12-05T01:55:08Z",
-     "lane": "cpu-cpu-c-1",
-     "overdue": false
-    },
-    {
      "id": "0-2969g-2026-12-04-ak-t2m8r2-glb-bake-4k-cpu",
      "title": "pinned to cpu-c-5 (vm-a pip env broken); supersedes the 0-2968 output for this view",
      "runtime": "cpu-c-5",
      "started_utc": "2026-12-05T01:55:08Z",
      "lane": "cpu-cpu-c-5",
+     "overdue": false
+    },
+    {
+     "id": "0-2969a-2026-12-04-ak-t2m8r2-left-8k-cpu",
+     "title": "pinned to cpu-c-1 (vm-a pip env broken); supersedes the 0-2968 output for this view",
+     "runtime": "cpu-c-1",
+     "started_utc": "2026-12-05T01:55:08Z",
+     "lane": "cpu-cpu-c-1",
      "overdue": false
     },
     {
@@ -1423,20 +1463,6 @@
      "priority": 0
     },
     {
-     "id": "0-c420c-2026-12-04-arena-skin-bm21-metal-cpu-r3",
-     "title": "arena skin bm21 metal",
-     "queued_utc": "2026-12-04T23:53:07Z",
-     "lane": "cpu-cpu-a-2",
-     "priority": 1
-    },
-    {
-     "id": "0-c420b-2026-12-04-arena-skin-bm21-rough-cpu-r3",
-     "title": "arena skin bm21 rough",
-     "queued_utc": "2026-12-04T23:53:07Z",
-     "lane": "cpu-cpu-a-3",
-     "priority": 1
-    },
-    {
      "id": "0-c420a-2026-12-04-arena-skin-bm21-albedo-cpu-r3",
      "title": "arena skin bm21 albedo",
      "queued_utc": "2026-12-04T23:53:07Z",
@@ -1445,6 +1471,32 @@
     }
    ],
    "done_24h": [
+    {
+     "id": "0-c420c-2026-12-04-arena-skin-bm21-metal-cpu-r3",
+     "title": "arena skin bm21 metal",
+     "finished_utc": "2026-12-05T02:44:49Z",
+     "ok": true,
+     "minutes": 1.9,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/vehicles/2026-12-04-arena-skins/bm21/bm21_metal_4096.png",
+      "exacto/vehicles/2026-12-04-arena-skins/bm21/qa/bm21_metal_C420-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-c420b-2026-12-04-arena-skin-bm21-rough-cpu-r3",
+     "title": "arena skin bm21 rough",
+     "finished_utc": "2026-12-05T02:43:53Z",
+     "ok": true,
+     "minutes": 2.1,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/vehicles/2026-12-04-arena-skins/bm21/bm21_rough_4096.png",
+      "exacto/vehicles/2026-12-04-arena-skins/bm21/qa/bm21_rough_C420-RESULT.json"
+     ],
+     "reason": null
+    },
     {
      "id": "0-c420a-2026-12-04-arena-skin-t64bv-albedo-cpu-r2",
      "title": "arena skin t64bv albedo",
@@ -1874,32 +1926,6 @@
      "outputs": [
       "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m7_factory_right_8k_right.jpg",
       "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m7_factory_right_8k_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-2967d-2026-12-04-ak-t2-gold-left-8k-cpu",
-     "title": "ak t2 gold left 8k",
-     "finished_utc": "2026-12-04T11:24:26Z",
-     "ok": true,
-     "minutes": 22.3,
-     "runtime": "cpu-a-2",
-     "outputs": [
-      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m7_gold_left_8k_left.jpg",
-      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m7_gold_left_8k_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-2966e-2026-12-04-ak-t2-finish-sheet-8k-cpu",
-     "title": "ak t2 finish sheet 8k",
-     "finished_utc": "2026-12-04T10:51:54Z",
-     "ok": true,
-     "minutes": 2.1,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/weapons/ak-t2-measured/2026-12-04/renders/ak_t2m6_finishes_sheet.jpg",
-      "exacto/weapons/ak-t2-measured/2026-12-04/qa/ak_t2m6_finishes_RESULT.json"
      ],
      "reason": null
     }
@@ -2584,22 +2610,20 @@
     }
    ],
    "latest_done": {
-    "id": "0-c420a-2026-12-04-arena-skin-t64bv-albedo-cpu-r2",
-    "title": "arena skin t64bv albedo",
-    "finished_utc": "2026-12-05T02:19:18Z",
+    "id": "0-c420c-2026-12-04-arena-skin-bm21-metal-cpu-r3",
+    "title": "arena skin bm21 metal",
+    "finished_utc": "2026-12-05T02:44:49Z",
     "ok": true,
-    "minutes": 4.0,
-    "runtime": "cpu-b-7",
+    "minutes": 1.9,
+    "runtime": "cpu-a-2",
     "outputs": [
-     "exacto/vehicles/2026-12-04-arena-skins/t64bv/t64bv_albedo_4096.png",
-     "exacto/vehicles/2026-12-04-arena-skins/t64bv/qa/t64bv_albedo_C420-RESULT.json",
-     "exacto/vehicles/2026-12-04-arena-skins/t64bv/t64bv_albedo_4096.jpg",
-     "exacto/vehicles/2026-12-04-arena-skins/t64bv/t64bv_arena_uv.glb"
+     "exacto/vehicles/2026-12-04-arena-skins/bm21/bm21_metal_4096.png",
+     "exacto/vehicles/2026-12-04-arena-skins/bm21/qa/bm21_metal_C420-RESULT.json"
     ],
     "reason": null
    },
-   "queued_total": 7,
-   "done_24h_total": 111,
+   "queued_total": 5,
+   "done_24h_total": 113,
    "failed_24h_total": 30,
    "archive_total": 1572,
    "state": "running"
@@ -2607,59 +2631,19 @@
   "grisha": {
    "running": [
     {
+     "id": "4-002-2026-12-03-grisha-approved-ep5-sovereign-seg01-part1-c363-cpu-a-8",
+     "title": "grisha approved ep5 sovereign seg01 part1 c363 cpu a 8",
+     "runtime": "cpu-a-8",
+     "started_utc": "2026-12-05T02:38:17Z",
+     "lane": "world-cpu-a-8",
+     "overdue": false
+    },
+    {
      "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s05-3q-right-cpu-a-5",
      "title": "lipsync 2026 12 05 grisha ep3 60s micclear s05 3q right cpu a 5",
      "runtime": "cpu-a-5",
      "started_utc": "2026-12-05T02:13:28Z",
      "lane": "cpu-cpu-a-5",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s07-3q-left-cpu-b-1",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s07 3q left cpu b 1",
-     "runtime": "cpu-b-1",
-     "started_utc": "2026-12-05T02:13:27Z",
-     "lane": "cpu-cpu-b-1",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s08-front-cpu-b-2",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s08 front cpu b 2",
-     "runtime": "cpu-b-2",
-     "started_utc": "2026-12-05T02:13:26Z",
-     "lane": "cpu-cpu-b-2",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s10-front-cpu-b-4",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s10 front cpu b 4",
-     "runtime": "cpu-b-4",
-     "started_utc": "2026-12-05T02:13:22Z",
-     "lane": "cpu-cpu-b-4",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s03-3q-left-cpu-a-3",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s03 3q left cpu a 3",
-     "runtime": "cpu-a-3",
-     "started_utc": "2026-12-05T02:13:19Z",
-     "lane": "cpu-cpu-a-3",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s01-front-cpu-a-1",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s01 front cpu a 1",
-     "runtime": "cpu-a-1",
-     "started_utc": "2026-12-05T02:13:19Z",
-     "lane": "cpu-cpu-a-1",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s12-wide-cpu-b-6",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s12 wide cpu b 6",
-     "runtime": "cpu-b-6",
-     "started_utc": "2026-12-05T02:13:19Z",
-     "lane": "cpu-cpu-b-6",
      "overdue": false
     },
     {
@@ -2676,30 +2660,6 @@
      "runtime": "cpu-b-5",
      "started_utc": "2026-12-05T02:13:15Z",
      "lane": "cpu-cpu-b-5",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s02-wide-cpu-a-2",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s02 wide cpu a 2",
-     "runtime": "cpu-a-2",
-     "started_utc": "2026-12-05T02:13:14Z",
-     "lane": "cpu-cpu-a-2",
-     "overdue": false
-    },
-    {
-     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s06-wide-cpu-a-6",
-     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s06 wide cpu a 6",
-     "runtime": "cpu-a-6",
-     "started_utc": "2026-12-05T02:13:10Z",
-     "lane": "cpu-cpu-a-6",
-     "overdue": false
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg15-part3-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg15 part3 c363 cpu a 8",
-     "runtime": "cpu-a-8",
-     "started_utc": "2026-12-05T01:59:36Z",
-     "lane": "world-cpu-a-8",
      "overdue": false
     }
    ],
@@ -2838,13 +2798,6 @@
      "priority": 4
     },
     {
-     "id": "4-002-2026-12-03-grisha-approved-ep5-sovereign-seg01-part1-c363-cpu-a-8",
-     "title": "grisha approved ep5 sovereign seg01 part1 c363 cpu a 8",
-     "queued_utc": "2026-12-03T17:00:00Z",
-     "lane": "world-cpu-a-8",
-     "priority": 4
-    },
-    {
      "id": "4-002-2026-12-03-grisha-approved-ep5-sovereign-seg02-part1-c363-cpu-a-8",
      "title": "grisha approved ep5 sovereign seg02 part1 c363 cpu a 8",
      "queued_utc": "2026-12-03T17:00:00Z",
@@ -2878,9 +2831,165 @@
      "queued_utc": "2026-12-03T17:00:00Z",
      "lane": "world-cpu-a-8",
      "priority": 4
+    },
+    {
+     "id": "4-006-2026-12-03-grisha-approved-daily-trumplo-seg01-part2-c363-cpu-a-8",
+     "title": "grisha approved daily trumplo seg01 part2 c363 cpu a 8",
+     "queued_utc": "2026-12-03T17:00:00Z",
+     "lane": "world-cpu-a-8",
+     "priority": 4
     }
    ],
    "done_24h": [
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s12-wide-cpu-b-6",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s12 wide cpu b 6",
+     "finished_utc": "2026-12-05T02:47:22Z",
+     "ok": true,
+     "minutes": 33.6,
+     "runtime": "cpu-b-6",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s12.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s08-front-cpu-b-2",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s08 front cpu b 2",
+     "finished_utc": "2026-12-05T02:45:45Z",
+     "ok": true,
+     "minutes": 32.1,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s08.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s07-3q-left-cpu-b-1",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s07 3q left cpu b 1",
+     "finished_utc": "2026-12-05T02:45:01Z",
+     "ok": true,
+     "minutes": 31.0,
+     "runtime": "cpu-b-1",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s07.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s10-front-cpu-b-4",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s10 front cpu b 4",
+     "finished_utc": "2026-12-05T02:44:36Z",
+     "ok": true,
+     "minutes": 29.1,
+     "runtime": "cpu-b-4",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s10.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s01-front-cpu-a-1",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s01 front cpu a 1",
+     "finished_utc": "2026-12-05T02:44:09Z",
+     "ok": true,
+     "minutes": 30.8,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s01.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s06-wide-cpu-a-6",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s06 wide cpu a 6",
+     "finished_utc": "2026-12-05T02:43:35Z",
+     "ok": true,
+     "minutes": 27.2,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s06.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s02-wide-cpu-a-2",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s02 wide cpu a 2",
+     "finished_utc": "2026-12-05T02:42:05Z",
+     "ok": true,
+     "minutes": 28.4,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s02.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s03-3q-left-cpu-a-3",
+     "title": "lipsync 2026 12 05 grisha ep3 60s micclear s03 3q left cpu a 3",
+     "finished_utc": "2026-12-05T02:41:04Z",
+     "ok": true,
+     "minutes": 26.3,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left-head.mp4",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left_mouth_24.jpg",
+      "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s03.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg15-zjoin-c363-cpu-a-8",
+     "title": "grisha approved ep3 midterms rest seg15 zjoin c363 cpu a 8",
+     "finished_utc": "2026-12-05T02:38:07Z",
+     "ok": true,
+     "minutes": 2.0,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg15.mp3",
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg15.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg15-part3-c363-cpu-a-8",
+     "title": "grisha approved ep3 midterms rest seg15 part3 c363 cpu a 8",
+     "finished_utc": "2026-12-05T02:35:51Z",
+     "ok": true,
+     "minutes": 36.2,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-part3.mp3",
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-part3.json",
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-s05.wav",
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-s06.wav",
+      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-s07.wav"
+     ],
+     "reason": null
+    },
     {
      "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg15-part2-c363-cpu-a-8",
      "title": "grisha approved ep3 midterms rest seg15 part2 c363 cpu a 8",
@@ -3180,156 +3289,6 @@
       "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-s05.wav"
      ],
      "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg09-part1-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg09 part1 c363 cpu a 8",
-     "finished_utc": "2026-12-04T18:02:32Z",
-     "ok": true,
-     "minutes": 31.0,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-part1.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-part1.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-s00.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-s01.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg09-s02.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg08-zjoin-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg08 zjoin c363 cpu a 8",
-     "finished_utc": "2026-12-04T17:31:17Z",
-     "ok": true,
-     "minutes": 1.2,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg08.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg08.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg08-part2-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg08 part2 c363 cpu a 8",
-     "finished_utc": "2026-12-04T17:29:51Z",
-     "ok": true,
-     "minutes": 23.5,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-part2.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-part2.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-s03.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-s04.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg08-part1-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg08 part1 c363 cpu a 8",
-     "finished_utc": "2026-12-04T17:06:07Z",
-     "ok": true,
-     "minutes": 36.1,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-part1.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-part1.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-s00.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-s01.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg08-s02.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg07-zjoin-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg07 zjoin c363 cpu a 8",
-     "finished_utc": "2026-12-04T16:29:50Z",
-     "ok": true,
-     "minutes": 1.0,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg07.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg07.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg07-part2-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg07 part2 c363 cpu a 8",
-     "finished_utc": "2026-12-04T16:28:34Z",
-     "ok": true,
-     "minutes": 28.6,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-part2.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-part2.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-s03.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-s04.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg07-part1-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg07 part1 c363 cpu a 8",
-     "finished_utc": "2026-12-04T15:59:47Z",
-     "ok": true,
-     "minutes": 30.4,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-part1.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-part1.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-s00.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-s01.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg07-s02.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg06-zjoin-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg06 zjoin c363 cpu a 8",
-     "finished_utc": "2026-12-04T15:29:01Z",
-     "ok": true,
-     "minutes": 1.3,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg06.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/ep3-midterms-rest-seg06.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg06-part2-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg06 part2 c363 cpu a 8",
-     "finished_utc": "2026-12-04T15:27:32Z",
-     "ok": true,
-     "minutes": 32.4,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-part2.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-part2.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s04.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s05.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s06.wav"
-     ],
-     "reason": null
-    },
-    {
-     "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg06-part1-c363-cpu-a-8",
-     "title": "grisha approved ep3 midterms rest seg06 part1 c363 cpu a 8",
-     "finished_utc": "2026-12-04T14:54:47Z",
-     "ok": true,
-     "minutes": 44.8,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-part1.mp3",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-part1.json",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s00.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s01.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s02.wav",
-      "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg06-s03.wav"
-     ],
-     "reason": null
     }
    ],
    "failed_24h": [
@@ -3345,6 +3304,22 @@
     }
    ],
    "archive": [
+    {
+     "id": "2-001-2026-12-03-grisha-approved-ep2-vpn-seg05-part1-c363-cpu-a-8",
+     "title": "grisha approved ep2 vpn seg05 part1 c363 cpu a 8",
+     "finished_utc": "2026-12-04T02:46:36Z",
+     "ok": true,
+     "minutes": 28.3,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/grisha/2026-12-03-approved-voice/ep2-vpn/parts/ep2-vpn-seg05-part1.mp3",
+      "exacto/grisha/2026-12-03-approved-voice/ep2-vpn/parts/ep2-vpn-seg05-part1.json",
+      "exacto/grisha/2026-12-03-approved-voice/ep2-vpn/parts/ep2-vpn-seg05-s00.wav",
+      "exacto/grisha/2026-12-03-approved-voice/ep2-vpn/parts/ep2-vpn-seg05-s01.wav",
+      "exacto/grisha/2026-12-03-approved-voice/ep2-vpn/parts/ep2-vpn-seg05-s02.wav"
+     ],
+     "reason": null
+    },
     {
      "id": "2-001-2026-12-03-grisha-approved-ep2-vpn-seg04-zjoin-c363-cpu-a-8",
      "title": "grisha approved ep2 vpn seg04 zjoin c363 cpu a 8",
@@ -3869,37 +3844,27 @@
      "runtime": "cpu-c-8",
      "outputs": [],
      "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "9-113-2026-12-01-grisha-ep03-v9-seg07a-cpu-c-8",
-     "title": "grisha ep03 v9 seg07a cpu c 8",
-     "finished_utc": "2026-12-02T04:57:15Z",
-     "ok": false,
-     "minutes": 0.7,
-     "runtime": "cpu-c-8",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
     }
    ],
    "latest_done": {
-    "id": "4-001-2026-12-03-grisha-approved-ep3-midterms-rest-seg15-part2-c363-cpu-a-8",
-    "title": "grisha approved ep3 midterms rest seg15 part2 c363 cpu a 8",
-    "finished_utc": "2026-12-05T01:59:27Z",
+    "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s12-wide-cpu-b-6",
+    "title": "lipsync 2026 12 05 grisha ep3 60s micclear s12 wide cpu b 6",
+    "finished_utc": "2026-12-05T02:47:22Z",
     "ok": true,
-    "minutes": 30.6,
-    "runtime": "cpu-a-8",
+    "minutes": 33.6,
+    "runtime": "cpu-b-6",
     "outputs": [
-     "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-part2.mp3",
-     "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-part2.json",
-     "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-s03.wav",
-     "exacto/grisha/2026-12-03-approved-voice/ep3-midterms-rest/parts/ep3-midterms-rest-seg15-s04.wav"
+     "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide.mp4",
+     "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide-head.mp4",
+     "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide_mouth_24.jpg",
+     "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s12.json"
     ],
     "reason": null
    },
-   "queued_total": 101,
-   "done_24h_total": 60,
+   "queued_total": 99,
+   "done_24h_total": 69,
    "failed_24h_total": 1,
-   "archive_total": 190,
+   "archive_total": 191,
    "state": "running"
   },
   "wakeborn": {
@@ -4760,595 +4725,100 @@
    "archive_total": 951,
    "state": "queued"
   },
-  "occupant": {
-   "running": [],
-   "queued": [
-    {
-     "id": "0-201e-2026-11-28-ok-lib-svd-c127-qa-stamped-cpu",
-     "title": "ok lib svd c127 qa stamped",
-     "queued_utc": "2026-11-29T04:06:28Z",
-     "lane": "cpu",
-     "priority": 0
-    }
-   ],
-   "done_24h": [],
-   "failed_24h": [],
-   "archive": [
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r14",
-     "title": "r16 hero (boots rebuilt; RU pre-bake edits kept)",
-     "finished_utc": "2026-12-04T00:39:07Z",
-     "ok": true,
-     "minutes": 5.8,
-     "runtime": "cpu-a-4",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r13",
-     "title": "r15 hero",
-     "finished_utc": "2026-12-03T23:56:56Z",
-     "ok": true,
-     "minutes": 4.7,
-     "runtime": "cpu-c-1",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r12",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T23:17:10Z",
-     "ok": true,
-     "minutes": 20.8,
-     "runtime": "cpu-c-3",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r11",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T22:56:01Z",
-     "ok": true,
-     "minutes": 13.1,
-     "runtime": "cpu-a-6",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r10",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T22:11:05Z",
-     "ok": true,
-     "minutes": 19.6,
-     "runtime": "cpu-c-5",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r9",
-     "title": "r9 of INPUT_MISSING",
-     "finished_utc": "2026-12-03T21:30:04Z",
-     "ok": true,
-     "minutes": 26.0,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r8",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T20:41:55Z",
-     "ok": false,
-     "minutes": 0.3,
-     "runtime": "cpu-c-1",
-     "outputs": [],
-     "reason": "INPUT_MISSING"
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r7",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T20:39:47Z",
-     "ok": false,
-     "minutes": 0.2,
-     "runtime": "cpu-b-3",
-     "outputs": [],
-     "reason": "INPUT_MISSING"
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r6",
-     "title": "re-render on the black-boot gear 0-114a-2026-12-03-ru-rifleman-r2-gear-cpu-r10",
-     "finished_utc": "2026-12-03T19:51:50Z",
-     "ok": true,
-     "minutes": 35.2,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r5",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T19:15:59Z",
-     "ok": true,
-     "minutes": 40.7,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r4",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T16:59:37Z",
-     "ok": true,
-     "minutes": 30.0,
-     "runtime": "cpu-a-4",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r3",
-     "title": "r3 of SCRIPT_EXIT",
-     "finished_utc": "2026-12-03T16:23:39Z",
-     "ok": true,
-     "minutes": 27.1,
-     "runtime": "cpu-b-7",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r2",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T15:47:49Z",
-     "ok": false,
-     "minutes": 0.6,
-     "runtime": "cpu-c-2",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu",
-     "title": "hostomel squad apron r2 hero",
-     "finished_utc": "2026-12-03T15:13:44Z",
-     "ok": true,
-     "minutes": 31.7,
-     "runtime": "cpu-c-5",
-     "outputs": [
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-109-6-2026-12-03-benz-patent-hostomel-osm-glo30",
-     "title": "6 2026 12 03 benz patent hostomel osm glo30",
-     "finished_utc": "2026-12-03T06:15:30Z",
-     "ok": true,
-     "minutes": null,
-     "runtime": null,
-     "outputs": [],
-     "reason": null
-    },
-    {
-     "id": "0-210p-2026-11-29-ok-lib-ak-wood4-qa-stamped-cpu",
-     "title": "ok lib ak wood4 qa stamped",
-     "finished_utc": "2026-11-29T07:32:45Z",
-     "ok": true,
-     "minutes": 7.0,
-     "runtime": "cpu-c-5",
-     "outputs": [
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/ak-wood4_front34.jpg",
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/ak-wood4_side.jpg",
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/OK-LIB-AK-WOOD4.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-210q-2026-11-29-ok-lib-whaleback-1893-qa-stamped-cpu",
-     "title": "ok lib whaleback 1893 qa stamped",
-     "finished_utc": "2026-11-29T07:32:29Z",
-     "ok": true,
-     "minutes": 6.6,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/whaleback-1893_front34.jpg",
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/whaleback-1893_side.jpg",
-      "exacto/ok-library/2026-11-29-stamped-qa-batch2/OK-LIB-WHALEBACK-1893.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-201f-2026-11-28-ok-lib-t64bv-c177-qa-stamped-cpu",
-     "title": "ok lib t64bv c177 qa stamped",
-     "finished_utc": "2026-11-29T04:15:19Z",
-     "ok": true,
-     "minutes": 7.9,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/OKLIB-T64BV-C177.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-201g-2026-11-28-ok-lib-npc-ua-v3-qa-stamped-cpu",
-     "title": "ok lib npc ua v3 qa stamped",
-     "finished_utc": "2026-11-29T04:12:45Z",
-     "ok": true,
-     "minutes": 5.2,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/OKLIB-NPC-UA-V3.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-201h-2026-11-28-ok-lib-npc-ru-v3-qa-stamped-cpu",
-     "title": "ok lib npc ru v3 qa stamped",
-     "finished_utc": "2026-11-29T04:09:00Z",
-     "ok": true,
-     "minutes": 1.3,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/OKLIB-NPC-RU-V3.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199q-2026-11-28-ok-lib-bmp3-ifv-qa-stamped-cpu",
-     "title": "ok lib bmp3 ifv qa stamped",
-     "finished_utc": "2026-11-29T04:02:57Z",
-     "ok": true,
-     "minutes": 8.7,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/OKLIB-BMP3-IFV.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199p-2026-11-28-ok-lib-bm21-grad-qa-stamped-cpu",
-     "title": "ok lib bm21 grad qa stamped",
-     "finished_utc": "2026-11-29T04:02:12Z",
-     "ok": true,
-     "minutes": 8.0,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/OKLIB-BM21-GRAD.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199r-2026-11-28-ok-lib-tractor-ua-qa-stamped-cpu",
-     "title": "ok lib tractor ua qa stamped",
-     "finished_utc": "2026-11-29T04:00:09Z",
-     "ok": true,
-     "minutes": 5.7,
-     "runtime": "cpu-c-2",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/OKLIB-TRACTOR-UA.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199o-2026-11-28-ok-lib-makarov-pm-qa-stamped-cpu",
-     "title": "ok lib makarov pm qa stamped",
-     "finished_utc": "2026-11-29T03:58:43Z",
-     "ok": true,
-     "minutes": 4.6,
-     "runtime": "cpu-b-7",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/OKLIB-MAKAROV-PM.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199s-2026-11-28-ok-lib-gatling-hd-qa-stamped-cpu",
-     "title": "ok lib gatling hd qa stamped",
-     "finished_utc": "2026-11-29T03:57:35Z",
-     "ok": true,
-     "minutes": 3.0,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/OKLIB-GATLING-HD.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-199t-2026-11-28-ok-lib-fort12-v41-qa-stamped-cpu",
-     "title": "ok lib fort12 v41 qa stamped",
-     "finished_utc": "2026-11-29T03:57:20Z",
-     "ok": true,
-     "minutes": 2.6,
-     "runtime": "cpu-a-6",
-     "outputs": [
-      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_front34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_rear34.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_side.jpg",
-      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/OKLIB-FORT12-V41.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-196f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
-     "title": "hostomel v3 squad apron dressing",
-     "finished_utc": "2026-11-29T02:16:11Z",
-     "ok": true,
-     "minutes": 5.9,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/hostomel_v3_squad_hero.jpg",
-      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/hostomel_v3_squad_wide_apron.jpg",
-      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/HOSTOMEL-SQUAD-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-195f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
-     "title": "hostomel v3 squad apron dressing",
-     "finished_utc": "2026-11-29T02:07:08Z",
-     "ok": false,
-     "minutes": 0.2,
-     "runtime": "cpu-b-2",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-194f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
-     "title": "hostomel v3 squad apron dressing",
-     "finished_utc": "2026-11-29T02:00:53Z",
-     "ok": false,
-     "minutes": 0.2,
-     "runtime": "cpu-b-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-193f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
-     "title": "hostomel v3 squad apron dressing",
-     "finished_utc": "2026-11-29T01:57:13Z",
-     "ok": false,
-     "minutes": 0.8,
-     "runtime": "cpu-c-8",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-189c-2026-11-28-npc-hostomel-squad-v1-stamped-cpu",
-     "title": "npc hostomel squad v1 stamped",
-     "finished_utc": "2026-11-28T18:13:57Z",
-     "ok": true,
-     "minutes": 7.3,
-     "runtime": "cpu-b-2",
-     "outputs": [
-      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender.glb",
-      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_front34.jpg",
-      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_side.jpg",
-      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_rear34.jpg",
-      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_top34.jpg",
-      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper.glb",
-      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper_front34.jpg",
-      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper_side.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-188c-2026-11-28-hostomel-c99-assemble-and-playcheck",
-     "title": "hostomel c99 assemble and playcheck",
-     "finished_utc": "2026-11-28T17:01:46Z",
-     "ok": true,
-     "minutes": 0.5,
-     "runtime": "cpu-b-2",
-     "outputs": [
-      "world/hostomel/hostomel_level1_complete.glb",
-      "world/hostomel/hostomel_level1_complete.png",
-      "world/hostomel/hostomel_scenario.json",
-      "world/hostomel/C99-PLAYCHECK.json",
-      "world/hostomel/c99-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-188b-2026-11-28-hostomel-c02-an225-hangar-v2",
-     "title": "hostomel c02 an225 hangar v2",
-     "finished_utc": "2026-11-28T17:01:19Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "world/hostomel/hostomel_c02_an225_hangar_v2.glb",
-      "world/hostomel/hostomel_c02_an225_hangar_v2.png",
-      "world/hostomel/c02-v2-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-188a-2026-11-28-hostomel-c01-terrain-dem-v2",
-     "title": "hostomel c01 terrain dem v2",
-     "finished_utc": "2026-11-28T17:01:10Z",
-     "ok": true,
-     "minutes": 0.2,
-     "runtime": "cpu-b-2",
-     "outputs": [
-      "world/hostomel/hostomel_c01_terrain_v2.glb",
-      "world/hostomel/hostomel_c01_terrain_v2.png",
-      "world/hostomel/c01-v2-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-187c-2026-11-28-hostomel-c99-assemble-and-playcheck",
-     "title": "hostomel c99 assemble and playcheck",
-     "finished_utc": "2026-11-28T16:59:31Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "cpu-b-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-187b-2026-11-28-hostomel-c02-an225-hangar-v2",
-     "title": "hostomel c02 an225 hangar v2",
-     "finished_utc": "2026-11-28T16:59:26Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "cpu-a-3",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-187a-2026-11-28-hostomel-c01-terrain-dem-v2",
-     "title": "hostomel c01 terrain dem v2",
-     "finished_utc": "2026-11-28T16:59:22Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "cpu-b-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-172-2026-11-27-duet062-fort12-v3-dark-finish-cpu-stills",
-     "title": "duet062 fort12 v3 dark finish cpu stills",
-     "finished_utc": "2026-11-27T21:56:07Z",
-     "ok": true,
-     "minutes": 78.2,
-     "runtime": "cpu-a-8",
-     "outputs": [
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_left.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_right.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_34front_left.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_34rear_right.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_macro_muzzle.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_macro_controls.jpg",
-      "exacto/fort12/2026-11-27-v3-dark/fort12-v3.glb",
-      "exacto/fort12/2026-11-27-v3-dark/FIT-fort12-v3.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-161b-2026-11-27-duet062-ak47-v9-tang-16k-bake-g4f",
-     "title": "Source",
-     "finished_utc": "2026-11-27T21:37:11Z",
-     "ok": true,
-     "minutes": 131.3,
-     "runtime": "g4-f",
-     "outputs": [
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_albedo.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_rough.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_metal.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_normal.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_ao.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_orm.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_height.jpg",
-      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_curv.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-171b-2026-11-27-duet062-fort12-v3-cpu-stills",
-     "title": "duet062 fort12 v3 cpu stills",
-     "finished_utc": "2026-11-27T20:24:46Z",
-     "ok": true,
-     "minutes": 76.3,
-     "runtime": "cpu-a-6",
-     "outputs": [
-      "exacto/fort12/2026-11-27-v3/fort12_v3_left.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12_v3_right.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12_v3_34front_left.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12_v3_34rear_right.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12_v3_macro_muzzle.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12_v3_macro_controls.jpg",
-      "exacto/fort12/2026-11-27-v3/fort12-v3.glb",
-      "exacto/fort12/2026-11-27-v3/FIT-fort12-v3.json"
-     ],
-     "reason": null
-    }
-   ],
-   "latest_done": {
-    "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r14",
-    "title": "r16 hero (boots rebuilt; RU pre-bake edits kept)",
-    "finished_utc": "2026-12-04T00:39:07Z",
-    "ok": true,
-    "minutes": 5.8,
-    "runtime": "cpu-a-4",
-    "outputs": [
-     "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
-     "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
-     "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 1,
-   "done_24h_total": 0,
-   "failed_24h_total": 0,
-   "archive_total": 550,
-   "state": "queued"
-  },
   "kdp": {
    "running": [],
    "queued": [
+    {
+     "id": "1-700g-2026-12-05-kdp-holiday-kwanzaa-hc-cover-embed-fonts-cpu",
+     "title": "kdp holiday kwanzaa hc cover embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700h-2026-12-05-kdp-holiday-kwanzaa-hc-interior-embed-fonts-cpu",
+     "title": "kdp holiday kwanzaa hc interior embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700i-2026-12-05-kdp-holiday-three-kings-hc-cover-embed-fonts-cpu",
+     "title": "kdp holiday three kings hc cover embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700k-2026-12-05-kdp-holiday-orthodox-christmas-hc-cover-embed-fonts-cpu",
+     "title": "kdp holiday orthodox christmas hc cover embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700c-2026-12-05-kdp-santa-interior-title-fix-embed-cpu",
+     "title": "kdp santa interior title fix embed",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700b-2026-12-05-kdp-santa-hc-cover-copy-fix-cpu",
+     "title": "kdp santa hc cover copy fix",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700l-2026-12-05-kdp-holiday-orthodox-christmas-hc-interior-embed-fonts-cpu",
+     "title": "kdp holiday orthodox christmas hc interior embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700d-2026-12-05-kdp-ape-interior-embed-fonts-cpu",
+     "title": "kdp ape interior embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700a-2026-12-05-kdp-santa-pb-cover-copy-fix-cpu",
+     "title": "kdp santa pb cover copy fix",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700j-2026-12-05-kdp-holiday-three-kings-hc-interior-embed-fonts-cpu",
+     "title": "kdp holiday three kings hc interior embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700e-2026-12-05-kdp-ape-pb-cover-embed-fonts-cpu",
+     "title": "kdp ape pb cover embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700z-2026-12-05-kdp-calendar-preflight-all-fixed-cpu",
+     "title": "kdp calendar preflight all fixed",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
+    {
+     "id": "1-700f-2026-12-05-kdp-ape-hc-cover-embed-fonts-cpu",
+     "title": "kdp ape hc cover embed fonts",
+     "queued_utc": "2026-12-05T03:10:00Z",
+     "lane": "cpu",
+     "priority": 1
+    },
     {
      "id": "2-120-slm-continuous-p0029-cpu-b-8",
      "title": "slm continuous p0029 cpu b 8",
@@ -6098,11 +5568,1301 @@
     ],
     "reason": null
    },
-   "queued_total": 1,
+   "queued_total": 14,
    "done_24h_total": 13,
    "failed_24h_total": 1,
    "archive_total": 147,
    "state": "queued"
+  },
+  "occupant": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-201e-2026-11-28-ok-lib-svd-c127-qa-stamped-cpu-r2",
+     "title": "0-201e never ran",
+     "finished_utc": "2026-12-05T02:48:16Z",
+     "ok": true,
+     "minutes": 3.6,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/OKLIB-SVD-C127.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r14",
+     "title": "r16 hero (boots rebuilt; RU pre-bake edits kept)",
+     "finished_utc": "2026-12-04T00:39:07Z",
+     "ok": true,
+     "minutes": 5.8,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r13",
+     "title": "r15 hero",
+     "finished_utc": "2026-12-03T23:56:56Z",
+     "ok": true,
+     "minutes": 4.7,
+     "runtime": "cpu-c-1",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r12",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T23:17:10Z",
+     "ok": true,
+     "minutes": 20.8,
+     "runtime": "cpu-c-3",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r11",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T22:56:01Z",
+     "ok": true,
+     "minutes": 13.1,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r10",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T22:11:05Z",
+     "ok": true,
+     "minutes": 19.6,
+     "runtime": "cpu-c-5",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r9",
+     "title": "r9 of INPUT_MISSING",
+     "finished_utc": "2026-12-03T21:30:04Z",
+     "ok": true,
+     "minutes": 26.0,
+     "runtime": "cpu-b-3",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r8",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T20:41:55Z",
+     "ok": false,
+     "minutes": 0.3,
+     "runtime": "cpu-c-1",
+     "outputs": [],
+     "reason": "INPUT_MISSING"
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r7",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T20:39:47Z",
+     "ok": false,
+     "minutes": 0.2,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": "INPUT_MISSING"
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r6",
+     "title": "re-render on the black-boot gear 0-114a-2026-12-03-ru-rifleman-r2-gear-cpu-r10",
+     "finished_utc": "2026-12-03T19:51:50Z",
+     "ok": true,
+     "minutes": 35.2,
+     "runtime": "cpu-b-1",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r5",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T19:15:59Z",
+     "ok": true,
+     "minutes": 40.7,
+     "runtime": "cpu-b-1",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r4",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T16:59:37Z",
+     "ok": true,
+     "minutes": 30.0,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r3",
+     "title": "r3 of SCRIPT_EXIT",
+     "finished_utc": "2026-12-03T16:23:39Z",
+     "ok": true,
+     "minutes": 27.1,
+     "runtime": "cpu-b-7",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu-r2",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T15:47:49Z",
+     "ok": false,
+     "minutes": 0.6,
+     "runtime": "cpu-c-2",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-114g-2026-12-03-hostomel-squad-apron-r2-hero-cpu",
+     "title": "hostomel squad apron r2 hero",
+     "finished_utc": "2026-12-03T15:13:44Z",
+     "ok": true,
+     "minutes": 31.7,
+     "runtime": "cpu-c-5",
+     "outputs": [
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_hero.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/hostomel_v4_squad_r2_wide_apron.jpg",
+      "exacto/world-dressing/2026-12-03-hostomel-v4-squad-apron-r2/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-109-6-2026-12-03-benz-patent-hostomel-osm-glo30",
+     "title": "6 2026 12 03 benz patent hostomel osm glo30",
+     "finished_utc": "2026-12-03T06:15:30Z",
+     "ok": true,
+     "minutes": null,
+     "runtime": null,
+     "outputs": [],
+     "reason": null
+    },
+    {
+     "id": "0-210p-2026-11-29-ok-lib-ak-wood4-qa-stamped-cpu",
+     "title": "ok lib ak wood4 qa stamped",
+     "finished_utc": "2026-11-29T07:32:45Z",
+     "ok": true,
+     "minutes": 7.0,
+     "runtime": "cpu-c-5",
+     "outputs": [
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/ak-wood4_front34.jpg",
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/ak-wood4_side.jpg",
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/OK-LIB-AK-WOOD4.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-210q-2026-11-29-ok-lib-whaleback-1893-qa-stamped-cpu",
+     "title": "ok lib whaleback 1893 qa stamped",
+     "finished_utc": "2026-11-29T07:32:29Z",
+     "ok": true,
+     "minutes": 6.6,
+     "runtime": "cpu-c-6",
+     "outputs": [
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/whaleback-1893_front34.jpg",
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/whaleback-1893_side.jpg",
+      "exacto/ok-library/2026-11-29-stamped-qa-batch2/OK-LIB-WHALEBACK-1893.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-201f-2026-11-28-ok-lib-t64bv-c177-qa-stamped-cpu",
+     "title": "ok lib t64bv c177 qa stamped",
+     "finished_utc": "2026-11-29T04:15:19Z",
+     "ok": true,
+     "minutes": 7.9,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/t64bv_c177_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/t64bv-c177/OKLIB-T64BV-C177.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-201g-2026-11-28-ok-lib-npc-ua-v3-qa-stamped-cpu",
+     "title": "ok lib npc ua v3 qa stamped",
+     "finished_utc": "2026-11-29T04:12:45Z",
+     "ok": true,
+     "minutes": 5.2,
+     "runtime": "cpu-b-1",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/npc_ua_v3_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ua-v3/OKLIB-NPC-UA-V3.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-201h-2026-11-28-ok-lib-npc-ru-v3-qa-stamped-cpu",
+     "title": "ok lib npc ru v3 qa stamped",
+     "finished_utc": "2026-11-29T04:09:00Z",
+     "ok": true,
+     "minutes": 1.3,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/npc_ru_v3_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/npc-ru-v3/OKLIB-NPC-RU-V3.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199q-2026-11-28-ok-lib-bmp3-ifv-qa-stamped-cpu",
+     "title": "ok lib bmp3 ifv qa stamped",
+     "finished_utc": "2026-11-29T04:02:57Z",
+     "ok": true,
+     "minutes": 8.7,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/bmp3_ifv_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bmp3-ifv/OKLIB-BMP3-IFV.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199p-2026-11-28-ok-lib-bm21-grad-qa-stamped-cpu",
+     "title": "ok lib bm21 grad qa stamped",
+     "finished_utc": "2026-11-29T04:02:12Z",
+     "ok": true,
+     "minutes": 8.0,
+     "runtime": "cpu-b-3",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/bm21_grad_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/bm21-grad/OKLIB-BM21-GRAD.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199r-2026-11-28-ok-lib-tractor-ua-qa-stamped-cpu",
+     "title": "ok lib tractor ua qa stamped",
+     "finished_utc": "2026-11-29T04:00:09Z",
+     "ok": true,
+     "minutes": 5.7,
+     "runtime": "cpu-c-2",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/tractor_ua_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/tractor-ua/OKLIB-TRACTOR-UA.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199o-2026-11-28-ok-lib-makarov-pm-qa-stamped-cpu",
+     "title": "ok lib makarov pm qa stamped",
+     "finished_utc": "2026-11-29T03:58:43Z",
+     "ok": true,
+     "minutes": 4.6,
+     "runtime": "cpu-b-7",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/makarov_pm_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/makarov-pm/OKLIB-MAKAROV-PM.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199s-2026-11-28-ok-lib-gatling-hd-qa-stamped-cpu",
+     "title": "ok lib gatling hd qa stamped",
+     "finished_utc": "2026-11-29T03:57:35Z",
+     "ok": true,
+     "minutes": 3.0,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/gatling_hd_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/gatling-hd/OKLIB-GATLING-HD.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-199t-2026-11-28-ok-lib-fort12-v41-qa-stamped-cpu",
+     "title": "ok lib fort12 v41 qa stamped",
+     "finished_utc": "2026-11-29T03:57:20Z",
+     "ok": true,
+     "minutes": 2.6,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_front34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_rear34.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/fort12_v41_side.jpg",
+      "exacto/ok-library/2026-11-28-stamped-qa/fort12-v41/OKLIB-FORT12-V41.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-196f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
+     "title": "hostomel v3 squad apron dressing",
+     "finished_utc": "2026-11-29T02:16:11Z",
+     "ok": true,
+     "minutes": 5.9,
+     "runtime": "cpu-b-1",
+     "outputs": [
+      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/hostomel_v3_squad_hero.jpg",
+      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/hostomel_v3_squad_wide_apron.jpg",
+      "exacto/world-dressing/2026-11-28-hostomel-v3-squad-apron/HOSTOMEL-SQUAD-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-195f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
+     "title": "hostomel v3 squad apron dressing",
+     "finished_utc": "2026-11-29T02:07:08Z",
+     "ok": false,
+     "minutes": 0.2,
+     "runtime": "cpu-b-2",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-194f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
+     "title": "hostomel v3 squad apron dressing",
+     "finished_utc": "2026-11-29T02:00:53Z",
+     "ok": false,
+     "minutes": 0.2,
+     "runtime": "cpu-b-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-193f-2026-11-28-hostomel-v3-squad-apron-dressing-cpu",
+     "title": "hostomel v3 squad apron dressing",
+     "finished_utc": "2026-11-29T01:57:13Z",
+     "ok": false,
+     "minutes": 0.8,
+     "runtime": "cpu-c-8",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-189c-2026-11-28-npc-hostomel-squad-v1-stamped-cpu",
+     "title": "npc hostomel squad v1 stamped",
+     "finished_utc": "2026-11-28T18:13:57Z",
+     "ok": true,
+     "minutes": 7.3,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender.glb",
+      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_front34.jpg",
+      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_side.jpg",
+      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_rear34.jpg",
+      "exacto/npcs/2026-11-28-hostomel/npc_ukr_4rrb_defender_top34.jpg",
+      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper.glb",
+      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper_front34.jpg",
+      "exacto/npcs/2026-11-28-hostomel/npc_vdv_paratrooper_side.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-188c-2026-11-28-hostomel-c99-assemble-and-playcheck",
+     "title": "hostomel c99 assemble and playcheck",
+     "finished_utc": "2026-11-28T17:01:46Z",
+     "ok": true,
+     "minutes": 0.5,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "world/hostomel/hostomel_level1_complete.glb",
+      "world/hostomel/hostomel_level1_complete.png",
+      "world/hostomel/hostomel_scenario.json",
+      "world/hostomel/C99-PLAYCHECK.json",
+      "world/hostomel/c99-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-188b-2026-11-28-hostomel-c02-an225-hangar-v2",
+     "title": "hostomel c02 an225 hangar v2",
+     "finished_utc": "2026-11-28T17:01:19Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "world/hostomel/hostomel_c02_an225_hangar_v2.glb",
+      "world/hostomel/hostomel_c02_an225_hangar_v2.png",
+      "world/hostomel/c02-v2-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-188a-2026-11-28-hostomel-c01-terrain-dem-v2",
+     "title": "hostomel c01 terrain dem v2",
+     "finished_utc": "2026-11-28T17:01:10Z",
+     "ok": true,
+     "minutes": 0.2,
+     "runtime": "cpu-b-2",
+     "outputs": [
+      "world/hostomel/hostomel_c01_terrain_v2.glb",
+      "world/hostomel/hostomel_c01_terrain_v2.png",
+      "world/hostomel/c01-v2-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-187c-2026-11-28-hostomel-c99-assemble-and-playcheck",
+     "title": "hostomel c99 assemble and playcheck",
+     "finished_utc": "2026-11-28T16:59:31Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-b-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-187b-2026-11-28-hostomel-c02-an225-hangar-v2",
+     "title": "hostomel c02 an225 hangar v2",
+     "finished_utc": "2026-11-28T16:59:26Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-a-3",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-187a-2026-11-28-hostomel-c01-terrain-dem-v2",
+     "title": "hostomel c01 terrain dem v2",
+     "finished_utc": "2026-11-28T16:59:22Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-b-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-172-2026-11-27-duet062-fort12-v3-dark-finish-cpu-stills",
+     "title": "duet062 fort12 v3 dark finish cpu stills",
+     "finished_utc": "2026-11-27T21:56:07Z",
+     "ok": true,
+     "minutes": 78.2,
+     "runtime": "cpu-a-8",
+     "outputs": [
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_left.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_right.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_34front_left.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_34rear_right.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_macro_muzzle.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12_v3_macro_controls.jpg",
+      "exacto/fort12/2026-11-27-v3-dark/fort12-v3.glb",
+      "exacto/fort12/2026-11-27-v3-dark/FIT-fort12-v3.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-161b-2026-11-27-duet062-ak47-v9-tang-16k-bake-g4f",
+     "title": "Source",
+     "finished_utc": "2026-11-27T21:37:11Z",
+     "ok": true,
+     "minutes": 131.3,
+     "runtime": "g4-f",
+     "outputs": [
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_albedo.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_rough.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_metal.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_normal.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_ao.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_orm.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_height.jpg",
+      "exacto/hd/2026-11-26-ak-16k-v9-tang/ak16k9-hd_curv.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-171b-2026-11-27-duet062-fort12-v3-cpu-stills",
+     "title": "duet062 fort12 v3 cpu stills",
+     "finished_utc": "2026-11-27T20:24:46Z",
+     "ok": true,
+     "minutes": 76.3,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/fort12/2026-11-27-v3/fort12_v3_left.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12_v3_right.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12_v3_34front_left.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12_v3_34rear_right.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12_v3_macro_muzzle.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12_v3_macro_controls.jpg",
+      "exacto/fort12/2026-11-27-v3/fort12-v3.glb",
+      "exacto/fort12/2026-11-27-v3/FIT-fort12-v3.json"
+     ],
+     "reason": null
+    }
+   ],
+   "latest_done": {
+    "id": "0-201e-2026-11-28-ok-lib-svd-c127-qa-stamped-cpu-r2",
+    "title": "0-201e never ran",
+    "finished_utc": "2026-12-05T02:48:16Z",
+    "ok": true,
+    "minutes": 3.6,
+    "runtime": "cpu-a-1",
+    "outputs": [
+     "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_front34.jpg",
+     "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_rear34.jpg",
+     "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/svd_c127_side.jpg",
+     "exacto/ok-library/2026-11-28-stamped-qa/svd-c127/OKLIB-SVD-C127.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 1,
+   "failed_24h_total": 0,
+   "archive_total": 550,
+   "state": "finished today"
+  },
+  "nod": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r11-cpu-a-7",
+     "title": "r11 (CC-W on r10",
+     "finished_utc": "2026-12-04T12:59:08Z",
+     "ok": true,
+     "minutes": 34.2,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r11/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r10-cpu-a-7",
+     "title": "r10 (CC-W on r9)",
+     "finished_utc": "2026-12-04T12:18:30Z",
+     "ok": true,
+     "minutes": 33.7,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r10/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r9-cpu-a-7",
+     "title": "r9 (CC-W on r8",
+     "finished_utc": "2026-12-04T11:40:25Z",
+     "ok": true,
+     "minutes": 35.8,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r9/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r8-cpu-a-7",
+     "title": "r8 STRUCTURAL REWORK (CC-W 4 Dec after the owner's rejection of r5",
+     "finished_utc": "2026-12-04T10:58:10Z",
+     "ok": true,
+     "minutes": 19.0,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r8/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r7-cpu-a-7",
+     "title": "r7 (CC-W check of fleet r6",
+     "finished_utc": "2026-12-04T10:11:51Z",
+     "ok": true,
+     "minutes": 33.5,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r7/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r6-cpu-a-7",
+     "title": "r6 (owner rejected r5, 4 Dec",
+     "finished_utc": "2026-12-04T09:25:40Z",
+     "ok": true,
+     "minutes": 28.2,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r6/QA_qp.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r5-cpu-a-7",
+     "title": "r5 (CC-W QA of the r4 local sheet",
+     "finished_utc": "2026-12-03T23:44:40Z",
+     "ok": true,
+     "minutes": 30.6,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r5/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r4-cpu-a-7",
+     "title": "r4 (owner 3 Dec on restore-r3",
+     "finished_utc": "2026-12-03T23:13:50Z",
+     "ok": true,
+     "minutes": 35.9,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r4/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r3-cpu-a-7",
+     "title": "r3 (CC-W QA of restore-r2",
+     "finished_utc": "2026-12-03T18:56:22Z",
+     "ok": true,
+     "minutes": 55.7,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r3/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-b-sync10s-r2-cpu-a-7",
+     "title": "r2",
+     "finished_utc": "2026-12-03T18:00:17Z",
+     "ok": true,
+     "minutes": 1.9,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s.mp4",
+      "exacto/nod/2026-12-03-qp/sync-r2/SYNC_QA.json",
+      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s_mouth_24.jpg",
+      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s_256_native.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r2-cpu-a-7",
+     "title": "r2 (CC-W QA of r1 at 100% FAILED",
+     "finished_utc": "2026-12-03T16:07:01Z",
+     "ok": true,
+     "minutes": 55.1,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore-r2/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-000-lipsync-2026-12-03-nod-qp-d-truck-standin-cpu-a-7",
+     "title": "lipsync 2026 12 03 nod qp d truck standin cpu a 7",
+     "finished_utc": "2026-12-03T14:05:32Z",
+     "ok": true,
+     "minutes": 4.8,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin.mp4",
+      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_bg_loop.mp4",
+      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_stills.jpg",
+      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_window_mask.png",
+      "exacto/nod/2026-12-03-qp/truck-standin/QA_truck.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-000-lipsync-2026-12-03-nod-qp-c-alpha-matte-cpu-a-7",
+     "title": "lipsync 2026 12 03 nod qp c alpha matte cpu a 7",
+     "finished_utc": "2026-12-03T14:00:29Z",
+     "ok": true,
+     "minutes": 4.7,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_still_rgba.png",
+      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_matte.png",
+      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_10s_prores4444.mov",
+      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_checker.mp4",
+      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_compare.jpg",
+      "exacto/nod/2026-12-03-qp/alpha/QA_alpha.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-cpu-a-7",
+     "title": "Queued by job b's script at its end (RULE-no-premature-dependents",
+     "finished_utc": "2026-12-03T13:55:30Z",
+     "ok": true,
+     "minutes": 76.3,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_gfpgan.mp4",
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_codeformer.mp4",
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_gfpgan_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_codeformer_head.mp4",
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_side_by_side.mp4",
+      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_mouth_4x_sheet.jpg",
+      "exacto/nod/2026-12-03-qp/restore/QA_qp.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-b-sync10s-cpu-a-7",
+     "title": "lipsync 2026 12 03 nod qp b sync10s cpu a 7",
+     "finished_utc": "2026-12-03T12:38:50Z",
+     "ok": true,
+     "minutes": 70.0,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s.mp4",
+      "exacto/nod/2026-12-03-qp/sync/SYNC_QA.json",
+      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s_mouth_24.jpg",
+      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s_256_native.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-qp-a-bench2s-cpu-a-7",
+     "title": "lipsync 2026 12 03 nod qp a bench2s cpu a 7",
+     "finished_utc": "2026-12-03T11:28:38Z",
+     "ok": true,
+     "minutes": 30.9,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-qp/bench/BENCH.json",
+      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s.mp4",
+      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s_mouth_24.jpg",
+      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s_256_native.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-03-nod-hq-10s-cpu-a-7",
+     "title": "lipsync 2026 12 03 nod hq 10s cpu a 7",
+     "finished_utc": "2026-12-03T07:58:42Z",
+     "ok": true,
+     "minutes": 39.3,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-03-lipsync-hq/nod_hq_chunk10s_preview.mp4",
+      "exacto/nod/2026-12-03-lipsync-hq/nod_hq_chunk10s_mouth_24.jpg",
+      "exacto/nod/2026-12-03-lipsync-hq/QA.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "1-000-lipsync-2026-12-02-nod-fast-chunk-10s-cpu-a-7",
+     "title": "lipsync 2026 12 02 nod fast chunk 10s cpu a 7",
+     "finished_utc": "2026-12-02T22:07:34Z",
+     "ok": true,
+     "minutes": 3.1,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_chunk10s_preview.mp4",
+      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_chunk10s_mouth_24.jpg",
+      "exacto/nod/2026-12-02-lipsync-fast/QA_chunk10s.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-02-nod-fast-canary-1s-cpu-a-7",
+     "title": "lipsync 2026 12 02 nod fast canary 1s cpu a 7",
+     "finished_utc": "2026-12-02T22:04:12Z",
+     "ok": true,
+     "minutes": 1.2,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_canary1s_preview.mp4",
+      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_canary1s_mouth_24.jpg",
+      "exacto/nod/2026-12-02-lipsync-fast/QA_canary1s.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-02-nod-ep01-mouthfix-canary-k1h-r1-cpu-a-7",
+     "title": "lipsync 2026 12 02 nod ep01 mouthfix canary k1h r1 cpu a 7",
+     "finished_utc": "2026-12-02T21:19:51Z",
+     "ok": true,
+     "minutes": 68.5,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_preview.mp4",
+      "exacto/nod/2026-12-02-lipsync-canary/QA.json",
+      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_mouth_24.jpg",
+      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_qa_24.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-02-nod-ep01-mouthfix-canary-k1h-cpu-a-7",
+     "title": "lipsync 2026 12 02 nod ep01 mouthfix canary k1h cpu a 7",
+     "finished_utc": "2026-12-02T18:58:03Z",
+     "ok": false,
+     "minutes": 45.2,
+     "runtime": "cpu-a-7",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "9-000-lipsync-2026-12-01-nod-ep01-r5d-k2-r2-cpu",
+     "title": "r2 (Dec 1 17",
+     "finished_utc": "2026-12-02T04:47:25Z",
+     "ok": false,
+     "minutes": 26.4,
+     "runtime": "cpu-c-8",
+     "outputs": [],
+     "reason": "CC-W QA fail"
+    },
+    {
+     "id": "9-000-lipsync-2026-12-01-nod-ep01-r5d-k0-r2-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k0 r2",
+     "finished_utc": "2026-12-02T04:20:52Z",
+     "ok": false,
+     "minutes": 26.3,
+     "runtime": "cpu-c-8",
+     "outputs": [],
+     "reason": "CC-W QA fail"
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k0-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k0",
+     "finished_utc": "2026-12-01T17:53:19Z",
+     "ok": false,
+     "minutes": 90.1,
+     "runtime": "cpu-b-5",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k3-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k3",
+     "finished_utc": "2026-12-01T17:30:45Z",
+     "ok": true,
+     "minutes": 67.1,
+     "runtime": "cpu-c-2",
+     "outputs": [
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k3.mp4",
+      "exacto/nod/round5/chunks/r5d_k3_QA.json",
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k3_mouth_24.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k4-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k4",
+     "finished_utc": "2026-12-01T17:30:22Z",
+     "ok": true,
+     "minutes": 66.6,
+     "runtime": "cpu-c-1",
+     "outputs": [
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k4.mp4",
+      "exacto/nod/round5/chunks/r5d_k4_QA.json",
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k4_mouth_24.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k1-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k1",
+     "finished_utc": "2026-12-01T17:29:58Z",
+     "ok": true,
+     "minutes": 66.5,
+     "runtime": "cpu-c-8",
+     "outputs": [
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k1.mp4",
+      "exacto/nod/round5/chunks/r5d_k1_QA.json",
+      "exacto/nod/round5/chunks/nod_ep01_r5d_k1_mouth_24.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k2-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5d k2",
+     "finished_utc": "2026-12-01T16:23:56Z",
+     "ok": false,
+     "minutes": 0.3,
+     "runtime": "cpu-c-5",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5b-10s-gate-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5b 10s gate",
+     "finished_utc": "2026-12-01T07:24:11Z",
+     "ok": false,
+     "minutes": 90.2,
+     "runtime": "cpu-c-7",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5a-10s-gate-cpu",
+     "title": "lipsync 2026 12 01 nod ep01 r5a 10s gate",
+     "finished_utc": "2026-12-01T07:24:05Z",
+     "ok": false,
+     "minutes": 90.2,
+     "runtime": "cpu-c-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "0-292a-2026-11-30-nod-ep01-full-60s-redo-cpu",
+     "title": "nod ep01 full 60s redo",
+     "finished_utc": "2026-11-30T05:49:09Z",
+     "ok": true,
+     "minutes": 2.9,
+     "runtime": "cpu-b-5",
+     "outputs": [
+      "exacto/nod/ep01-redo/nod_ep01_60s_redo_1080p.mp4",
+      "exacto/nod/ep01-redo/nod_ep01_60s_redo_qa_6x4.jpg",
+      "exacto/nod/ep01-redo/NOD-CPU-0292A.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-286b-2026-11-29-nod-ep01-dedicated-cpu-lipsync-15s",
+     "title": "nod ep01 dedicated cpu lipsync 15s",
+     "finished_utc": "2026-11-30T04:07:14Z",
+     "ok": false,
+     "minutes": 0.0,
+     "runtime": "cpu-a-5",
+     "outputs": [],
+     "reason": "BAD_JOB"
+    },
+    {
+     "id": "0-286a-2026-11-29-nod-ep01-dedicated-cpu-lipsync-15s",
+     "title": "nod ep01 dedicated cpu lipsync 15s",
+     "finished_utc": "2026-11-30T04:00:33Z",
+     "ok": false,
+     "minutes": 0.0,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "BAD_JOB"
+    },
+    {
+     "id": "0-238y-2026-11-29-whc-ep87-deep-sea-nodules-assembly-cpu",
+     "title": "whc ep87 deep sea nodules assembly",
+     "finished_utc": "2026-11-29T14:41:52Z",
+     "ok": true,
+     "minutes": 2.2,
+     "runtime": "cpu-a-7",
+     "outputs": [
+      "exacto/whc/2026-11-29-episodes-ep87-88/whc_ep87-deep-sea-nodules.mp3",
+      "exacto/whc/2026-11-29-episodes-ep87-88/whc_ep87-deep-sea-nodules_1080p.mp4",
+      "exacto/whc/2026-11-29-episodes-ep87-88/WHC-EP87-DEEP-SEA-NODULES.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-145b-2026-11-25-cb25-nod-ep01-60s-combined-g4e",
+     "title": "cb25 nod ep01 60s combined",
+     "finished_utc": "2026-11-25T17:10:31Z",
+     "ok": true,
+     "minutes": 97.5,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/cb25-60s/CB25-NOD-60S-RESULT.json",
+      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25.mp4",
+      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25-mouth-pipeline.mp4",
+      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25-skin-pipeline.mp4",
+      "nod/cb25-60s/nod_cb25_qa_6x4.jpg",
+      "nod/cb25-60s/nod_cb25_mouth_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-145-2026-11-25-cb25-nod-ep01-60s-combined-g4e",
+     "title": "cb25 nod ep01 60s combined",
+     "finished_utc": "2026-11-25T15:21:16Z",
+     "ok": false,
+     "minutes": 0.0,
+     "runtime": "g4-e",
+     "outputs": [],
+     "reason": "BAD_JOB"
+    },
+    {
+     "id": "0-144-2026-11-25-cb24-nod-lipsync-round4-10s-g4e",
+     "title": "cb24 nod lipsync round4 10s",
+     "finished_utc": "2026-11-25T15:02:08Z",
+     "ok": true,
+     "minutes": 8.6,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/cb24-round4/CB24-NOD-RESULT.json",
+      "nod/cb24-round4/nod-mackremlinoff-ep01-10s-cb24.mp4",
+      "nod/cb24-round4/nod-mackremlinoff-ep01-10s-cb24-stage1-only.mp4",
+      "nod/cb24-round4/nod_cb24_qa_6x4.jpg",
+      "nod/cb24-round4/nod_cb24_mouth_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-143-2026-11-25-cb23-nod-lipsync-round3-10s-g4e",
+     "title": "cb23 nod lipsync round3 10s",
+     "finished_utc": "2026-11-25T14:39:39Z",
+     "ok": true,
+     "minutes": 10.1,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/cb23-round3/CB23-NOD-RESULT.json",
+      "nod/cb23-round3/nod-mackremlinoff-ep01-10s-cb23.mp4",
+      "nod/cb23-round3/nod-mackremlinoff-ep01-10s-cb23-stage1-only.mp4",
+      "nod/cb23-round3/nod_cb23_qa_6x4.jpg",
+      "nod/cb23-round3/nod_cb23_mouth_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-142-2026-11-25-cb22-nod-lipsync-restored-10s-g4e",
+     "title": "cb22 nod lipsync restored 10s",
+     "finished_utc": "2026-11-25T14:11:31Z",
+     "ok": true,
+     "minutes": 9.7,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/cb22-restored/CB22-NOD-RESTORED-RESULT.json",
+      "nod/cb22-restored/nod-mackremlinoff-ep01-10s-cb22-restored.mp4",
+      "nod/cb22-restored/nod-mackremlinoff-ep01-10s-cb22-stage1-only.mp4",
+      "nod/cb22-restored/nod_cb22_qa_6x4.jpg",
+      "nod/cb22-restored/nod_cb22_mouth_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-130-2026-11-25-c247-nod-lipsync-push-10s-g4e",
+     "title": "c247 nod lipsync push 10s",
+     "finished_utc": "2026-11-25T13:30:41Z",
+     "ok": true,
+     "minutes": 10.6,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/c247-lipsync-push/C247-NOD-LIPSYNC-PUSH-RESULT.json",
+      "nod/c247-lipsync-push/nod-mackremlinoff-ep01-10s-c247-lipsync-push.mp4",
+      "nod/c247-lipsync-push/nod-mackremlinoff-ep01-10s-c247-stage1-only.mp4",
+      "nod/c247-lipsync-push/nod_c247_qa_6x4.jpg",
+      "nod/c247-lipsync-push/nod_c247_mouth_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-080-2026-11-23-c217-nod-ep01-10s-8x-preview-g4e",
+     "title": "c217 nod ep01 10s 8x preview",
+     "finished_utc": "2026-11-23T16:49:27Z",
+     "ok": true,
+     "minutes": 5.8,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/c217-10s-8x-preview/C217-NOD-10S-8X-PREVIEW-RESULT.json",
+      "nod/c217-10s-8x-preview/nod-mackremlinoff-ep01-10s-c217-8x-preview.mp4",
+      "nod/c217-10s-8x-preview/nod_ep01_10s_c217_8x_qa_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-036-2026-11-22-c205-nod-60s-v2-highpolish-g4e",
+     "title": "c205 nod 60s v2 highpolish",
+     "finished_utc": "2026-11-23T05:00:39Z",
+     "ok": true,
+     "minutes": 18.4,
+     "runtime": "g4-e",
+     "outputs": [
+      "nod/c205-v2-video/C205-NOD-60S-V2-VIDEO-RESULT.json",
+      "nod/c205-v2-video/nod-mackremlinoff-ep01-60s-v2-highpolish.mp4",
+      "nod/c205-v2-video/nod_ep01_60s_v2_qa_6x4.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-035-2026-11-22-c205-nod-ep01-60s-voice-v2-t4a",
+     "title": "c205 nod ep01 60s voice v2",
+     "finished_utc": "2026-11-23T04:22:55Z",
+     "ok": true,
+     "minutes": 2.5,
+     "runtime": "t4-a",
+     "outputs": [
+      "nod/c205-voice-v2/C205-NOD-60S-VOICE-V2-RESULT.json",
+      "nod/c205-voice-v2/nod_ep01_60s_v2_polished.mp3"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-033-2026-11-22-c205-nod-voice-polish-v2-t4a",
+     "title": "c205 nod voice polish v2",
+     "finished_utc": "2026-11-23T04:15:12Z",
+     "ok": true,
+     "minutes": 1.3,
+     "runtime": "t4-a",
+     "outputs": [
+      "nod/c205-voice-v2/C205-NOD-VOICE-POLISH-V2-RESULT.json",
+      "nod/c205-voice-v2/nod_ep01_v2_polished_15s.mp3"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-027b-2026-11-22-c205-nod-ep01-60s-latentsync16-g4e",
+     "title": "c205 nod ep01 60s latentsync16",
+     "finished_utc": "2026-11-23T03:17:10Z",
+     "ok": true,
+     "minutes": 15.5,
+     "runtime": "g4-e",
+     "outputs": [
+      "video/nod-c205-60s/nod-mackremlinoff-ep01-60s-c205-voice.mp3",
+      "video/nod-c205-60s/nod-mackremlinoff-ep01-60s-c205-latentsync16.mp4",
+      "video/nod-c205-60s/nod_ep01_60s_c205_qa_6x4.jpg",
+      "video/nod-c205-60s/C205-NOD-60S-RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-027-2026-11-22-c205-nod-ep01-60s-latentsync16-g4e",
+     "title": "c205 nod ep01 60s latentsync16",
+     "finished_utc": "2026-11-23T02:53:56Z",
+     "ok": false,
+     "minutes": 0.4,
+     "runtime": "g4-e",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    }
+   ],
+   "latest_done": {
+    "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r11-cpu-a-7",
+    "title": "r11 (CC-W on r10",
+    "finished_utc": "2026-12-04T12:59:08Z",
+    "ok": true,
+    "minutes": 34.2,
+    "runtime": "cpu-a-7",
+    "outputs": [
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan.mp4",
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer.mp4",
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan_head.mp4",
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer_head.mp4",
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_side_by_side.mp4",
+     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_mouth_4x_sheet.jpg",
+     "exacto/nod/2026-12-03-qp/restore-r11/QA_qp.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 6,
+   "failed_24h_total": 0,
+   "archive_total": 65,
+   "state": "finished today"
   },
   "patents": {
    "running": [],
@@ -6802,701 +7562,6 @@
    "failed_24h_total": 0,
    "archive_total": 111,
    "state": "idle"
-  },
-  "nod": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r11-cpu-a-7",
-     "title": "r11 (CC-W on r10",
-     "finished_utc": "2026-12-04T12:59:08Z",
-     "ok": true,
-     "minutes": 34.2,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r11/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r10-cpu-a-7",
-     "title": "r10 (CC-W on r9)",
-     "finished_utc": "2026-12-04T12:18:30Z",
-     "ok": true,
-     "minutes": 33.7,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r10/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r10/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r9-cpu-a-7",
-     "title": "r9 (CC-W on r8",
-     "finished_utc": "2026-12-04T11:40:25Z",
-     "ok": true,
-     "minutes": 35.8,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r9/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r9/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r8-cpu-a-7",
-     "title": "r8 STRUCTURAL REWORK (CC-W 4 Dec after the owner's rejection of r5",
-     "finished_utc": "2026-12-04T10:58:10Z",
-     "ok": true,
-     "minutes": 19.0,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r8/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r8/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r7-cpu-a-7",
-     "title": "r7 (CC-W check of fleet r6",
-     "finished_utc": "2026-12-04T10:11:51Z",
-     "ok": true,
-     "minutes": 33.5,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r7/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r7/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r6-cpu-a-7",
-     "title": "r6 (owner rejected r5, 4 Dec",
-     "finished_utc": "2026-12-04T09:25:40Z",
-     "ok": true,
-     "minutes": 28.2,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r6/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r6/QA_qp.json"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [],
-   "archive": [
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r5-cpu-a-7",
-     "title": "r5 (CC-W QA of the r4 local sheet",
-     "finished_utc": "2026-12-03T23:44:40Z",
-     "ok": true,
-     "minutes": 30.6,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r5/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r5/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r4-cpu-a-7",
-     "title": "r4 (owner 3 Dec on restore-r3",
-     "finished_utc": "2026-12-03T23:13:50Z",
-     "ok": true,
-     "minutes": 35.9,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r4/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r4/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r3-cpu-a-7",
-     "title": "r3 (CC-W QA of restore-r2",
-     "finished_utc": "2026-12-03T18:56:22Z",
-     "ok": true,
-     "minutes": 55.7,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r3/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r3/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-b-sync10s-r2-cpu-a-7",
-     "title": "r2",
-     "finished_utc": "2026-12-03T18:00:17Z",
-     "ok": true,
-     "minutes": 1.9,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s.mp4",
-      "exacto/nod/2026-12-03-qp/sync-r2/SYNC_QA.json",
-      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s_mouth_24.jpg",
-      "exacto/nod/2026-12-03-qp/sync-r2/nod_qp_sync10s_256_native.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r2-cpu-a-7",
-     "title": "r2 (CC-W QA of r1 at 100% FAILED",
-     "finished_utc": "2026-12-03T16:07:01Z",
-     "ok": true,
-     "minutes": 55.1,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore-r2/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore-r2/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "1-000-lipsync-2026-12-03-nod-qp-d-truck-standin-cpu-a-7",
-     "title": "lipsync 2026 12 03 nod qp d truck standin cpu a 7",
-     "finished_utc": "2026-12-03T14:05:32Z",
-     "ok": true,
-     "minutes": 4.8,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin.mp4",
-      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_bg_loop.mp4",
-      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_stills.jpg",
-      "exacto/nod/2026-12-03-qp/truck-standin/nod_truck_standin_window_mask.png",
-      "exacto/nod/2026-12-03-qp/truck-standin/QA_truck.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "1-000-lipsync-2026-12-03-nod-qp-c-alpha-matte-cpu-a-7",
-     "title": "lipsync 2026 12 03 nod qp c alpha matte cpu a 7",
-     "finished_utc": "2026-12-03T14:00:29Z",
-     "ok": true,
-     "minutes": 4.7,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_still_rgba.png",
-      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_matte.png",
-      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_10s_prores4444.mov",
-      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_checker.mp4",
-      "exacto/nod/2026-12-03-qp/alpha/nod_alpha_compare.jpg",
-      "exacto/nod/2026-12-03-qp/alpha/QA_alpha.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-cpu-a-7",
-     "title": "Queued by job b's script at its end (RULE-no-premature-dependents",
-     "finished_utc": "2026-12-03T13:55:30Z",
-     "ok": true,
-     "minutes": 76.3,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_gfpgan.mp4",
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_codeformer.mp4",
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_gfpgan_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_codeformer_head.mp4",
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_side_by_side.mp4",
-      "exacto/nod/2026-12-03-qp/restore/nod_qp10s_mouth_4x_sheet.jpg",
-      "exacto/nod/2026-12-03-qp/restore/QA_qp.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-b-sync10s-cpu-a-7",
-     "title": "lipsync 2026 12 03 nod qp b sync10s cpu a 7",
-     "finished_utc": "2026-12-03T12:38:50Z",
-     "ok": true,
-     "minutes": 70.0,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s.mp4",
-      "exacto/nod/2026-12-03-qp/sync/SYNC_QA.json",
-      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s_mouth_24.jpg",
-      "exacto/nod/2026-12-03-qp/sync/nod_qp_sync10s_256_native.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-qp-a-bench2s-cpu-a-7",
-     "title": "lipsync 2026 12 03 nod qp a bench2s cpu a 7",
-     "finished_utc": "2026-12-03T11:28:38Z",
-     "ok": true,
-     "minutes": 30.9,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-qp/bench/BENCH.json",
-      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s.mp4",
-      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s_mouth_24.jpg",
-      "exacto/nod/2026-12-03-qp/bench/nod_mt15_bench2s_256_native.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-03-nod-hq-10s-cpu-a-7",
-     "title": "lipsync 2026 12 03 nod hq 10s cpu a 7",
-     "finished_utc": "2026-12-03T07:58:42Z",
-     "ok": true,
-     "minutes": 39.3,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-03-lipsync-hq/nod_hq_chunk10s_preview.mp4",
-      "exacto/nod/2026-12-03-lipsync-hq/nod_hq_chunk10s_mouth_24.jpg",
-      "exacto/nod/2026-12-03-lipsync-hq/QA.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "1-000-lipsync-2026-12-02-nod-fast-chunk-10s-cpu-a-7",
-     "title": "lipsync 2026 12 02 nod fast chunk 10s cpu a 7",
-     "finished_utc": "2026-12-02T22:07:34Z",
-     "ok": true,
-     "minutes": 3.1,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_chunk10s_preview.mp4",
-      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_chunk10s_mouth_24.jpg",
-      "exacto/nod/2026-12-02-lipsync-fast/QA_chunk10s.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-02-nod-fast-canary-1s-cpu-a-7",
-     "title": "lipsync 2026 12 02 nod fast canary 1s cpu a 7",
-     "finished_utc": "2026-12-02T22:04:12Z",
-     "ok": true,
-     "minutes": 1.2,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_canary1s_preview.mp4",
-      "exacto/nod/2026-12-02-lipsync-fast/nod_fast_canary1s_mouth_24.jpg",
-      "exacto/nod/2026-12-02-lipsync-fast/QA_canary1s.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-02-nod-ep01-mouthfix-canary-k1h-r1-cpu-a-7",
-     "title": "lipsync 2026 12 02 nod ep01 mouthfix canary k1h r1 cpu a 7",
-     "finished_utc": "2026-12-02T21:19:51Z",
-     "ok": true,
-     "minutes": 68.5,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_preview.mp4",
-      "exacto/nod/2026-12-02-lipsync-canary/QA.json",
-      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_mouth_24.jpg",
-      "exacto/nod/2026-12-02-lipsync-canary/nod_ep01_canary_k1h_qa_24.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-02-nod-ep01-mouthfix-canary-k1h-cpu-a-7",
-     "title": "lipsync 2026 12 02 nod ep01 mouthfix canary k1h cpu a 7",
-     "finished_utc": "2026-12-02T18:58:03Z",
-     "ok": false,
-     "minutes": 45.2,
-     "runtime": "cpu-a-7",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "9-000-lipsync-2026-12-01-nod-ep01-r5d-k2-r2-cpu",
-     "title": "r2 (Dec 1 17",
-     "finished_utc": "2026-12-02T04:47:25Z",
-     "ok": false,
-     "minutes": 26.4,
-     "runtime": "cpu-c-8",
-     "outputs": [],
-     "reason": "CC-W QA fail"
-    },
-    {
-     "id": "9-000-lipsync-2026-12-01-nod-ep01-r5d-k0-r2-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k0 r2",
-     "finished_utc": "2026-12-02T04:20:52Z",
-     "ok": false,
-     "minutes": 26.3,
-     "runtime": "cpu-c-8",
-     "outputs": [],
-     "reason": "CC-W QA fail"
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k0-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k0",
-     "finished_utc": "2026-12-01T17:53:19Z",
-     "ok": false,
-     "minutes": 90.1,
-     "runtime": "cpu-b-5",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k3-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k3",
-     "finished_utc": "2026-12-01T17:30:45Z",
-     "ok": true,
-     "minutes": 67.1,
-     "runtime": "cpu-c-2",
-     "outputs": [
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k3.mp4",
-      "exacto/nod/round5/chunks/r5d_k3_QA.json",
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k3_mouth_24.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k4-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k4",
-     "finished_utc": "2026-12-01T17:30:22Z",
-     "ok": true,
-     "minutes": 66.6,
-     "runtime": "cpu-c-1",
-     "outputs": [
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k4.mp4",
-      "exacto/nod/round5/chunks/r5d_k4_QA.json",
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k4_mouth_24.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k1-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k1",
-     "finished_utc": "2026-12-01T17:29:58Z",
-     "ok": true,
-     "minutes": 66.5,
-     "runtime": "cpu-c-8",
-     "outputs": [
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k1.mp4",
-      "exacto/nod/round5/chunks/r5d_k1_QA.json",
-      "exacto/nod/round5/chunks/nod_ep01_r5d_k1_mouth_24.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5d-k2-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5d k2",
-     "finished_utc": "2026-12-01T16:23:56Z",
-     "ok": false,
-     "minutes": 0.3,
-     "runtime": "cpu-c-5",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5b-10s-gate-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5b 10s gate",
-     "finished_utc": "2026-12-01T07:24:11Z",
-     "ok": false,
-     "minutes": 90.2,
-     "runtime": "cpu-c-7",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "0-000-lipsync-2026-12-01-nod-ep01-r5a-10s-gate-cpu",
-     "title": "lipsync 2026 12 01 nod ep01 r5a 10s gate",
-     "finished_utc": "2026-12-01T07:24:05Z",
-     "ok": false,
-     "minutes": 90.2,
-     "runtime": "cpu-c-8",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "0-292a-2026-11-30-nod-ep01-full-60s-redo-cpu",
-     "title": "nod ep01 full 60s redo",
-     "finished_utc": "2026-11-30T05:49:09Z",
-     "ok": true,
-     "minutes": 2.9,
-     "runtime": "cpu-b-5",
-     "outputs": [
-      "exacto/nod/ep01-redo/nod_ep01_60s_redo_1080p.mp4",
-      "exacto/nod/ep01-redo/nod_ep01_60s_redo_qa_6x4.jpg",
-      "exacto/nod/ep01-redo/NOD-CPU-0292A.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-286b-2026-11-29-nod-ep01-dedicated-cpu-lipsync-15s",
-     "title": "nod ep01 dedicated cpu lipsync 15s",
-     "finished_utc": "2026-11-30T04:07:14Z",
-     "ok": false,
-     "minutes": 0.0,
-     "runtime": "cpu-a-5",
-     "outputs": [],
-     "reason": "BAD_JOB"
-    },
-    {
-     "id": "0-286a-2026-11-29-nod-ep01-dedicated-cpu-lipsync-15s",
-     "title": "nod ep01 dedicated cpu lipsync 15s",
-     "finished_utc": "2026-11-30T04:00:33Z",
-     "ok": false,
-     "minutes": 0.0,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "BAD_JOB"
-    },
-    {
-     "id": "0-238y-2026-11-29-whc-ep87-deep-sea-nodules-assembly-cpu",
-     "title": "whc ep87 deep sea nodules assembly",
-     "finished_utc": "2026-11-29T14:41:52Z",
-     "ok": true,
-     "minutes": 2.2,
-     "runtime": "cpu-a-7",
-     "outputs": [
-      "exacto/whc/2026-11-29-episodes-ep87-88/whc_ep87-deep-sea-nodules.mp3",
-      "exacto/whc/2026-11-29-episodes-ep87-88/whc_ep87-deep-sea-nodules_1080p.mp4",
-      "exacto/whc/2026-11-29-episodes-ep87-88/WHC-EP87-DEEP-SEA-NODULES.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-145b-2026-11-25-cb25-nod-ep01-60s-combined-g4e",
-     "title": "cb25 nod ep01 60s combined",
-     "finished_utc": "2026-11-25T17:10:31Z",
-     "ok": true,
-     "minutes": 97.5,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/cb25-60s/CB25-NOD-60S-RESULT.json",
-      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25.mp4",
-      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25-mouth-pipeline.mp4",
-      "nod/cb25-60s/nod-mackremlinoff-ep01-60s-cb25-skin-pipeline.mp4",
-      "nod/cb25-60s/nod_cb25_qa_6x4.jpg",
-      "nod/cb25-60s/nod_cb25_mouth_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-145-2026-11-25-cb25-nod-ep01-60s-combined-g4e",
-     "title": "cb25 nod ep01 60s combined",
-     "finished_utc": "2026-11-25T15:21:16Z",
-     "ok": false,
-     "minutes": 0.0,
-     "runtime": "g4-e",
-     "outputs": [],
-     "reason": "BAD_JOB"
-    },
-    {
-     "id": "0-144-2026-11-25-cb24-nod-lipsync-round4-10s-g4e",
-     "title": "cb24 nod lipsync round4 10s",
-     "finished_utc": "2026-11-25T15:02:08Z",
-     "ok": true,
-     "minutes": 8.6,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/cb24-round4/CB24-NOD-RESULT.json",
-      "nod/cb24-round4/nod-mackremlinoff-ep01-10s-cb24.mp4",
-      "nod/cb24-round4/nod-mackremlinoff-ep01-10s-cb24-stage1-only.mp4",
-      "nod/cb24-round4/nod_cb24_qa_6x4.jpg",
-      "nod/cb24-round4/nod_cb24_mouth_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-143-2026-11-25-cb23-nod-lipsync-round3-10s-g4e",
-     "title": "cb23 nod lipsync round3 10s",
-     "finished_utc": "2026-11-25T14:39:39Z",
-     "ok": true,
-     "minutes": 10.1,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/cb23-round3/CB23-NOD-RESULT.json",
-      "nod/cb23-round3/nod-mackremlinoff-ep01-10s-cb23.mp4",
-      "nod/cb23-round3/nod-mackremlinoff-ep01-10s-cb23-stage1-only.mp4",
-      "nod/cb23-round3/nod_cb23_qa_6x4.jpg",
-      "nod/cb23-round3/nod_cb23_mouth_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-142-2026-11-25-cb22-nod-lipsync-restored-10s-g4e",
-     "title": "cb22 nod lipsync restored 10s",
-     "finished_utc": "2026-11-25T14:11:31Z",
-     "ok": true,
-     "minutes": 9.7,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/cb22-restored/CB22-NOD-RESTORED-RESULT.json",
-      "nod/cb22-restored/nod-mackremlinoff-ep01-10s-cb22-restored.mp4",
-      "nod/cb22-restored/nod-mackremlinoff-ep01-10s-cb22-stage1-only.mp4",
-      "nod/cb22-restored/nod_cb22_qa_6x4.jpg",
-      "nod/cb22-restored/nod_cb22_mouth_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-130-2026-11-25-c247-nod-lipsync-push-10s-g4e",
-     "title": "c247 nod lipsync push 10s",
-     "finished_utc": "2026-11-25T13:30:41Z",
-     "ok": true,
-     "minutes": 10.6,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/c247-lipsync-push/C247-NOD-LIPSYNC-PUSH-RESULT.json",
-      "nod/c247-lipsync-push/nod-mackremlinoff-ep01-10s-c247-lipsync-push.mp4",
-      "nod/c247-lipsync-push/nod-mackremlinoff-ep01-10s-c247-stage1-only.mp4",
-      "nod/c247-lipsync-push/nod_c247_qa_6x4.jpg",
-      "nod/c247-lipsync-push/nod_c247_mouth_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-080-2026-11-23-c217-nod-ep01-10s-8x-preview-g4e",
-     "title": "c217 nod ep01 10s 8x preview",
-     "finished_utc": "2026-11-23T16:49:27Z",
-     "ok": true,
-     "minutes": 5.8,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/c217-10s-8x-preview/C217-NOD-10S-8X-PREVIEW-RESULT.json",
-      "nod/c217-10s-8x-preview/nod-mackremlinoff-ep01-10s-c217-8x-preview.mp4",
-      "nod/c217-10s-8x-preview/nod_ep01_10s_c217_8x_qa_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-036-2026-11-22-c205-nod-60s-v2-highpolish-g4e",
-     "title": "c205 nod 60s v2 highpolish",
-     "finished_utc": "2026-11-23T05:00:39Z",
-     "ok": true,
-     "minutes": 18.4,
-     "runtime": "g4-e",
-     "outputs": [
-      "nod/c205-v2-video/C205-NOD-60S-V2-VIDEO-RESULT.json",
-      "nod/c205-v2-video/nod-mackremlinoff-ep01-60s-v2-highpolish.mp4",
-      "nod/c205-v2-video/nod_ep01_60s_v2_qa_6x4.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-035-2026-11-22-c205-nod-ep01-60s-voice-v2-t4a",
-     "title": "c205 nod ep01 60s voice v2",
-     "finished_utc": "2026-11-23T04:22:55Z",
-     "ok": true,
-     "minutes": 2.5,
-     "runtime": "t4-a",
-     "outputs": [
-      "nod/c205-voice-v2/C205-NOD-60S-VOICE-V2-RESULT.json",
-      "nod/c205-voice-v2/nod_ep01_60s_v2_polished.mp3"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-033-2026-11-22-c205-nod-voice-polish-v2-t4a",
-     "title": "c205 nod voice polish v2",
-     "finished_utc": "2026-11-23T04:15:12Z",
-     "ok": true,
-     "minutes": 1.3,
-     "runtime": "t4-a",
-     "outputs": [
-      "nod/c205-voice-v2/C205-NOD-VOICE-POLISH-V2-RESULT.json",
-      "nod/c205-voice-v2/nod_ep01_v2_polished_15s.mp3"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-027b-2026-11-22-c205-nod-ep01-60s-latentsync16-g4e",
-     "title": "c205 nod ep01 60s latentsync16",
-     "finished_utc": "2026-11-23T03:17:10Z",
-     "ok": true,
-     "minutes": 15.5,
-     "runtime": "g4-e",
-     "outputs": [
-      "video/nod-c205-60s/nod-mackremlinoff-ep01-60s-c205-voice.mp3",
-      "video/nod-c205-60s/nod-mackremlinoff-ep01-60s-c205-latentsync16.mp4",
-      "video/nod-c205-60s/nod_ep01_60s_c205_qa_6x4.jpg",
-      "video/nod-c205-60s/C205-NOD-60S-RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-027-2026-11-22-c205-nod-ep01-60s-latentsync16-g4e",
-     "title": "c205 nod ep01 60s latentsync16",
-     "finished_utc": "2026-11-23T02:53:56Z",
-     "ok": false,
-     "minutes": 0.4,
-     "runtime": "g4-e",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    }
-   ],
-   "latest_done": {
-    "id": "0-000-lipsync-2026-12-03-nod-qp-e-restore10s-r11-cpu-a-7",
-    "title": "r11 (CC-W on r10",
-    "finished_utc": "2026-12-04T12:59:08Z",
-    "ok": true,
-    "minutes": 34.2,
-    "runtime": "cpu-a-7",
-    "outputs": [
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan.mp4",
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer.mp4",
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_gfpgan_head.mp4",
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_codeformer_head.mp4",
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_side_by_side.mp4",
-     "exacto/nod/2026-12-03-qp/restore-r11/nod_qp10s_mouth_4x_sheet.jpg",
-     "exacto/nod/2026-12-03-qp/restore-r11/QA_qp.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 6,
-   "failed_24h_total": 0,
-   "archive_total": 65,
-   "state": "finished today"
   }
  }
 }

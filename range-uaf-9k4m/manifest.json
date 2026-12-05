@@ -2395,7 +2395,7 @@
    "date_utc": "2026-12-03T18:04:53Z",
    "status": "wip",
    "kind": "text",
-   "note": "AI Studio QA passes 1-5 completed on mudel-master. No audio or video build since."
+   "note": "AI Studio QA passes 1-5 of chapter 1 completed on mudel-master (chapters 2-10 of Storyline 1 v2.1 are now in QA; chapter 1 voicing runs on the CPU lane, see \"now\")."
   },
   {
    "project": "Wakeborn",
