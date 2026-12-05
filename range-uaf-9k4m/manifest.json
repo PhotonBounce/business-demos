@@ -1927,11 +1927,11 @@
   },
   {
    "id": "owner-magnum-revolver",
-   "label": "OWNER UPLOAD · MAGNUM REVOLVER",
+   "label": "OWNER UPLOAD · MAGNUM REVOLVER (r1: clean PBR, reload)",
    "category": "weapon",
-   "url": "models/owner-magnum-revolver.glb",
+   "url": "models/owner-magnum-revolver-r1.glb",
    "format": "glb",
-   "size_bytes": 9464044,
+   "size_bytes": 8581152,
    "version": "published",
    "project": "Special Arms",
    "status": "wip",
@@ -1940,8 +1940,21 @@
    "owner_upload": true,
    "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) completed-parts-magnum-revolver-handgun-3d-model-2.glb",
    "source_bytes": 41378900,
-   "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds",
-   "web_build": "WebP textures <=4096 px + meshopt geometry"
+   "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...; mesh names Mesh_0-Mesh_10 kept); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds. 4 Dec r1 (owner QA #2246 item 3): baked-shadow/checker Tripo atlas replaced by clean PBR baked from procedural brushed stainless / stippled rubber into the same UVs; parts welded at the atlas seams, Taubin-smoothed and weighted normals; 6 cartridges + 6 spent cases seated in the measured chambers; crane pivot + 'reload' clip (2.35 s: swing out, eject, load in pairs, close)",
+   "web_build": "Draco geometry (KHR_draco_mesh_compression) + WebP 4096 maps (albedo, ORM, normal)",
+   "masters": {
+    "media_branch": "media-exacto",
+    "path": "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/",
+    "maps_8192": [
+     "magnum_r2_albedo_8192.png",
+     "magnum_r2_normal_8192.png",
+     "magnum_r2_rough_8192.png",
+     "magnum_r2_metal_8192.png"
+    ],
+    "parts_each": 8,
+    "stills": "renders-current/owner-magnum-revolver-2026-12-04/"
+   },
+   "updated_utc": "2026-12-05T00:00:00Z"
   },
   {
    "id": "owner-ua-soldier-rigged",
