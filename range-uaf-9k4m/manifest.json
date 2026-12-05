@@ -1,17 +1,17 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
- "updated_utc": "2026-12-05T04:10:00Z",
+ "updated_utc": "2026-12-05T04:30:00Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
  "counts": {
   "models": 51,
   "sound_groups": 3,
-  "passed": 6,
-  "wip": 45,
-  "superseded_hidden": 94,
-  "models_in_manifest": 145,
+  "passed": 5,
+  "wip": 46,
+  "superseded_hidden": 95,
+  "models_in_manifest": 146,
   "added_this_order": 21,
   "latest_builds": 14,
   "owner_uploads": 5
@@ -1358,6 +1358,21 @@
    "range_key": "veh:t64bv"
   },
   {
+   "id": "t64bv-hdskin",
+   "label": "T64BV HD SKIN (RIGGED)",
+   "category": "vehicle",
+   "url": "models/t64bv-hdskin.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 13132592,
+   "version": "published",
+   "project": "Vehicles",
+   "status": "wip",
+   "range_key": "veh:t64bv",
+   "added_utc": "2026-12-05",
+   "source": "c420 bake (media-exacto exacto/vehicles/2026-12-04-arena-skins/t64bv/, uv_sha adeb0425) assembled on the rigged v4 mesh",
+   "note": "HD 8K skin on the rigged build (named barrels kept for vehicle fire): albedo + ORM + normal, specks cleaned, tinted glass; awaiting CC-W QA"
+  },
+  {
    "id": "t64bv-hd-4k",
    "label": "T64BV HD 4K",
    "category": "vehicle",
@@ -1367,7 +1382,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "passed",
-   "range_key": "veh:t64bv"
+   "range_key": "veh:t64bv",
+   "superseded": true,
+   "superseded_by": "t64bv-hdskin"
   },
   {
    "id": "t64bv-v4",
