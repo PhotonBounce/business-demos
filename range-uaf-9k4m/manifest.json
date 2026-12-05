@@ -998,7 +998,10 @@
       "status": "wip",
       "range_key": "veh:pkm-8k",
       "pin_first": true,
-      "note": "PKM v5 8K bake (media-exacto exacto/hd/2026-11-21-pkm-v5-8k-r2); the shape matches the 16K hero render. Full-auto 650 rpm, 100-round belt."
+      "note": "PKM v5 8K bake (media-exacto exacto/hd/2026-11-21-pkm-v5-8k-r2); the shape matches the 16K hero render. Full-auto 650 rpm, 100-round belt.",
+      "superseded": true,
+      "superseded_by": "pkm-hd",
+      "archived_reason": "Old Nov 21 blueprint draft; replaced by finalized pkm-hd.glb"
     },
     {
       "id": "ptrd41-cut",
@@ -2114,7 +2117,7 @@
     },
     {
       "id": "pkm-hd",
-      "label": "PKM 7.62X54R (FINALIZED 4K HD, R3)",
+      "label": "PKM 7.62x54R (FINALIZED 4K HD, R3)",
       "category": "weapon",
       "url": "models/pkm-hd.glb",
       "format": "glb",
@@ -2126,8 +2129,7 @@
       "added_utc": "2026-12-04T23:00:00Z",
       "source": "photonbounce main projects/ok-arena-k7x9/models/pkm-hd.glb.gz.b64.part* (ok-arena catalogue entry PKM); web build: WebP textures <=4096 px + meshopt",
       "note": "Finalized PKM with 4K PBR baked textures (r3); full-auto 650 rpm, 100-round belt, muzzle from the catalogue muzzlePoint",
-      "superseded": true,
-      "superseded_by": "pkm-8k (v5: correct thumbhole stock; r3 has a crude stock, CC-W QA 4 Dec)"
+      "pin_first": true
     },
     {
       "id": "svd-16k-hd",
