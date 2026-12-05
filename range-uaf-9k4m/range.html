@@ -246,8 +246,9 @@ button.fire.safe{filter:grayscale(.7)}
                 <span>Show work-in-progress</span>
               </label>
             </div>
-            <div id="modelPickerWrap">
-        <select id="modelPicker" aria-label="Select Model">
+            <div id="modelPickerWrap" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <label for="modelPicker" id="modelPickerLabel" style="font-size:12px;font-weight:700;color:#38bdf8;white-space:nowrap;">Choose Model ▾</label>
+        <select id="modelPicker" aria-label="Select Model" style="min-width:260px;background:#182234;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:7px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;">
         <optgroup label="Passed Models">
           <option value="gun:FORT12" selected>Fort-12 v4.1 (4K Rigged)</option>
           <option value="gun:SVD">SVD Dragunov (4K Rigged)</option>
@@ -3815,8 +3816,10 @@ $("vehicle").addEventListener("change", () => setTimeout(syncOpenLink, 0));
     }
     const list = ((activeProject && byProj.get(activeProject)) || []).slice().sort((a, b) => (b.pin_first ? 1 : 0) - (a.pin_first ? 1 : 0) || String(b.added_utc || "").localeCompare(String(a.added_utc || "")));   // pinned, then newest build first
     mp.innerHTML = "";
+    const mpLbl = $("modelPickerLabel");
+    if (mpLbl) mpLbl.textContent = `${activeProject || "Model"} (${list.length} available) ▾`;
     const og = document.createElement("optgroup");
-    og.label = `${activeProject || "Models"} (${showWip ? "Passed + WIP" : "Passed"})`;
+    og.label = `${activeProject || "Models"} (${list.length} available — ${showWip ? "Passed + WIP" : "Passed"})`;
     for (const m of list) {
       const opt = document.createElement("option");
       // a view-only model loads by its own key; a manifest range_key of gun:AK on one of them used to load the AK instead

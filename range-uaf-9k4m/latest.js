@@ -411,15 +411,10 @@
     const panes = {};
     builds.forEach((b) => { const p = paneOfProject(b.project); if (p) (panes[p] ||= []).push(b); });
 
-    // range: strip + Now + current builds in the drawer; the November overview into the archive
+    // range: keep the 3D Shooting Range tab clean (shooting range + controls only; overview/archive stays inside collapsible drawer)
     const rp = document.getElementById("pane-range");
     if (rp) {
       const [cur, old] = splitBuilds(panes.range || []);
-      const strip = document.createElement("div"); strip.className = "lt-strip"; strip.id = "lt-range-strip";
-      cur.forEach((b) => strip.appendChild(card(b, M, true)));
-      strip.appendChild(audioCard());
-      const frameWrap = document.getElementById("range-frame")?.parentElement;
-      if (frameWrap) rp.insertBefore(strip, frameWrap);
       const drawer = document.getElementById("range-drawer"), panel = drawer && drawer.querySelector(".proj-panel");
       if (panel) {
         const legacy = Array.from(panel.children).filter((el) => !el.classList.contains("order-box"));
@@ -427,7 +422,7 @@
         panel.insertBefore(nowSection("range", nameOf("range"), S, cur), panel.firstChild);
         archiveFold(panel, "3D Range & Armory", [old.length ? buildGrid("Older builds", "More than 24 h old.", old, M) : null, archivedJobs(S && S.projects.range), supersededModels(M, "range")], legacy);
       }
-      document.getElementById("range-drawer")?.classList.add("open");
+      document.getElementById("range-drawer")?.classList.remove("open");
     }
 
     document.querySelectorAll(".pane").forEach((pane) => {
