@@ -1,15 +1,72 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-05T17:43:22Z",
+ "generated_utc": "2026-12-05T18:35:11Z",
  "source": {
   "branch": "mudel-master",
-  "commit": "f0a83ed0b2",
-  "commit_time": "2026-12-05T11:42:27-06:00"
+  "commit": "d5e8c82900",
+  "commit_time": "2026-12-05T18:33:10Z"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
  "projects": {
   "range": {
-   "running": [],
+   "running": [
+    {
+     "id": "0-955a19-2026-12-05-fort12-cine-animatic-0758-0783-cpu",
+     "title": "animatic frames 758..783 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
+     "runtime": "cpu-b-6",
+     "started_utc": "2026-12-05T18:32:55Z",
+     "lane": "cpu-cpu-b-6",
+     "overdue": false
+    },
+    {
+     "id": "0-955a04x-2026-12-05-fort12-cine-animatic-0270-0314-cpu-r2",
+     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
+     "runtime": "cpu-b-3",
+     "started_utc": "2026-12-05T18:32:53Z",
+     "lane": "cpu-cpu-b-3",
+     "overdue": false
+    },
+    {
+     "id": "0-955a20-2026-12-05-fort12-cine-animatic-0784-0809-cpu",
+     "title": "animatic frames 784..809 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
+     "runtime": "cpu-b-7",
+     "started_utc": "2026-12-05T18:32:51Z",
+     "lane": "cpu-cpu-b-7",
+     "overdue": false
+    },
+    {
+     "id": "0-955a18-2026-12-05-fort12-cine-animatic-0732-0757-cpu",
+     "title": "animatic frames 732..757 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
+     "runtime": "cpu-b-5",
+     "started_utc": "2026-12-05T18:32:50Z",
+     "lane": "cpu-cpu-b-5",
+     "overdue": false
+    },
+    {
+     "id": "0-955a03x-2026-12-05-fort12-cine-animatic-0180-0224-cpu-r2",
+     "title": "r2 split of 0-955a03-2026-12-05-fort12-cine-animatic-0180-0269-cpu",
+     "runtime": "cpu-b-1",
+     "started_utc": "2026-12-05T18:32:48Z",
+     "lane": "cpu-cpu-b-1",
+     "overdue": false
+    },
+    {
+     "id": "0-955a04y-2026-12-05-fort12-cine-animatic-0315-0359-cpu-r2",
+     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
+     "runtime": "cpu-b-4",
+     "started_utc": "2026-12-05T18:32:47Z",
+     "lane": "cpu-cpu-b-4",
+     "overdue": false
+    },
+    {
+     "id": "0-955a03y-2026-12-05-fort12-cine-animatic-0225-0269-cpu-r2",
+     "title": "r2 split of 0-955a03-2026-12-05-fort12-cine-animatic-0180-0269-cpu",
+     "runtime": "cpu-b-2",
+     "started_utc": "2026-12-05T18:32:47Z",
+     "lane": "cpu-cpu-b-2",
+     "overdue": false
+    }
+   ],
    "queued": [
     {
      "id": "0-955a07x-2026-12-05-fort12-cine-animatic-0446-0458-cpu-r2",
@@ -103,13 +160,6 @@
      "priority": 0
     },
     {
-     "id": "0-955a04y-2026-12-05-fort12-cine-animatic-0315-0359-cpu-r2",
-     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-b-4",
-     "priority": 0
-    },
-    {
      "id": "0-955a25x-2026-12-05-fort12-cine-animatic-1155-1199-cpu-r2",
      "title": "r2 split of 0-955a25-2026-12-05-fort12-cine-animatic-1155-1244-cpu",
      "queued_utc": "2026-12-05T03:23:07Z",
@@ -121,13 +171,6 @@
      "title": "r2 split of 0-955a25-2026-12-05-fort12-cine-animatic-1155-1244-cpu",
      "queued_utc": "2026-12-05T03:23:07Z",
      "lane": "cpu-cpu-b-5",
-     "priority": 0
-    },
-    {
-     "id": "0-955a20-2026-12-05-fort12-cine-animatic-0784-0809-cpu",
-     "title": "animatic frames 784..809 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-b-7",
      "priority": 0
     },
     {
@@ -182,6 +225,20 @@
     {
      "id": "0-956002-2026-12-05-fort12-cine-final1080-0009-0017-cpu",
      "title": "fort12 cine final1080 0009 0017",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956003-2026-12-05-fort12-cine-final1080-0018-0026-cpu",
+     "title": "fort12 cine final1080 0018 0026",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956004-2026-12-05-fort12-cine-final1080-0027-0035-cpu",
+     "title": "fort12 cine final1080 0027 0035",
      "queued_utc": "2026-12-05T04:42:50Z",
      "lane": "cpu",
      "priority": 2
@@ -718,22 +775,22 @@
      "reason": "SCRIPT_EXIT"
     },
     {
-     "id": "0-c420d-2026-12-04-arena-skin-bmp3-normal-cpu-r2",
-     "title": "arena skin bmp3 normal",
-     "finished_utc": "2026-12-05T00:15:18Z",
-     "ok": false,
-     "minutes": 0.4,
-     "runtime": "vm-a-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
      "id": "0-c420c-2026-12-04-arena-skin-t64bv-metal-cpu-r2",
      "title": "arena skin t64bv metal",
      "finished_utc": "2026-12-05T00:15:18Z",
      "ok": false,
      "minutes": 0.5,
      "runtime": "vm-a-2",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-c420d-2026-12-04-arena-skin-bmp3-normal-cpu-r2",
+     "title": "arena skin bmp3 normal",
+     "finished_utc": "2026-12-05T00:15:18Z",
+     "ok": false,
+     "minutes": 0.4,
+     "runtime": "vm-a-1",
      "outputs": [],
      "reason": "SCRIPT_EXIT"
     },
@@ -1301,11 +1358,136 @@
     ],
     "reason": null
    },
-   "queued_total": 240,
+   "queued_total": 238,
    "done_24h_total": 55,
    "failed_24h_total": 36,
    "archive_total": 111,
-   "state": "queued"
+   "state": "running"
+  },
+  "kalshi": {
+   "running": [
+    {
+     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8-r2",
+     "title": "r2",
+     "runtime": "cpu-b-8",
+     "started_utc": "2026-12-05T18:32:49Z",
+     "lane": "cpu-cpu-b-8",
+     "overdue": false
+    }
+   ],
+   "queued": [
+    {
+     "id": "2-112-2026-12-05-kalshi-slm-eval-cpu-b-8",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "queued_utc": "2026-12-05T00:27:31Z",
+     "lane": "cpu-cpu-b-8",
+     "priority": 2
+    }
+   ],
+   "done_24h": [
+    {
+     "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
+     "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
+     "finished_utc": "2026-12-05T03:27:46Z",
+     "ok": true,
+     "minutes": 0.5,
+     "runtime": "cpu-c-4",
+     "outputs": [
+      "exacto/kalshi/backtest/2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4-result.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
+     "title": "kalshi slm data cpu b 8",
+     "finished_utc": "2026-12-05T01:39:03Z",
+     "ok": true,
+     "minutes": 0.3,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [
+    {
+     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8",
+     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
+     "finished_utc": "2026-12-05T03:09:17Z",
+     "ok": false,
+     "minutes": 90.1,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    }
+   ],
+   "archive": [
+    {
+     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8-r2",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "finished_utc": "2026-12-04T02:44:13Z",
+     "ok": true,
+     "minutes": 26.0,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-EVAL.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8",
+     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
+     "finished_utc": "2026-12-04T02:10:29Z",
+     "ok": false,
+     "minutes": 60.1,
+     "runtime": "cpu-b-8",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    },
+    {
+     "id": "2-111-2026-12-04-kalshi-slm-train-cpu-b-8",
+     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
+     "finished_utc": "2026-12-04T01:10:10Z",
+     "ok": true,
+     "minutes": 68.0,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-TRAIN.json",
+      "exacto/slm/kalshi/2026-12-04/kalshi-slm-adapter.zip"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-110-2026-12-04-kalshi-slm-data-cpu-b-8",
+     "title": "kalshi slm data cpu b 8",
+     "finished_utc": "2026-12-04T00:02:02Z",
+     "ok": true,
+     "minutes": 0.3,
+     "runtime": "cpu-b-8",
+     "outputs": [
+      "exacto/slm/kalshi/2026-12-04/kalshi-slm-MANIFEST.json"
+     ],
+     "reason": null
+    }
+   ],
+   "latest_done": {
+    "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
+    "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
+    "finished_utc": "2026-12-05T03:27:46Z",
+    "ok": true,
+    "minutes": 0.5,
+    "runtime": "cpu-c-4",
+    "outputs": [
+     "exacto/kalshi/backtest/2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4-result.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 1,
+   "done_24h_total": 2,
+   "failed_24h_total": 1,
+   "archive_total": 4,
+   "state": "running"
   },
   "occupant": {
    "running": [],
@@ -1968,122 +2150,6 @@
    "archive_total": 18,
    "state": "queued"
   },
-  "kalshi": {
-   "running": [],
-   "queued": [
-    {
-     "id": "2-112-2026-12-05-kalshi-slm-eval-cpu-b-8",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "queued_utc": "2026-12-05T00:27:31Z",
-     "lane": "cpu-cpu-b-8",
-     "priority": 2
-    }
-   ],
-   "done_24h": [
-    {
-     "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
-     "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
-     "finished_utc": "2026-12-05T03:27:46Z",
-     "ok": true,
-     "minutes": 0.5,
-     "runtime": "cpu-c-4",
-     "outputs": [
-      "exacto/kalshi/backtest/2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4-result.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
-     "title": "kalshi slm data cpu b 8",
-     "finished_utc": "2026-12-05T01:39:03Z",
-     "ok": true,
-     "minutes": 0.3,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8",
-     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
-     "finished_utc": "2026-12-05T03:09:17Z",
-     "ok": false,
-     "minutes": 90.1,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    }
-   ],
-   "archive": [
-    {
-     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8-r2",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "finished_utc": "2026-12-04T02:44:13Z",
-     "ok": true,
-     "minutes": 26.0,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-EVAL.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8",
-     "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
-     "finished_utc": "2026-12-04T02:10:29Z",
-     "ok": false,
-     "minutes": 60.1,
-     "runtime": "cpu-b-8",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    },
-    {
-     "id": "2-111-2026-12-04-kalshi-slm-train-cpu-b-8",
-     "title": "Qwen2.5-0.5B LoRA on CPU, answer-only loss, best val-day checkpoint. Never reads the held-out days.",
-     "finished_utc": "2026-12-04T01:10:10Z",
-     "ok": true,
-     "minutes": 68.0,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/KALSHI-SLM-TRAIN.json",
-      "exacto/slm/kalshi/2026-12-04/kalshi-slm-adapter.zip"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-110-2026-12-04-kalshi-slm-data-cpu-b-8",
-     "title": "kalshi slm data cpu b 8",
-     "finished_utc": "2026-12-04T00:02:02Z",
-     "ok": true,
-     "minutes": 0.3,
-     "runtime": "cpu-b-8",
-     "outputs": [
-      "exacto/slm/kalshi/2026-12-04/kalshi-slm-MANIFEST.json"
-     ],
-     "reason": null
-    }
-   ],
-   "latest_done": {
-    "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
-    "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
-    "finished_utc": "2026-12-05T03:27:46Z",
-    "ok": true,
-    "minutes": 0.5,
-    "runtime": "cpu-c-4",
-    "outputs": [
-     "exacto/kalshi/backtest/2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4-result.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 1,
-   "done_24h_total": 2,
-   "failed_24h_total": 1,
-   "archive_total": 4,
-   "state": "queued"
-  },
   "kdp": {
    "running": [],
    "queued": [
@@ -2326,49 +2392,6 @@
    "archive_total": 0,
    "state": "queued"
   },
-  "fleet": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
-     "title": "drive offload classify",
-     "finished_utc": "2026-12-05T14:41:44Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "cpu-b-3",
-     "outputs": [],
-     "reason": null
-    },
-    {
-     "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
-     "title": "drive offload classify",
-     "finished_utc": "2026-12-05T14:41:35Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "cpu-b-3",
-     "outputs": [],
-     "reason": null
-    }
-   ],
-   "failed_24h": [],
-   "archive": [],
-   "latest_done": {
-    "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
-    "title": "drive offload classify",
-    "finished_utc": "2026-12-05T14:41:44Z",
-    "ok": true,
-    "minutes": 0.1,
-    "runtime": "cpu-b-3",
-    "outputs": [],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 0,
-   "archive_total": 0,
-   "state": "finished today"
-  },
   "grisha": {
    "running": [],
    "queued": [],
@@ -2585,6 +2608,49 @@
    "queued_total": 0,
    "done_24h_total": 12,
    "failed_24h_total": 1,
+   "archive_total": 0,
+   "state": "finished today"
+  },
+  "fleet": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
+     "title": "drive offload classify",
+     "finished_utc": "2026-12-05T14:41:44Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
+    },
+    {
+     "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
+     "title": "drive offload classify",
+     "finished_utc": "2026-12-05T14:41:35Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [],
+   "latest_done": {
+    "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
+    "title": "drive offload classify",
+    "finished_utc": "2026-12-05T14:41:44Z",
+    "ok": true,
+    "minutes": 0.1,
+    "runtime": "cpu-b-3",
+    "outputs": [],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 2,
+   "failed_24h_total": 0,
    "archive_total": 0,
    "state": "finished today"
   },
