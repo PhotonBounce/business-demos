@@ -1,68 +1,84 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-05T19:30:51Z",
+ "generated_utc": "2026-12-05T20:30:50Z",
  "source": {
   "branch": "mudel-master",
-  "commit": "0746637c54",
-  "commit_time": "2026-12-05T19:29:10Z"
+  "commit": "dbe2dbf23c",
+  "commit_time": "2026-12-05T20:29:23Z"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
  "projects": {
   "range": {
    "running": [
     {
-     "id": "0-445a-2026-12-05-magnum-r3-hollow-bore-8k-cpu",
-     "title": "magnum r3 hollow bore 8k",
-     "runtime": "cpu-b-6",
-     "started_utc": "2026-12-05T19:29:09Z",
+     "id": "0-956008-2026-12-05-fort12-cine-final1080-0063-0071-cpu",
+     "title": "fort12 cine final1080 0063 0071",
+     "runtime": "cpu-a-5",
+     "started_utc": "2026-12-05T20:29:12Z",
      "lane": "cpu",
      "overdue": false
     },
     {
-     "id": "0-955a02y-2026-12-05-fort12-cine-animatic-0135-0179-cpu-r2",
-     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
-     "runtime": "cpu-a-6",
-     "started_utc": "2026-12-05T19:21:58Z",
-     "lane": "cpu-cpu-a-6",
-     "overdue": false
-    },
-    {
-     "id": "0-955a21x-2026-12-05-fort12-cine-animatic-0810-0846-cpu-r2",
-     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
-     "runtime": "cpu-a-2",
-     "started_utc": "2026-12-05T19:21:58Z",
-     "lane": "cpu-cpu-a-2",
-     "overdue": false
-    },
-    {
-     "id": "0-955a01y-2026-12-05-fort12-cine-animatic-0045-0089-cpu-r2",
-     "title": "r2 split of 0-955a01-2026-12-05-fort12-cine-animatic-0000-0089-cpu",
-     "runtime": "cpu-a-4",
-     "started_utc": "2026-12-05T19:21:57Z",
-     "lane": "cpu-cpu-a-4",
-     "overdue": false
-    },
-    {
-     "id": "0-955a21y-2026-12-05-fort12-cine-animatic-0847-0884-cpu-r2",
-     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
+     "id": "0-956007-2026-12-05-fort12-cine-final1080-0054-0062-cpu",
+     "title": "fort12 cine final1080 0054 0062",
      "runtime": "cpu-a-3",
-     "started_utc": "2026-12-05T19:21:57Z",
-     "lane": "cpu-cpu-a-3",
+     "started_utc": "2026-12-05T20:28:19Z",
+     "lane": "cpu",
      "overdue": false
     },
     {
-     "id": "0-955a02x-2026-12-05-fort12-cine-animatic-0090-0134-cpu-r2",
-     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
-     "runtime": "cpu-a-5",
-     "started_utc": "2026-12-05T19:21:57Z",
-     "lane": "cpu-cpu-a-5",
+     "id": "0-956006-2026-12-05-fort12-cine-final1080-0045-0053-cpu",
+     "title": "fort12 cine final1080 0045 0053",
+     "runtime": "cpu-b-3",
+     "started_utc": "2026-12-05T20:26:16Z",
+     "lane": "cpu",
      "overdue": false
     },
     {
-     "id": "0-442e-2026-12-05-npc-ua-r2-loco-fix2-kneepad-straps-cpu",
-     "title": "Proven locally on the UA .blend",
+     "id": "0-956005-2026-12-05-fort12-cine-final1080-0036-0044-cpu",
+     "title": "fort12 cine final1080 0036 0044",
+     "runtime": "cpu-a-2",
+     "started_utc": "2026-12-05T20:17:05Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956004-2026-12-05-fort12-cine-final1080-0027-0035-cpu",
+     "title": "fort12 cine final1080 0027 0035",
+     "runtime": "cpu-a-1",
+     "started_utc": "2026-12-05T20:14:24Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956003-2026-12-05-fort12-cine-final1080-0018-0026-cpu",
+     "title": "fort12 cine final1080 0018 0026",
+     "runtime": "cpu-a-4",
+     "started_utc": "2026-12-05T20:10:20Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956002-2026-12-05-fort12-cine-final1080-0009-0017-cpu",
+     "title": "fort12 cine final1080 0009 0017",
      "runtime": "cpu-b-5",
-     "started_utc": "2026-12-05T19:18:44Z",
+     "started_utc": "2026-12-05T20:04:51Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-956001-2026-12-05-fort12-cine-final1080-0000-0008-cpu",
+     "title": "fort12 cine final1080 0000 0008",
+     "runtime": "cpu-a-6",
+     "started_utc": "2026-12-05T20:01:35Z",
+     "lane": "cpu",
+     "overdue": false
+    },
+    {
+     "id": "0-445a-2026-12-05-magnum-r3-hollow-bore-8k-cpu",
+     "title": "magnum r3 hollow bore 8k",
+     "runtime": "cpu-b-6",
+     "started_utc": "2026-12-05T19:29:09Z",
      "lane": "cpu",
      "overdue": false
     },
@@ -79,14 +95,6 @@
      "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
      "runtime": "cpu-b-4",
      "started_utc": "2026-12-05T19:12:41Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "0-440g-2026-12-05-makarov-cutaway-8k-front34-clean-rounds-cpu",
-     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
-     "runtime": "cpu-b-3",
-     "started_utc": "2026-12-05T19:12:04Z",
      "lane": "cpu",
      "overdue": false
     },
@@ -109,76 +117,6 @@
    ],
    "queued": [
     {
-     "id": "0-955a07x-2026-12-05-fort12-cine-animatic-0446-0458-cpu-r2",
-     "title": "r2 split of 0-955a07-2026-12-05-fort12-cine-animatic-0446-0471-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu",
-     "priority": 0
-    },
-    {
-     "id": "0-955a07y-2026-12-05-fort12-cine-animatic-0459-0471-cpu-r2",
-     "title": "r2 split of 0-955a07-2026-12-05-fort12-cine-animatic-0446-0471-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu",
-     "priority": 0
-    },
-    {
-     "id": "0-955a27x-2026-12-05-fort12-cine-animatic-1335-1379-cpu-r2",
-     "title": "r2 split of 0-955a27-2026-12-05-fort12-cine-animatic-1335-1424-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-2",
-     "priority": 0
-    },
-    {
-     "id": "0-956c1-2026-12-05-fort12-cine-1080-canary-0300-0302-cpu",
-     "title": "1080p canary (no measured twin, RULE-timeout-requeue 2)",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-2",
-     "priority": 0
-    },
-    {
-     "id": "0-955a27y-2026-12-05-fort12-cine-animatic-1380-1424-cpu-r2",
-     "title": "r2 split of 0-955a27-2026-12-05-fort12-cine-animatic-1335-1424-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-3",
-     "priority": 0
-    },
-    {
-     "id": "0-956c2-2026-12-05-fort12-cine-1080-canary-0700-0702-cpu",
-     "title": "1080p canary (no measured twin, RULE-timeout-requeue 2)",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-3",
-     "priority": 0
-    },
-    {
-     "id": "0-955a22x-2026-12-05-fort12-cine-animatic-0885-0929-cpu-r2",
-     "title": "r2 split of 0-955a22-2026-12-05-fort12-cine-animatic-0885-0974-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-4",
-     "priority": 0
-    },
-    {
-     "id": "0-955a28-2026-12-05-fort12-cine-animatic-1425-1439-cpu",
-     "title": "animatic frames 1425..1439 of 1440 (24 fps), weight 15.0 (glass frames 3.6x). Local measure 5 Dec",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-4",
-     "priority": 0
-    },
-    {
-     "id": "0-955a22y-2026-12-05-fort12-cine-animatic-0930-0974-cpu-r2",
-     "title": "r2 split of 0-955a22-2026-12-05-fort12-cine-animatic-0885-0974-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-5",
-     "priority": 0
-    },
-    {
-     "id": "0-955a23x-2026-12-05-fort12-cine-animatic-0975-1019-cpu-r2",
-     "title": "r2 split of 0-955a23-2026-12-05-fort12-cine-animatic-0975-1064-cpu",
-     "queued_utc": "2026-12-05T03:23:07Z",
-     "lane": "cpu-cpu-a-6",
-     "priority": 0
-    },
-    {
      "id": "0-2970b-2026-12-04-ak-t2m8r3-right-8k-cpu",
      "title": "pinned to cpu-c-2 (vm-a pip env broken); supersedes the 0-2968 output for this view",
      "queued_utc": "2026-12-05T03:59:31Z",
@@ -186,65 +124,16 @@
      "priority": 0
     },
     {
+     "id": "0-446a-2026-12-05-pso1-hybrid-r6-seethrough-webglb-cpu",
+     "title": "pso1 hybrid r6 seethrough webglb",
+     "queued_utc": "2026-12-05T19:52:00Z",
+     "lane": "cpu-cpu-a-8",
+     "priority": 0
+    },
+    {
      "id": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu",
      "title": "Dependent of the 217 0-956a* chunk jobs",
      "queued_utc": "2026-12-05T04:42:24Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956001-2026-12-05-fort12-cine-final1080-0000-0008-cpu",
-     "title": "fort12 cine final1080 0000 0008",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956002-2026-12-05-fort12-cine-final1080-0009-0017-cpu",
-     "title": "fort12 cine final1080 0009 0017",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956003-2026-12-05-fort12-cine-final1080-0018-0026-cpu",
-     "title": "fort12 cine final1080 0018 0026",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956004-2026-12-05-fort12-cine-final1080-0027-0035-cpu",
-     "title": "fort12 cine final1080 0027 0035",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956005-2026-12-05-fort12-cine-final1080-0036-0044-cpu",
-     "title": "fort12 cine final1080 0036 0044",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956006-2026-12-05-fort12-cine-final1080-0045-0053-cpu",
-     "title": "fort12 cine final1080 0045 0053",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956007-2026-12-05-fort12-cine-final1080-0054-0062-cpu",
-     "title": "fort12 cine final1080 0054 0062",
-     "queued_utc": "2026-12-05T04:42:50Z",
-     "lane": "cpu",
-     "priority": 2
-    },
-    {
-     "id": "0-956008-2026-12-05-fort12-cine-final1080-0063-0071-cpu",
-     "title": "fort12 cine final1080 0063 0071",
-     "queued_utc": "2026-12-05T04:42:50Z",
      "lane": "cpu",
      "priority": 2
     },
@@ -282,9 +171,372 @@
      "queued_utc": "2026-12-05T04:42:50Z",
      "lane": "cpu",
      "priority": 2
+    },
+    {
+     "id": "0-956014-2026-12-05-fort12-cine-final1080-0117-0125-cpu",
+     "title": "fort12 cine final1080 0117 0125",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956015-2026-12-05-fort12-cine-final1080-0126-0134-cpu",
+     "title": "fort12 cine final1080 0126 0134",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956016-2026-12-05-fort12-cine-final1080-0135-0143-cpu",
+     "title": "fort12 cine final1080 0135 0143",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956017-2026-12-05-fort12-cine-final1080-0144-0152-cpu",
+     "title": "fort12 cine final1080 0144 0152",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956018-2026-12-05-fort12-cine-final1080-0153-0161-cpu",
+     "title": "fort12 cine final1080 0153 0161",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956019-2026-12-05-fort12-cine-final1080-0162-0170-cpu",
+     "title": "fort12 cine final1080 0162 0170",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956020-2026-12-05-fort12-cine-final1080-0171-0179-cpu",
+     "title": "fort12 cine final1080 0171 0179",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956021-2026-12-05-fort12-cine-final1080-0180-0188-cpu",
+     "title": "fort12 cine final1080 0180 0188",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956022-2026-12-05-fort12-cine-final1080-0189-0197-cpu",
+     "title": "fort12 cine final1080 0189 0197",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956023-2026-12-05-fort12-cine-final1080-0198-0206-cpu",
+     "title": "fort12 cine final1080 0198 0206",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956024-2026-12-05-fort12-cine-final1080-0207-0215-cpu",
+     "title": "fort12 cine final1080 0207 0215",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956025-2026-12-05-fort12-cine-final1080-0216-0224-cpu",
+     "title": "fort12 cine final1080 0216 0224",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956026-2026-12-05-fort12-cine-final1080-0225-0233-cpu",
+     "title": "fort12 cine final1080 0225 0233",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956027-2026-12-05-fort12-cine-final1080-0234-0242-cpu",
+     "title": "fort12 cine final1080 0234 0242",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956028-2026-12-05-fort12-cine-final1080-0243-0251-cpu",
+     "title": "fort12 cine final1080 0243 0251",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956029-2026-12-05-fort12-cine-final1080-0252-0260-cpu",
+     "title": "fort12 cine final1080 0252 0260",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
+    },
+    {
+     "id": "0-956030-2026-12-05-fort12-cine-final1080-0261-0269-cpu",
+     "title": "fort12 cine final1080 0261 0269",
+     "queued_utc": "2026-12-05T04:42:50Z",
+     "lane": "cpu",
+     "priority": 2
     }
    ],
    "done_24h": [
+    {
+     "id": "0-955a17-2026-12-05-fort12-cine-animatic-0706-0731-cpu",
+     "title": "animatic frames 706..731 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
+     "finished_utc": "2026-12-05T20:29:06Z",
+     "ok": true,
+     "minutes": 27.7,
+     "runtime": "cpu-a-5",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0706.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0706_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956c2-2026-12-05-fort12-cine-1080-canary-0700-0702-cpu",
+     "title": "1080p canary (no measured twin, RULE-timeout-requeue 2)",
+     "finished_utc": "2026-12-05T20:28:10Z",
+     "ok": true,
+     "minutes": 29.7,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_glass_0700_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_glass_0700_still_0700.jpg",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_glass_0700_still_0701.jpg",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_glass_0700_still_0702.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-440g-2026-12-05-makarov-cutaway-8k-front34-clean-rounds-cpu",
+     "title": "r1 8K stills took 72-97 min on the fleet; timeout 7200.",
+     "finished_utc": "2026-12-05T20:26:02Z",
+     "ok": true,
+     "minutes": 73.9,
+     "runtime": "cpu-b-3",
+     "outputs": [
+      "exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_front34_8k_r2.jpg",
+      "exacto/makarov-cutaway/2026-12-05-r6d-c440/RENDER-RESULT-front34-r2.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-956c1-2026-12-05-fort12-cine-1080-canary-0300-0302-cpu",
+     "title": "1080p canary (no measured twin, RULE-timeout-requeue 2)",
+     "finished_utc": "2026-12-05T20:16:57Z",
+     "ok": true,
+     "minutes": 13.6,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_opaque_0300_RESULT.json",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_opaque_0300_still_0300.jpg",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_opaque_0300_still_0301.jpg",
+      "exacto/weapons/fort12-cinematic/2026-12-05/final1080/canary/f12c_canary1080_opaque_0300_still_0302.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a07y-2026-12-05-fort12-cine-animatic-0459-0471-cpu-r2",
+     "title": "r2 split of 0-955a07-2026-12-05-fort12-cine-animatic-0446-0471-cpu",
+     "finished_utc": "2026-12-05T20:14:16Z",
+     "ok": true,
+     "minutes": 21.7,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0459.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0459_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a28-2026-12-05-fort12-cine-animatic-1425-1439-cpu",
+     "title": "animatic frames 1425..1439 of 1440 (24 fps), weight 15.0 (glass frames 3.6x). Local measure 5 Dec",
+     "finished_utc": "2026-12-05T20:10:13Z",
+     "ok": true,
+     "minutes": 9.1,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_1425.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_1425_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-442e-2026-12-05-npc-ua-r2-loco-fix2-kneepad-straps-cpu",
+     "title": "Proven locally on the UA .blend",
+     "finished_utc": "2026-12-05T20:04:40Z",
+     "ok": true,
+     "minutes": 45.9,
+     "runtime": "cpu-b-5",
+     "outputs": [
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_game.glb",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/LOCO-RESULT.json",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_aim_standing_f01.jpg",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_walk_low_ready_f01.jpg",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_walk_low_ready_f08.jpg",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_walk_low_ready_f16.jpg",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_run_high_ready_f06.jpg",
+      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix2/npc_ua_r2_qa_crouch_aim_f01.jpg"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a27x-2026-12-05-fort12-cine-animatic-1335-1379-cpu-r2",
+     "title": "r2 split of 0-955a27-2026-12-05-fort12-cine-animatic-1335-1424-cpu",
+     "finished_utc": "2026-12-05T20:03:14Z",
+     "ok": true,
+     "minutes": 23.7,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_1335.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_1335_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a23x-2026-12-05-fort12-cine-animatic-0975-1019-cpu-r2",
+     "title": "r2 split of 0-955a23-2026-12-05-fort12-cine-animatic-0975-1064-cpu",
+     "finished_utc": "2026-12-05T20:01:28Z",
+     "ok": true,
+     "minutes": 21.9,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0975.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0975_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a22y-2026-12-05-fort12-cine-animatic-0930-0974-cpu-r2",
+     "title": "r2 split of 0-955a22-2026-12-05-fort12-cine-animatic-0885-0974-cpu",
+     "finished_utc": "2026-12-05T20:01:12Z",
+     "ok": true,
+     "minutes": 21.9,
+     "runtime": "cpu-a-5",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0930.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0930_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a22x-2026-12-05-fort12-cine-animatic-0885-0929-cpu-r2",
+     "title": "r2 split of 0-955a22-2026-12-05-fort12-cine-animatic-0885-0974-cpu",
+     "finished_utc": "2026-12-05T20:00:58Z",
+     "ok": true,
+     "minutes": 21.8,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0885.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0885_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a27y-2026-12-05-fort12-cine-animatic-1380-1424-cpu-r2",
+     "title": "r2 split of 0-955a27-2026-12-05-fort12-cine-animatic-1335-1424-cpu",
+     "finished_utc": "2026-12-05T19:58:19Z",
+     "ok": true,
+     "minutes": 19.5,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_1380.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_1380_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a07x-2026-12-05-fort12-cine-animatic-0446-0458-cpu-r2",
+     "title": "r2 split of 0-955a07-2026-12-05-fort12-cine-animatic-0446-0471-cpu",
+     "finished_utc": "2026-12-05T19:52:18Z",
+     "ok": true,
+     "minutes": 14.7,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0446.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0446_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a21x-2026-12-05-fort12-cine-animatic-0810-0846-cpu-r2",
+     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
+     "finished_utc": "2026-12-05T19:39:26Z",
+     "ok": true,
+     "minutes": 17.4,
+     "runtime": "cpu-a-2",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0810.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0810_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a02y-2026-12-05-fort12-cine-animatic-0135-0179-cpu-r2",
+     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
+     "finished_utc": "2026-12-05T19:39:16Z",
+     "ok": true,
+     "minutes": 17.1,
+     "runtime": "cpu-a-6",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0135.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0135_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a02x-2026-12-05-fort12-cine-animatic-0090-0134-cpu-r2",
+     "title": "r2 split of 0-955a02-2026-12-05-fort12-cine-animatic-0090-0179-cpu",
+     "finished_utc": "2026-12-05T19:39:05Z",
+     "ok": true,
+     "minutes": 17.1,
+     "runtime": "cpu-a-5",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0090.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0090_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a01y-2026-12-05-fort12-cine-animatic-0045-0089-cpu-r2",
+     "title": "r2 split of 0-955a01-2026-12-05-fort12-cine-animatic-0000-0089-cpu",
+     "finished_utc": "2026-12-05T19:39:00Z",
+     "ok": true,
+     "minutes": 17.0,
+     "runtime": "cpu-a-4",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0045.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0045_RESULT.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-955a21y-2026-12-05-fort12-cine-animatic-0847-0884-cpu-r2",
+     "title": "r2 split of 0-955a21-2026-12-05-fort12-cine-animatic-0810-0884-cpu",
+     "finished_utc": "2026-12-05T19:38:41Z",
+     "ok": true,
+     "minutes": 16.6,
+     "runtime": "cpu-a-3",
+     "outputs": [
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0847.mp4",
+      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0847_RESULT.json"
+     ],
+     "reason": null
+    },
     {
      "id": "0-440j-2026-12-05-makarov-cutaway-webglb-clean-rounds-cpu",
      "title": "makarov cutaway webglb clean rounds",
@@ -441,248 +693,6 @@
       "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0784_RESULT.json"
      ],
      "reason": null
-    },
-    {
-     "id": "0-955a04y-2026-12-05-fort12-cine-animatic-0315-0359-cpu-r2",
-     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
-     "finished_utc": "2026-12-05T18:52:43Z",
-     "ok": true,
-     "minutes": 19.5,
-     "runtime": "cpu-b-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0315.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0315_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a04x-2026-12-05-fort12-cine-animatic-0270-0314-cpu-r2",
-     "title": "r2 split of 0-955a04-2026-12-05-fort12-cine-animatic-0270-0359-cpu",
-     "finished_utc": "2026-12-05T18:52:36Z",
-     "ok": true,
-     "minutes": 19.6,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0270.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0270_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a03y-2026-12-05-fort12-cine-animatic-0225-0269-cpu-r2",
-     "title": "r2 split of 0-955a03-2026-12-05-fort12-cine-animatic-0180-0269-cpu",
-     "finished_utc": "2026-12-05T18:51:41Z",
-     "ok": true,
-     "minutes": 18.9,
-     "runtime": "cpu-b-2",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0225.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0225_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a03x-2026-12-05-fort12-cine-animatic-0180-0224-cpu-r2",
-     "title": "r2 split of 0-955a03-2026-12-05-fort12-cine-animatic-0180-0269-cpu",
-     "finished_utc": "2026-12-05T18:51:32Z",
-     "ok": true,
-     "minutes": 18.6,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0180.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0180_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a16-2026-12-05-fort12-cine-animatic-0680-0705-cpu",
-     "title": "animatic frames 680..705 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:45:19Z",
-     "ok": true,
-     "minutes": 27.0,
-     "runtime": "cpu-a-6",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0680.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0680_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a01x-2026-12-05-fort12-cine-animatic-0000-0044-cpu-r2",
-     "title": "r2 split of 0-955a01-2026-12-05-fort12-cine-animatic-0000-0089-cpu",
-     "finished_utc": "2026-12-05T04:45:09Z",
-     "ok": true,
-     "minutes": 24.4,
-     "runtime": "cpu-c-6",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0000.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0000_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a15-2026-12-05-fort12-cine-animatic-0654-0679-cpu",
-     "title": "animatic frames 654..679 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:43:24Z",
-     "ok": true,
-     "minutes": 29.9,
-     "runtime": "vm-a-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0654.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0654_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a08-2026-12-05-fort12-cine-animatic-0472-0497-cpu",
-     "title": "animatic frames 472..497 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:39:57Z",
-     "ok": true,
-     "minutes": 40.5,
-     "runtime": "cpu-a-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0472.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0472_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a14-2026-12-05-fort12-cine-animatic-0628-0653-cpu",
-     "title": "animatic frames 628..653 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:37:52Z",
-     "ok": true,
-     "minutes": 32.2,
-     "runtime": "cpu-a-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0628.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0628_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a10-2026-12-05-fort12-cine-animatic-0524-0549-cpu",
-     "title": "animatic frames 524..549 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:36:36Z",
-     "ok": true,
-     "minutes": 35.6,
-     "runtime": "cpu-b-6",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0524.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0524_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a09-2026-12-05-fort12-cine-animatic-0498-0523-cpu",
-     "title": "animatic frames 498..523 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:36:00Z",
-     "ok": true,
-     "minutes": 35.4,
-     "runtime": "cpu-b-3",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0498.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0498_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a13-2026-12-05-fort12-cine-animatic-0602-0627-cpu",
-     "title": "animatic frames 602..627 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:34:20Z",
-     "ok": true,
-     "minutes": 30.0,
-     "runtime": "cpu-a-2",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0602.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0602_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a12-2026-12-05-fort12-cine-animatic-0576-0601-cpu",
-     "title": "animatic frames 576..601 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:32:28Z",
-     "ok": true,
-     "minutes": 29.4,
-     "runtime": "vm-a-4",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0576.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0576_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-440d-2026-12-05-makarov-cutaway-8k-close-mag-cpu",
-     "title": "Local proofs at 1280x720/16 spp framed and clean; 8K time on CPU is an estimate (~45-70 min); timeout 7200.",
-     "finished_utc": "2026-12-05T04:29:51Z",
-     "ok": true,
-     "minutes": 101.1,
-     "runtime": "cpu-b-1",
-     "outputs": [
-      "exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_close_mag_8k.jpg",
-      "exacto/makarov-cutaway/2026-12-05-r6d-c440/RENDER-RESULT-close_mag.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a11-2026-12-05-fort12-cine-animatic-0550-0575-cpu",
-     "title": "animatic frames 550..575 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:28:59Z",
-     "ok": true,
-     "minutes": 27.7,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0550.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0550_RESULT.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-442d-2026-12-05-npc-ua-r2-loco-fix-seams-arms-ak-cpu",
-     "title": "Proven locally on RU (bpy 5.0.1)",
-     "finished_utc": "2026-12-05T04:24:51Z",
-     "ok": true,
-     "minutes": 56.3,
-     "runtime": "cpu-c-4",
-     "outputs": [
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_game.glb",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/LOCO-RESULT.json",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_aim_standing_f01.jpg",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_walk_low_ready_f01.jpg",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_walk_low_ready_f08.jpg",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_walk_low_ready_f16.jpg",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_run_high_ready_f06.jpg",
-      "exacto/npc/2026-12-05-ua-rifleman-r2-loco-fix1/npc_ua_r2_qa_crouch_aim_f01.jpg"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-444c-2026-12-05-svd-c127-fix1-stamped-qa-c277-side-cam-cpu",
-     "title": "released",
-     "finished_utc": "2026-12-05T04:22:57Z",
-     "ok": true,
-     "minutes": 12.2,
-     "runtime": "cpu-b-5",
-     "outputs": [
-      "exacto/ok-library/2026-12-05-svd-c127-fix1/svd_c127_fix1_front34.jpg",
-      "exacto/ok-library/2026-12-05-svd-c127-fix1/svd_c127_fix1_rear34.jpg",
-      "exacto/ok-library/2026-12-05-svd-c127-fix1/svd_c127_fix1_side.jpg",
-      "exacto/ok-library/2026-12-05-svd-c127-fix1/OKLIB-SVD-C127-FIX1.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-955a06-2026-12-05-fort12-cine-animatic-0420-0445-cpu",
-     "title": "animatic frames 420..445 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
-     "finished_utc": "2026-12-05T04:19:14Z",
-     "ok": true,
-     "minutes": 35.3,
-     "runtime": "cpu-c-5",
-     "outputs": [
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0420.mp4",
-      "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0420_RESULT.json"
-     ],
-     "reason": null
     }
    ],
    "failed_24h": [
@@ -797,22 +807,22 @@
      "reason": "SCRIPT_EXIT"
     },
     {
-     "id": "0-c420d-2026-12-04-arena-skin-bmp3-normal-cpu-r2",
-     "title": "arena skin bmp3 normal",
-     "finished_utc": "2026-12-05T00:15:18Z",
-     "ok": false,
-     "minutes": 0.4,
-     "runtime": "vm-a-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    },
-    {
      "id": "0-c420c-2026-12-04-arena-skin-t64bv-metal-cpu-r2",
      "title": "arena skin t64bv metal",
      "finished_utc": "2026-12-05T00:15:18Z",
      "ok": false,
      "minutes": 0.5,
      "runtime": "vm-a-2",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    },
+    {
+     "id": "0-c420d-2026-12-04-arena-skin-bmp3-normal-cpu-r2",
+     "title": "arena skin bmp3 normal",
+     "finished_utc": "2026-12-05T00:15:18Z",
+     "ok": false,
+     "minutes": 0.4,
+     "runtime": "vm-a-1",
      "outputs": [],
      "reason": "SCRIPT_EXIT"
     },
@@ -1368,95 +1378,22 @@
     }
    ],
    "latest_done": {
-    "id": "0-440j-2026-12-05-makarov-cutaway-webglb-clean-rounds-cpu",
-    "title": "makarov cutaway webglb clean rounds",
-    "finished_utc": "2026-12-05T19:28:59Z",
+    "id": "0-955a17-2026-12-05-fort12-cine-animatic-0706-0731-cpu",
+    "title": "animatic frames 706..731 of 1440 (24 fps), weight 93.6 (glass frames 3.6x). Local measure 5 Dec",
+    "finished_utc": "2026-12-05T20:29:06Z",
     "ok": true,
-    "minutes": 12.0,
-    "runtime": "cpu-b-6",
+    "minutes": 27.7,
+    "runtime": "cpu-a-5",
     "outputs": [
-     "exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_web_r2.glb",
-     "exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_preview_r2.jpg",
-     "exacto/makarov-cutaway/2026-12-05-r6d-c440/CUTAWAY-RESULT-r2.json"
+     "exacto/weapons/fort12-cinematic/2026-12-05/animatic/chunks/f12c_animatic_0706.mp4",
+     "exacto/weapons/fort12-cinematic/2026-12-05/animatic/qa/f12c_animatic_0706_RESULT.json"
     ],
     "reason": null
    },
-   "queued_total": 229,
-   "done_24h_total": 71,
+   "queued_total": 212,
+   "done_24h_total": 89,
    "failed_24h_total": 36,
    "archive_total": 111,
-   "state": "running"
-  },
-  "occupant": {
-   "running": [
-    {
-     "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
-     "title": "released",
-     "runtime": "cpu-a-1",
-     "started_utc": "2026-12-05T19:25:13Z",
-     "lane": "cpu",
-     "overdue": false
-    }
-   ],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
-     "title": "hostomel l1 fix hangar drop",
-     "finished_utc": "2026-12-05T04:35:13Z",
-     "ok": true,
-     "minutes": 2.5,
-     "runtime": "vm-a-4",
-     "outputs": [
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu",
-     "title": "Proven locally",
-     "finished_utc": "2026-12-05T04:01:03Z",
-     "ok": true,
-     "minutes": 15.6,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar.glb",
-      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR.json"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
-     "title": "Local proof (1280x720)",
-     "finished_utc": "2026-12-05T04:03:27Z",
-     "ok": false,
-     "minutes": 60.4,
-     "runtime": "cpu-c-1",
-     "outputs": [],
-     "reason": "TIMEOUT"
-    }
-   ],
-   "archive": [],
-   "latest_done": {
-    "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
-    "title": "hostomel l1 fix hangar drop",
-    "finished_utc": "2026-12-05T04:35:13Z",
-    "ok": true,
-    "minutes": 2.5,
-    "runtime": "vm-a-4",
-    "outputs": [
-     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
-     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 1,
-   "archive_total": 0,
    "state": "running"
   },
   "kalshi": {
@@ -1592,49 +1529,49 @@
      "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch001",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-515-2026-12-05-taleloom-the-haunted-man-ch002-mp4v2-cpu-r2",
      "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch002",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-516-2026-12-05-taleloom-the-haunted-man-ch003-mp4v2-cpu-r2",
      "title": "TaleLoom The Haunted Man and the Ghost's Bargain ch003",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-517-2026-12-05-taleloom-battle-of-life-ch001-mp4v2-cpu-r2",
      "title": "TaleLoom The Battle of Life ch001",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-518-2026-12-05-taleloom-battle-of-life-ch003-mp4v2-cpu-r2",
      "title": "TaleLoom The Battle of Life ch003",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-520-2026-12-05-taleloom-cricket-on-the-hearth-ch002-mp4v2-cpu-r2",
      "title": "TaleLoom The Cricket on the Hearth ch002",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-521-2026-12-05-taleloom-cricket-on-the-hearth-ch003-mp4v2-cpu-r2",
      "title": "TaleLoom The Cricket on the Hearth ch003",
      "queued_utc": "2026-12-05T02:30:00Z",
      "lane": "cpu",
-     "priority": 9
+     "priority": 0
     },
     {
      "id": "9-528-2026-12-05-taleloom-the-elves-and-the-shoemaker-ch001-mp4v2-cpu",
@@ -2416,6 +2353,208 @@
    "archive_total": 0,
    "state": "queued"
   },
+  "fleet": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-001-2026-12-05-laura-hi-test-cpu-a-8",
+     "title": "laura hi test cpu a 8",
+     "finished_utc": "2026-12-05T19:33:51Z",
+     "ok": true,
+     "minutes": 0.8,
+     "runtime": "cpu-a-8",
+     "outputs": [],
+     "reason": null
+    },
+    {
+     "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
+     "title": "drive offload classify",
+     "finished_utc": "2026-12-05T14:41:44Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
+    },
+    {
+     "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
+     "title": "drive offload classify",
+     "finished_utc": "2026-12-05T14:41:35Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "cpu-b-3",
+     "outputs": [],
+     "reason": null
+    }
+   ],
+   "failed_24h": [],
+   "archive": [],
+   "latest_done": {
+    "id": "0-001-2026-12-05-laura-hi-test-cpu-a-8",
+    "title": "laura hi test cpu a 8",
+    "finished_utc": "2026-12-05T19:33:51Z",
+    "ok": true,
+    "minutes": 0.8,
+    "runtime": "cpu-a-8",
+    "outputs": [],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 3,
+   "failed_24h_total": 0,
+   "archive_total": 0,
+   "state": "finished today"
+  },
+  "occupant": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
+     "title": "released",
+     "finished_utc": "2026-12-05T19:37:23Z",
+     "ok": true,
+     "minutes": 12.1,
+     "runtime": "cpu-a-1",
+     "outputs": [
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1.glb",
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-FACES.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
+     "title": "hostomel l1 fix hangar drop",
+     "finished_utc": "2026-12-05T04:35:13Z",
+     "ok": true,
+     "minutes": 2.5,
+     "runtime": "vm-a-4",
+     "outputs": [
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu",
+     "title": "Proven locally",
+     "finished_utc": "2026-12-05T04:01:03Z",
+     "ok": true,
+     "minutes": 15.6,
+     "runtime": "vm-a-2",
+     "outputs": [
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar.glb",
+      "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR.json"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [
+    {
+     "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
+     "title": "Local proof (1280x720)",
+     "finished_utc": "2026-12-05T04:03:27Z",
+     "ok": false,
+     "minutes": 60.4,
+     "runtime": "cpu-c-1",
+     "outputs": [],
+     "reason": "TIMEOUT"
+    }
+   ],
+   "archive": [],
+   "latest_done": {
+    "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
+    "title": "released",
+    "finished_utc": "2026-12-05T19:37:23Z",
+    "ok": true,
+    "minutes": 12.1,
+    "runtime": "cpu-a-1",
+    "outputs": [
+     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1.glb",
+     "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-FACES.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 3,
+   "failed_24h_total": 1,
+   "archive_total": 0,
+   "state": "finished today"
+  },
+  "wakeborn": {
+   "running": [],
+   "queued": [],
+   "done_24h": [
+    {
+     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+     "finished_utc": "2026-12-05T02:59:35Z",
+     "ok": true,
+     "minutes": 44.9,
+     "runtime": "vm-a-3",
+     "outputs": [
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
+     ],
+     "reason": null
+    },
+    {
+     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
+     "finished_utc": "2026-12-05T02:14:09Z",
+     "ok": true,
+     "minutes": 0.1,
+     "runtime": "vm-a-2",
+     "outputs": [
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
+      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
+     ],
+     "reason": null
+    }
+   ],
+   "failed_24h": [
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T14:32:53Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "cpu-c-2",
+     "outputs": [],
+     "reason": "INPUT_MISSING"
+    },
+    {
+     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
+     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
+     "finished_utc": "2026-12-05T02:14:23Z",
+     "ok": false,
+     "minutes": 0.1,
+     "runtime": "vm-a-1",
+     "outputs": [],
+     "reason": "SCRIPT_EXIT"
+    }
+   ],
+   "archive": [],
+   "latest_done": {
+    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
+    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
+    "finished_utc": "2026-12-05T02:59:35Z",
+    "ok": true,
+    "minutes": 44.9,
+    "runtime": "vm-a-3",
+    "outputs": [
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
+     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
+    ],
+    "reason": null
+   },
+   "queued_total": 0,
+   "done_24h_total": 2,
+   "failed_24h_total": 2,
+   "archive_total": 0,
+   "state": "finished today"
+  },
   "grisha": {
    "running": [],
    "queued": [],
@@ -2635,79 +2774,6 @@
    "archive_total": 0,
    "state": "finished today"
   },
-  "wakeborn": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-     "finished_utc": "2026-12-05T02:59:35Z",
-     "ok": true,
-     "minutes": 44.9,
-     "runtime": "vm-a-3",
-     "outputs": [
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-      "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-     ],
-     "reason": null
-    },
-    {
-     "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
-     "finished_utc": "2026-12-05T02:14:09Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "vm-a-2",
-     "outputs": [
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
-      "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
-     ],
-     "reason": null
-    }
-   ],
-   "failed_24h": [
-    {
-     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-     "finished_utc": "2026-12-05T14:32:53Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "cpu-c-2",
-     "outputs": [],
-     "reason": "INPUT_MISSING"
-    },
-    {
-     "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu",
-     "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-     "finished_utc": "2026-12-05T02:14:23Z",
-     "ok": false,
-     "minutes": 0.1,
-     "runtime": "vm-a-1",
-     "outputs": [],
-     "reason": "SCRIPT_EXIT"
-    }
-   ],
-   "archive": [],
-   "latest_done": {
-    "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-    "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-    "finished_utc": "2026-12-05T02:59:35Z",
-    "ok": true,
-    "minutes": 44.9,
-    "runtime": "vm-a-3",
-    "outputs": [
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-     "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-    ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 2,
-   "archive_total": 0,
-   "state": "finished today"
-  },
   "zona": {
    "running": [],
    "queued": [],
@@ -2758,49 +2824,6 @@
      "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
      "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
     ],
-    "reason": null
-   },
-   "queued_total": 0,
-   "done_24h_total": 2,
-   "failed_24h_total": 0,
-   "archive_total": 0,
-   "state": "finished today"
-  },
-  "fleet": {
-   "running": [],
-   "queued": [],
-   "done_24h": [
-    {
-     "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
-     "title": "drive offload classify",
-     "finished_utc": "2026-12-05T14:41:44Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "cpu-b-3",
-     "outputs": [],
-     "reason": null
-    },
-    {
-     "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
-     "title": "drive offload classify",
-     "finished_utc": "2026-12-05T14:41:35Z",
-     "ok": true,
-     "minutes": 0.1,
-     "runtime": "cpu-b-3",
-     "outputs": [],
-     "reason": null
-    }
-   ],
-   "failed_24h": [],
-   "archive": [],
-   "latest_done": {
-    "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
-    "title": "drive offload classify",
-    "finished_utc": "2026-12-05T14:41:44Z",
-    "ok": true,
-    "minutes": 0.1,
-    "runtime": "cpu-b-3",
-    "outputs": [],
     "reason": null
    },
    "queued_total": 0,
