@@ -2,10 +2,10 @@
 set -euo pipefail
 VM="fleet-nudger-micro"
 ZONE="us-central1-a"
-GEM_URL="https://raw.githubusercontent.com/PhotonBounce/business-demos/infra/opus-brain/infra/gemini_brain.py"
+GEM_URL="https://raw.githubusercontent.com/PhotonBounce/business-demos/b759dba6b8/infra/gemini_brain.py"
 
 echo "== 1. Checking secret HTTP validity (codes only, never echoed)"
-GH_SECRET=""
+GH_SECRET="pb-github-token"
 for s in pb-github-pc-pat pb-github-token; do
   code=$(curl -so /dev/null -w "%{http_code}" -H "Authorization: token $(gcloud secrets versions access latest --secret=$s | tr -d '\r\n')" https://api.github.com/user || echo 000)
   echo "  $s -> HTTP $code"
@@ -56,8 +56,9 @@ WantedBy=multi-user.target
 UNIT
 sudo systemctl daemon-reload
 sudo systemctl restart claude-opus-brain.service
-sudo systemctl enable --now gemini-api-brain.service
-sleep 15
+sudo systemctl enable gemini-api-brain.service
+sudo systemctl restart gemini-api-brain.service
+sleep 12
 echo '=== OPUS_STATE ==='
 sudo systemctl is-active claude-opus-brain.service || true
 sudo journalctl -u claude-opus-brain.service -n 8 --no-pager
