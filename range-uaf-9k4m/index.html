@@ -913,7 +913,7 @@ const MW_NODES = [
   {id:'kramer', x:65, y:160, title:'KRAMER (Fleet Boss)', role:'Claude Coordinator · Rulebooks', specs:'RULEBOOK.md, KDP Books, #2246 Orders, Cross-Brain QA', def:'on', task:'Coordinating fleet priorities on #2246' },
   { id:'pc_agy', x:435, y:190, title:'PC ANTIGRAVITY', role:'Windows Operator · 15-Min Cron', specs:'Duet Arena Updates · TurboSquid Rigs · CPU Queue Dispatch', def:'on', task:'15-min sync, 20K Leagues & TurboSquid rigs' },
   { id:'aistudio', x:805, y:160, title:'AI STUDIO CO-BRAIN', role:'Owner Browser Tab (Fenced)', specs:'aistudio.google.com · Hands-off Owner Tab fence', def:'ext', task:'Manual Owner co-brain' },
-  { id:'github', x:435, y:375, title:'GITHUB FLEET BUS', role:'mudel-master · media-exacto · Pages', specs:'PhotonBounce/photonbounce & business-demos', def:'on', task:'Live queue, heartbeats, GLB/MP4/MP3 storage' },
+  { id:'github', x:435, y:375, title:'GITHUB FLEET BUS', role:'mudel-master · media-exacto · Pages', specs:'PhotonBounce/photonbounce-prod & business-demos', def:'on', task:'Live queue, heartbeats, GLB/MP4/MP3 storage' },
   { id:'cpu_a', x:35, y:550, title:'COLAB CPU-A (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
   { id:'cpu_b', x:315, y:550, title:'COLAB CPU-B (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
   { id:'cpu_c', x:595, y:550, title:'COLAB CPU-C (8 Cores)', role:'7 Regular + 1 Lipsync Core', specs:'8 vCPU · 51 GB RAM · Core 8: Nod/Grisha Lipsync (runs regular when idle)', def:'on', task:'Syncing live status...' },
@@ -957,7 +957,7 @@ async function syncFleetWall() {
   const lbl = document.getElementById('mw-sync-lbl');
   if (lbl) lbl.textContent = 'Syncing mudel-master...';
   try {
-    const r = await fetch('https://api.github.com/repos/PhotonBounce/photonbounce/commits?sha=mudel-master&per_page=25');
+    const r = await fetch('https://api.github.com/repos/PhotonBounce/photonbounce-prod/commits?sha=mudel-master&per_page=25');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const cs = await r.json();
     const now = Date.now();
