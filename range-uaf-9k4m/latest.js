@@ -217,6 +217,17 @@
   .lt-cine { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
   .lt-cine .lt-card img { aspect-ratio:16/9; object-fit:cover; }
   .lt-kal table { font-size:12.5px; } .lt-stale { background:#7f1d1d; color:#fecaca; border:1px solid #ef4444; }
+  .lt-tctrl { display:inline-flex; flex-wrap:wrap; gap:4px; margin-left:6px; vertical-align:middle; }
+  .lt-tbtn { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:5px; cursor:pointer; border:1px solid #334155; background:#1e293b; color:#e2e8f0; line-height:1.3; }
+  .lt-tbtn:hover { filter:brightness(1.18); }
+  .lt-tbtn.ok { background:#14532d; border-color:#22c55e; color:#dcfce7; }
+  .lt-tbtn.warn { background:#78350f; border-color:#f59e0b; color:#fef3c7; }
+  .lt-tbtn.bad { background:#7f1d1d; border-color:#ef4444; color:#fee2e2; }
+  .lt-tbtn.cmt { background:#0c4a6e; border-color:#38bdf8; color:#e0f2fe; }
+  .lt-tcmt-box { display:none; margin-top:5px; padding:6px 8px; background:#0b1220; border:1px solid #2b4162; border-radius:7px; }
+  .lt-tcmt-box.open { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .lt-tcmt-box input { flex:1; min-width:180px; background:#0f172a; color:#f8fafc; border:1px solid #334155; border-radius:5px; padding:4px 8px; font-size:12px; }
+  .lt-tstat { display:block; font-size:11px; margin-top:3px; color:#94a3b8; }
   @media (max-width:520px) { .lt-grid, .lt-cine { grid-template-columns:1fr; } .lt-cols { grid-template-columns:1fr; } }
   `;
   document.head.appendChild(css2);
@@ -226,7 +237,69 @@
   }
   const pillFor = (state) => state === "running" ? '<span class="pill ok">running now</span>' : state === "queued" ? '<span class="pill warn">queued</span>'
     : state === "finished today" ? '<span class="pill ok">finished today</span>' : '<span class="pill bad">idle: nothing running or queued</span>';
-  const jobLi = (j, when, extra) => `<li>${tsTag(when)} · ${esc(j.title)} <code style="font-size:10.5px;color:#64748b;">${esc(j.id)}</code>${extra || ""}</li>`;
+  const jobLi = (j, when, extra) => `<li class="lt-task-item" data-job-id="${esc(j.id)}" data-job-title="${esc(j.title)}">${tsTag(when)} · ${esc(j.title)} <code style="font-size:10.5px;color:#64748b;">${esc(j.id)}</code>${extra || ""}` +
+    `<span class="lt-tctrl">` +
+    `<button type="button" class="lt-tbtn ok" data-task-act="APPROVE" title="Approve task &amp; notify Fleet Brain">&#10003; Approve</button>` +
+    `<button type="button" class="lt-tbtn warn" data-task-act="PAUSE" title="Pause task &amp; notify Fleet Brain">&#10074;&#10074; Pause</button>` +
+    `<button type="button" class="lt-tbtn bad" data-task-act="STOP" title="Stop task &amp; notify Fleet Brain">&#9632; Stop</button>` +
+    `<button type="button" class="lt-tbtn cmt" data-task-act="COMMENT" title="Comment straight to Fleet Brain">&#128172; Comment</button>` +
+    `</span>` +
+    `<div class="lt-tcmt-box"><input type="text" placeholder="Comment / instruction straight to Fleet Brain..." /><button type="button" class="lt-tbtn cmt" data-task-send="1">Send to Brain</button></div>` +
+    `<span class="lt-tstat"></span></li>`;
+
+  function dispatchTaskControl(li, act, customText) {
+    const jid = li.dataset.jobId || "task";
+    const title = li.dataset.jobTitle || jid;
+    const paneEl = li.closest("[data-pane]") || li.closest(".pane");
+    const pane = (paneEl && (paneEl.dataset.pane || (paneEl.id || "").replace("pane-", ""))) || "range";
+    const stat = li.querySelector(".lt-tstat");
+    const msgMap = {
+      APPROVE: `OWNER APPROVED task ${jid} (${title}) — proceed / mark approved. [FLEET BOSS / ALL BRAINS]`,
+      PAUSE: `OWNER PAUSED task ${jid} (${title}) — hold lane until resumed. [FLEET BOSS / ALL BRAINS]`,
+      STOP: `OWNER STOPPED task ${jid} (${title}) — halt/cancel immediately. [FLEET BOSS / ALL BRAINS]`,
+      COMMENT: `OWNER COMMENT on task ${jid} (${title}): ${customText} [FLEET BOSS / ALL BRAINS]`
+    };
+    const body = msgMap[act] || `${act}: ${jid} (${title}) ${customText || ""} [FLEET BOSS / ALL BRAINS]`;
+    if (typeof window.sendToFleet === "function") {
+      window.sendToFleet(pane, jid, act, body, stat);
+    } else {
+      const ghUrl = "https://github.com/PhotonBounce/photonbounce/issues/2246#new_comment_field";
+      if (navigator.clipboard) navigator.clipboard.writeText(body).catch(() => {});
+      if (stat) stat.innerHTML = `<span style="color:#4ade80;">Copied ${esc(act)} order.</span> <a href="${ghUrl}" target="_blank" rel="noopener">Post to #2246 &rarr;</a>`;
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-task-act]");
+    if (btn) {
+      const li = btn.closest(".lt-task-item");
+      if (!li) return;
+      const act = btn.dataset.taskAct;
+      if (act === "COMMENT") {
+        const box = li.querySelector(".lt-tcmt-box");
+        if (box) { box.classList.toggle("open"); if (box.classList.contains("open")) box.querySelector("input")?.focus(); }
+        return;
+      }
+      dispatchTaskControl(li, act, "");
+      return;
+    }
+    const sendBtn = e.target.closest("[data-task-send]");
+    if (sendBtn) {
+      const li = sendBtn.closest(".lt-task-item");
+      const inp = li && li.querySelector(".lt-tcmt-box input");
+      const txt = (inp && inp.value || "").trim();
+      if (!txt) { if (inp) inp.focus(); return; }
+      dispatchTaskControl(li, "COMMENT", txt);
+      if (inp) inp.value = "";
+      li.querySelector(".lt-tcmt-box")?.classList.remove("open");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches(".lt-tcmt-box input")) {
+      e.preventDefault();
+      e.target.closest(".lt-tcmt-box")?.querySelector("[data-task-send]")?.click();
+    }
+  });
 
   function nowSection(pane, name, S, builds) {
     const P = (S && S.projects && S.projects[pane]) || null;
