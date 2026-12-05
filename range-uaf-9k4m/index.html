@@ -82,26 +82,14 @@
   .proj-select-wrap label { font-size:12px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap; }
   #project-select { flex:1; background:#182234; color:#f8fafc; border:1.5px solid #38bdf8; border-radius:8px; padding:7px 12px; font-size:13.5px; font-weight:700; cursor:pointer; outline:none; }
   #project-select:focus { box-shadow:0 0 0 2px rgba(56,189,248,.35); }
+  @media (max-width:640px) { header { padding:8px 12px; } .brand { width:100%; } .proj-select-wrap { max-width:none; min-width:0; width:100%; flex:1 1 100%; } #project-select { font-size:16px; padding:9px 12px; } #hub-manifest-ts { width:100%; } .wrap { padding:12px 12px 32px; } }
 </style>
 </head>
 <body>
 <header>
   <div class="brand">PHOTONBOUNCE ARENA HUB v2</div>
-  <div class="tabs" id="project-tabs" role="tablist" aria-label="Projects">
-    <button type="button" class="tab active" data-tab="range" onclick="openTab('range', this)">3D Range</button>
-    <button type="button" class="tab" data-tab="occupant" onclick="openTab('occupant', this)">Occupant Killer</button>
-    <button type="button" class="tab" data-tab="nod" onclick="openTab('nod', this)">Nod</button>
-    <button type="button" class="tab" data-tab="grisha" onclick="openTab('grisha', this)">Grisha</button>
-    <button type="button" class="tab" data-tab="wakeborn" onclick="openTab('wakeborn', this)">Wakeborn</button>
-    <button type="button" class="tab" data-tab="zona" onclick="openTab('zona', this)">Zona</button>
-    <button type="button" class="tab" data-tab="taleloom" onclick="openTab('taleloom', this)">TaleLoom</button>
-    <button type="button" class="tab" data-tab="patents" onclick="openTab('patents', this)">Benz 1886R</button>
-    <button type="button" class="tab" data-tab="cinema" onclick="openTab('cinema', this)">Weapon Cinema</button>
-    <button type="button" class="tab" data-tab="kalshi" onclick="openTab('kalshi', this)">Kalshi</button>
-    <button type="button" class="tab" data-tab="kdp" onclick="openTab('kdp', this)">Calendars &amp; CPU</button>
-    <button type="button" class="tab" data-tab="fleet" onclick="openTab('fleet', this)">&#128373; Fleet Wall</button>
-  </div>
-  <select id="project-select" aria-label="Select project" onchange="openTab(this.value)" style="display:none;">
+  <div class="proj-select-wrap"><label for="project-select">Project</label>
+  <select id="project-select" aria-label="Select project" onchange="openTab(this.value)">
     <option value="range" selected>3D Shooting Range</option>
     <option value="occupant">Occupant Killer</option>
     <option value="nod">Nod Kremlinoff</option>
@@ -115,6 +103,7 @@
     <option value="kdp">Calendars &amp; CPU Fleet</option>
     <option value="fleet">FLEET MEMBERS (Live Wall)</option>
   </select>
+  </div>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
   <span class="ts" id="hub-manifest-ts" data-manifest-ts>Manifest: loading…</span>
 </header>
@@ -401,8 +390,7 @@ window.openInRange = function(val){
 <section id="pane-wakeborn" class="pane"><div class="wrap">
   <div class="proj-panel">
     <div class="proj-head">
-      <div><h2 style="margin:0;font-size:18px;">Wakeborn</h2><div class="sub">Sci-fi novel series (Book 0: The Cradle Clause; Light-Lag Witness). Dedicated project tab — latest QA passes &amp; chapters appear above from manifest.json.</div></div>
-      <div><span class="pill warn">IN QA / EDITORIAL</span></div>
+      <div><h2 style="margin:0;font-size:18px;">Wakeborn</h2><div class="sub">Sci-fi novel series by Nova Kestrel (Book 0: The Cradle Clause; Light-Lag Witness). Off KDP under R-6; writing and production continue. Live state is in the "now" panel above.</div></div>
     </div>
     <div class="order-box" data-tab="wakeborn">
       <div class="order-top"><b>Owner Comments &amp; Direct Orders — Wakeborn</b><div class="order-btns"><select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select><button type="button" class="btn-pri" onclick="addOrder('wakeborn')">Save Comment / Order</button></div></div>
@@ -415,8 +403,7 @@ window.openInRange = function(val){
 <section id="pane-zona" class="pane"><div class="wrap">
   <div class="proj-panel">
     <div class="proj-head">
-      <div><h2 style="margin:0;font-size:18px;">Zona Chronicles</h2><div class="sub">Storyline 1 (ch01 v4, 5/5 QA passes completed Dec 3). Dedicated project tab — latest builds appear above from manifest.json.</div></div>
-      <div><span class="pill ok">CH01 V4 · 5/5 QA</span></div>
+      <div><h2 style="margin:0;font-size:18px;">Zona Chronicles</h2><div class="sub">Storyline 1 by Nova Kestrel. Off KDP under R-6; writing and production continue. Live state is in the "now" panel above.</div></div>
     </div>
     <div class="order-box" data-tab="zona">
       <div class="order-top"><b>Owner Comments &amp; Direct Orders — Zona Chronicles</b><div class="order-btns"><select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select><button type="button" class="btn-pri" onclick="addOrder('zona')">Save Comment / Order</button></div></div>
@@ -741,6 +728,7 @@ function openTab(id, btn) {
     if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
   }
   if (id === 'fleet') { renderFleetWall(); syncFleetWall(); }
+  try { localStorage.setItem('pb_arena_last_tab', id); } catch (e) {}
   history.replaceState(null, '', '#' + id);
 }
 function openTabById(id) { openTab(id); }
@@ -934,10 +922,11 @@ async function syncFleetWall() {
 
 attachPerAssetCommentBoxes();
 renderOrders();
-if (location.hash) {
-  const h = location.hash.slice(1);
-  if (document.getElementById('pane-' + h)) openTabById(h);
-}
+(function () {   // the one project picker remembers the last choice; a #hash link wins
+  let h = location.hash ? location.hash.slice(1) : '';
+  if (!h || !document.getElementById('pane-' + h)) { try { h = localStorage.getItem('pb_arena_last_tab') || ''; } catch (e) { h = ''; } }
+  if (h && document.getElementById('pane-' + h)) openTabById(h);
+})();
 </script>
   <script src="manifest-loader.js"></script>
   <script src="latest.js"></script>
