@@ -1,19 +1,19 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
   "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
-  "updated_utc": "2026-12-05T12:25:48Z",
+  "updated_utc": "2026-12-05T12:47:08Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
   "counts": {
-    "models": 45,
+    "models": 46,
     "sound_groups": 3,
     "passed": 4,
-    "wip": 41,
+    "wip": 42,
     "superseded_hidden": 101,
-    "models_in_manifest": 146,
+    "models_in_manifest": 147,
     "added_this_order": 21,
-    "latest_builds": 14,
+    "latest_builds": 23,
     "owner_uploads": 5
   },
   "models": [
@@ -1996,18 +1996,18 @@
     },
     {
       "id": "owner-magnum-revolver",
-      "label": "OWNER UPLOAD \u00b7 MAGNUM REVOLVER (r1: clean PBR, reload)",
+      "label": "OWNER MAGNUM REVOLVER R2 4K (5 DEC)",
       "category": "weapon",
-      "url": "models/owner-magnum-revolver-r1.glb",
+      "url": "models/owner-magnum-revolver-r2.glb",
       "format": "glb",
-      "size_bytes": 8557512,
+      "size_bytes": 64605564,
       "version": "published",
       "project": "Special Arms",
       "status": "wip",
       "range_key": "veh:owner-magnum-revolver",
-      "added_utc": "2026-12-04T10:03:00Z",
+      "added_utc": "2026-12-05T12:47:08Z",
       "owner_upload": true,
-      "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) completed-parts-magnum-revolver-handgun-3d-model-2.glb",
+      "source": "exacto/weapons/owner-magnum-revolver/2026-12-04-r2/magnum_r2_web4096.glb",
       "source_bytes": 41378900,
       "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...; mesh names Mesh_0-Mesh_10 kept); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds. 4 Dec r1 (owner QA #2246 item 3): baked-shadow/checker Tripo atlas replaced by clean PBR baked from procedural brushed stainless / stippled rubber into the same UVs; parts welded at the atlas seams, Taubin-smoothed and weighted normals; 6 cartridges + 6 spent cases seated in the measured chambers; crane pivot + 'reload' clip (2.35 s: swing out, eject, load in pairs, close). Grip albedo darkened (queue job 1-642f r3)",
       "web_build": "Draco geometry (KHR_draco_mesh_compression) + WebP 4096 maps (albedo, ORM, normal)",
@@ -2163,18 +2163,32 @@
     },
     {
       "id": "makarov-hd-cutaway",
-      "label": "MAKAROV PM CUTAWAY (R6D)",
+      "label": "MAKAROV PM CUTAWAY R6D-C440 (5 DEC)",
       "category": "weapon",
       "url": "models/makarov-hd-cutaway.glb",
       "format": "glb",
-      "size_bytes": 5299360,
+      "size_bytes": 14645900,
       "version": "published",
       "project": "Makarov",
       "status": "wip",
       "range_key": "veh:makarov-hd-cutaway",
-      "added_utc": "2026-12-05",
-      "source": "media-exacto exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_web.glb (WebP + meshopt)",
+      "added_utc": "2026-12-05T12:47:08Z",
+      "source": "exacto/makarov-cutaway/2026-12-05-r6d-c440/makarov_pm_cutaway_web.glb",
       "note": "cutaway of the accepted makarov-hd r6d: cut faces in red, 8 rounds + the chambered round"
+    },
+    {
+      "id": "hostomel-l1-hangar-r2",
+      "label": "HOSTOMEL L1 HANGAR FIX R2 (5 DEC)",
+      "category": "level",
+      "url": "models/hostomel-l1-fix1-hangar-r2.glb",
+      "format": "glb",
+      "size_bytes": 5180164,
+      "version": "published",
+      "project": "Occupant Killer",
+      "status": "wip",
+      "range_key": "veh:hostomel-l1-hangar-r2",
+      "added_utc": "2026-12-05T12:47:08Z",
+      "source": "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb"
     }
   ],
   "sounds": [
@@ -2297,6 +2311,65 @@
     }
   ],
   "latest_builds": [
+    {
+      "title": "Makarov PM Cutaway c440 Web GLB + 3x 8K Renders (5 Dec)",
+      "project": "Makarov",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:47:08Z",
+      "status": "passed",
+      "range_key": "veh:makarov-hd-cutaway",
+      "note": "Deployed 14.65 MB makarov_pm_cutaway_web.glb + 8K side/front34/close_mag emailed"
+    },
+    {
+      "title": "Owner Magnum Revolver r2 4K Rebake (5 Dec)",
+      "project": "Special Arms",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:47:08Z",
+      "status": "passed",
+      "range_key": "veh:owner-magnum-revolver",
+      "note": "Deployed 64.6 MB owner-magnum-revolver-r2.glb (4K rebake)"
+    },
+    {
+      "title": "Hostomel Level 1 Hangar Drop Fix r2 (5 Dec)",
+      "project": "Occupant Killer",
+      "kind": "model",
+      "date_utc": "2026-12-05T12:47:08Z",
+      "status": "passed",
+      "range_key": "veh:hostomel-l1-hangar-r2",
+      "note": "Deployed 5.18 MB hostomel_l1_fix1_hangar_r2.glb"
+    },
+    {
+      "title": "Grisha Ep 3 60s Mic-Clear (12 Angles Lipsync \u2014 5 Dec)",
+      "project": "Grisha",
+      "kind": "build",
+      "date_utc": "2026-12-05T04:00:00Z",
+      "status": "passed",
+      "note": "Completed s01-s12 camera angles on cpu-a/cpu-b"
+    },
+    {
+      "title": "Wakeborn LLW v12 Manuscript Check + Ch02 Voice Draft (5 Dec)",
+      "project": "Wakeborn",
+      "kind": "build",
+      "date_utc": "2026-12-05T04:00:00Z",
+      "status": "passed",
+      "note": "Completed 2-504 manuscript check & 3-505 Ch02 voice draft"
+    },
+    {
+      "title": "Zona Chronicles S1 v21 Manuscript Check + Ch01 Voice (5 Dec)",
+      "project": "Zona",
+      "kind": "build",
+      "date_utc": "2026-12-05T04:00:00Z",
+      "status": "passed",
+      "note": "Completed 2-502 manuscript check & 3-501 Ch01 voice"
+    },
+    {
+      "title": "TaleLoom MP4v2 Chapters (8 Finished \u2014 5 Dec)",
+      "project": "TaleLoom",
+      "kind": "build",
+      "date_utc": "2026-12-05T04:00:00Z",
+      "status": "passed",
+      "note": "Completed The Chimes Ch1-2, Other Wise Man Ch1-5, Visit from St Nicholas Ch1"
+    },
     {
       "title": "AK-47 Type 2 m8r2 (4K Baked \u2014 5 Dec)",
       "project": "AK-47",
@@ -2514,14 +2587,6 @@
       "status": "wip",
       "kind": "text",
       "note": "AI Studio QA passes 1-5 of chapter 1 completed on mudel-master (chapters 2-10 of Storyline 1 v2.1 are now in QA; chapter 1 voicing runs on the CPU lane, see \"now\")."
-    },
-    {
-      "project": "Wakeborn",
-      "title": "Wakeborn: no build on 3-4 Dec",
-      "date_utc": null,
-      "status": "idle",
-      "kind": "none",
-      "note": "No Wakeborn asset was produced on 3 or 4 Dec; older November items are in the archive."
     }
   ]
 }

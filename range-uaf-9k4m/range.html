@@ -3138,6 +3138,7 @@ const VIEWONLY = {
   "ak-acc-sling-r1": { file: "models/ak-acc-sling-r1.glb", label: "AK Sling r1 [NEW 3 Dec]", fitBox: true, lenM: 1.2, noFire: true },
   "ak-acc-cleaning-r1": { file: "models/ak-acc-cleaning-r1.glb", label: "AK Cleaning Kit + Oil Bottle r1 [NEW 3 Dec]", fitBox: true, lenM: 1.1, noFire: true },
   "npc-ua-rifleman-r2": { file: "models/npc-ua-rifleman-r2.glb", label: "UA Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
+  "hostomel-l1-hangar-r2": { file: "models/hostomel-l1-fix1-hangar-r2.glb", label: "Hostomel L1 Hangar Fix r2 (5 Dec)", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "npc-ru-rifleman-r2": { file: "models/npc-ru-rifleman-r2.glb", label: "RU Rifleman r2 (NPC) [NEW 5 Dec — loco/seams/AK fix]", fitBox: true, lenM: 1, noScale: true, noFire: true },
   "benz1886r": { file: "models/benz1886r-rigged.glb", label: "Benz Patent-Motorwagen 1886 (rigged: drive loop) [NEW 4 Dec]", fitBox: true, lenM: 2.7, noFire: true, autoClip: "drive_loop" },   // 4 Dec (CC-W): wheels, tiller + fork, flywheel/crank, piston + conrod, shafts and belt joints on pivots; clips drive_loop / steer / engine_idle
   // 4 Dec (owner QA): the finalized builds from the ok-arena catalogue (projects/ok-arena-k7x9, PBR baked; 16K atlases cut to 4K for the web)
@@ -3152,7 +3153,7 @@ const VIEWONLY = {
     matTune: (m) => { if (/wood/i.test(m.name)) { m.envMapIntensity = 1.35; return; } if (!m.userData.tuned) { m.userData.tuned = true; m.map = null; m.color.setRGB(0.055, 0.058, 0.066); } m.envMapIntensity = 1.6; } },   // the near-black albedo carries no detail; normal + roughness/metal maps keep the bake's edges and wear   // passed 4 Dec; muzzle at -X in the bake
   // ---- the owner's own uploads (4 Dec 10:03Z, media-exacto exacto/owner-uploads/2026-12-04/); web builds: triangles, WebP, meshopt
   "owner-ak-whole-rifle": { file: "models/owner-ak-whole-rifle.glb", label: "OWNER UPLOAD · AK Assault Rifle (whole)", fitBox: true, lenM: 2.3, flipX: true },
-  "owner-magnum-revolver": { file: "models/owner-magnum-revolver-r1.glb", label: "OWNER UPLOAD · Magnum Revolver (r1: clean PBR, reload)", fitBox: true, lenM: 1.6, revolver: true,
+  "owner-magnum-revolver": { file: "models/owner-magnum-revolver-r2.glb", label: "OWNER UPLOAD · Magnum Revolver (r1: clean PBR, reload)", fitBox: true, lenM: 1.6, revolver: true,
     // 4 Dec r1 (CC-W): baked shadows/checker atlas replaced by clean 4K PBR (8K masters on media-exacto), smoothed parts, 6 cartridges
     // + 6 spent cases, crane pivot and a "reload" clip; its own maps carry metal/rough, so only the reflection strength is set here
     matTune: (m) => { if (m.name === "rev_PBR" && !m.userData.tuned) { m.userData.tuned = true; m.color.setScalar(0.78); m.roughness = 1.6; } m.envMapIntensity = m.name === "rev_PBR" ? 0.45 : 0.6; } },   // satin stainless in the arena (roughness map x1.6): the sun highlight on a 0.2-rough barrel crossed the bloom threshold
