@@ -1,7 +1,7 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
- "updated_utc": "2026-12-05T05:00:00Z",
+ "updated_utc": "2026-12-05T05:20:00Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
@@ -165,14 +165,14 @@
    "category": "vehicle",
    "url": "models/bm21-hdskin.glb.gz.b64.txt",
    "format": "glb-gz-b64",
-   "size_bytes": 11083156,
+   "size_bytes": 10557336,
    "version": "published",
    "project": "Vehicles",
    "status": "passed",
    "range_key": "veh:bm21",
    "added_utc": "2026-12-05",
    "source": "c420 bake (media-exacto exacto/vehicles/2026-12-04-arena-skins/bm21/, uv_sha be7f9072) assembled on the rigged mesh",
-   "note": "HD 8K skin on the rigged build (named barrels/tubes kept for vehicle fire): albedo + ORM + normal; CC-W QA passed 5 Dec"
+   "note": "HD 8K skin on the rigged build (named barrels/tubes kept for vehicle fire): albedo + ORM + normal; CC-W QA passed 5 Dec; roughness floored at 0.35, metal/rough/normal spikes cleaned"
   },
   {
    "id": "bm21-hd-4k",
