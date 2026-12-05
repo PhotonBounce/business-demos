@@ -356,6 +356,23 @@ export function installVehicleFire(A) {
   // ---------------------------------------------------------------- the vehicle rig: pivots, muzzles, tubes
   function nodeBoxLocal(node, frame) { const b = new THREE.Box3(); node.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(frame.matrixWorld).invert(); node.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); b.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld))); } }); return b; }
   function pivot(parent, nodes, p) { const pv = new THREE.Object3D(); pv.position.copy(p); parent.add(pv); for (const n of nodes) { n.position.sub(p); pv.add(n); } return pv; }
+  // Put each muzzle marker on the real barrel tip, measured in WORLD space: the barrel's world box, pushed out
+  // along the bore (-Z of the weapon's dirNode) to the box face, then taken back into the marker's own parent.
+  // The per-vehicle frames above assumed the barrel ran along the gun node's local -Z; on the rigged BMP-3 and
+  // T-64BV it does not, so the 100 mm / 30 mm and the T-64's coax and cupola MG fired from inside the hull
+  // (BMP-3 2A70 at x 0.13 m while its barrel ends at x 3.58 m). Markers stay parented, so they follow lay/recoil.
+  function snapMuzzles(sc, W, names) {
+    let root = sc; while (root.parent) root = root.parent; root.updateMatrixWorld(true);
+    for (const [wid, list] of Object.entries(names)) {
+      const m = W.muz[wid], dn = W.dirNode[wid], node = list.map((n) => sc.getObjectByName(n)).find(Boolean);
+      if (!m || !dn || !node) continue;
+      const box = new THREE.Box3().setFromObject(node, true); if (box.isEmpty()) continue;
+      const c = box.getCenter(new THREE.Vector3()), h = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+      const d = new THREE.Vector3(0, 0, -1).transformDirection(dn.matrixWorld);
+      const reach = Math.abs(d.x) * h.x + Math.abs(d.y) * h.y + Math.abs(d.z) * h.z;
+      m.position.copy(m.parent.worldToLocal(c.addScaledVector(d, reach))); m.updateMatrixWorld(true);
+    }
+  }
   function marker(parent, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; }
   function rigForFallback(key, rig) {
     const sc = rig.gltf.scene, W = { muz: {}, recoil: {}, dirNode: {} };
@@ -417,6 +434,8 @@ export function installVehicleFire(A) {
       W.tubes = list.map((t, i) => { const nose = new THREE.Mesh(noseGeo, noseMat); nose.position.set(t.x, t.y, zf + 0.16); nose.name = "grad_loaded_" + i; el.add(nose); return { i, x: t.x, y: t.y, front: marker(el, t.x, t.y, zf), rear: zr, nose, loaded: true }; });
       W.muz.grad = W.tubes[0].front; W.tubeLen = zr - zf; W.tubesFound = tubes.length;
     }
+    snapMuzzles(sc, W, { bmp3: { "2a70": ["main_gun_muzzle", "main_gun_barrel"], "2a72": ["coax_2a72_muzzle_brake", "coax_2a72_barrel"], pktb: ["coax_pkt_barrel"] },
+      t64bv: { "2a46": ["main_gun_muzzle", "main_gun_barrel"], pkt: ["coax_mg"], nsvt: ["nsvt_gun"] } }[key] || {});
     if (!Object.keys(W.muz).length) return rigForFallback(key, rig);
     rig.vf = W; return W;
     } catch (e) { console.warn("rigFor fallback:", key, e); return rigForFallback(key, rig); }
