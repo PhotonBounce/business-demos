@@ -2200,7 +2200,7 @@ $("ambience").addEventListener("change", () => { savePref("ambience", $("ambienc
 // skin per gun, remembered per viewer
 const skinFor = (g) => (["factory", "worn", "glass", "gold", "chrome", "black", "pink", "camo", "damascus"].includes(prefs["skin_" + g]) ? prefs["skin_" + g] : "factory");
 $("skin").value = skinFor(S.gun);
-$("skin").addEventListener("change", () => { const sk = $("skin").value; savePref("skin_" + S.gun, sk); for (const [k, r] of Object.entries(models)) if (k.startsWith(S.gun + ":")) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); } const vRig = (S.vehicle ? activeRig : null) || vehRig; if (vRig && vRig.outer && look.setStaticSkin) { look.setStaticSkin(vRig.outer, sk); litSkins(vRig.outer); } applySelector3D(); dirty = true; });
+$("skin").addEventListener("change", () => { const sk = $("skin").value; savePref("skin_" + S.gun, sk); for (const [k, r] of Object.entries(models)) if (k.startsWith(S.gun + ":")) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); } const vRig = (S.vehicle ? activeRig : null) || vehRig; if (vRig && vRig.outer && look.setStaticSkin) { look.setStaticSkin(vRig.outer, sk); litSkins(vRig.outer); if (sk === "camo" && isVehicleKey(S.vehicle)) camoVehicle(vRig.outer); } applySelector3D(); dirty = true; });
 // Voxel is its own toggle now (owner, 18 Nov), saved apart from the skin; the blocks take the chosen skin's material. (An old saved skin "voxel" turns the toggle on.)
 if (["AK", "MAK", "GAT"].some((g) => prefs["skin_" + g] === "voxel")) { savePref("voxel", true); for (const g of ["AK", "MAK", "GAT"]) if (prefs["skin_" + g] === "voxel") savePref("skin_" + g, "factory"); }
 $("voxel").checked = !!prefs.voxel; $("voxel").addEventListener("change", () => { savePref("voxel", $("voxel").checked); $("voxWrap").hidden = !$("voxel").checked; });
@@ -2348,7 +2348,7 @@ function stepVehicleSkin() {
   const sk = $("skin").value, want = ["glass", "gold", "chrome", "black", "pink", "camo", "damascus"].includes(sk) ? sk : "";
   if ((rig.vskin || "") === want) return;
   rig.container.traverse((o) => { if (!o.isMesh || o.userData.voxel || o.isInstancedMesh) return; if (!o.userData.vOrig) o.userData.vOrig = o.material; o.material = want ? skinForPart(want, o.name || "") : o.userData.vOrig; if (want === "glass") { o.castShadow = false; o.renderOrder = 4; } else o.renderOrder = 0; });
-  rig.vskin = want; litSkins(rig.outer || rig.container); dirty = true;
+  rig.vskin = want; litSkins(rig.outer || rig.container); if (want === "camo" && isVehicleKey(S.vehicle)) camoVehicle(rig.outer || rig.container); dirty = true;
 }
 function stepVoxel() {
   const rig = activeRig; if (!rig || !rig.container) return;
@@ -3333,6 +3333,36 @@ function syncSkinOptions() {
   const b = $("tb-skin"), one = !!allow && allow.size <= 1;
   if (b) { b.disabled = one; b.setAttribute("aria-disabled", String(one)); b.title = one ? "This model has a single finish" : "Skin (finish)"; }
 }
+// Vehicle camouflage (owner QA via CC-W, 5 Dec: the tiled camo texture read as burlap on a 7 m hull). A procedural four-colour
+// Soviet / Ukrainian disruptive scheme in WORLD space: soft-edged blotches roughly 0.5-1.5 m across from 3D value noise of the
+// fragment's world position, so no UVs are needed and the pattern wraps every face without stretching.
+let vehCamoM = null;
+function vehCamoMat() {
+  if (vehCamoM) { if (renderer && !vehCamoM.envMap) { vehCamoM.envMap = roomEnvFor(renderer); vehCamoM.needsUpdate = true; } return vehCamoM; }
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84, metalness: 0.04, envMapIntensity: 0.9 }); m.name = "veh_camo_ua";
+  if (renderer) m.envMap = roomEnvFor(renderer);
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vCamoW;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvCamoW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+varying vec3 vCamoW;
+float cH(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float cN(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(cH(i), cH(i + vec3(1,0,0)), f.x), mix(cH(i + vec3(0,1,0)), cH(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(cH(i + vec3(0,0,1)), cH(i + vec3(1,0,1)), f.x), mix(cH(i + vec3(0,1,1)), cH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float cF(vec3 p) { return 0.62 * cN(p) + 0.28 * cN(p * 2.07 + 11.3) + 0.10 * cN(p * 4.3 + 3.1); }`).replace("#include <color_fragment>", `#include <color_fragment>
+{ vec3 p = vCamoW * vec3(0.95, 1.25, 0.95);                       // ~1 m blotches, slightly squashed vertically
+  float a = cF(p), b = cF(p * 1.1 + vec3(23.1, 7.7, 41.3)), c = cF(p * 1.6 + vec3(5.3, 61.7, 13.9)), e = 0.035;
+  vec3 col = vec3(0.066, 0.083, 0.030);                               // olive green base (linear; sRGB #4A5130)
+  col = mix(col, vec3(0.044, 0.029, 0.014), smoothstep(0.52 - e, 0.52 + e, a));   // dark earth brown (#3B301F)
+  col = mix(col, vec3(0.262, 0.219, 0.104), smoothstep(0.63 - e, 0.63 + e, b));   // sand (#8B805B)
+  col = mix(col, vec3(0.007, 0.007, 0.006), smoothstep(0.66 - e, 0.66 + e, c));   // black slashes
+  diffuseColor.rgb *= col * (0.94 + 0.12 * cN(vCamoW * 9.0)); }`);
+  };
+  m.customProgramCacheKey = () => "veh_camo_ua_2";
+  return (vehCamoM = m);
+}
+function camoVehicle(root) { if (!root) return; const m = vehCamoMat(); root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && !o.userData.voxel) { if (!o.userData.__origMat) o.userData.__origMat = o.material; o.material = m; } }); dirty = true; }
+window.__camoMat = () => (vehCamoM ? { name: vehCamoM.name, env: !!vehCamoM.envMap } : null);
 function litSkins(root) {
   if (!root || !renderer) return; const env = roomEnvFor(renderer), cache = root.userData.__litSkin || (root.userData.__litSkin = new Map());
   root.traverse((o) => { if (!o.isMesh || o.isInstancedMesh) return; const m = o.material;
