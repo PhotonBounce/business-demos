@@ -3252,6 +3252,11 @@ async function mountScope(rig, VO) {
     const mount = new THREE.Group(); mount.name = "pso1_mount"; mount.position.fromArray(cfg.pos); mount.rotation.y = cfg.yaw || 0;
     const sc = gl.scene.clone(true); mount.add(sc); const env = renderer ? roomEnvFor(renderer) : null;
     sc.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.material = [].concat(o.material).map((m) => { const c = m.clone(); if (env && c.isMeshStandardMaterial) { c.envMap = env; c.envMapIntensity = Math.max(1, c.envMapIntensity || 1); } return c; }); if (o.material.length === 1) o.material = o.material[0]; });
+    // CC-W QA 5 Dec: a real PSO-1 is satin black (enamel / anodised), not the build's pale hammertone. Body metals get a near-black
+    // satin finish; the rubber eyecup stays matte black, brass screws, white scale paint and the lenses keep their own.
+    sc.traverse((o) => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m) || !m.isMeshStandardMaterial) return;
+      if (/^(hammertone|blackoxide|alu_satin|steel_bright|interior)/.test(m.name)) { m.map = null; m.color.setRGB(0.03, 0.03, 0.03); m.roughness = 0.55; m.roughnessMap = null; m.metalness = 0.15; m.metalnessMap = null; m.envMapIntensity = 1.0; m.needsUpdate = true; m.name += "_satin_black"; }
+      else if (/^rubber/.test(m.name)) { m.color.setRGB(0.02, 0.02, 0.02); m.roughness = 0.9; m.metalness = 0; m.needsUpdate = true; } });
     const obj = sc.getObjectByName("objective_lens"), eyeL = sc.getObjectByName("eyepiece_lens");
     if (obj) obj.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshPhysicalMaterial({ name: "pso1_objective_glass", color: 0x9d96c8, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.5, envMap: env, envMapIntensity: 2.4, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }); });
     if (eyeL) eyeL.visible = false;
