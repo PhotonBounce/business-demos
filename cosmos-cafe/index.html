@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos Café — Wauwatosa</title>
+<style>
+  :root{
+    --blue:#0d4d8f; --blue-dark:#093a6d; --sky:#eaf3fb; --gold:#c9a227;
+    --ink:#1d2733; --muted:#5a6a7a; --line:#dbe5ee; --card:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fdfcf9;line-height:1.55}
+  a{color:var(--blue)}
+  header{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--gold);z-index:10}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .logo{font-size:26px;font-weight:bold;color:var(--blue-dark);letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+  nav a{text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--blue)}
+  .lang{display:flex;border:1px solid var(--blue);border-radius:20px;overflow:hidden}
+  .lang button{border:0;background:#fff;color:var(--blue);padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;min-height:36px}
+  .lang button.on{background:var(--blue);color:#fff}
+  .hero{background:linear-gradient(160deg,var(--blue-dark),var(--blue));color:#fff;text-align:center;padding:74px 20px 64px}
+  .hero .kick{color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;font-size:14px}
+  .hero h1{font-size:52px;margin:14px 0 6px}
+  .hero h2{font-size:23px;font-weight:normal;color:#d7e8f8}
+  .hero p{max-width:640px;margin:20px auto 0;color:#eef5fc;font-size:18px}
+  .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:30px;text-decoration:none;font-size:17px}
+  .btn.gold{background:var(--gold);color:#231f08}
+  .btn.ghost{border:2px solid #fff;color:#fff}
+  .strip{background:var(--sky);border-bottom:1px solid var(--line)}
+  .strip .in{max-width:1080px;margin:0 auto;padding:16px 20px;display:flex;gap:10px 34px;flex-wrap:wrap;justify-content:center;font-size:16px;color:var(--blue-dark)}
+  section{max-width:1080px;margin:0 auto;padding:56px 20px 8px}
+  h3.sec{font-size:32px;color:var(--blue-dark);text-align:center;margin-bottom:6px}
+  .secsub{text-align:center;color:var(--muted);margin-bottom:30px;font-size:17px}
+  .menu-group{margin-bottom:34px}
+  .menu-group h4{font-size:21px;color:var(--blue);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:14px}
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 40px}
+  .item{display:flex;gap:10px;padding:7px 0;border-bottom:1px dotted var(--line)}
+  .item .nm{font-weight:bold}
+  .item .ds{display:block;font-weight:normal;color:var(--muted);font-size:15px}
+  .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px;font-size:18px}
+  .story p+p{margin-top:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+  .card h4{font-size:21px;color:var(--blue);margin-bottom:12px}
+  .card table{width:100%;border-collapse:collapse;font-size:17px}
+  .card td{padding:5px 0;border-bottom:1px dotted var(--line)}
+  .card td:last-child{text-align:right;white-space:nowrap}
+  .big{font-size:20px}
+  form .row{margin-bottom:14px}
+  form label{display:block;font-size:15px;color:var(--blue-dark);margin-bottom:5px}
+  form input,form textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  form input:focus,form textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submitbtn{background:var(--blue);color:#fff;border:0;border-radius:30px;padding:13px 30px;font-size:17px;font-family:inherit;cursor:pointer;min-height:48px}
+  .submitbtn:hover{background:var(--blue-dark)}
+  .formnote{margin-top:12px;font-size:13px;color:var(--muted)}
+  .formok{display:none;margin-top:14px;background:var(--sky);border:1px solid var(--line);border-radius:8px;padding:13px 16px;color:var(--blue-dark);font-size:16px}
+  footer{margin-top:56px;background:var(--blue-dark);color:#cfe2f2;text-align:center;padding:30px 20px;font-size:15px}
+  footer .fn{color:#fff;font-size:18px}
+  footer .demo{margin-top:10px;color:#9db9d4;font-size:13px}
+  @media(max-width:640px){.hero h1{font-size:38px}nav{margin-left:0}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">COSMOS <span>CAFÉ</span></div>
+    <nav>
+      <a href="#menu" data-i18n="nav_menu">Μενού</a>
+      <a href="#story" data-i18n="nav_story">Η Ιστορία μας</a>
+      <a href="#visit" data-i18n="nav_visit">Ώρες &amp; Τοποθεσία</a>
+      <a href="#contact" data-i18n="nav_contact">Επικοινωνία</a>
+    </nav>
+    <div class="lang">
+      <button id="btn-el" class="on" onclick="setLang('el')">ΕΛ</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="kick" data-i18n="kick">Ουαουατόσα · Ουισκόνσιν · Αυθεντική ελληνική κουζίνα</div>
+  <h1 data-i18n="h1">Cosmos Café</h1>
+  <h2 data-i18n="h2">Αυθεντικές ελληνικές γεύσεις, με τα πιο φρέσκα υλικά</h2>
+  <p data-i18n="hero_p">Οικογενειακό ελληνικό-μεσογειακό καφέ στη Wauwatosa: από σπανακόπιτα και φρέσκες σαλάτες μέχρι γύρο, σάντουιτς με πίτα και μπέργκερ — όλα τα αγαπημένα σας, σε έναν ζεστό, φιλικό χώρο.</p>
+  <div class="cta">
+    <a class="btn gold" href="#menu" data-i18n="cta_menu">Δείτε το Μενού</a>
+    <a class="btn ghost" href="tel:+14142572005" data-i18n="cta_call">Καλέστε: (414) 257-2005</a>
+  </div>
+</div>
+
+<div class="strip"><div class="in">
+  <span data-i18n="f1">🥙 Γύρος &amp; πίτες</span>
+  <span data-i18n="f2">🌶️ Πίτα κοτόπουλου Jerk — η σπεσιαλιτέ μας</span>
+  <span data-i18n="f3">🥗 Φρέσκες σαλάτες</span>
+  <span data-i18n="f4">🍔 Μπέργκερ</span>
+  <span data-i18n="f5">📞 Παραγγελίες για παραλαβή</span>
+</div></div>
+
+<section id="menu">
+  <h3 class="sec" data-i18n="menu_h">Το Μενού μας</h3>
+  <p class="secsub" data-i18n="menu_sub">Αγαπημένα πιάτα των πελατών μας — το πλήρες μενού είναι πολύ μεγαλύτερο.</p>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_spec">Σπεσιαλιτέ</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m1n">Πίτα με Κοτόπουλο Jerk</span><span class="ds" data-i18n="m1d">Η σπεσιαλιτέ του σπιτιού — κοτόπουλο jerk σε ζεστή πίτα, με τζατζίκι και φρέσκα λαχανικά</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m2n">Γύρος</span><span class="ds" data-i18n="m2d">Σε ζεστή πίτα με ντομάτα, κρεμμύδι και τζατζίκι</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m3n">Σουβλάκι Πίτα</span><span class="ds" data-i18n="m3d">Τρυφερό σουβλάκι σε πίτα, με φρέσκα λαχανικά</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m4n">Φαλάφελ Πίτα</span><span class="ds" data-i18n="m4d">Χορτοφαγική επιλογή σε ζεστή πίτα</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m5n">Σπανακόπιτα</span><span class="ds" data-i18n="m5d">Σπιτική — σπανάκι και φέτα σε τραγανό φύλλο</span></div></div>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_start">Ορεκτικά</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m6n">Σαγανάκι</span><span class="ds" data-i18n="m6d">Τυρί ψημένο στο τηγάνι, σερβίρεται ζεστό</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m7n">Χούμους</span><span class="ds" data-i18n="m7d">Σπιτικό χούμους με ζεστή πίτα</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m8n">Ελληνικές Πατάτες</span><span class="ds" data-i18n="m8d">Τραγανές πατάτες με φέτα και λεμόνι</span></div></div>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h4 data-i18n="g_salads">Σαλάτες</h4>
+    <div class="items">
+      <div class="item"><div><span class="nm" data-i18n="m9n">Ελληνική Χωριάτικη Σαλάτα</span><span class="ds" data-i18n="m9d">Ντομάτα, αγγούρι, κρεμμύδι, φέτα και ελιές — όπως στην Ελλάδα</span></div></div>
+      <div class="item"><div><span class="nm" data-i18n="m10n">Μεσογειακή Σαλάτα με Κοτόπουλο</span><span class="ds" data-i18n="m10d">Φρέσκα λαχανικά, φέτα και ψητό κοτόπουλο</span></div></div>
+    </div>
+  </div>
+  <p class="secsub" style="margin-top:6px" data-i18n="menu_note">Μια γεύση από το μενού μας — το πλήρες μενού θα το βρείτε στο κατάστημα. Καλέστε μας για τα πιάτα της ημέρας.</p>
+</section>
+
+<section id="story">
+  <h3 class="sec" data-i18n="story_h">Η Ιστορία μας</h3>
+  <p class="secsub" data-i18n="story_sub">Ένα οικογενειακό καφέ, με ελληνικές ρίζες.</p>
+  <div class="story">
+    <p data-i18n="story_p1">Το Cosmos Café είναι ένα οικογενειακό ελληνικό-μεσογειακό καφέ στην καρδιά της Wauwatosa, στη North Avenue.</p>
+    <p data-i18n="story_p2">Όπως λέμε και εμείς: έχουμε το καλύτερο μεσογειακό φαγητό της πόλης. Χρησιμοποιούμε τα πιο φρέσκα υλικά και σερβίρουμε όλα τα αγαπημένα σας — από σπανακόπιτα και σαλάτες μέχρι μπέργκερ, σάντουιτς με πίτα και πολλά ακόμη. Σας περιμένουμε στο Cosmos!</p>
+    <p data-i18n="story_p3">Περάστε για ένα γεύμα στο μαγαζί ή πάρτε το φαγητό σας για το σπίτι — θα χαρούμε να σας δούμε.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <h3 class="sec" data-i18n="visit_h">Ώρες &amp; Τοποθεσία</h3>
+  <p class="secsub" data-i18n="visit_sub">Θα χαρούμε να σας δούμε από κοντά.</p>
+  <div class="cols">
+    <div class="card">
+      <h4 data-i18n="hours_h">Ώρες Λειτουργίας</h4>
+      <table>
+        <tr><td data-i18n="d_week">Δευτέρα – Σάββατο</td><td>11:00 – 20:00</td></tr>
+        <tr><td data-i18n="d_sun">Κυριακή</td><td data-i18n="d_closed">Κλειστά</td></tr>
+      </table>
+      <p style="margin-top:12px" data-i18n="hours_note">Καλέστε μας για παραγγελίες παραλαβής και για ό,τι χρειαστείτε.</p>
+    </div>
+    <div class="card">
+      <h4 data-i18n="contact_h">Επικοινωνία</h4>
+      <p class="big">Cosmos Café</p>
+      <p>7203 W North Ave<br>Wauwatosa, WI 53213</p>
+      <p style="margin-top:10px"><a href="tel:+14142572005">(414) 257-2005</a></p>
+      <p style="margin-top:10px"><a href="mailto:cosmoscafetosa@gmail.com">cosmoscafetosa@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h3 class="sec" data-i18n="form_h">Κράτηση &amp; Catering</h3>
+  <p class="secsub" data-i18n="form_sub">Πείτε μας τι σχεδιάζετε — θα επικοινωνήσουμε μαζί σας.</p>
+  <div class="card" style="max-width:720px;margin:0 auto">
+    <form id="interest-form" novalidate>
+      <div class="formgrid">
+        <div class="row">
+          <label for="f-name" data-i18n="fl_name">Όνομα</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" data-i18n-ph="fp_name" placeholder="Το όνομά σας">
+        </div>
+        <div class="row">
+          <label for="f-contact" data-i18n="fl_contact">Τηλέφωνο ή Email</label>
+          <input id="f-contact" name="contact" type="text" autocomplete="tel" data-i18n-ph="fp_contact" placeholder="Πώς θα σας βρούμε">
+        </div>
+      </div>
+      <div class="formgrid">
+        <div class="row">
+          <label for="f-date" data-i18n="fl_date">Ημερομηνία</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="row">
+          <label for="f-guests" data-i18n="fl_guests">Άτομα</label>
+          <input id="f-guests" name="guests" type="number" min="1" max="500" data-i18n-ph="fp_guests" placeholder="Αριθμός ατόμων">
+        </div>
+      </div>
+      <div class="row">
+        <label for="f-msg" data-i18n="fl_msg">Μήνυμα</label>
+        <textarea id="f-msg" name="message" rows="4" data-i18n-ph="fp_msg" placeholder="Πείτε μας για την εκδήλωσή σας ή την κράτησή σας"></textarea>
+      </div>
+      <button class="submitbtn" type="submit" data-i18n="fl_send">Στείλτε το αίτημα</button>
+      <div class="formok" id="form-ok" data-i18n="form_ok">Ευχαριστούμε! Το αίτημά σας καταχωρήθηκε — θα επικοινωνήσουμε σύντομα.</div>
+      <p class="formnote" data-i18n="form_note">Φόρμα επίδειξης — στο πραγματικό site, τα αιτήματα φτάνουν απευθείας στο εστιατόριο.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fn">Cosmos Café — 7203 W North Ave, Wauwatosa, WI 53213 — (414) 257-2005</div>
+  <div data-i18n="foot_line">Σας περιμένουμε — καλή όρεξη!</div>
+  <div class="demo" data-i18n="foot_demo">Ιστοσελίδα-δείγμα που δημιούργησε η PhotonBounce για το εστιατόριο — δωρεάν και χωρίς καμία υποχρέωση.</div>
+</footer>
+
+<script>
+var I18N = {
+  en: {
+    nav_menu:"Menu", nav_story:"Our Story", nav_visit:"Hours & Location", nav_contact:"Contact",
+    kick:"Wauwatosa · Wisconsin · Authentic Greek Restaurant",
+    h1:"Cosmos Café",
+    h2:"Authentic Greek flavors, made with the freshest ingredients",
+    hero_p:"A family-run Greek-Mediterranean café in Wauwatosa: from spanakopita and fresh salads to gyros, pita sandwiches and burgers — all your favorites, in a warm, friendly spot.",
+    cta_menu:"See the Menu", cta_call:"Call: (414) 257-2005",
+    f1:"🥙 Gyros & pitas", f2:"🌶️ Jerk Chicken Pita — our signature", f3:"🥗 Fresh salads", f4:"🍔 Burgers", f5:"📞 Takeout orders by phone",
+    menu_h:"Our Menu", menu_sub:"Our guests' favorite dishes — the full menu is much bigger.",
+    g_spec:"Specialties",
+    m1n:"Jerk Chicken Pita", m1d:"The house signature — jerk chicken in a warm pita, with tzatziki and fresh vegetables",
+    m2n:"Gyro", m2d:"In a warm pita with tomatoes, onions and tzatziki",
+    m3n:"Souvlaki Pita", m3d:"Tender souvlaki in a pita, with fresh vegetables",
+    m4n:"Falafel Pita", m4d:"A vegetarian favorite in a warm pita",
+    m5n:"Spanakopita", m5d:"Homemade — spinach and feta in crispy phyllo",
+    g_start:"Starters",
+    m6n:"Saganaki", m6d:"Pan-seared cheese, served hot",
+    m7n:"Hummus", m7d:"Homemade hummus with warm pita",
+    m8n:"Greek Fries", m8d:"Crispy fries with feta and lemon",
+    g_salads:"Salads",
+    m9n:"Greek Village Salad", m9d:"Tomatoes, cucumbers, onions, feta and olives — just like in Greece",
+    m10n:"Mediterranean Salad with Chicken", m10d:"Fresh vegetables, feta and grilled chicken",
+    menu_note:"A taste of our menu — you will find the full menu in the café. Call us for today's specials.",
+    story_h:"Our Story", story_sub:"A family café, with Greek roots.",
+    story_p1:"Cosmos Café is a family-run Greek-Mediterranean café in the heart of Wauwatosa, on North Avenue.",
+    story_p2:"In our own words: we have the best Mediterranean food in town. We use the freshest ingredients and serve all of your favorites — from spanakopita and salads to burgers, pita sandwiches and so much more. See you at Cosmos!",
+    story_p3:"Stop by for a meal with us, or take your food home — we would love to see you.",
+    visit_h:"Hours & Location", visit_sub:"We would love to see you in person.",
+    hours_h:"Opening Hours", d_week:"Monday – Saturday", d_sun:"Sunday", d_closed:"Closed",
+    hours_note:"Call us for takeout orders and anything you need.",
+    contact_h:"Contact",
+    form_h:"Reservations & Catering", form_sub:"Tell us what you are planning — we will get back to you.",
+    fl_name:"Name", fp_name:"Your name",
+    fl_contact:"Phone or Email", fp_contact:"How can we reach you",
+    fl_date:"Date", fl_guests:"Guests", fp_guests:"Number of guests",
+    fl_msg:"Message", fp_msg:"Tell us about your event or reservation",
+    fl_send:"Send Request",
+    form_ok:"Thank you! Your request has been noted — we will be in touch soon.",
+    form_note:"Demo form — on the live site, requests go straight to the restaurant.",
+    foot_line:"We look forward to seeing you — kali orexi!",
+    foot_demo:"Demo website created by PhotonBounce for the restaurant — free and with no obligation."
+  }
+};
+var EL = {};
+var ELPH = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+  EL[el.getAttribute("data-i18n")] = el.innerHTML;
+});
+document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+  ELPH[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder");
+});
+function setLang(lang){
+  var dict = (lang === "en") ? I18N.en : EL;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph");
+    var v = (lang === "en") ? I18N.en[k] : ELPH[k];
+    if (v !== undefined && v !== null) el.setAttribute("placeholder", v);
+  });
+  document.documentElement.lang = lang;
+  document.getElementById("btn-el").classList.toggle("on", lang === "el");
+  document.getElementById("btn-en").classList.toggle("on", lang === "en");
+}
+document.getElementById("interest-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  document.getElementById("form-ok").style.display = "block";
+});
+</script>
+</body>
+</html>
