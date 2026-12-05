@@ -390,11 +390,12 @@ export function planDry(gunId, { energy, primer = false, seed = 7 } = {}) {
 export function planReload(gunId, { roundsLeft = 0, racked = false, surface = "concrete", seed = 11, slideLocked = false } = {}) {
   const g = GUNS[gunId], m = g.mag, cues = [], samples = [];
   const r = rng(seed);
+  const isRifle = /^(AK|PKM|SVD)$/.test(gunId);
   cues.push(impact(0, g.receiver.slice(0, 5), m.release, 40e-6, LEVEL.action * 2, { layer: "mag" }));
-  cues.push({ k: "scrape", t: 0.005, dur: gunId === "AK" ? 0.07 : 0.04, A: LEVEL.scrape * 1.4, fc: 1800, layer: "mag" });
+  cues.push({ k: "scrape", t: 0.005, dur: isRifle ? 0.07 : 0.04, A: LEVEL.scrape * 1.4, fc: 1800, layer: "mag" });
   samples.push({ t: 0, name: `${gunId.toLowerCase()}_mag_out`, gainDb: 0, rate: 1 });
   const mass = m.m + roundsLeft * g.roundM;
-  const d = dropCue(g, "mag", 0.04, { v: 0.4, elev: -10, az: gunId === "AK" ? 10 : -20, h0: m.dropH, mass, seed: seed ^ 0x51ed, surface, layer: "mag" });
+  const d = dropCue(g, "mag", 0.04, { v: 0.4, elev: -10, az: isRifle ? 10 : -20, h0: m.dropH, mass, seed: seed ^ 0x51ed, surface, layer: "mag" });
   d.loaded = roundsLeft; cues.push(d);
   const tIn = 0.95 + 0.1 * r();
   cues.push({ k: "scrape", t: tIn, dur: 0.06, A: LEVEL.scrape * 1.2, fc: 2200, layer: "mag" });
@@ -411,7 +412,7 @@ export function planReload(gunId, { roundsLeft = 0, racked = false, surface = "c
 export function planMagOut(gunId) {
   const g = GUNS[gunId];
   return finish({ gun: gunId, seed: 21, cues: [impact(0, g.receiver.slice(0, 5), g.mag.release, 40e-6, LEVEL.action * 2, { layer: "mag" }),
-    { k: "scrape", t: 0.005, dur: gunId === "AK" ? 0.07 : 0.04, A: LEVEL.scrape * 1.4, fc: 1800, layer: "mag" }],
+    { k: "scrape", t: 0.005, dur: /^(AK|PKM|SVD)$/.test(gunId) ? 0.07 : 0.04, A: LEVEL.scrape * 1.4, fc: 1800, layer: "mag" }],
     samples: [{ t: 0, name: `${gunId.toLowerCase()}_mag_out`, gainDb: 0, rate: 1 }] });
 }
 export function planMagIn(gunId) {

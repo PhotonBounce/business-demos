@@ -269,7 +269,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-fpv10-v5"
     },
     {
       "id": "drone-loiterx-v5",
@@ -281,7 +281,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-loiterx-v5"
     },
     {
       "id": "drone-reconquad-v5",
@@ -293,7 +293,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-reconquad-v5"
     },
     {
       "id": "drone-shahed136",
@@ -305,7 +305,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-shahed136"
     },
     {
       "id": "drone-vampire-v5",
@@ -317,7 +317,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-vampire-v5"
     },
     {
       "id": "drone-vykhor7-cut",
@@ -329,7 +329,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-vykhor7-cut"
     },
     {
       "id": "drone-vykhor7",
@@ -341,7 +341,7 @@
       "version": "published",
       "project": "Drones",
       "status": "wip",
-      "range_key": "gun:AK"
+      "range_key": "veh:drone-vykhor7"
     },
     {
       "id": "elephant-700ne-cut",

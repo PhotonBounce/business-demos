@@ -4342,8 +4342,7 @@ if (DEBUG) {
     if (!rig || !rig.outer || /^drone-|^vortex/.test(key)) return false;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return false; }
     if (!/revolver/i.test(key)) playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.reload_empty ? "reload_empty" : "reload");
-    const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
-    const g = isPistol ? "MAK" : "AK";
+    const g = /revolver|magnum/i.test(key) ? "MAGNUM" : /pkm|km762/i.test(key) ? "PKM" : /svd/i.test(key) ? "SVD" : /fort12|fort14|fort17|mak/i.test(key) ? "MAK" : "AK";
     const cap = staticCapFor(key);
     reloadAnimStart = performance.now();
     const clipSec = /revolver/i.test(key) && rig.playClip ? rig.playClip("reload") : 0;   // 4 Dec r1: crane out, empties out, six rounds in, crane shut
