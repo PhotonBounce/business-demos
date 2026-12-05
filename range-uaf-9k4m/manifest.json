@@ -1,7 +1,7 @@
 {
  "schema": "photonbounce-arena-manifest-v2",
  "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
- "updated_utc": "2026-12-05T03:20:00Z",
+ "updated_utc": "2026-12-05T04:10:00Z",
  "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
  "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
  "feedback_label": "arena-feedback",
@@ -10,8 +10,8 @@
   "sound_groups": 3,
   "passed": 6,
   "wip": 45,
-  "superseded_hidden": 92,
-  "models_in_manifest": 143,
+  "superseded_hidden": 94,
+  "models_in_manifest": 145,
   "added_this_order": 21,
   "latest_builds": 14,
   "owner_uploads": 5
@@ -160,6 +160,21 @@
    "range_key": "gun:AK"
   },
   {
+   "id": "bm21-hdskin",
+   "label": "BM21 HD SKIN (RIGGED)",
+   "category": "vehicle",
+   "url": "models/bm21-hdskin.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 11083156,
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:bm21",
+   "added_utc": "2026-12-05",
+   "source": "c420 bake (media-exacto exacto/vehicles/2026-12-04-arena-skins/bm21/, uv_sha be7f9072) assembled on the rigged mesh",
+   "note": "HD 8K skin on the rigged build (named barrels/tubes kept for vehicle fire): albedo + ORM + normal; CC-W QA passed 5 Dec"
+  },
+  {
    "id": "bm21-hd-4k",
    "label": "BM21 HD 4K",
    "category": "vehicle",
@@ -169,7 +184,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "passed",
-   "range_key": "veh:bm21"
+   "range_key": "veh:bm21",
+   "superseded": true,
+   "superseded_by": "bm21-hdskin"
   },
   {
    "id": "bm21",
@@ -200,6 +217,21 @@
    "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
   },
   {
+   "id": "bmp3-hdskin",
+   "label": "BMP3 HD SKIN (RIGGED)",
+   "category": "vehicle",
+   "url": "models/bmp3-hdskin.glb.gz.b64.txt",
+   "format": "glb-gz-b64",
+   "size_bytes": 11244464,
+   "version": "published",
+   "project": "Vehicles",
+   "status": "passed",
+   "range_key": "veh:bmp3",
+   "added_utc": "2026-12-05",
+   "source": "c420 bake (media-exacto exacto/vehicles/2026-12-04-arena-skins/bmp3/, uv_sha 7a1f3e4b) assembled on the rigged mesh",
+   "note": "HD 8K skin on the rigged build (named barrels/tubes kept for vehicle fire): albedo + roughness; metal/normal rebaking onto this UV layout; CC-W QA passed 5 Dec"
+  },
+  {
    "id": "bmp3-hd-4k",
    "label": "BMP3 HD 4K",
    "category": "vehicle",
@@ -209,7 +241,9 @@
    "version": "published",
    "project": "Vehicles",
    "status": "passed",
-   "range_key": "veh:bmp3"
+   "range_key": "veh:bmp3",
+   "superseded": true,
+   "superseded_by": "bmp3-hdskin"
   },
   {
    "id": "bmp3",
