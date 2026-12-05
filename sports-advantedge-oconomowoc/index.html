@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Advantedge - Oconomowoc — Demo Preview by PhotonBounce</title>
+<meta name="robots" content="noindex">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; background: #faf5f0; color: #232323; line-height: 1.5; }
+  header { background: #7a3b12; color: #fff; padding: 30px 16px 22px; text-align: center; }
+  header h1 { font-size: 1.9rem; }
+  header p.tagline { opacity: .92; font-style: italic; margin-top: 5px; }
+  header p.meta { margin-top: 9px; font-size: .92rem; }
+  header p.meta a { color: #fff; }
+  .pitch { background: #fff; border-bottom: 3px solid #c05f1e; padding: 14px 18px; text-align: center; }
+  .pitch strong { color: #7a3b12; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 14px 40px; }
+  h2 { margin: 24px 0 10px; font-size: 1.3rem; color: #7a3b12; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 10px; color: #7a3b12; }
+  .svc { display: block; width: 100%; text-align: left; border: 1px solid #ddd; border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; cursor: pointer; background: #fff; font-size: 1rem; }
+  .svc.selected { border-color: #c05f1e; background: #faf5f0; box-shadow: 0 0 0 2px #c05f1e inset; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot { border: 1px solid #bbb; background: #fff; border-radius: 8px; padding: 9px 13px; cursor: pointer; font-size: .95rem; min-height: 44px; }
+  .slot.selected { background: #7a3b12; color: #fff; }
+  select, input[type=text], input[type=tel] { width: 100%; padding: 11px; border: 1px solid #bbb; border-radius: 8px; font-size: 1rem; margin-bottom: 10px; background: #fff; min-height: 44px; }
+  #bookBtn { background: #c05f1e; color: #fff; border: none; border-radius: 10px; padding: 14px 22px; font-size: 1.05rem; font-weight: bold; cursor: pointer; width: 100%; min-height: 48px; }
+  #confirm { display: none; background: #e7f4e4; border: 2px solid #4a7c3a; border-radius: 12px; padding: 18px; text-align: center; }
+  .err { color: #a11; font-size: .9rem; min-height: 1.2em; }
+  .qa p { margin-bottom: 10px; }
+  .qa strong { color: #7a3b12; }
+  .note { font-size: .85rem; color: #666; }
+  footer { text-align: center; padding: 10px 12px 30px; font-size: .85rem; color: #666; }
+  @media (max-width: 560px) { header h1 { font-size: 1.45rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sports Advantedge - Oconomowoc</h1>
+  <p class="tagline">Athlete training in Oconomowoc — with real online scheduling.</p>
+  <p class="meta">Oconomowoc, WI · <a href="mailto:oconomowoc@sportsadvantedge.com">oconomowoc@sportsadvantedge.com</a></p>
+</header>
+
+<div class="pitch"><strong>Free demo built for Sports Advantedge - Oconomowoc by PhotonBounce.</strong> This page is a working preview of what your website could do — try the booking below. It is a demo, not your live website.</div>
+
+<main>
+  <h2>What this fixes</h2>
+  <div class="card"><p>The current Sports Advantedge - Oconomowoc website has a contact form, but no online booking — every session still starts with phone tag, and nothing on the site can be booked or ordered online. This demo shows the fix: real scheduling your athletes can use at any hour, with automatic reminders.</p></div>
+
+  <h2 id="flowTitle">Book an appointment</h2>
+
+  <div class="card">
+    <h3>1 · Choose a service</h3>
+    <div id="services"></div>
+    <p class="note">Sample list for this demo — on your live site we swap in your exact services.</p>
+  </div>
+
+  <div class="card">
+    <h3>2 · Pick a day &amp; time</h3>
+    <select id="daySel" onchange="renderSlots()"></select>
+    <div class="slots" id="slots"></div>
+    <p class="note">Sample times for this demo.</p>
+  </div>
+
+  <div class="card">
+    <h3>3 · Your details</h3>
+    <input type="text" id="custName" placeholder="Your name">
+    <input type="tel" id="custPhone" placeholder="Mobile phone (for your confirmation text)">
+    <p class="err" id="formErr"></p>
+    <button id="bookBtn" onclick="submitBooking()">Confirm booking</button>
+  </div>
+
+  <div id="confirm"></div>
+
+  <h2>Answers on the spot</h2>
+  <div class="card qa">
+    <p><strong>Q: Can I book a session without calling?</strong><br>Yes — pick a session type and a time above. The request is taken in writing and confirmed back to you, any hour of the day.</p>
+    <p><strong>Q: Will I get a reminder?</strong><br>On the live version, yes — reminders go out automatically before your session.</p>
+    <p><strong>Q: Does this replace the coaches or front desk?</strong><br>No. It supports them — scheduling and reminders run themselves so the team can focus on training.</p>
+    <p class="note">On the live version, an assistant answers routine questions like these instantly, around the clock — and hands anything that needs a human to your team.</p>
+  </div>
+
+  <h2>Visit</h2>
+  <div class="card">
+    <p>Oconomowoc, WI</p>
+    <p>Opening hours: <em>shown here on your live site — one of the gaps we spotted on the current one.</em></p>
+    <p>Questions in writing: <a href="mailto:oconomowoc@sportsadvantedge.com">oconomowoc@sportsadvantedge.com</a></p>
+  </div>
+</main>
+
+<footer>Demo preview built for Sports Advantedge - Oconomowoc by PhotonBounce, Milwaukee — smart AI intelligence systems. Not the business's live website.</footer>
+
+<script>
+var BIZNAME = "Sports Advantedge - Oconomowoc";
+var SERVICES = ["Training Assessment", "Personal Training Session", "Small-Group Training", "A Question in Writing"];
+var SLOT_TIMES = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var selService = null, selDay = null, selSlot = null;
+function fmtTime(t){ var p=t.split(':'), h=parseInt(p[0],10), ap=h>=12?'PM':'AM'; h=h%12; if(h===0)h=12; return h+':'+p[1]+' '+ap; }
+function dayLabel(offset){ var d=new Date(); d.setDate(d.getDate()+offset); var base=DAYS[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate(); if(offset===0) return 'Today — '+base; if(offset===1) return 'Tomorrow — '+base; return base; }
+function renderServices(){ var html=''; SERVICES.forEach(function(s){ html+='<button class="svc'+(selService===s?' selected':'')+'" onclick="pickService(this)" data-svc="'+s.replace(/"/g,'&quot;')+'">'+s+'</button>'; }); document.getElementById('services').innerHTML=html; }
+function renderDays(){ var sel=document.getElementById('daySel'), html=''; for(var i=0;i<7;i++){ html+='<option value="'+i+'"'+(String(selDay)===String(i)?' selected':'')+'>'+dayLabel(i)+'</option>'; } sel.innerHTML=html; if(selDay===null){ selDay=0; sel.value='0'; } }
+function renderSlots(){ selDay=parseInt(document.getElementById('daySel').value,10); var html=''; SLOT_TIMES.forEach(function(t){ html+='<button class="slot'+(selSlot===t?' selected':'')+'" onclick="pickSlot(\''+t+'\')">'+fmtTime(t)+'</button>'; }); document.getElementById('slots').innerHTML=html; }
+function pickService(el){ selService=el.getAttribute('data-svc'); renderServices(); }
+function pickSlot(t){ selSlot=t; renderSlots(); }
+function submitBooking(){
+  var err=document.getElementById('formErr');
+  var name=document.getElementById('custName').value.trim();
+  var phone=document.getElementById('custPhone').value.trim();
+  if(!selService){ err.textContent='Please choose an option first.'; return; }
+  if(!selSlot){ err.textContent='Please pick a day and time.'; return; }
+  if(!name){ err.textContent='Please enter your name.'; return; }
+  if(!phone){ err.textContent='Please enter a phone number so we can text your confirmation.'; return; }
+  err.textContent='';
+  var c=document.getElementById('confirm');
+  c.innerHTML='<h3>You\u2019re booked, '+name.replace(/</g,'&lt;')+'!</h3><p><strong>'+selService+'</strong><br>'+dayLabel(selDay)+' · '+fmtTime(selSlot)+'</p><p>That took under a minute, in writing, without a phone call. On the live site this request lands straight with ' + BIZNAME + ' and a confirmation text goes out automatically. (Demo — nothing was actually sent.)</p>';
+  c.style.display='block';
+  c.scrollIntoView({behavior:'smooth', block:'center'});
+}
+renderServices(); renderDays(); renderSlots();
+</script>
+</body>
+</html>
