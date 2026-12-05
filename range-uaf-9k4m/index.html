@@ -91,6 +91,7 @@
   <div class="proj-select-wrap"><label for="project-select">Project</label>
   <select id="project-select" aria-label="Select project" onchange="openTab(this.value)">
     <option value="range" selected>3D Shooting Range</option>
+    <option value="workbench">Models &amp; Sub-Projects Workbench (Per-Model Sub-Tabs)</option>
     <option value="occupant">Occupant Killer</option>
     <option value="nod">Nod Kremlinoff</option>
     <option value="grisha">Grisha</option>
@@ -707,6 +708,64 @@ window.openInRange = function(val){
   </div>
 </div></section>
 
+<section id="pane-workbench" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div class="proj-head">
+      <div>
+        <h2 style="margin:0;font-size:18px;">Models, Books &amp; Sub-Projects Workbench</h2>
+        <div class="sub">Dedicated sub-tab for every active &amp; in-progress 3D model, vehicle, weapon, and book — interactive 3D player, renders &amp; textures gallery, per-element approval, and direct fleet comments.</div>
+      </div>
+      <div><span class="pill ok" id="wb-count-pill">Loading sub-tabs…</span></div>
+    </div>
+    <div id="wb-cat-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;"></div>
+    <div id="wb-subtabs" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #294063;"></div>
+    <div id="wb-stage" style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;">
+      <div class="card" style="background:#0a101a;border:1px solid #243856;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 id="wb-title" style="margin:0;color:#7dd3fc;">Select a Model / Sub-Project Sub-Tab</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="wb-skin" style="background:#10192b;color:#e2e8f0;border:1px solid #38bdf8;border-radius:6px;padding:4px 8px;font-size:12px;">
+              <option value="factory">Skin: Default / Factory</option>
+              <option value="cutaway">Skin: Cutaway</option>
+              <option value="glass">Skin: Glass</option>
+              <option value="camo">Skin: Cat Camo</option>
+              <option value="chrome">Skin: Chrome</option>
+              <option value="gold">Skin: Gold</option>
+              <option value="worn">Skin: Battle-Worn</option>
+            </select>
+            <button type="button" class="btn-pri" id="wb-load-3d" style="padding:4px 10px;font-size:12px;">Load 3D Player</button>
+          </div>
+        </div>
+        <div id="wb-player-box" style="width:100%;height:420px;border-radius:8px;overflow:hidden;background:#05080f;border:1px solid #1e293b;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:13px;">
+          Click "Load 3D Player" to inspect this model with baked textures (no auto-load crash).
+        </div>
+        <div id="wb-meta" class="meta" style="margin-top:8px;"></div>
+      </div>
+      <div class="card" style="background:#0a101a;border:1px solid #243856;display:flex;flex-direction:column;gap:10px;">
+        <h3 style="margin:0;color:#fde68a;">Owner Control Deck (Direct to Fleet Brain)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-pri" style="background:#16a34a;" onclick="wbAction('APPROVE')">&#10003; Approve Model</button>
+          <button type="button" class="btn-sec" style="border-color:#ef4444;color:#fca5a5;" onclick="wbAction('DENY')">&#10007; Deny / Reject</button>
+          <button type="button" class="btn-sec" style="border-color:#f59e0b;color:#fde68a;" onclick="wbAction('PAUSE')">&#10074;&#10074; Pause</button>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:5px;">Per-Element Approval / Flag</div>
+          <div id="wb-elements" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:5px;">Direct Comment / Revision Order</div>
+          <textarea id="wb-comment" rows="3" placeholder="Leave feedback, defect notes, or element approval for this model..." style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:7px;font-size:12.5px;"></textarea>
+          <button type="button" class="btn-pri" style="margin-top:6px;" onclick="wbAction('COMMENT')">Send to Fleet Brain (#2246)</button>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:5px;">Renders &amp; Baked Textures Gallery</div>
+          <div id="wb-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:220px;overflow:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="pane-websites" class="pane"><div class="wrap">
   <div class="proj-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
@@ -794,10 +853,96 @@ function openTab(id, btn) {
     if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
   }
   if (id === 'fleet') { renderFleetWall(); syncFleetWall(); }
+  if (id === 'workbench') { initWorkbench(); }
   try { localStorage.setItem('pb_arena_last_tab', id); } catch (e) {}
   history.replaceState(null, '', '#' + id);
 }
 function openTabById(id) { openTab(id); }
+
+let _wbItems = [], _wbCinema = [], _wbActive = null, _wbCat = 'ALL';
+const WB_ELEMENTS = ['Geometry/Detailing', 'Barrel/Optics', 'Interior', '64K/Baked Textures', 'Rigging/Reload', 'Audio', 'Skin/Finish'];
+const WB_BOOKS = [
+  { id: 'book-wakeborn-llw', label: 'Wakeborn — Last Light of Winter', project: 'Books', status: 'in_progress', range_key: '', note: 'Voice draft + manuscript QA pipeline' },
+  { id: 'book-zona-s1', label: 'Zona Chronicles — Season 1', project: 'Books', status: 'in_progress', range_key: '', note: 'Season 1 v21 manuscript + audio' },
+  { id: 'show-grisha', label: 'Grisha Podcast — Ep1/Ep2/Ep3/Daily', project: 'Shows', status: 'in_progress', range_key: '', note: '24-frame batches + ESpeech voice + lip-sync' },
+  { id: 'show-nod', label: 'Nod Kremlinoff — Talking Head & Episodes', project: 'Shows', status: 'in_progress', range_key: '', note: 'Talking head samples + script pipeline' },
+  { id: 't64bv-64k-interior', label: 'T-64BV Ukrainian MBT — 64K + Full Interior (4 Cores)', project: 'Vehicles', status: 'in_progress', range_key: 'veh:t64bv', note: 'Dedicated 4-core persistent rebuild: doubled detailing + 64K baked textures + accurate interior' }
+];
+async function initWorkbench() {
+  if (!_wbItems.length) {
+    try {
+      const m = await fetch('./manifest.json?ts=' + Date.now()).then(r => r.json());
+      const active = (m.models || []).filter(x => !x.superseded);
+      _wbItems = [...active, ...WB_BOOKS];
+    } catch { _wbItems = [...WB_BOOKS]; }
+    try {
+      const c = await fetch('./cinema.json?ts=' + Date.now()).then(r => r.json());
+      _wbCinema = Array.isArray(c) ? c : (c.items || c.renders || []);
+    } catch { _wbCinema = []; }
+  }
+  const cats = ['ALL', ...Array.from(new Set(_wbItems.map(x => x.project || 'Other')))];
+  const cb = document.getElementById('wb-cat-bar');
+  if (cb) {
+    cb.innerHTML = cats.map(c => `<button type="button" class="btn-sec" style="${c===_wbCat?'border-color:#38bdf8;color:#7dd3fc;':''}" onclick="_wbCat='${c.replace(/'/g,"\\'")}';initWorkbench()">${c}</button>`).join('');
+  }
+  const filt = _wbCat === 'ALL' ? _wbItems : _wbItems.filter(x => (x.project || 'Other') === _wbCat);
+  const pill = document.getElementById('wb-count-pill');
+  if (pill) pill.textContent = `${filt.length} Sub-Tabs (${_wbItems.length} Total)`;
+  const st = document.getElementById('wb-subtabs');
+  if (st) {
+    st.innerHTML = filt.map(it => {
+      const activeCls = _wbActive && _wbActive.id === it.id ? 'border-color:#f59e0b;color:#fde68a;background:#1e293b;' : '';
+      return `<button type="button" class="btn-sec" style="font-size:12px;padding:4px 9px;${activeCls}" onclick="selectWbItem('${it.id.replace(/'/g,"\\'")}')">${it.label || it.id}</button>`;
+    }).join('');
+  }
+  if (!_wbActive && filt.length) selectWbItem(filt[0].id);
+}
+function selectWbItem(id) {
+  const it = _wbItems.find(x => x.id === id);
+  if (!it) return;
+  _wbActive = it;
+  const title = document.getElementById('wb-title');
+  if (title) title.textContent = `${it.label || it.id} [${(it.status || 'active').toUpperCase()}]`;
+  const meta = document.getElementById('wb-meta');
+  if (meta) meta.textContent = `ID: ${it.id} · Project: ${it.project || 'Range'} · ${it.note || it.file || 'Active asset'}`;
+  const pbox = document.getElementById('wb-player-box');
+  if (pbox) pbox.innerHTML = `<div style="padding:18px;text-align:center;">Ready to inspect <b>${it.label || it.id}</b>.<br><span style="font-size:12px;color:#64748b;">Click "Load 3D Player" above to open interactive WebGL view on demand.</span></div>`;
+  const loadBtn = document.getElementById('wb-load-3d');
+  if (loadBtn) {
+    loadBtn.onclick = () => {
+      const key = it.range_key || ('veh:' + it.id);
+      if (!key || key === 'veh:' + it.id && (it.project === 'Books' || it.project === 'Shows')) {
+        pbox.innerHTML = `<div style="padding:18px;text-align:center;color:#fde68a;">Non-3D Project Sub-Tab (${it.project}). Use the Owner Control Deck &amp; Renders Gallery on the right.</div>`;
+        return;
+      }
+      pbox.innerHTML = `<iframe src="range.html?select=${encodeURIComponent(key)}" style="width:100%;height:100%;border:0;" allowfullscreen></iframe>`;
+    };
+  }
+  const els = document.getElementById('wb-elements');
+  if (els) {
+    els.innerHTML = WB_ELEMENTS.map(e => `<button type="button" class="btn-sec" style="font-size:11px;padding:3px 7px;" onclick="wbAction('ELEMENT_APPROVE:${e}')">&#10003; ${e}</button>`).join('');
+  }
+  const gal = document.getElementById('wb-gallery');
+  if (gal) {
+    const tok = String(it.id || '').toLowerCase().split(/[-_]/)[0];
+    const matches = _wbCinema.filter(c => JSON.stringify(c).toLowerCase().includes(tok)).slice(0, 12);
+    gal.innerHTML = matches.length
+      ? matches.map(c => `<a href="${c.full || c.url || '#'}" target="_blank" rel="noopener" style="display:block;border:1px solid #1e293b;border-radius:6px;overflow:hidden;background:#0f172a;"><img src="${c.thumb || c.full || ''}" alt="${c.title || it.id}" style="width:100%;height:76px;object-fit:cover;display:block;"><div style="font-size:10px;padding:3px 5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title || 'Render'}</div></a>`).join('')
+      : `<div style="font-size:12px;color:#64748b;grid-column:1/-1;">No matching renders indexed yet for <code>${it.id}</code> — 16K render pack queued.</div>`;
+  }
+}
+function wbAction(action) {
+  if (!_wbActive) return;
+  const note = (document.getElementById('wb-comment')?.value || '').trim();
+  const skin = document.getElementById('wb-skin')?.value || 'factory';
+  const msg = `[WORKBENCH ${action}] model=${_wbActive.id} (${_wbActive.label || _wbActive.id}) skin=${skin}${note ? ' | note: ' + note : ''}`;
+  if (typeof window.sendToFleet === 'function') {
+    window.sendToFleet('workbench', msg);
+  } else {
+    window.open(`https://github.com/PhotonBounce/photonbounce/issues/2246#new_comment_field`, '_blank', 'noopener');
+  }
+  alert('Sent to Fleet Brain (#2246): ' + msg);
+}
 const STORE_KEY = 'pb_arena_owner_orders_v1';
 const FLEET_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/fleet-comment' : 'http://localhost:8765/api/fleet-comment';
 function loadOrders() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } }
