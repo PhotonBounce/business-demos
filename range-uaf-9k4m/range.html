@@ -3186,14 +3186,14 @@ function attachClips(key, rig) {
   for (const c of g.animations) acts[c.name] = mixer.clipAction(c);
   rig.mixer = mixer; rig.clips = acts; rig.clipUntil = 0;
   rig.playClip = (name, loop) => { const a = acts[name]; if (!a) return 0; mixer.stopAllAction(); a.reset(); a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1); a.play();
-    rig.clipName = name; rig.clipUntil = loop ? Infinity : performance.now() + a.getClip().duration * 1000 + 120; dirty = true; return a.getClip().duration; };
+    rig.clipName = name; rig.clipAct = a; rig.clipUntil = loop ? Infinity : 1; dirty = true; return a.getClip().duration; };   // a one-shot runs until the action itself finishes (slow devices too)
   const auto = VIEWONLY[key] && VIEWONLY[key].autoClip; if (auto) rig.playClip(auto, true);
   return rig;
 }
 window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig.playClip(name, loop) : 0);
 (function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev ? Math.min(0.1, (t - prev) / 1000) : 0;
-  if (r && r.mixer && performance.now() < r.clipUntil) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +(r.mixer.time || 0).toFixed(2) }; }
-  else if (r && r.mixer && r.clipUntil && r.clipUntil !== Infinity && VIEWONLY[r.vehicle] && VIEWONLY[r.vehicle].autoClip) r.playClip(VIEWONLY[r.vehicle].autoClip, true);   // a one-shot (Benz steer) hands back to the loop
+  if (r && r.mixer && r.clipUntil && (r.clipUntil === Infinity || (r.clipAct && r.clipAct.isRunning()) || r.clipUntil-- > 0)) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +((r.clipAct ? r.clipAct.time : r.mixer.time) || 0).toFixed(2) }; }
+  else if (r && r.mixer && r.clipUntil === 0 && r.clipAct && VIEWONLY[r.vehicle] && VIEWONLY[r.vehicle].autoClip) r.playClip(VIEWONLY[r.vehicle].autoClip, true);   // a one-shot (Benz steer) hands back to the loop
   clipTick(t); }); })();
 // 4 Dec (owner QA): view-only guns that ship their own rig (Fort-12 v5.1: "fire", "fire_last", "reload", "reload_empty" clips and a
 // "muzzle_point" empty) play those clips on FIRE / RELOAD (attachClips mixer) and flash from the muzzle node; doubleSide fixes single-sided exports
