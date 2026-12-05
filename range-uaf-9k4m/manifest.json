@@ -1931,7 +1931,7 @@
    "category": "weapon",
    "url": "models/owner-magnum-revolver-r1.glb",
    "format": "glb",
-   "size_bytes": 8581152,
+   "size_bytes": 8557512,
    "version": "published",
    "project": "Special Arms",
    "status": "wip",
@@ -1940,7 +1940,7 @@
    "owner_upload": true,
    "source": "photonbounce media-exacto exacto/owner-uploads/2026-12-04/ (commit 045ed920) completed-parts-magnum-revolver-handgun-3d-model-2.glb",
    "source_bytes": 41378900,
-   "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...; mesh names Mesh_0-Mesh_10 kept); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds. 4 Dec r1 (owner QA #2246 item 3): baked-shadow/checker Tripo atlas replaced by clean PBR baked from procedural brushed stainless / stippled rubber into the same UVs; parts welded at the atlas seams, Taubin-smoothed and weighted normals; 6 cartridges + 6 spent cases seated in the measured chambers; crane pivot + 'reload' clip (2.35 s: swing out, eject, load in pairs, close)",
+   "note": "11 parts named by role (cylinder, hammer, trigger, frame, barrel...; mesh names Mesh_0-Mesh_10 kept); range animation: trigger pull, hammer cocks and falls, cylinder indexes 60 deg per shot; 6 rounds. 4 Dec r1 (owner QA #2246 item 3): baked-shadow/checker Tripo atlas replaced by clean PBR baked from procedural brushed stainless / stippled rubber into the same UVs; parts welded at the atlas seams, Taubin-smoothed and weighted normals; 6 cartridges + 6 spent cases seated in the measured chambers; crane pivot + 'reload' clip (2.35 s: swing out, eject, load in pairs, close). Grip albedo darkened (queue job 1-642f r3)",
    "web_build": "Draco geometry (KHR_draco_mesh_compression) + WebP 4096 maps (albedo, ORM, normal)",
    "masters": {
     "media_branch": "media-exacto",
