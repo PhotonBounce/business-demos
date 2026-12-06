@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "utc": "2026-12-06T09:18:08Z",
+  "summary": {
+    "total_tasks": 2,
+    "total_bites": 4,
+    "queued": 3,
+    "biting": 0,
+    "done": 1,
+    "failed": 0
+  },
+  "tasks": [
+    {
+      "task_id": "AK47-M8R2-PSO1-R6",
+      "total": 1,
+      "queued": 0,
+      "biting": 0,
+      "done": 1,
+      "failed": 0,
+      "pct": 100.0,
+      "bites": [
+        {
+          "task_id": "AK47-M8R2-PSO1-R6",
+          "bite_id": "bite-01-glb-texture-audit",
+          "core": "cpu-a-8",
+          "state": "done",
+          "eta_s": 0,
+          "params": {
+            "models": [
+              "ak_v14_owner_ref_working.glb",
+              "pso1-hybrid-r6-seethrough-web.glb"
+            ]
+          },
+          "artifact": "c469_ak47_piranha_bite1_audit.py",
+          "note": "AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats",
+          "updated_utc": "2026-12-06T09:18:08Z"
+        }
+      ]
+    },
+    {
+      "task_id": "GRISHA-15S-OS-LIPSYNC",
+      "total": 3,
+      "queued": 3,
+      "biting": 0,
+      "done": 0,
+      "failed": 0,
+      "pct": 0.0,
+      "bites": [
+        {
+          "task_id": "GRISHA-15S-OS-LIPSYNC",
+          "bite_id": "bite-01-front-15s",
+          "core": "cpu-c-1",
+          "state": "queued",
+          "eta_s": 2400,
+          "params": {
+            "dur_s": 15.0,
+            "out": "grisha_15s_front.mp4"
+          },
+          "artifact": "",
+          "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_front.mp4) on approved ep3 audio",
+          "updated_utc": "2026-12-06T09:18:08Z"
+        },
+        {
+          "task_id": "GRISHA-15S-OS-LIPSYNC",
+          "bite_id": "bite-02-3qleft-15s",
+          "core": "cpu-c-2",
+          "state": "queued",
+          "eta_s": 2400,
+          "params": {
+            "dur_s": 15.0,
+            "out": "grisha_15s_3qleft.mp4"
+          },
+          "artifact": "",
+          "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_3qleft.mp4) on approved ep3 audio",
+          "updated_utc": "2026-12-06T09:18:08Z"
+        },
+        {
+          "task_id": "GRISHA-15S-OS-LIPSYNC",
+          "bite_id": "bite-03-3qright-15s",
+          "core": "cpu-c-3",
+          "state": "queued",
+          "eta_s": 2400,
+          "params": {
+            "dur_s": 15.0,
+            "out": "grisha_15s_3qright.mp4"
+          },
+          "artifact": "",
+          "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_3qright.mp4) on approved ep3 audio",
+          "updated_utc": "2026-12-06T09:18:08Z"
+        }
+      ]
+    }
+  ],
+  "cores": {
+    "cpu-a-8": {
+      "task_id": "AK47-M8R2-PSO1-R6",
+      "bite_id": "bite-01-glb-texture-audit",
+      "core": "cpu-a-8",
+      "state": "done",
+      "eta_s": 0,
+      "params": {
+        "models": [
+          "ak_v14_owner_ref_working.glb",
+          "pso1-hybrid-r6-seethrough-web.glb"
+        ]
+      },
+      "artifact": "c469_ak47_piranha_bite1_audit.py",
+      "note": "AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats",
+      "updated_utc": "2026-12-06T09:18:08Z"
+    },
+    "cpu-c-1": {
+      "task_id": "GRISHA-15S-OS-LIPSYNC",
+      "bite_id": "bite-01-front-15s",
+      "core": "cpu-c-1",
+      "state": "queued",
+      "eta_s": 2400,
+      "params": {
+        "dur_s": 15.0,
+        "out": "grisha_15s_front.mp4"
+      },
+      "artifact": "",
+      "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_front.mp4) on approved ep3 audio",
+      "updated_utc": "2026-12-06T09:18:08Z"
+    },
+    "cpu-c-2": {
+      "task_id": "GRISHA-15S-OS-LIPSYNC",
+      "bite_id": "bite-02-3qleft-15s",
+      "core": "cpu-c-2",
+      "state": "queued",
+      "eta_s": 2400,
+      "params": {
+        "dur_s": 15.0,
+        "out": "grisha_15s_3qleft.mp4"
+      },
+      "artifact": "",
+      "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_3qleft.mp4) on approved ep3 audio",
+      "updated_utc": "2026-12-06T09:18:08Z"
+    },
+    "cpu-c-3": {
+      "task_id": "GRISHA-15S-OS-LIPSYNC",
+      "bite_id": "bite-03-3qright-15s",
+      "core": "cpu-c-3",
+      "state": "queued",
+      "eta_s": 2400,
+      "params": {
+        "dur_s": 15.0,
+        "out": "grisha_15s_3qright.mp4"
+      },
+      "artifact": "",
+      "note": "Grisha 15s non-green open-source lip-sync (grisha_15s_3qright.mp4) on approved ep3 audio",
+      "updated_utc": "2026-12-06T09:18:08Z"
+    }
+  }
+}

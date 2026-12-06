@@ -103,9 +103,11 @@
     <option value="kalshi">Kalshi Sentinel (PAPER)</option>
     <option value="kdp">Calendars &amp; CPU Fleet</option>
     <option value="websites">Websites, Client Sites &amp; Links</option>
+    <option value="piranha">&#128031; PIRANHA SWARM (Live Monitor &amp; Boss)</option>
     <option value="fleet">FLEET MEMBERS (Live Wall)</option>
   </select>
   </div>
+  <button class="btn-pri" onclick="openTab('piranha')">&#128031; Piranha Swarm</button>
   <button class="btn-sec" id="global-orders-btn" onclick="copyAllOrders()">Orders: 0</button>
   <span class="ts" id="hub-manifest-ts" data-manifest-ts>Manifest: loading…</span>
 </header>
@@ -803,7 +805,7 @@ window.openInRange = function(val){
       <div class="card">
         <h3>Fleet Coordination Thread #2246 <span class="pill ok">ACTIVE</span></h3>
         <div class="meta">Live fleet orders, 15-min lane self-checks, QA reports, and Kramer sweeps.</div>
-        <p style="margin:8px 0 0;"><a href="https://github.com/PhotonBounce/photonbounce/issues/2246" target="_blank" rel="noopener">GitHub Issue #2246 &rarr;</a></p>
+        <p style="margin:8px 0 0;"><a href="https://github.com/PhotonBounce/photonbounce-prod/issues/2246" target="_blank" rel="noopener">GitHub Issue #2246 &rarr;</a></p>
       </div>
       <div class="card">
         <h3>Owner 3D Models Drive Folder <span class="pill ok">SHARED</span></h3>
@@ -824,9 +826,72 @@ window.openInRange = function(val){
           <button class="btn-sec" onclick="openTab('cinema')">4K Cinema</button>
           <button class="btn-sec" onclick="openTab('kalshi')">Kalshi</button>
           <button class="btn-sec" onclick="openTab('kdp')">KDP &amp; Calendars</button>
+          <button class="btn-sec" onclick="openTab('piranha')">Piranha Swarm</button>
           <button class="btn-sec" onclick="openTab('fleet')">Fleet Wall</button>
         </div>
       </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pane-piranha" class="pane"><div class="wrap">
+  <div class="proj-panel">
+    <div class="proj-head">
+      <div>
+        <h2 style="margin:0;font-size:19px;">&#128031; Piranha Swarm Live Monitor &amp; Persistent Fleet Boss</h2>
+        <div class="sub">Live per-task chunk progress, per-core piranha assignments, ETAs, parameters, and Persistent Multi-Brain Fleet Boss state (Lightning Hub <code>/piranha.json</code> &amp; <code>/boss.json</code>).</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="pill ok" id="piranha-sync-pill">LOADING...</span>
+        <button class="btn-pri" onclick="syncPiranhaSwarm()">&#8635; Refresh Now</button>
+        <a class="btn-sec" href="http://34.9.145.30:8765/piranha" target="_blank" rel="noopener">Open Live Hub /piranha &#8599;</a>
+        <a class="btn-sec" href="http://34.9.145.30:8765/boss" target="_blank" rel="noopener">Open Live Hub /boss &#8599;</a>
+      </div>
+    </div>
+    <div id="piranha-kpis" class="grid4" style="margin-bottom:14px;"></div>
+    <div class="card" style="margin-bottom:14px;">
+      <h3>Per-Task Chunk Progress (Total / Biting / Done / Queued / Failed)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Task ID</th><th>Total Bites</th><th>Biting</th><th>Done</th><th>Queued</th><th>Failed</th><th>Progress</th></tr></thead>
+          <tbody id="piranha-tasks-body"><tr><td colspan="7" style="color:#94a3b8;">Loading live Piranha manifest...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px;">
+      <h3>Each Piranha (Per-Core Live Activity, ETA &amp; Parameters)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Core / Piranha</th><th>Task</th><th>Bite ID</th><th>State</th><th>ETA (s)</th><th>Parameters</th><th>Note / Artifact</th><th>Updated UTC</th></tr></thead>
+          <tbody id="piranha-cores-body"><tr><td colspan="8" style="color:#94a3b8;">Loading live core map...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Persistent Multi-Brain Fleet Boss — Active Plan</h3>
+        <div id="boss-meta" class="meta" style="margin-bottom:8px;">Loading Boss state...</div>
+        <table>
+          <thead><tr><th>Prio</th><th>Work Item</th><th>Owner</th><th>Status</th></tr></thead>
+          <tbody id="boss-plan-body"><tr><td colspan="4" style="color:#94a3b8;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Fleet Boss — Registered Hub Notifications (Latest 12)</h3>
+        <div id="boss-notifs" style="font-size:12px;display:flex;flex-direction:column;gap:5px;max-height:360px;overflow-y:auto;">Loading...</div>
+      </div>
+    </div>
+    <div class="order-box" data-tab="piranha" style="margin-top:12px;">
+      <div class="order-top">
+        <b>Owner Comments &amp; Direct Orders — Piranha Swarm / Fleet Boss</b>
+        <div class="order-btns">
+          <select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select>
+          <button type="button" class="btn-pri" onclick="addOrder('piranha')">Save Comment / Order</button>
+          <button type="button" class="btn-sec" onclick="copyAllOrders()">Copy All Orders (MD)</button>
+        </div>
+      </div>
+      <textarea class="o-text" rows="2" placeholder="Leave a Piranha Swarm or Fleet Boss directive..."></textarea>
+      <div class="o-list" id="orders-piranha"></div>
     </div>
   </div>
 </div></section>
@@ -853,6 +918,7 @@ function openTab(id, btn) {
     if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
   }
   if (id === 'fleet') { renderFleetWall(); syncFleetWall(); }
+  if (id === 'piranha') { syncPiranhaSwarm(); }
   if (id === 'workbench') { initWorkbench(); }
   try { localStorage.setItem('pb_arena_last_tab', id); } catch (e) {}
   history.replaceState(null, '', '#' + id);
@@ -939,7 +1005,7 @@ function wbAction(action) {
   if (typeof window.sendToFleet === 'function') {
     window.sendToFleet('workbench', msg);
   } else {
-    window.open(`https://github.com/PhotonBounce/photonbounce/issues/2246#new_comment_field`, '_blank', 'noopener');
+    window.open(`https://github.com/PhotonBounce/photonbounce-prod/issues/2246#new_comment_field`, '_blank', 'noopener');
   }
   alert('Sent to Fleet Brain (#2246): ' + msg);
 }
@@ -976,7 +1042,7 @@ async function sendToFleet(tab, asset, kind, text, statusEl) {
 - **Tab:** \`${tab}\`
 - **Asset:** \`${asset}\`
 - **Message:** ${text}`);
-    const ghLink = `https://github.com/PhotonBounce/photonbounce/issues/2246#new_comment_field`;
+    const ghLink = `https://github.com/PhotonBounce/photonbounce-prod/issues/2246#new_comment_field`;
     if (statusEl) {
       statusEl.innerHTML = `<span style="color:#fbbf24;">Saved locally (PC bridge offline from this device).</span> <a href="${ghLink}" target="_blank" onclick="navigator.clipboard?.writeText(decodeURIComponent('${body}'))">Copy &amp; open #2246 &rarr;</a>`;
     }
@@ -1054,7 +1120,7 @@ function downloadOrders() {
 // === FLEET MEMBERS DYNAMIC INVESTIGATOR WALL ===
 const MW_NODES = [
   { id:'dmitri', x:435, y:16, title:'DMITRI (Owner)', role:'Supreme Authority · Final Sign-Off', specs:'Controls #2246, Arena Reviews, Budget & GPU Gate', def:'ext', task:'Reviewing Duet Arena Hub v2 & Shooting Range' },
-  { id:'auditors', name:'DUAL AUDIT AGENTS', role:'Google AI Studio + Muse/Co-Boss (20m)', status:'LIVE', x:50, y:16, task:'10-Cycle Arena & Fleet Verification'},
+  { id:'auditors', title:'PERSISTENT FLEET BOSS', role:'Multi-Brain Driver (Sub + API QA)', specs:'agy-colab-1 + PCI (majority) · claude-colab-c + Kramer (3-part QA)', def:'on', x:50, y:16, task:'5-min active stale sweep + weapons & Arena overnight' },
   {id:'kramer', x:65, y:160, title:'KRAMER (Fleet Boss)', role:'Claude Coordinator · Rulebooks', specs:'RULEBOOK.md, KDP Books, #2246 Orders, Cross-Brain QA', def:'on', task:'Coordinating fleet priorities on #2246' },
   { id:'pc_agy', x:435, y:190, title:'PC ANTIGRAVITY', role:'Windows Operator · 15-Min Cron', specs:'Duet Arena Updates · TurboSquid Rigs · CPU Queue Dispatch', def:'on', task:'15-min sync, 20K Leagues & TurboSquid rigs' },
   { id:'aistudio', x:805, y:160, title:'AI STUDIO CO-BRAIN', role:'Owner Browser Tab (Fenced)', specs:'aistudio.google.com · Hands-off Owner Tab fence', def:'ext', task:'Manual Owner co-brain' },
@@ -1139,6 +1205,83 @@ renderOrders();
   if (h && document.getElementById('pane-' + h)) openTabById(h);
 })();
 </script>
-  <script src="manifest-loader.js"></script>
+  <script src="manifest-loader.js">
+// === PIRANHA SWARM & PERSISTENT FLEET BOSS LIVE TAB ===
+let piranhaTimer = null;
+async function fetchHubOrSnapshot(hubPath, snapFile) {
+  if (location.protocol !== 'https:') {
+    try {
+      const r = await fetch('http://34.9.145.30:8765' + hubPath, { cache: 'no-store' });
+      if (r.ok) return { data: await r.json(), source: 'LIVE HUB' };
+    } catch {}
+  }
+  const r2 = await fetch(snapFile + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r2.ok) throw new Error('HTTP ' + r2.status + ' on ' + snapFile);
+  return { data: await r2.json(), source: 'HUB SNAPSHOT' };
+}
+async function syncPiranhaSwarm() {
+  const pill = document.getElementById('piranha-sync-pill');
+  if (pill) pill.textContent = 'SYNCING...';
+  try {
+    const [pRes, bRes] = await Promise.all([
+      fetchHubOrSnapshot('/piranha.json', 'piranha-snapshot.json'),
+      fetchHubOrSnapshot('/boss.json', 'boss-snapshot.json'),
+    ]);
+    const pd = pRes.data, bd = bRes.data;
+    const s = pd.summary || { total_tasks:0, total_bites:0, biting:0, done:0, queued:0, failed:0 };
+    if (pill) { pill.textContent = pRes.source + ' · ' + (pd.utc || '').slice(11,19) + 'Z'; pill.className = 'pill ok'; }
+    const kpiEl = document.getElementById('piranha-kpis');
+    if (kpiEl) {
+      kpiEl.innerHTML = [
+        ['Active Tasks', s.total_tasks, '#38bdf8'],
+        ['Total Bites', s.total_bites, '#e2e8f0'],
+        ['Biting Now / Done', `${s.biting} biting · ${s.done} done`, '#4ade80'],
+        ['Queued / Failed', `${s.queued} queued · ${s.failed} failed`, s.failed ? '#f87171' : '#fbbf24'],
+      ].map(([k,v,c]) => `<div class="box"><h4>${k}</h4><div style="font-size:18px;font-weight:800;color:${c};">${v}</div></div>`).join('');
+    }
+    const tb = document.getElementById('piranha-tasks-body');
+    if (tb) {
+      const tasks = pd.tasks || [];
+      tb.innerHTML = tasks.length ? tasks.map(t =>
+        `<tr><td><b>${t.task_id}</b></td><td>${t.total}</td><td style="color:#fbbf24;font-weight:700;">${t.biting}</td><td class="pos">${t.done}</td><td>${t.queued}</td><td class="${t.failed?'neg':''}">${t.failed}</td><td><b>${t.pct}%</b></td></tr>`
+      ).join('') : '<tr><td colspan="7" style="color:#94a3b8;">No Piranha tasks reported yet.</td></tr>';
+    }
+    const cb = document.getElementById('piranha-cores-body');
+    if (cb) {
+      const entries = Object.entries(pd.cores || {}).sort();
+      cb.innerHTML = entries.length ? entries.map(([core, b]) => {
+        const sc = b.state==='done'?'pos':(b.state==='failed'?'neg':'');
+        const ptxt = JSON.stringify(b.params || {}).replace(/</g,'&lt;').slice(0, 90);
+        return `<tr><td><b>${core}</b></td><td>${b.task_id}</td><td>${b.bite_id}</td><td class="${sc}" style="font-weight:700;text-transform:uppercase;">${b.state}</td><td>${b.eta_s ?? '-'}</td><td style="font-size:11px;color:#94a3b8;">${ptxt}</td><td>${(b.note||b.artifact||'-').replace(/</g,'&lt;')}</td><td style="font-size:11px;color:#94a3b8;">${b.updated_utc||''}</td></tr>`;
+      }).join('') : '<tr><td colspan="8" style="color:#94a3b8;">No active cores reported yet.</td></tr>';
+    }
+    const bm = document.getElementById('boss-meta');
+    const bp = document.getElementById('boss-plan-body');
+    const bn = document.getElementById('boss-notifs');
+    if (bm && bd.boss) {
+      bm.innerHTML = `<b>${bd.boss.name}</b> · Notifications Registered: <b>${bd.notifications_registered}</b> · Co-Signers: <b>${(bd.boss.co_signers||[]).join(', ')}</b>`;
+    }
+    if (bp && bd.boss) {
+      bp.innerHTML = (bd.boss.active_plan || []).map(x =>
+        `<tr><td><b>${x.prio||'-'}</b></td><td>${(x.item||'').replace(/</g,'&lt;')}</td><td>${x.owner||'-'}</td><td><span class="pill ok">${x.status||'-'}</span></td></tr>`
+      ).join('');
+    }
+    if (bn && bd.recent_notifications) {
+      bn.innerHTML = bd.recent_notifications.slice(0, 12).map(n =>
+        `<div style="border-bottom:1px solid #223047;padding:4px 0;"><b>${n.sender}</b> <span style="color:#38bdf8;">[${n.kind}]</span> <span style="color:#94a3b8;font-size:11px;">${n.ts}</span><br><span>${(n.preview||'').replace(/</g,'&lt;')}</span></div>`
+      ).join('');
+    }
+  } catch (e) {
+    if (pill) { pill.textContent = 'SYNC ERROR: ' + e.message; pill.className = 'pill bad'; }
+  }
+  if (!piranhaTimer) {
+    piranhaTimer = setInterval(() => {
+      const p = document.getElementById('pane-piranha');
+      if (p && p.classList.contains('active')) syncPiranhaSwarm();
+    }, 10000);
+  }
+}
+
+</script>
   <script src="latest.js"></script>
 </body></html>

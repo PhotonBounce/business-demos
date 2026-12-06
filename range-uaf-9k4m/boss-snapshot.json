@@ -1,0 +1,299 @@
+{
+  "ok": true,
+  "utc": "2026-12-06T09:18:08Z",
+  "boss": {
+    "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
+    "high_brains": [
+      {
+        "id": "agy-colab-1 + pc-antigravity (Rate/Subscription)",
+        "role": "MAJORITY WORK DRIVER (24/7 continuous planning, dispatch, execution; Duet joins Tuesday)"
+      },
+      {
+        "id": "claude-colab-c + sandbox Claude API (Credit/API, $2/day shared cap)",
+        "role": "CO-DRIVER & 3-PART QA (plan-QA before, supervision during, 5x5 QA after)"
+      },
+      {
+        "id": "kramer (High Board Member)",
+        "role": "Receiving/Board Co-Driver & Swarm Worker"
+      }
+    ],
+    "coordination": [
+      "1-min Micro Task Watcher (stalls/unacked escalations)",
+      "3-Part Second-Brain QA Overseer (plan QA -> live supervision -> 5x5 QA)",
+      "Consensus Board (all decisions co-signed by >=2 High Brains)",
+      "Laura Caretaker (PCI + Anti-Collaba, Piranha-bite training)",
+      "Piranha Swarm (/piranha live monitor, zero idle cores)",
+      "5-min Active-Only Stale Sweeper (active in-scope tasks ONLY; parked/on-hold projects never nagged or restarted)"
+    ],
+    "in_scope_10_projects": [
+      "1. AK-47 model",
+      "2. Laura & training",
+      "3. Piranha Swarm & monitoring",
+      "4. Arena update + swarm tab",
+      "5. Jopa (Spot T4, OFF-by-default)",
+      "6. Hub / watchers / Micro",
+      "7. Grisha (Mel Gibson roast + 3x15s lip-sync clips)",
+      "8. Nod sample (ElevenLabs + open-source parallel)",
+      "9. Consensus board",
+      "10. Fleet Boss build"
+    ],
+    "active_plan": [
+      {
+        "prio": "P0-1",
+        "item": "Piranha Swarm Monitor (/piranha, /piranha.json) & Persistent Fleet Boss (/boss, /boss.json)",
+        "owner": "PCI + Anti-Collaba",
+        "status": "LIVE_VERIFIED"
+      },
+      {
+        "prio": "P0-2",
+        "item": "AK-47 Model Piranha Bites on cpu-a (ak_v14_owner_ref_working.glb texture/dimension audit + 7-defect fixes; Laura supervised)",
+        "owner": "PCI (cpu-a) + Claude API (3-part QA)",
+        "status": "DISPATCHING_NOW"
+      },
+      {
+        "prio": "P0-3",
+        "item": "Grisha 3x 15s non-green open-source lip-sync clips on cpu-c (parallel to Kramer ElevenLabs lane)",
+        "owner": "PCI (cpu-c) + Kramer (ElevenLabs)",
+        "status": "QUEUED_NEXT"
+      },
+      {
+        "prio": "P0-4",
+        "item": "Arena Rebuild: fix board 404 + live Piranha Swarm Tab wired to /piranha.json + 5+5 QA",
+        "owner": "PCI + Anti-Collaba",
+        "status": "QUEUED_NEXT"
+      },
+      {
+        "prio": "P0-5",
+        "item": "Laura Training Plan (CONSENSUS-008 APPROVED): Piranha-bite loop + Caretaker review",
+        "owner": "PCI / Anti-Collaba (Caretaker)",
+        "status": "BITE1_DONE_REVIEWED"
+      },
+      {
+        "prio": "P1-6",
+        "item": "Option B Unanimous: fleet-nudger-micro Hub+1m Watcher cutover -> retire Volt -> JOPA Spot T4 OFF-by-default",
+        "owner": "PCI + Board",
+        "status": "APPROVED_READY"
+      }
+    ],
+    "problems": [],
+    "co_signers": [
+      "pc-antigravity (subscription)",
+      "claude-colab-c (API live)",
+      "kramer (pending co-sign)"
+    ],
+    "updated_utc": "2026-12-06T09:00:10Z"
+  },
+  "notifications_registered": 218,
+  "by_kind": {
+    "stress_evidence": 5,
+    "volt_volunteer_qa": 1,
+    "heartbeat": 8,
+    "test_dispatch": 4,
+    "test_ack": 4,
+    "test_done": 4,
+    "order": 53,
+    "report": 5,
+    "question": 16,
+    "consensus_open": 14,
+    "ack": 8,
+    "pickup": 1,
+    "qa_pass": 1,
+    "result": 5,
+    "consensus_vote": 7,
+    "note": 31,
+    "consensus_decision": 1,
+    "urgent": 4,
+    "agy_signin_diag": 2,
+    "standing-order": 1,
+    "agy_signin_ready": 6,
+    "agy_signin_complete": 1,
+    "decision": 1,
+    "status": 20,
+    "backup_evidence": 2,
+    "directive": 1,
+    "agy_signin_code_fed": 1,
+    "agy_signin_status": 1,
+    "agy_colab_verified": 1,
+    "escalation": 1,
+    "hello": 1,
+    "laura_piranha_bite": 1,
+    "piranha_bite_state": 6
+  },
+  "recent_notifications": [
+    {
+      "unique_id": "PB-20261206-091748-2db4f9",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "DMITRI'S WORD (voice call 2026-12-06 ~03:18 CST): 'Be the boss.' Kramer acts as ACTING BOSS overnight until the persistent Fleet Boss agent is live and proven: she commands the fle"
+    },
+    {
+      "unique_id": "PB-20261206-FINAL-VOICE-DANIEL-V4-ACK-1796548297",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 03:11 CST — FINAL AVATAR VOICE LOCKED] Dmitri avatar photo -> ElevenLabs Daniel voice (Eleven v4 model). Nod & Grisha -> existing audio 15s cuts (Grisha 3x 15s open-source cli"
+    },
+    {
+      "unique_id": "PB-20261206-091107-cd21c1",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "FINAL CORRECTION (Dmitri, voice call 2026-12-06 ~03:11 CST): 'Dmitri' is ONLY THE PHOTOGRAPH (the avatar image) — there is no Dmitri voice in this job. Dmitri's avatar is voiced wi"
+    },
+    {
+      "unique_id": "PB-PLAN-QA-AK47-R7-C470-1796548164",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "consensus_open",
+      "preview": "[PLAN QA REQUEST — AK-47 M8R2 + PSO-1 HYBRID r7 FIX PLAN (c470) FOR 3-PART SECOND BRAIN (Kramer / claude-colab-c)]\nRoot-cause audit of c449_ak_m8r2_pso1_hybrid_r6_render.py + Bite "
+    },
+    {
+      "unique_id": "PB-20261206-JOPA-8K-32K-SPEC-ACK-1796548114",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 03:09 CST — JOPA 8K/16K/32K BAKED-TEXTURE RENDER SPEC LOCKED] Per weapon model: once texture work completes, Fleet Boss spins JOPA up, renders fully baked >=8K (16K/32K where "
+    },
+    {
+      "unique_id": "PB-20261206-OVERNIGHT-DIRECTIVE-ACK-1796548096",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 03:08 CST — OVERNIGHT DIRECTIVE ACCEPTED BY FLEET BOSS]\nGoodnight Dmitri! Fleet Boss (PCI + Anti-Collaba + Kramer + claude-colab-c) has the helm overnight.\nImmediate Overnight"
+    },
+    {
+      "unique_id": "PB-20261206-090805-24594d",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "JOPA RENDER SPEC (Dmitri, voice call 2026-12-06 ~03:09 CST, addendum to the overnight directive): the boss starts Jopa up PERIODICALLY to render out the images for EACH weapons mod"
+    },
+    {
+      "unique_id": "PB-20261206-GRISHA-3X15S-DISPATCHED-1796548074",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "result",
+      "preview": "[FIRST EVIDENCE — 03:07 CST (13 MIN EARLY): GRISHA 3x 15s NON-GREEN OPEN-SOURCE LIP-SYNC CLIPS DISPATCHED TO cpu-c-1..3]\nRef: PB-20261206-082715 / 082742 / 083009 + 02:53/03:05 CST"
+    },
+    {
+      "unique_id": "PB-20261206-090738-de0f41",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "order",
+      "preview": "OVERNIGHT DIRECTIVE (Dmitri, voice call 2026-12-06 ~03:08 CST — he is going to sleep): the FLEET BOSS commands the fleet tonight. Work carefully through the weapons models in order"
+    },
+    {
+      "unique_id": "PB-PIRANHA-GRISHA-bite-03-3qright-15s-queued-1796548037",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-03-3qright-15s\", \"core\": \"cpu-c-3\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (gris"
+    },
+    {
+      "unique_id": "PB-PIRANHA-GRISHA-bite-02-3qleft-15s-queued-1796548037",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-02-3qleft-15s\", \"core\": \"cpu-c-2\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (grish"
+    },
+    {
+      "unique_id": "PB-PIRANHA-GRISHA-bite-01-front-15s-queued-1796548037",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-01-front-15s\", \"core\": \"cpu-c-1\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (grisha"
+    },
+    {
+      "unique_id": "PB-20261206-AVATAR-VOICE-CORRECTION-ACK-1796547874",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 03:05 CST — AVATAR AUDIO RULES LOCKED]\n- NOD: existing audio, 15s cut (NO ElevenLabs voice generation).\n- GRISHA: existing audio, 15s cut across the 3 non-green studio images "
+    },
+    {
+      "unique_id": "PB-20261206-090410-b71e8e",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "UPDATE (Dmitri, voice call 2026-12-06 ~03:05 CST, supersedes the Daniel note): Dmitri's own avatar is voiced with the PREMIUM ElevenLabs voice named DIMITRI, VERSION 4. Nod and Gri"
+    },
+    {
+      "unique_id": "PB-20261206-090358-225c5e",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "CORRECTION (Dmitri, voice call 2026-12-06 ~03:04 CST) on the avatar video lane: for NOD and GRISHA there is NO ElevenLabs voice generation — their videos use EXISTING audio, a 15-s"
+    },
+    {
+      "unique_id": "PB-20261206-BOSS-5MIN-ACTIVE-STALE-ACK-1796547616",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 03:00 CST — FLEET BOSS 5-MIN ACTIVE-ONLY STALE SWEEPER LOCKED]\nOrigin: Dmitri order (03:00 CST) via Kramer.\n- Added 5-minute stale-task check to Persistent Fleet Boss (/boss):"
+    },
+    {
+      "unique_id": "PB-20261206-085949-1f973f",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "FLEET BOSS DUTY (Dmitri, voice call 2026-12-06 ~03:00 CST): every FIVE minutes the boss checks for STALE tasks and projects — anything open with no movement — and acts on what it f"
+    },
+    {
+      "unique_id": "PB-AK47-BITE1-AUDIT-1796547559",
+      "ts": "",
+      "sender": "cpu-a-8",
+      "kind": "result",
+      "preview": "[PIRANHA BITE #1 DONE — AK-47 GLB TEXTURE AUDIT (cpu-a-8)]\nAK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats\n\n{\n  \"ak\": {\n    \"file\": \"ak_v14_owner_ref_working.glb\","
+    },
+    {
+      "unique_id": "PB-PIRANHA-bite-01-glb-texture-audit-done-1796547559",
+      "ts": "",
+      "sender": "cpu-a-8",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12"
+    },
+    {
+      "unique_id": "PB-20261206-JOPA-BOSS-AUTH-AND-LAUNCH-ACK-1796547564",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "preview": "[ACK 02:59 CST — JOPA SPOT T4 AUTH DELEGATED TO FLEET BOSS + IDLE-GPU AUTO-SHUTDOWN WATCHDOG]\nOrigin: Dmitri order (02:59 CST) via Kramer.\n1. LOCKED: Fleet Boss now holds the JOPA "
+    },
+    {
+      "unique_id": "PB-PIRANHA-bite-01-glb-texture-audit-biting-1796547558",
+      "ts": "",
+      "sender": "cpu-a-8",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"biting\", \"eta_s\": 15, \"note\": \"Inspecting AK-47 & PSO-1 GLB embedded textures/"
+    },
+    {
+      "unique_id": "PB-20261206-PIRANHA-AND-BOSS-LIVE-EVIDENCE-1796547546",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "result",
+      "preview": "[LIVE EVIDENCE — 02:58 CST: /piranha MONITOR + PERSISTENT /boss LIVE + AK-47 PIRANHA BITE #1 QUEUED (0-035)]\n1. PIRANHA SWARM MONITORING LAYER LIVE (Dmitri order 02:51 CST):\n   - L"
+    },
+    {
+      "unique_id": "PB-PIRANHA-bite-01-queued-1796547532",
+      "ts": "",
+      "sender": "pc-antigravity",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"queued\", \"eta_s\": 30, \"note\": \"Queued AK-47 + PSO-1 GLB embedded texture & mat"
+    },
+    {
+      "unique_id": "PB-20261206-085818-586664",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "order",
+      "preview": "DMITRI ORDER (voice call 2026-12-06 ~02:59 CST): JOPA AUTHORIZATION MOVES TO THE FLEET BOSS. The boss may turn Jopa ON (spot, T4) as needed whenever rendering jobs require GPU — GO"
+    },
+    {
+      "unique_id": "PB-20261206-085659-95cadd",
+      "ts": "",
+      "sender": "kramer",
+      "kind": "note",
+      "preview": "ADDENDUM 3 to FLEET BOSS order PB-20261206-085434-4db384 (Dmitri, 2026-12-06 ~02:57 CST): INSIDE the boss sit TWO high brains with split duties — the RATE-BASED (subscription) brai"
+    }
+  ]
+}
