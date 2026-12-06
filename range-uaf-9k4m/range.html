@@ -2292,7 +2292,7 @@ function setGun(g) {
   releaseFire(); S.gun = g;
   for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(gunBtnOn(b, g) && !S.vehicle));
   useView(S.vehicle ? "VEH" : g);
-  clearFloor(); buildModeAndDist(); newSession(); if (location.hash.includes('asset=') || location.search.includes('asset=') || location.search.includes('select=')) { showModel(); } else { window.__waitingForUserPick = true; const ld = document.getElementById('loading'); if (ld) ld.hidden = true; } condEffects(); roomTarget();
+  clearFloor(); buildModeAndDist(); newSession(); if (location.hash.includes('asset=') || location.search.includes('asset=')) { showModel(); } else { window.__waitingForUserPick = true; const ld = document.getElementById('loading'); if (ld) ld.hidden = true; } condEffects(); roomTarget();
   updateAgeWarn();
 }
 function buildModeAndDist() {
@@ -4910,8 +4910,14 @@ if (DEBUG) {
       applySelect(ev.data.value);
     }
   });
-  const want = new URLSearchParams(location.search).get('select');
-  if (want) setTimeout(() => applySelect(want), 450);
+  const sp = new URLSearchParams(location.search);
+  const want = sp.get('select') || sp.get('pick');
+  if (want) setTimeout(() => applySelect(want), 150);
+  else {
+    window.__waitingForUserPick = true;
+    const prompt = document.getElementById('eveEmptyPrompt');
+    if (prompt) prompt.classList.remove('hidden');
+  }
 })();
 
 </script>
