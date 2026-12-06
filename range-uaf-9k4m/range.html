@@ -444,11 +444,13 @@ button.fire.safe{filter:grayscale(.7)}
       <div class="eve-hud-top" id="eveHudTop" role="region" aria-label="Weapon and Asset Selector">
         <div class="eve-quick-guns" id="eveQuickGuns">
           <button type="button" class="eve-pill" data-pick="veh:ak47-type2-m7">AK-47 Type 2 (m8r2 + PSO-1 r6)</button>
-          <button type="button" class="eve-pill" data-pick="gun:MAK">Makarov PM</button>
-          <button type="button" class="eve-pill" data-pick="veh:owner-magnum-revolver-r2">Magnum Revolver</button>
-          <button type="button" class="eve-pill" data-pick="gun:SVD">SVD Dragunov</button>
-          <button type="button" class="eve-pill" data-pick="gun:FORT12">Fort-12</button>
+          <button type="button" class="eve-pill" data-pick="veh:makarov-hd">Makarov PM (4K HD)</button>
+          <button type="button" class="eve-pill" data-pick="veh:owner-magnum-revolver">Magnum Revolver</button>
+          <button type="button" class="eve-pill" data-pick="veh:svd-16k-hd">SVD Dragunov + PSO-1</button>
+          <button type="button" class="eve-pill" data-pick="veh:fort12-v51">Fort-12 v5.1</button>
+          <button type="button" class="eve-pill" data-pick="veh:pkm-hd">PKM 4K HD</button>
           <button type="button" class="eve-pill" data-pick="veh:t64bv">T-64BV Tank</button>
+          <button type="button" class="eve-pill" data-pick="veh:drone-fpv10-v5">FPV-10 Drone</button>
         </div>
         <div class="eve-bar" style="width:100%;justify-content:space-between;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 auto;">
@@ -2201,9 +2203,15 @@ function pressFire0() {
       S.holding = true; S.pressAt = CLOCK.t; $("fire").classList.add("held"); $("fsfire").classList.add("held"); VF.press(); return;
     }
     if (window.__staticFireNow) {
-      window.__staticFireNow(S.vehicle);
-      const rpm = VIEWONLY[S.vehicle].autoRpm;   // 4 Dec: rapid fire while FIRE is held (the AK-47 Type 2), like the simulated AK
-      if (rpm) { const key = S.vehicle; S.holding = true; $("fire").classList.add("held"); $("fsfire").classList.add("held"); clearInterval(window.__staticAuto); window.__staticAuto = setInterval(() => { if (!S.holding || S.vehicle !== key) return clearInterval(window.__staticAuto); window.__staticFireNow(key); }, 60000 / rpm * (S.speed || 1)); }
+      const k = S.vehicle;
+      if (/^ak47/i.test(k) && S.mode && S.mode.AK === "safe") {
+        msg(`${VIEWONLY[k].label}: Selector on SAFE — tap MODE to switch to AUTO or SEMI.`);
+        return;
+      }
+      window.__staticFireNow(k);
+      const isAkSemi = /^ak47/i.test(k) && S.mode && S.mode.AK === "semi";
+      const rpm = isAkSemi ? 0 : VIEWONLY[k].autoRpm;   // 4 Dec / 6 Dec: rapid fire while FIRE is held (AK-47 Type 2 honors AUTO/SEMI/SAFE)
+      if (rpm) { const key = k; S.holding = true; $("fire").classList.add("held"); $("fsfire").classList.add("held"); clearInterval(window.__staticAuto); window.__staticAuto = setInterval(() => { if (!S.holding || S.vehicle !== key) return clearInterval(window.__staticAuto); window.__staticFireNow(key); }, 60000 / rpm * (S.speed || 1)); }
       return;
     }
     if (VF) { S.holding = true; S.pressAt = CLOCK.t; $("fire").classList.add("held"); $("fsfire").classList.add("held"); VF.press(); }
@@ -3254,8 +3262,8 @@ const VIEWONLY = {
   "bmp2-hd": { file: "models/bmp2-hd.glb.gz.b64.txt", label: "BMP-2 IFV", lenM: 6.72 },
   "m113-hd": { file: "models/m113-hd.glb.gz.b64.txt", label: "M113 APC", lenM: 4.86 },
   "mtlb-hd": { file: "models/mtlb-hd.glb.gz.b64.txt", label: "MT-LB APC", lenM: 6.45 },
-  "vortex-v12": { file: "models/vortex-v12.glb", label: "Vortex V12 Engine", lenM: 2.4 },
-  "vortex-v12-glass": { file: "models/vortex-v12-glass.glb", label: "Vortex V12 Glass Cutaway", lenM: 2.4 },
+  "vortex-v12": { file: "models/vortex-v12.glb", label: "Vortex V12 Engine", lenM: 2.4, noFire: true },
+  "vortex-v12-glass": { file: "models/vortex-v12-glass.glb", label: "Vortex V12 Glass Cutaway", lenM: 2.4, noFire: true },
   "rpg7-hd": { file: "models/rpg7-hd.glb", label: "RPG-7 Launcher", lenM: 2.2 },
   "javelin-hd": { file: "models/javelin-hd.glb", label: "FGM-148 Javelin ATGM", lenM: 2.2 },
   "drone-vampire-v5": { file: "models/drone-vampire-v5.glb", label: "Vampire v5 Heavy Hexacopter", lenM: 2.4 },
@@ -3821,7 +3829,7 @@ async function setVehicle(v) {
   releaseFire();
   S.vehicle = v || null; $("vehpanel").hidden = !v;
   for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(!v && gunBtnOn(b, S.gun)));
-  if (v) { if (S.gun !== "GAT") { S.vehicle = null; setGun("GAT"); S.vehicle = v; for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", "false"); } useView("VEH"); showVehicle(); configVehPanel(v); msg(VIEWONLY[v] && VIEWONLY[v].noFire ? `${VIEWONLY[v].label}: inspect-only model. Orbit, zoom, Maximize or Reset view.` : VIEWONLY[v] ? `${VIEWONLY[v].label}: loading its weapons. Pick weapon, ammunition and target in the panel under the view, then FIRE.` : "Tractor UA on the outdoor range: orbit it, raise or lower the blade, turn the turret, and fire the Tempest-6 at the target."); }
+  if (v) { if (S.gun !== "GAT") { S.vehicle = null; setGun("GAT"); S.vehicle = v; for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", "false"); } useView("VEH"); showVehicle(); configVehPanel(v); const isVehOrDrone = !!(VF && VF.WEAP && VF.WEAP[v]); msg(VIEWONLY[v] && VIEWONLY[v].noFire ? `${VIEWONLY[v].label}: inspect-only model. Orbit, zoom, Maximize or Reset view.` : isVehOrDrone ? `${VIEWONLY[v].label}: armed on open range — pick weapon, ammo and target below, then FIRE (Space).` : VIEWONLY[v] ? `${VIEWONLY[v].label}: READY TO FIRE — press FIRE (Space) or hold for auto, RELOAD (R), drag to orbit.` : "Tractor UA on the outdoor range: orbit it, raise or lower the blade, turn the turret, and fire the Tempest-6 at the target."); }
   else { useView(S.gun); showModel(); }
   updateAgeWarn();
 }
@@ -3907,7 +3915,7 @@ $("npcs").addEventListener("change", async () => {
 //     claude.ai settles it (open the artifact with #asset=gatling and read the console). postMessage from the parent
 //     is the one method that does not depend on how the iframe URL is built, so the board should use it if the hash does not arrive.
 // The "Open in browser" link at the top carries the current asset hash, so a new tab opens on the same asset.
-const DEFAULT_ASSET = "fort12-v51";   // newest gun build (owner rule 4 Dec 08:17Z); change it when a newer gun lands
+const DEFAULT_ASSET = "ak47-type2-m7";   // newest playable AK-47 Type 2 m8r2 + PSO-1 Hybrid r6 (6 Dec direct order)
 const ASSET_KEYS = ["ak", "makarov", "gatling", "tempest7", "tractor", "t64"];
 const ASSET_RE = new RegExp("^(?:asset=)?(" + ASSET_KEYS.join("|") + ")$", "i");
 // 4 Dec: any view-only model also opens by its manifest id (#asset=fort12-v51, #asset=veh:benz1886r) - the hub's "Open in range" links use it
@@ -4473,6 +4481,51 @@ if (DEBUG) {
   let flashFrames = 0, recoilV = 0, tracerT = -1, tracerStart = new THREE.Vector3(), tracerEnd = new THREE.Vector3();
   window.__qaFlash = () => ({ visible: flashMesh.visible, frames: flashFrames, tracerT });   // QA hook
   let pkmCycleStart = 0, pkmCycleDur = 92; // 650 RPM PKM bolt + belt feed cycle (DUET-024)
+  let akCycleStart = 0, akCycleDur = 98;   // 600 RPM AK-47 Type 2 m8r2 bolt carrier, bolt & trigger cycle (6 Dec)
+  // Visible 3D ejected shell casings for static/m8r2 firearms
+  const shellGeo = new THREE.CylinderGeometry(0.0055, 0.0058, 0.039, 8);
+  shellGeo.rotateZ(Math.PI / 2);
+  const shellMatSteel = new THREE.MeshStandardMaterial({ color: 0x5c6252, metalness: 0.72, roughness: 0.35 });
+  const shellMatBrass = new THREE.MeshStandardMaterial({ color: 0xc8a44a, metalness: 0.85, roughness: 0.25 });
+  const staticShells = [];
+  function spawnStaticShell(origin, dirX, isBrass) {
+    const m = new THREE.Mesh(shellGeo, isBrass ? shellMatBrass : shellMatSteel);
+    m.position.copy(origin);
+    scene.add(m);
+    staticShells.push({
+      m,
+      vx: -dirX * (0.4 + Math.random() * 0.5),
+      vy: 1.4 + Math.random() * 0.6,
+      vz: (1.8 + Math.random() * 0.8) * (dirX >= 0 ? 1 : -1),
+      wx: 12 + Math.random() * 14,
+      wy: 8 + Math.random() * 12,
+      wz: 10 + Math.random() * 12,
+      age: 0
+    });
+    if (staticShells.length > 28) { const old = staticShells.shift(); scene.remove(old.m); }
+  }
+  function ensureAkParts(rig) {
+    if (!rig || !rig.container || rig._akParts) return rig ? rig._akParts : null;
+    const boltNodes = [];
+    let triggerNode = null, magNode = null, carrierNode = null;
+    rig.container.traverse((o) => {
+      const nm = (o.name || "").toLowerCase();
+      if (nm === "bolt_carrier" || nm === "bolt") {
+        if (!o.userData._p0) o.userData._p0 = o.position.clone();
+        boltNodes.push(o);
+        if (nm === "bolt_carrier") carrierNode = o;
+      } else if (nm === "trigger") {
+        if (!o.userData._r0) o.userData._r0 = o.rotation.clone();
+        triggerNode = o;
+      } else if (nm === "magazine") {
+        if (!o.userData._p0) o.userData._p0 = o.position.clone();
+        if (!o.userData._r0) o.userData._r0 = o.rotation.clone();
+        magNode = o;
+      }
+    });
+    rig._akParts = { boltNodes, carrierNode, triggerNode, magNode };
+    return rig._akParts;
+  }
   function ensurePkmParts(rig) {
     if (!rig || !rig.container || rig._pkmParts) return rig ? rig._pkmParts : null;
     const boltNodes = [], beltNodes = [], coverNodes = [];
@@ -4556,6 +4609,7 @@ if (DEBUG) {
     if (!rig || !rig.outer || /^drone-|^vortex/.test(key)) return false;
     if (performance.now() < reloadAnimEnd) { msg(`${VIEWONLY[key]?.label || key}: Reloading...`); return false; }
     if (!/revolver/i.test(key)) playStaticClip(rig, staticAmmo[key] === 0 && rig.clips && rig.clips.reload_empty ? "reload_empty" : "reload");
+    if (/^ak47|owner-ak/i.test(key)) ensureAkParts(rig);
     const g = /revolver|magnum/i.test(key) ? "MAGNUM" : /pkm|km762/i.test(key) ? "PKM" : /svd/i.test(key) ? "SVD" : /fort12|fort14|fort17|mak/i.test(key) ? "MAK" : "AK";
     const cap = staticCapFor(key);
     reloadAnimStart = performance.now();
@@ -4582,10 +4636,9 @@ if (DEBUG) {
     const rig = (S.vehicle ? activeRig : null) || vehRig;
     if (!rig || !rig.outer) return;
     if (VIEWONLY[key] && VIEWONLY[key].noFire) { msg(`${VIEWONLY[key].label}: inspect-only model (not a firearm). Orbit, zoom and Reset view.`); return; }
-    const isDrone = /drone-|vortex/.test(key);
+    const isDrone = /^drone-/.test(key);
     if (isDrone) {
-      // Drone munition drop handled by existing drone drop listener + boost visual feedback
-      if (window.__droneDropNow) window.__droneDropNow();
+      if (VF && window.__vf && window.__vf.W && window.__vf.key === key) { VF.press(); return; }
       try { audio.shot(staticShotEv("MAK"), { noDrop: true }); } catch (e) { console.warn("drone shot audio", e); }
       msg(`${VIEWONLY[key]?.label || key}: payload released!`);
       return;
@@ -4601,9 +4654,12 @@ if (DEBUG) {
     { const rv = rig.gltf && rig.gltf.scene && rig.gltf.scene.userData.rev; if (rv) animateRevolver(rv); }
     const isPistol = /fort12|fort14|fort17|mak|revolver/i.test(key);
     const isPkm = /pkm|km762/i.test(key);
+    const isAkStatic = /^ak47|owner-ak/i.test(key);
     if (isPkm) syncPkmHud(key);
+    if (isAkStatic) { ensureAkParts(rig); akCycleStart = performance.now(); }
     try { audio.shot(staticShotEv(gAudio), { noDrop: true }); } catch (e) { console.warn("static shot audio", e); }   // noDrop: playCasing below drops the case
     setTimeout(() => playCasing(key), (isPkm ? 180 : 300) * (S.speed || 1));   // 4 Dec: audio.caseHit never existed, so view-only guns dropped no case sound
+    if (S.stats) S.stats.fired = (S.stats.fired || 0) + 1;
 
     rig.outer.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(rig.outer);
@@ -4642,6 +4698,18 @@ if (DEBUG) {
     }
     rig.outer.userData._dirX = dirX;
     recoilV = isPkm ? 0.036 : 0.045;
+    if (isAkStatic) {
+      const akp = rig._akParts;
+      const ejectOrigin = new THREE.Vector3();
+      if (akp && akp.carrierNode) {
+        akp.carrierNode.updateWorldMatrix(true, false);
+        akp.carrierNode.getWorldPosition(ejectOrigin);
+      } else {
+        ejectOrigin.copy(ctr).add(new THREE.Vector3(0, (box.max.y - box.min.y) * 0.14, 0));
+      }
+      const wantMat = ($("casemat") && $("casemat").value) || "";
+      spawnStaticShell(ejectOrigin, dirX, wantMat === "brass");
+    }
 
     // Place 3D paper target downrange at normal range distance (matching AK/MAK/SVD, never through the receiver — DUET-028)
     const dist = Math.max(25, (S.dist && S.dist[S.gun]) || 50);
@@ -4707,16 +4775,60 @@ if (DEBUG) {
         dirty = true;
       }
     }
+    // AK-47 Type 2 m8r2 bolt carrier, bolt & trigger recoil cycle + flying shell casings (6 Dec)
+    if (akCycleStart > 0 && rig && rig._akParts && /^ak47|owner-ak/i.test(S.vehicle || "")) {
+      const u = (now - akCycleStart) / (akCycleDur * (S.speed || 1));
+      const akp = rig._akParts;
+      if (u < 1.0) {
+        const stroke = Math.sin(u * Math.PI);
+        for (const n of akp.boltNodes) n.position.set(n.userData._p0.x + stroke * 0.092, n.userData._p0.y, n.userData._p0.z);
+        if (akp.triggerNode) akp.triggerNode.rotation.set(akp.triggerNode.userData._r0.x, akp.triggerNode.userData._r0.y, akp.triggerNode.userData._r0.z + Math.sin(Math.min(1, u * 1.6) * Math.PI) * 0.24);
+        dirty = true;
+      } else {
+        for (const n of akp.boltNodes) n.position.copy(n.userData._p0);
+        if (akp.triggerNode) akp.triggerNode.rotation.copy(akp.triggerNode.userData._r0);
+        akCycleStart = 0;
+        dirty = true;
+      }
+    }
+    for (let i = staticShells.length - 1; i >= 0; i--) {
+      const sh = staticShells[i];
+      sh.age += dt;
+      sh.vy -= 9.81 * dt;
+      sh.m.position.x += sh.vx * dt;
+      sh.m.position.y += sh.vy * dt;
+      sh.m.position.z += sh.vz * dt;
+      sh.m.rotation.x += sh.wx * dt;
+      sh.m.rotation.y += sh.wy * dt;
+      sh.m.rotation.z += sh.wz * dt;
+      dirty = true;
+      if (sh.age > 1.8) { scene.remove(sh.m); staticShells.splice(i, 1); }
+    }
     if (now < reloadAnimEnd && rig && rig.outer && !/drone-/.test(S.vehicle || "")) {
       const p = (now - reloadAnimStart) / (reloadAnimEnd - reloadAnimStart);
       const tilt = Math.sin(p * Math.PI) * 0.28;
       const dip = Math.sin(p * Math.PI * 2) * 0.035;
       rig.outer.rotation.z = tilt;
       rig.outer.position.y = dip;
+      if (rig._akParts && rig._akParts.magNode) {
+        const mag = rig._akParts.magNode;
+        const magOut = p < 0.45 ? Math.sin((p / 0.45) * Math.PI * 0.5) : p < 0.72 ? Math.cos(((p - 0.45) / 0.27) * Math.PI * 0.5) : 0;
+        mag.position.set(mag.userData._p0.x, mag.userData._p0.y - magOut * 0.16, mag.userData._p0.z);
+        mag.rotation.set(mag.userData._r0.x, mag.userData._r0.y, mag.userData._r0.z - magOut * 0.22);
+      }
+      if (rig._akParts && p >= 0.75) {
+        const rackStroke = Math.sin(((p - 0.75) / 0.25) * Math.PI);
+        for (const n of rig._akParts.boltNodes) n.position.set(n.userData._p0.x + rackStroke * 0.092, n.userData._p0.y, n.userData._p0.z);
+      }
       dirty = true;
     } else if (reloadAnimEnd > 0 && now >= reloadAnimEnd && rig && rig.outer && !/drone-/.test(S.vehicle || "")) {
       rig.outer.rotation.z = 0;
       rig.outer.position.y = 0;
+      if (rig._akParts && rig._akParts.magNode) {
+        rig._akParts.magNode.position.copy(rig._akParts.magNode.userData._p0);
+        rig._akParts.magNode.rotation.copy(rig._akParts.magNode.userData._r0);
+      }
+      if (rig._akParts) for (const n of rig._akParts.boltNodes) n.position.copy(n.userData._p0);
       reloadAnimEnd = 0;
       dirty = true;
     }
@@ -4768,12 +4880,29 @@ if (DEBUG) {
 (function(){
   function applySelect(val){
     if (!val) return;
-    const mp = document.getElementById('modelpicker');
+    val = String(val).trim().replace(/^vo:/i, 'veh:');
+    window.__waitingForUserPick = false;
+    const prompt = document.getElementById('eveEmptyPrompt');
+    if (prompt) prompt.classList.add('hidden');
+    const mp = document.getElementById('modelPicker') || document.getElementById('modelpicker');
     if (!mp) return;
-    if ([...mp.options].some(o => o.value === val)) {
-      mp.value = val;
-      mp.dispatchEvent(new Event('change'));
+    if (![...mp.options].some(o => o.value === val)) {
+      const o = document.createElement('option');
+      o.value = val; o.textContent = val; mp.appendChild(o);
     }
+    mp.value = val;
+    mp.dispatchEvent(new Event('change', { bubbles: true }));
+    const ep = document.getElementById('eveModelPicker');
+    if (ep && [...ep.options].some(o => o.value === val)) ep.value = val;
+    const badge = document.getElementById('eveLoadedFileBadge');
+    if (badge) {
+      if (val === 'veh:ak47-type2-m7') badge.textContent = 'Loaded: models/ak47-type2-m8r2.glb + models/pso1-hybrid-r6.glb';
+      else if (val.startsWith('veh:')) { const k = val.slice(4); badge.textContent = 'Loaded: ' + ((typeof VIEWONLY !== 'undefined' && VIEWONLY[k] && VIEWONLY[k].file) || k); }
+      else badge.textContent = 'Loaded: ' + val;
+    }
+    document.querySelectorAll('#eveQuickGuns .eve-pill').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pick === val);
+    });
   }
   window.addEventListener('message', (ev) => {
     if (ev && ev.data && ev.data.type === 'selectModel' && typeof ev.data.value === 'string') {
@@ -5017,19 +5146,53 @@ if (DEBUG) {
     };
     bindClick("eveResetView", "resetView");
     bindClick("eveReloadBtn", "reload");
-    bindClick("eveModeBtn", "modeBtn");
     bindClick("eveClearBtn", "clear");
+
+    const modeBtn = document.getElementById("eveModeBtn");
+    const origMode = document.getElementById("modeBtn");
+    const modeSel = document.getElementById("mode");
+    if (modeBtn) {
+      const syncModeLbl = () => {
+        const cur = (typeof S !== "undefined" && S.mode && S.mode.AK) ? String(S.mode.AK).toUpperCase() : "AUTO";
+        modeBtn.textContent = "MODE: " + cur;
+      };
+      syncModeLbl();
+      modeBtn.addEventListener("click", () => {
+        if (typeof S !== "undefined" && S.vehicle && /^ak47/i.test(S.vehicle) && S.mode) {
+          const order = ["auto", "semi", "safe"];
+          const next = order[(order.indexOf(S.mode.AK || "auto") + 1) % order.length];
+          S.mode.AK = next;
+          if (modeSel && [...modeSel.options].some((o) => o.value === next)) modeSel.value = next;
+          syncModeLbl();
+          if (typeof msg === "function") msg(`AK-47 Type 2 selector: ${next.toUpperCase()}`);
+          return;
+        }
+        if (origMode) origMode.click();
+        setTimeout(syncModeLbl, 40);
+      });
+    }
 
     const fireBtn = document.getElementById("eveFireBtn");
     const origFire = document.getElementById("fire");
     if (fireBtn && origFire) {
-      fireBtn.addEventListener("pointerdown", () => {
-        origFire.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-        window.__ruNpcHit();
+      fireBtn.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        try { fireBtn.setPointerCapture(e.pointerId); } catch {}
+        origFire.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 }));
       });
-      fireBtn.addEventListener("pointerup", () => {
-        origFire.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => {
+        fireBtn.addEventListener(t, () => {
+          origFire.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0 }));
+        });
       });
+      fireBtn.addEventListener("click", (e) => {
+        if (e.detail === 0) {
+          origFire.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 }));
+          origFire.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0 }));
+        }
+      });
+      fireBtn.addEventListener("contextmenu", (e) => e.preventDefault());
     }
 
     const cutBtn = document.getElementById("eveCutBtn");

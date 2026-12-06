@@ -29,6 +29,13 @@ const AMMO = {
   pg7vl: { name: "PG-7VL (93 mm HEAT)", short: "PG-7VL", v0: 115, vMax: 295, sustain: [0.1, 280], destruct: 4.5, mass: 2.6, cal: 93, k: 2.2e-4, disp: 2e-3, fx: "heat", model: "pg7vl", flare: true },
   jav:   { name: "Javelin FGM-148 (top attack)", short: "JAVELIN", v0: 28, vCruise: 190, mass: 11.8, cal: 127, k: 0, disp: 0, fx: "heat", model: "javm", guided: "top", flare: true },
   grad:   { name: "122 mm 9M22U rocket", short: "9M22U", v0: 0, mass: 66.6, burnMass: 20.45, burn: 1.8, thrust: 21400, cal: 122, cdA: 0.00215, disp: 4e-3, fx: "rocket_he", model: "grad", heR: 2.6, tube: 3.0, len: 2.874 },
+  // Drone munitions (6 Dec): FPV warhead, Vampire heavy drop, Loiter-X strike, ReconQuad ISR marker, Vykhor-7 7.62 rotary, Shahed-136 warhead
+  fpv_pg7:      { name: "PG-7V FPV Warhead (85 mm HEAT)", short: "FPV-PG7", v0: 48, vCruise: 62, mass: 2.2, cal: 85, k: 0, disp: 0, fx: "heat", model: "pg7vl", heR: 1.6, guided: true, flare: true },
+  vampire_tm62: { name: "Vampire Heavy Drop (TM-62 / 82mm HE)", short: "HE-DROP", v0: 85, mass: 4.5, cal: 120, k: 3.2e-4, disp: 2.5e-3, fx: "he", model: "bomb82", heR: 2.2, highAngle: true },
+  loiter_he:    { name: "Loiter-X Tactical Shaped-Charge Strike", short: "LOITER-HE", v0: 65, vCruise: 88, mass: 3.8, cal: 100, k: 0, disp: 0, fx: "heat", model: "bmpatgm", heR: 1.8, guided: "top", flare: true },
+  recon_mark:   { name: "ISR Laser Target Designator / Smoke Marker", short: "ISR-MARK", v0: 140, mass: 0.45, cal: 40, k: 4.5e-4, disp: 0.6e-3, fx: "he_small", heR: 0.45, tracerEvery: 1, tracer: [2.2, 5.0, 2.2] },
+  vykhor_762:   { name: "7.62x54R Rotary Burst (Vykhor-7)", short: "7.62-ROT", v0: 825, mass: 0.0096, cal: 7.62, k: 8.7e-4, disp: 1.1e-3, fx: "bullet", tracerEvery: 2, tracer: [5, 0.5, 0.3] },
+  shahed_wh:    { name: "Shahed-136 40 kg HE-Frag Warhead", short: "40KG-HE", v0: 55, vCruise: 78, mass: 40.0, cal: 150, k: 0, disp: 0, fx: "rocket_he", heR: 2.8, guided: "top", flare: true },
 };
 // weapons per vehicle; `at` names the moving node the muzzle rides on (resolved in rigFor)
 const WEAP = {
@@ -74,6 +81,25 @@ const WEAP = {
   ],
   "mtlb-hd": [
     { id: "pktm", name: "7.62 mm PKT turret", kind: "mg", ammo: ["pkt"], cap: 250, rpm: 750, reload: 6, snd: "mg" },
+  ],
+  // Drones (6 Dec): full weapon + terrain + target integration
+  "drone-fpv10-v5": [
+    { id: "fpv_strike", name: "FPV-10 Fiber-Optic PG-7V Warhead", kind: "cannon", ammo: ["fpv_pg7"], cap: 1, cycle: 2.0, reload: 6, snd: "rpg", follow: true },
+  ],
+  "drone-vampire-v5": [
+    { id: "vampire_drop", name: "Vampire Heavy Drop Rack (4x HE/TM-62)", kind: "cannon", ammo: ["vampire_tm62", "m82c2"], load: { vampire_tm62: 2, m82c2: 2 }, cap: 4, cycle: 1.4, reload: 10, snd: "mortar", follow: true },
+  ],
+  "drone-loiterx-v5": [
+    { id: "loiter_strike", name: "Loiter-X Guided Top-Attack Munition", kind: "cannon", ammo: ["loiter_he"], cap: 1, cycle: 2.5, reload: 8, snd: "jav", follow: true },
+  ],
+  "drone-reconquad-v5": [
+    { id: "recon_optics", name: "ReconQuad ISR Optics & Laser Marker", kind: "cannon", ammo: ["recon_mark"], cap: 6, cycle: 1.2, reload: 6, snd: "crack", follow: false },
+  ],
+  "drone-vykhor7": [
+    { id: "vykhor_gun", name: "Vykhor-7 7.62 mm Rotary Gun-Drone", kind: "auto", ammo: ["vykhor_762"], cap: 300, rpm: 1200, reload: 8, snd: "mg", modes: [["b10", "Burst (10)"], ["hold", "Hold to fire"]] },
+  ],
+  "drone-shahed136": [
+    { id: "shahed_strike", name: "Shahed-136 40 kg Loitering Warhead", kind: "cannon", ammo: ["shahed_wh"], cap: 1, cycle: 3.0, reload: 12, snd: "whoosh", follow: true },
   ],
 };
 const MODELS = { t64apfsds: "models/ammo-t64-apfsds.glb.gz.b64.txt", t64heat: "models/ammo-t64-heat.glb.gz.b64.txt", t64he: "models/ammo-t64-hefrag.glb.gz.b64.txt",
@@ -426,7 +452,13 @@ export function installVehicleFire(A) {
     sc.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(sc), sz = b.getSize(V3()), c = b.getCenter(V3());
     const inv = new THREE.Matrix4().copy(sc.matrixWorld).invert();
-    const tip = new THREE.Vector3(b.max.x, b.min.y + sz.y * 0.72, c.z).applyMatrix4(inv);
+    const isDrone = /^drone-/.test(key);
+    const tipWorld = isDrone
+      ? (/vykhor/i.test(key)
+        ? new THREE.Vector3(b.max.x, b.min.y + sz.y * 0.45, c.z)
+        : new THREE.Vector3(c.x + sz.x * 0.2, b.min.y + sz.y * 0.25, c.z))
+      : new THREE.Vector3(b.max.x, b.min.y + sz.y * 0.72, c.z);
+    const tip = tipWorld.applyMatrix4(inv);
     for (const w of (WEAP[key] || [])) {
       W.muz[w.id] = marker(sc, tip.x, tip.y, tip.z);
       W.dirNode[w.id] = sc;
@@ -559,7 +591,7 @@ export function installVehicleFire(A) {
     st.tof = solvePitch.tof || 0;
     return { yaw: y, el: e, clamped, pitch: req };
   }
-  function startLay() { if (!st.autoLay) { st.lay = null; st.laid = true; return; } st.lay = solveLay(); st.laid = !st.lay; if (st.lay && st.lay.clamped) A.msg("The launcher cannot lay that low: the rockets will fly over the target (elevation clamped)."); }
+  function startLay() { if (!st.autoLay || (st.rig && !st.rig.pv)) { st.lay = null; st.laid = true; return; } st.lay = solveLay(); st.laid = !st.lay; if (st.lay && st.lay.clamped) A.msg("The launcher cannot lay that low: the rockets will fly over the target (elevation clamped)."); }
   function stepLay(dt) {
     if (!st.lay) return;
     const w = curW(), Y = +sl("yaw").value, E = +sl("elev").value, ry = (w.kind === "rocket" ? 7 : 24) * dt, re = 4 * dt;
@@ -583,7 +615,7 @@ export function installVehicleFire(A) {
     if ((w.kind === "cannon" || w.kind === "rocket") && !st.laid) { st.queued = true; A.msg("Laying the gun on the target..."); return false; }
     const tube = w.kind === "rocket" ? nextTube() : null;
     const m = bore(w.id, tube).clone(), d = dirW.clone();
-    if (st.autoLay && (w.id === "nsvt")) { const T = tgtById(st.target).aim, al = solvePitch(a, m, T), b = Math.atan2(T.z - m.z, T.x - m.x); d.set(Math.cos(al) * Math.cos(b), Math.sin(al), Math.cos(al) * Math.sin(b)); }   // the cupola gun lays itself
+    if (st.autoLay && (w.id === "nsvt" || (st.rig && !st.rig.pv))) { const T = tgtById(st.target).aim, al = solvePitch(a, m, T), b = Math.atan2(T.z - m.z, T.x - m.x); d.set(Math.cos(al) * Math.cos(b), Math.sin(al), Math.cos(al) * Math.sin(b)); }   // cupola gun and fixed-hull vehicles/drones lay directly onto the target
     if (a.disp) { const u = new THREE.Vector3(0, 1, 0).cross(d).normalize(), vv = d.clone().cross(u); const g1 = gauss() * a.disp, g2 = gauss() * a.disp; d.addScaledVector(u, g1).addScaledVector(vv, g2).normalize(); }
     const P = proj.find((q) => !q.on); if (!P) return false;
     serial++; s.fired++;
@@ -1045,8 +1077,10 @@ export function installVehicleFire(A) {
     if (boomLight && boomLight.intensity > 0) { boomLight.intensity *= Math.exp(-dt * 9); if (boomLight.intensity < 5) boomLight.intensity = 0; any = true; }
     // recoil and the hull rocking on its suspension (a damped spring)
     for (const w of WEAP[st.key]) { const s = st.weapons[w.id], R = st.W.recoil[w.id]; if (!R || !s.recoilT) continue; s.recoilT += dt; const u = s.recoilT, x = u < 0.012 ? w.recoil * u / 0.012 : w.recoil * Math.exp(-(u - 0.012) / 0.12); R.position.z = x; if (u > 1.2) { s.recoilT = 0; R.position.z = 0; } any = true; }
-    for (let k = 0, n = Math.min(60, Math.ceil(dt / 0.004)); k < n; k++) { const h = dt / n; st.rockV += (-60 * st.rockQ - 7 * st.rockV) * h; st.rockQ += st.rockV * h; }   // substepped: stable at any frame rate
-    st.rockQ = Math.max(-0.03, Math.min(0.03, st.rockQ)); if (Math.abs(st.rockQ) > 1e-5 || Math.abs(st.rockV) > 1e-4) { st.rig.outer.rotation.z = st.rockQ; any = true; } else if (st.rig.outer.rotation.z) { st.rig.outer.rotation.z = 0; st.rockQ = st.rockV = 0; }
+    if (!/^drone-/.test(st.key)) {
+      for (let k = 0, n = Math.min(60, Math.ceil(dt / 0.004)); k < n; k++) { const h = dt / n; st.rockV += (-60 * st.rockQ - 7 * st.rockV) * h; st.rockQ += st.rockV * h; }   // substepped: stable at any frame rate
+      st.rockQ = Math.max(-0.03, Math.min(0.03, st.rockQ)); if (Math.abs(st.rockQ) > 1e-5 || Math.abs(st.rockV) > 1e-4) { st.rig.outer.rotation.z = st.rockQ; any = true; } else if (st.rig.outer.rotation.z) { st.rig.outer.rotation.z = 0; st.rockQ = st.rockV = 0; }
+    }
     // steel poppers swing back and reset
     for (const T of tgts) for (const p of T.plates) if (p.w || p.ang) { for (let k = 0, n = Math.min(60, Math.ceil(dt / 0.005)); k < n; k++) { const h = dt / n; p.w += (-40 * p.ang - 4 * p.w) * h; p.ang = Math.max(0, Math.min(1.3, p.ang + p.w * h)); } if (now - p.hitAt > 3 * S.speed && p.ang < 0.02 && Math.abs(p.w) < 0.05) { p.ang = 0; p.w = 0; } p.pv.rotation.z = -p.ang; any = true; }
     if (stepBurning(dt)) any = true;

@@ -120,14 +120,21 @@
   <div id="range-drawer">
     <div class="proj-panel">
       <div class="proj-head">
-        <div><h2 style="margin:0;font-size:18px;">3D Shooting Range & EXACTO Armory</h2><div class="sub">Interactive WebGL firing range. Every gun is rebuilt from blueprints or published dimensions (0.5 mm tolerance, exact cartridge fit, real mechanism travel). No voxel or remesh geometry on guns, weapons or vehicles. All model work runs on Colab CPU seats; GPU work is cancelled.</div></div>
-        <div style="text-align:right;"><span class="pill warn">CPU REBUILDS RUNNING</span><div class="eta">Next: <b>AK-47 Type 2 32K Baked + 50x Detailing & Fort-12 32K rendering on cpu-a; then the remaining AK parts rebuilt without voxels</b></div></div>
+        <div><h2 style="margin:0;font-size:18px;">3D Shooting Range &amp; EXACTO Armory (Updated 6 Dec)</h2><div class="sub">Interactive WebGL firing range. Current photo-measured builds live-fire with mechanical cycling, real optics, 5 armed drones, destructible fortifications, and JOPA T4 Spot GPU acceleration.</div></div>
+        <div style="text-align:right;"><span class="pill ok">AK-47 LIVE FIRE + 5 DRONES ARMED</span><div class="eta">Active GPU: <b>JOPA T4 Spot (GCP) · AK-47 r12 GOLD, SVD r2, Makarov r2, Fort-12 r3</b></div></div>
       </div>
       <div class="grid3">
-        <div class="box done"><h4>Done</h4><ul><li><b>AK-47 v9 16K bake</b> (<code>0-161b</code>, 27 Nov): 3.17M tris, 53 parts, 256.8 MB GLB on <code>media-exacto</code>, about 22 units</li><li><b>AK-47 trigger, trigger guard, bolt and carrier</b> rebuilt as clean hard-surface parts (DUET-069, PR #3025); 1080p close-ups rendered (<code>0-177a</code>, 28 Nov 01:58Z)</li><li><b>AK-47 receiver and magazine 4K stills</b> (<code>0-176c</code>, 28 Nov) shown in 4K Weapon Cinema</li><li><b>Fort-12 v4.1</b> (DUET-066): rebuilt from published dimensions (180 x 131 x 32 mm, 95 mm barrel, 12 rounds), no stand, 85 parts, 185,256 tris, 9x18 fit gate PASS, side profile matches the reference photo at 0.984</li><li><b>Fort-12 v4 dark finish</b> 4K stills (<code>0-175</code>, 28 Nov)</li><li><b>Makarov 16K r3</b> (<code>0-162</code>) accepted 26 Nov: fit gate PASS</li><li><b>AK feed fix</b> (DUET-034): magazine-to-chamber feed live on the range and eye-checked 26 Nov</li><li><b>PKM firing</b> live on the range (DUET-024/025)</li><li><b>Automatic geometry QA</b> (<code>qa_geometry.py</code>, PR #3026) flags voxel-built parts and bad edges</li></ul></div>
-        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>AK-47 4K close-ups of the four rebuilt parts (<code>0-177b</code>) rendering on cpu-a</li><li>AK-47: bolt carrier still has 2 bad edges, being fixed; the other 45 voxel-built parts follow</li><li>Fort-12 16K texture bake: not started (needs a GPU and your yes on units; GPU work is cancelled for now)</li><li>Remaining guns (PKM, Makarov detail pass, Gatling and the rest) queued behind the AK for clean rebuild + QA</li></ul></div>
-        <div class="box prob"><h4>Problem Items / Open Bugs</h4><ul><li><b>AK-47:</b> 49 of 53 parts were found still voxel-built (28 Nov); the 16K bake from 27 Nov carries those parts and showed jagged edges on the trigger guard, trigger, charging handle and bolt</li><li><b>Range GLBs not swapped yet:</b> the browser range still loads the earlier web GLBs until the rebuilt parts pass QA</li><li><b>Fort-12:</b> no public blueprint exists; built from published dimensions and Commons photos</li></ul></div>
+        <div class="box done"><h4>Latest Live Builds (5–6 Dec)</h4><ul><li><b>AK-47 Type 2 (m8r2 + PSO-1 Hybrid r6 + r12 GOLD):</b> Live-firing in 3D Range with moving bolt carrier, bolt, trigger, magazine reload, 3D ejected shell casings, AUTO/SEMI/SAFE selector &amp; see-through 4x PSO-1</li><li><b>SVD Dragunov r2 / c127 fix1 + PSO-1 r6:</b> Live-firing in 3D Range</li><li><b>Makarov PM r2 / r6d (4K HD + Cutaway):</b> Live-firing + sectioned cutaway</li><li><b>Fort-12 r3 / v5.1 Rigged:</b> Live-firing + animations in 3D Range</li><li><b>5 Armed Drones (<code>vehfire.js</code>):</b> FPV-10 PG-7V Warhead, Vampire Heavy Drop, Loiter-X Guided Strike, ReconQuad ISR Marker, Vykhor-7 7.62mm Rotary Gun-Drone — all live on open terrain with targets &amp; fortifications</li><li><b>JOPA T4 Spot:</b> Online on GCP Spot T4 for fast Blender/Cycles &amp; video renders</li></ul></div>
+        <div class="box wip"><h4>In Progress / Queued</h4><ul><li>AK-47 r12 GOLD final 8K/16K master &amp; UE5 level-building pass</li><li>SVD r2 / Makarov r2 / Fort-12 r3 final texture bakes on JOPA T4 Spot</li><li>Grisha 3x15s multi-angle lipsync clips final assembly</li></ul></div>
+        <div class="box prob"><h4>Open Notes</h4><ul><li><b>Legacy procedural guns</b> (<code>gun:AK</code>, etc.) archived to the bottom of the model picker under <i>Legacy / Archive</i></li><li><b>UE5 / Blender Hostomel L1</b> full 3.5 km streamed airport build queued for Colab/JOPA</li></ul></div>
       </div>
+      <details style="margin:8px 0 12px;"><summary style="cursor:pointer;padding:8px 12px;background:#1e293b;color:#cbd5e1;border-radius:8px;font-weight:600;">&#128230; Archived Earlier Range Notes (26–28 Nov Pre-Rebuild)</summary>
+      <div class="grid3" style="margin-top:8px;">
+        <div class="box done"><h4>Earlier Done (26–28 Nov)</h4><ul><li>AK-47 v9 16K bake (<code>0-161b</code>), trigger/bolt hard-surface rebuild (DUET-069), Fort-12 v4.1 (DUET-066), Makarov 16K r3 (<code>0-162</code>), PKM firing (DUET-024/025), <code>qa_geometry.py</code></li></ul></div>
+        <div class="box wip"><h4>Superseded Queue</h4><ul><li>Old CPU-only voxel part replacements (superseded by clean photo-measured m8r2 / r12 builds)</li></ul></div>
+        <div class="box prob"><h4>Resolved Earlier Bugs</h4><ul><li>49/53 voxel parts replaced; Range GLBs swapped to m8r2, r6d, v5.1, c127 fix1</li></ul></div>
+      </div>
+      </details>
       <div class="order-box" data-tab="range">
         <div class="order-top">
           <b>Owner Comments &amp; Direct Orders — 3D Shooting Range & EXACTO Armory</b>
@@ -210,7 +217,16 @@
       </div>
     </div>
     
-  <div class="banner"><b>UPDATED PER OWNER ARENA ORDER (03:36Z):</b> Removed all 3 wrong C-209/C-216 talking-head videos. Showing real canonical Grisha episodes in progress &amp; recent production folders below.</div>
+  <div class="banner"><b>UPDATED 6 DEC:</b> Latest Grisha 3&times;15s multi-angle lipsync clips (Ep3 mic-clear) &amp; Owner Keep cuts surfaced at top; superseded Oct/Nov drafts collapsed at bottom.</div>
+  <div class="card" style="margin-bottom:14px;border:1px solid #38bdf8;">
+    <h3>NEW 5–6 Dec: Grisha 3&times;15s Multi-Angle Lipsync Clips (Ep3 60s Mic-Clear + JOPA T4 Spot Pipeline) <span class="pill ok">LATEST</span></h3>
+    <ul style="margin:6px 0 0 18px;line-height:1.6;">
+      <li><b>Clip 1 (15s Front):</b> <code>exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s04-front.mp4</code> — QA sheet <code>s04-front_mouth_24.jpg</code> + <code>QA_s04.json</code></li>
+      <li><b>Clip 2 (15s 3/4 Right):</b> <code>exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s05-3q-right.mp4</code> — QA sheet <code>s05-3q-right_mouth_24.jpg</code> + <code>QA_s05.json</code></li>
+      <li><b>Clip 3 (15s Wide):</b> <code>exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide.mp4</code> — multi-angle cut synced to mic-clear master</li>
+      <li><b>Compute Node:</b> JOPA T4 Spot GPU + Colab CPU Core 8 lipsync lane</li>
+    </ul>
+  </div>
   <div class="grid2" style="margin-bottom:14px;">
     <div class="card"><h3>Grisha Talking Head Option 2 r2 <span class="pill ok">OWNER KEEP</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha_talking_head_option2_r2.mp4"></video><div class="meta">Kept per Dmitri ("keep this one, i may use it"). Wrong-Grisha c209 / Orban / Lukashenko / Putin &amp; bad-stress Ep3/Ep4 excluded.</div></div>
     <div class="card"><h3>Grisha 3-View 10s Preview (c175) <span class="pill warn">PUSH FURTHER</span></h3><video controls preload="none" src="hub-media/2026-11-29/grisha-c175-3view-10s-preview.mp4"></video><div class="meta">Kept per Dmitri ("needs to be pushed further").</div></div>
@@ -228,13 +244,22 @@
 </div></section>
 
 <section id="pane-cinema" class="pane">
-  <div class="card" style="margin-bottom:14px;">
-    <h3>NEW 29 Nov (4K CUTOUT INTERNALS): AK-47 v16 — All 52 Working Internal Mechanism Parts Exposed (v17 Dark 24K + Fort-12 32K v2 Running on CPU Pool)</h3>
-    <div><a href="hub-media/2026-11-29/ak_v16_cutout_internals_4k.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/ak_v16_cutout_internals_4k.jpg" loading="lazy" alt="AK-47 4K Cutout Internals" /></a><div class="meta">4K Glass Cutaway — Shows 30 brass 7.62×39mm cartridges, mag spring/follower, bolt carrier, recoil spring, hammer, trigger, disconnector &amp; sear.</div></div>
+  <div class="wrap">
+  <div class="banner"><b>UPDATED 6 DEC:</b> Latest 8K/4K renders — AK-47 Type 2 m8r2 &amp; r12 GOLD, PSO-1 Hybrid r6, SVD r2/r3, Makarov r2/r6d, Fort-12 r3/v5.1 &amp; Magnum Revolver r2 — surfaced at top. Superseded Nov renders collapsed below.</div>
+  <div class="grid3" style="margin-bottom:14px;">
+    <div class="card"><h3>AK-47 Type 2 m8r2 (Factory 8K) <span class="pill ok">LIVE FIRE</span></h3><a href="hub-media/2026-12-05/cinema/ak-t2m8-factory-left-8k-left.webp" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/ak-t2m8-factory-left-8k-left.webp" loading="lazy" alt="AK-47 Type 2 m8r2 Factory 8K" /></a><div class="meta">Photo-measured m8r2 + PSO-1 Hybrid r6 · <a href="#range" onclick="openInRange('veh:ak47-type2-m7');return false;">Fire in 3D Range &rarr;</a></div></div>
+    <div class="card"><h3>AK-47 Type 2 GOLD (r12 GOLD Pipeline) <span class="pill ok">GOLD</span></h3><a href="hub-media/2026-12-05/cinema/ak-t2m7-gold-left-8k-left.webp" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/ak-t2m7-gold-left-8k-left.webp" loading="lazy" alt="AK-47 Type 2 Gold 8K" /></a><div class="meta">8K Gold finish master · <a href="#range" onclick="openInRange('veh:ak47-type2-m7');return false;">Inspect &amp; Fire &rarr;</a></div></div>
+    <div class="card"><h3>PSO-1 Hybrid r6 See-Through 4x <span class="pill ok">0 ISLANDS</span></h3><a href="hub-media/2026-12-05/cinema/pso1-hybrid-r6-front34-left.webp" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/pso1-hybrid-r6-front34-left.webp" loading="lazy" alt="PSO-1 Hybrid r6" /></a><div class="meta">Mounted by default on AK-47 Type 2 m8r2 (bidirectional see-through optics)</div></div>
+    <div class="card"><h3>SVD Dragunov r2 / c127 + PSO-1 r6 <span class="pill ok">LATEST</span></h3><a href="hub-media/2026-12-05/cinema/live_svd_r3_full.jpg" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/live_svd_r3.webp" loading="lazy" alt="SVD Dragunov r2/r3" /></a><div class="meta">Live on range · <a href="#range" onclick="openInRange('veh:svd-16k-hd');return false;">Fire in 3D Range &rarr;</a></div></div>
+    <div class="card"><h3>Makarov PM r2 / r6d (4K HD) <span class="pill ok">LATEST</span></h3><a href="hub-media/2026-12-05/cinema/live_makarov_r6d_full.jpg" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/live_makarov_r6d.webp" loading="lazy" alt="Makarov PM r2/r6d" /></a><div class="meta">4K HD + sectioned cutaway · <a href="#range" onclick="openInRange('veh:makarov-hd');return false;">Fire in 3D Range &rarr;</a></div></div>
+    <div class="card"><h3>Fort-12 r3 / v5.1 Rigged <span class="pill ok">LATEST</span></h3><a href="hub-media/2026-12-05/cinema/live_fort12_v51_full.jpg" target="_blank"><img class="prev" src="hub-media/2026-12-05/cinema/live_fort12_v51.webp" loading="lazy" alt="Fort-12 r3/v5.1" /></a><div class="meta">Rigged slide/fire/reload · <a href="#range" onclick="openInRange('veh:fort12-v51');return false;">Fire in 3D Range &rarr;</a></div></div>
   </div>
 
-  
-  <details style="margin-top:14px;"><summary style="cursor:pointer;padding:10px 14px;background:#1e293b;color:#cbd5e1;border-radius:8px;font-weight:600;">📦 Show Earlier / Older Weapon Renders &amp; Cinema Clips</summary>
+  <details style="margin-top:14px;"><summary style="cursor:pointer;padding:10px 14px;background:#1e293b;color:#cbd5e1;border-radius:8px;font-weight:600;">&#128230; Show Earlier / Superseded Weapon Renders &amp; Cinema Clips (Nov Archive)</summary>
+  <div class="card" style="margin:12px 0 14px;">
+    <h3>Earlier 29 Nov (4K Cutout Internals): AK-47 v16 — 52 Working Internal Parts</h3>
+    <div><a href="hub-media/2026-11-29/ak_v16_cutout_internals_4k.jpg" target="_blank"><img class="prev" src="hub-media/2026-11-29/ak_v16_cutout_internals_4k.jpg" loading="lazy" alt="AK-47 4K Cutout Internals" /></a><div class="meta">Superseded by AK-47 Type 2 m8r2 / r12 GOLD above.</div></div>
+  </div>
 <div class="card" style="margin-bottom:14px;">
     <h3>NEW 29 Nov (3.09M Tris, 52 Working Internal Parts): AK-47 v15 Owner-Ref Rebuild — Sloped Cover, Type 2 Steel Stock Socket &amp; Smooth Torus D-Ring</h3>
     <div class="grid2">
@@ -302,31 +327,37 @@
 </div>
 </div>
   </details>
+  </div>
 </section>
 
 <section id="pane-occupant" class="pane"><div class="wrap">
 <div id="order25-occupant-launcher" style="background:#111827;border:1px solid #2b3a55;border-radius:10px;padding:12px 14px;margin:10px 0 14px 0;">
-  <div style="font-weight:700;color:#93c5fd;margin-bottom:8px;font-size:13px;">&#127919; Live 3D Shooting Range &mdash; Load &amp; Fire Current Occupant Killer Models (Sim + AI Firing Audio)</div>
+  <div style="font-weight:700;color:#93c5fd;margin-bottom:8px;font-size:13px;">&#127919; Live 3D Shooting Range &mdash; Load &amp; Fire Current Occupant Killer Models (AK-47 Live Fire + 5 Armed Drones + Vehicles)</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;">
-    <button class="o25-btn" onclick="openInRange('gun:FORT12')">Fort-12 v4.1 (Rigged + Fire)</button>
-    <button class="o25-btn" onclick="openInRange('gun:SVD')">SVD Dragunov c147 (PSO-1 + Fire)</button>
-    <button class="o25-btn" onclick="openInRange('veh:ak47-type2-m7')">AK-47 Type 2 (m8r2 + PSO-1 Hybrid r6 — CURRENT)</button>
-    <button class="o25-btn" onclick="openInRange('gun:MAK')">Makarov PM (Fire)</button>
-    <button class="o25-btn" onclick="openInRange('gun:GAT7')">Tempest-7 Gatling HD (Fire)</button>
+    <button class="o25-btn" style="background:#1d4ed8;border-color:#60a5fa;color:#fff;font-weight:700;" onclick="openInRange('veh:ak47-type2-m7')">&#128293; AK-47 Type 2 (m8r2 + PSO-1 r6 — LIVE FIRE)</button>
+    <button class="o25-btn" onclick="openInRange('veh:svd-16k-hd')">SVD Dragunov r2 / c127 + PSO-1</button>
+    <button class="o25-btn" onclick="openInRange('veh:makarov-hd')">Makarov PM r2 / r6d (4K HD)</button>
+    <button class="o25-btn" onclick="openInRange('veh:fort12-v51')">Fort-12 r3 / v5.1 Rigged</button>
+    <button class="o25-btn" onclick="openInRange('veh:owner-magnum-revolver')">Magnum Revolver r2</button>
+    <button class="o25-btn" onclick="openInRange('veh:pkm-hd')">PKM 4K HD r3</button>
     <button class="o25-btn" onclick="openInRange('veh:t64bv')">T-64BV Tank (Live Fire)</button>
     <button class="o25-btn" onclick="openInRange('veh:bmp3')">BMP-3 IFV (Live Fire)</button>
+    <button class="o25-btn" onclick="openInRange('veh:bm21')">BM-21 Grad (40x Rockets)</button>
     <button class="o25-btn" onclick="openInRange('veh:tractor')">Tractor UA HD + Gatling</button>
-    <button class="o25-btn" onclick="openInRange('vo:pkm-8k')">PKM 8K GPMG</button>
-    <button class="o25-btn" onclick="openInRange('vo:leopard2a4-hd')">Leopard 2A4 HD</button>
-    <button class="o25-btn" onclick="openInRange('vo:npc-ua-private')">NPC UA Private</button>
-    <button class="o25-btn" onclick="openInRange('vo:npc-ru-private')">NPC RU Private</button>
+    <button class="o25-btn" style="border-color:#22c55e;color:#bbf7d0;" onclick="openInRange('veh:drone-fpv10-v5')">FPV-10 Drone (PG-7V Warhead)</button>
+    <button class="o25-btn" style="border-color:#22c55e;color:#bbf7d0;" onclick="openInRange('veh:drone-vampire-v5')">Vampire v5 (Heavy Drop)</button>
+    <button class="o25-btn" style="border-color:#22c55e;color:#bbf7d0;" onclick="openInRange('veh:drone-loiterx-v5')">Loiter-X v5 (Guided Strike)</button>
+    <button class="o25-btn" style="border-color:#22c55e;color:#bbf7d0;" onclick="openInRange('veh:drone-reconquad-v5')">ReconQuad v5 (ISR Optics)</button>
+    <button class="o25-btn" style="border-color:#22c55e;color:#bbf7d0;" onclick="openInRange('veh:drone-vykhor7')">Vykhor-7 Gun-Drone (7.62)</button>
+    <button class="o25-btn" onclick="openInRange('veh:npc-ua-rifleman-r2')">NPC UA Rifleman r2</button>
+    <button class="o25-btn" onclick="openInRange('veh:npc-ru-rifleman-r2')">NPC RU Rifleman r2</button>
   </div>
 </div>
 <style>.o25-btn{background:#1e293b;color:#e2e8f0;border:1px solid #3b82f6;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}.o25-btn:hover{background:#2563eb;color:#fff}</style>
 <script>
 window.openInRange = function(val){
-  const tab = document.querySelector('[data-tab="range"]');
-  if (tab) tab.click();
+  val = String(val || '').replace(/^vo:/i, 'veh:');
+  if (typeof openTab === 'function') openTab('range');
   const fr = document.getElementById('range-frame');
   if (fr && fr.contentWindow) {
     fr.contentWindow.postMessage({type:'selectModel', value: val}, '*');
@@ -793,8 +824,8 @@ window.openInRange = function(val){
         <div class="meta">Variant E first (live receptionist phone on E/F, form-only A–D, ElevenLabs v4 + Maya toggle, strict noindex/domain isolation).</div>
       </div>
       <div class="card">
-        <h3>3D Shooting Range (Direct) <span class="pill ok">DEC 5 UPDATED</span></h3>
-        <div class="meta">AK-47 Type 2 m8r2 (4K), SVD c127 fix1 + PSO-1 r6, RU/UA NPC r2 fixes, BM-21 / BMP-3 / T-64BV HD skins, collapsed per-project archives.</div>
+        <h3>3D Shooting Range (Direct) <span class="pill ok">DEC 6 UPDATED</span></h3>
+        <div class="meta">AK-47 Type 2 m8r2 + r12 GOLD (Live Fire + PSO-1 Hybrid r6), SVD r2/c127, Makarov r2/r6d, Fort-12 r3/v5.1, 5 Armed Drones (FPV-10, Vampire, Loiter-X, ReconQuad, Vykhor-7), Grisha 3&times;15s clips, JOPA T4 Spot, collapsed per-project archives.</div>
         <p style="margin:8px 0 0;"><a href="range.html" target="_blank" rel="noopener">Open Fullscreen 3D Range &rarr;</a></p>
       </div>
       <div class="card">
