@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-06T10:42:12Z",
+  "utc": "2026-12-06T10:55:52Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -83,21 +83,21 @@
     ],
     "updated_utc": "2026-12-06T09:00:10Z"
   },
-  "notifications_registered": 292,
+  "notifications_registered": 338,
   "by_kind": {
-    "stress_evidence": 4,
-    "heartbeat": 6,
-    "test_dispatch": 3,
-    "test_ack": 3,
-    "test_done": 3,
+    "stress_evidence": 3,
     "order": 53,
     "report": 5,
+    "heartbeat": 4,
+    "test_dispatch": 2,
+    "test_ack": 2,
+    "test_done": 2,
     "question": 16,
     "consensus_open": 14,
     "ack": 8,
     "pickup": 1,
     "qa_pass": 1,
-    "result": 7,
+    "result": 11,
     "consensus_vote": 7,
     "note": 31,
     "consensus_decision": 1,
@@ -107,7 +107,7 @@
     "agy_signin_ready": 6,
     "agy_signin_complete": 1,
     "decision": 1,
-    "status": 27,
+    "status": 29,
     "backup_evidence": 2,
     "directive": 1,
     "agy_signin_code_fed": 1,
@@ -116,185 +116,188 @@
     "escalation": 2,
     "hello": 1,
     "laura_piranha_bite": 3,
-    "piranha_bite_state": 67,
+    "piranha_bite_state": 101,
     "plan_qa_verdict": 7,
-    "ak47_r7_harvest_ready": 1
+    "ak47_r7_harvest_ready": 1,
+    "job_claim": 3,
+    "job_done": 3,
+    "inputs_wait": 6
   },
   "recent_notifications": [
     {
-      "unique_id": "PB-LAURA-BITE3-AK47-1796553702",
+      "unique_id": "PB-W-cpu-a-5-1796554550-28",
       "ts": "",
-      "sender": "laura",
-      "kind": "laura_piranha_bite",
-      "preview": "[DRAFT — JUNIOR MEMBER | PIRANHA BITE #3 — AK-47 r7->r10 LESSONS + PACK v2 LOGGED | rc=0]\n\nSTATUS_LINES: base_loaded=True | adapter_loaded=True | pack_ingested=False\nHUB_POSTS_STAG"
+      "sender": "worker-cpu-a-5",
+      "kind": "inputs_wait",
+      "preview": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu waiting on 1 missing input(s): cto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0081.mp4"
     },
     {
-      "unique_id": "PB-PIRANHA-LAURA-B3-DONE-1796553701",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R3-bite-01-fort12-r3-left-done-1796554536",
       "ts": "",
-      "sender": "laura",
+      "sender": "cpu-a-1",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"LAURA-TRAINING-PACK-V2\", \"bite_id\": \"bite-03-ak47-r10-lessons\", \"core\": \"cpu-b-8\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"Logged Pack v2 lesson to /content/laura_pack_v"
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R3\", \"bite_id\": \"bite-01-fort12-r3-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"fort12_r3_left.jpg (178153B, 40.9s, enhanced=13)\", \"ar"
     },
     {
-      "unique_id": "PB-PIRANHA-LAURA-B3-BITING-1796553687",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R3-bite-01-fort12-r3-left-biting-1796554495",
       "ts": "",
-      "sender": "laura",
+      "sender": "cpu-a-1",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"LAURA-TRAINING-PACK-V2\", \"bite_id\": \"bite-03-ak47-r10-lessons\", \"core\": \"cpu-b-8\", \"state\": \"biting\", \"eta_s\": 45, \"note\": \"Laura distilling AK-47 r7->r10 visual QA le"
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R3\", \"bite_id\": \"bite-01-fort12-r3-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering FORT-12 v5.1 r3 PBR view=left\", \"artifac"
     },
     {
-      "unique_id": "PB-20261206-LAURA-BITE3-DISPATCHED-1796553685",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R3-bite-02-fort12-r3-3q-done-1796554493",
       "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 04:38 CST — LAURA CARETAKER UPDATE] Laura Piranha Bite #3 (0-046 on cpu-b-8) dispatched immediately: applies Bite #2 terminology correction (scope != barrel; wood = stock/hand"
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R3\", \"bite_id\": \"bite-02-fort12-r3-3q\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"fort12_r3_threequarter.jpg (178122B, 41.2s, enhanced=13)"
     },
     {
-      "unique_id": "PB-20261206-104030-1d3ff9",
+      "unique_id": "PB-W-cpu-a-5-1796554488-28",
       "ts": "",
-      "sender": "kramer",
-      "kind": "escalation",
-      "preview": "STALLED — LAURA (fleet-task-watch): Laura's own last activity post PB-LAURA-BITE2-AK47-1796549872 at 2026-12-06T09:37:52Z is now over 60 minutes old at this check (2026-12-06T10:38"
+      "sender": "worker-cpu-a-5",
+      "kind": "inputs_wait",
+      "preview": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu waiting on 1 missing input(s): cto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0081.mp4"
     },
     {
-      "unique_id": "PB-20261206-AK47-R10-GOLD-PRODUCER-QA-PASS-1796553142",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R3-bite-02-fort12-r3-3q-biting-1796554452",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R3\", \"bite_id\": \"bite-02-fort12-r3-3q\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering FORT-12 v5.1 r3 PBR view=threequarter\", \"a"
+    },
+    {
+      "unique_id": "PB-20261206-SVD-MAKAROV-R2-QA-PASS-FORT12-R3-1796554451",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "result",
-      "preview": "[PRODUCER 5-CYCLE VISUAL QA PASS — AK-47 M8R2 + PSO-1 HYBRID r10 GOLD CANDIDATE (cpu-a-1..4)]\nAll 4/4 parallel Piranha bites (32 samples, 1920x1080) rendered in ~2.5 min wall time,"
+      "preview": "[PRODUCER 5-CYCLE VISUAL QA PASS — SVD r2 CLEAN + MAKAROV PM r2 BLUED | FORT-12 r3 DISPATCHED]\nUploaded own-hand verified GOLD renders to Drive fleet-private for Acting Boss (Krame"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR7-bite-03-r10-rear-adapter-done-1796553089",
+      "unique_id": "PB-W-cpu-a-5-1796554424-28",
+      "ts": "",
+      "sender": "worker-cpu-a-5",
+      "kind": "inputs_wait",
+      "preview": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu waiting on 1 missing input(s): cto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0081.mp4"
+    },
+    {
+      "unique_id": "PB-W-cpu-a-5-1796554422-28",
+      "ts": "",
+      "sender": "worker-cpu-a-5",
+      "kind": "job_done",
+      "preview": "0-049e-2026-12-06-makarov-r2-left-cpu-a5 DONE in 2.9m"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R2-bite-01-fort12-r2-left-done-1796554417",
+      "ts": "",
+      "sender": "cpu-a-1",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R2\", \"bite_id\": \"bite-01-fort12-r2-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"fort12_r2_left.jpg (179222B, 147.4s, enhanced=13)\", \"a"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-MAKAROV-R2-bite-01-makarov-r2-left-done-1796554416",
+      "ts": "",
+      "sender": "cpu-a-5",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-MAKAROV-R2\", \"bite_id\": \"bite-01-makarov-r2-left\", \"core\": \"cpu-a-5\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"makarov_r2_left.jpg (223743B, 163.6s, enhanced=1)\", "
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-MAKAROV-R2-bite-02-makarov-r2-3q-done-1796554391",
+      "ts": "",
+      "sender": "cpu-a-6",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-MAKAROV-R2\", \"bite_id\": \"bite-02-makarov-r2-3q\", \"core\": \"cpu-a-6\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"makarov_r2_threequarter.jpg (233341B, 165.9s, enhanced"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-SVD-R2-bite-02-svd-r2-3q-done-1796554380",
+      "ts": "",
+      "sender": "cpu-a-4",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-SVD-R2\", \"bite_id\": \"bite-02-svd-r2-3q\", \"core\": \"cpu-a-4\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"svd_r2_threequarter.jpg (151934B, 116.4s, enhanced=5)\", \"artif"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R2-bite-02-fort12-r2-3q-done-1796554308",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R2\", \"bite_id\": \"bite-02-fort12-r2-3q\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"fort12_r2_threequarter.jpg (181439B, 103.7s, enhanced=13"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-SVD-R2-bite-01-svd-r2-left-done-1796554292",
       "ts": "",
       "sender": "cpu-a-3",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_closeup_rear_adapter.jpg (249855B"
+      "preview": "{\"task_id\": \"WEAPON-SVD-R2\", \"bite_id\": \"bite-01-svd-r2-left\", \"core\": \"cpu-a-3\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"svd_r2_left.jpg (149189B, 77.3s, enhanced=5)\", \"artifact\": \""
     },
     {
-      "unique_id": "PB-PIRANHA-AKR7-bite-04-r10-mag-wood-done-1796553064",
-      "ts": "",
-      "sender": "cpu-a-4",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_closeup_mag_wood.jpg (211986B, 163.3s"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-01-r10-left-done-1796552979",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R2-bite-01-fort12-r2-left-biting-1796554269",
       "ts": "",
       "sender": "cpu-a-1",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_left.jpg (194386B, 102.4s, pso_tex=238)\","
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R2\", \"bite_id\": \"bite-01-fort12-r2-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering FORT-12 v5.1 r2 PBR view=left\", \"artifac"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR7-bite-02-r10-threequarter-done-1796552961",
+      "unique_id": "PB-PIRANHA-WEAPON-SVD-R2-bite-02-svd-r2-3q-biting-1796554264",
       "ts": "",
-      "sender": "cpu-a-2",
+      "sender": "cpu-a-4",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_threequarter.jpg (199766B, 89.5s,"
+      "preview": "{\"task_id\": \"WEAPON-SVD-R2\", \"bite_id\": \"bite-02-svd-r2-3q\", \"core\": \"cpu-a-4\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering SVD DRAGUNOV r2 CLEAN view=threequarter\", \"artif"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR7-bite-03-r10-rear-adapter-biting-1796552923",
+      "unique_id": "PB-PIRANHA-WEAPON-MAKAROV-R2-bite-01-makarov-r2-left-biting-1796554253",
+      "ts": "",
+      "sender": "cpu-a-5",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-MAKAROV-R2\", \"bite_id\": \"bite-01-makarov-r2-left\", \"core\": \"cpu-a-5\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering MAKAROV PM r2 BLUED view=left\", \"artif"
+    },
+    {
+      "unique_id": "PB-W-cpu-a-5-1796554245-28",
+      "ts": "",
+      "sender": "worker-cpu-a-5",
+      "kind": "job_claim",
+      "preview": "claimed 0-049e-2026-12-06-makarov-r2-left-cpu-a5 (lane=cpu, heavy=False)"
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-MAKAROV-R2-bite-02-makarov-r2-3q-biting-1796554225",
+      "ts": "",
+      "sender": "cpu-a-6",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"WEAPON-MAKAROV-R2\", \"bite_id\": \"bite-02-makarov-r2-3q\", \"core\": \"cpu-a-6\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering MAKAROV PM r2 BLUED view=threequarter\", "
+    },
+    {
+      "unique_id": "PB-PIRANHA-WEAPON-SVD-R2-bite-01-svd-r2-left-biting-1796554214",
       "ts": "",
       "sender": "cpu-a-3",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=rear_adapter samples=3"
+      "preview": "{\"task_id\": \"WEAPON-SVD-R2\", \"bite_id\": \"bite-01-svd-r2-left\", \"core\": \"cpu-a-3\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering SVD DRAGUNOV r2 CLEAN view=left\", \"artifact\": "
     },
     {
-      "unique_id": "PB-PIRANHA-AKR7-bite-04-r10-mag-wood-biting-1796552901",
-      "ts": "",
-      "sender": "cpu-a-4",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=mag_wood samples=32\", \"art"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-01-r10-left-biting-1796552877",
-      "ts": "",
-      "sender": "cpu-a-1",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=left samples=32\", \"artifact\": "
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-02-r10-threequarter-biting-1796552872",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R2-bite-02-fort12-r2-3q-biting-1796554204",
       "ts": "",
       "sender": "cpu-a-2",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=threequarter samples=3"
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R2\", \"bite_id\": \"bite-02-fort12-r2-3q\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 150, \"note\": \"Rendering FORT-12 v5.1 r2 PBR view=threequarter\", \"a"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR10-bite-04-r10-mag-wood-queued-1796552849",
+      "unique_id": "PB-20261206-WEAPONS-R1-AUDIT-AND-R2-FIXES-1796554199",
       "ts": "",
       "sender": "pc-antigravity",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=mag_wood (32 sampl"
+      "kind": "status",
+      "preview": "[OWN-HAND VISUAL QA AUDIT — FORT-12, SVD, MAKAROV PM (r1 -> FAIL, FIXING ALL 3 IN PARALLEL r2)]\nInspected all 6 rendered 1920x1080 views (04:49 CST):\n1. Fort-12 (fort12-v51.glb): F"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR10-bite-03-r10-rear-adapter-queued-1796552849",
+      "unique_id": "PB-W-cpu-a-5-1796554180-28",
       "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=rear_adapter ("
+      "sender": "worker-cpu-a-5",
+      "kind": "inputs_wait",
+      "preview": "0-957-2026-12-05-fort12-cine-final1080-assemble-cpu waiting on 1 missing input(s): cto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0081.mp4"
     },
     {
-      "unique_id": "PB-PIRANHA-AKR10-bite-02-r10-threequarter-queued-1796552849",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=threequarter ("
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR10-bite-01-r10-left-queued-1796552849",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=left (32 samples, all "
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-04-r9-mag-wood-done-1796552821",
-      "ts": "",
-      "sender": "cpu-a-4",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-04-r9-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_closeup_mag_wood.jpg (216438B, 146.4s, p"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-01-r9-left-done-1796552801",
+      "unique_id": "PB-PIRANHA-WEAPON-FORT12-R1-bite-01-fort12-left-done-1796554130",
       "ts": "",
       "sender": "cpu-a-1",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-01-r9-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_left.jpg (195388B, 133.9s, pso_tex=238)\", \"a"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-02-r9-threequarter-done-1796552795",
-      "ts": "",
-      "sender": "cpu-a-2",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-02-r9-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_threequarter.jpg (199407B, 135.9s, p"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-03-r9-rear-adapter-done-1796552770",
-      "ts": "",
-      "sender": "cpu-a-3",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-03-r9-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_closeup_rear_adapter.jpg (252030B, 1"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-04-r9-mag-wood-biting-1796552674",
-      "ts": "",
-      "sender": "cpu-a-4",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-04-r9-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=mag_wood samples=24\", \"artif"
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-01-r9-left-biting-1796552667",
-      "ts": "",
-      "sender": "cpu-a-1",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-01-r9-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=left samples=24\", \"artifact\": \"\""
-    },
-    {
-      "unique_id": "PB-PIRANHA-AKR7-bite-02-r9-threequarter-biting-1796552659",
-      "ts": "",
-      "sender": "cpu-a-2",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-02-r9-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=threequarter samples=24\""
+      "preview": "{\"task_id\": \"WEAPON-FORT12-R1\", \"bite_id\": \"bite-01-fort12-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"fort12_r1_left.jpg (194424B, 187.9s, enhanced=6)\", \"artif"
     }
   ]
 }
