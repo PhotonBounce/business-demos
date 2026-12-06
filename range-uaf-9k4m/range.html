@@ -1,8 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="icon" href="data:,"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0;padding:0;max-width:100vw;overflow-x:hidden;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#060a10;color:#cfe8ff}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
   #modelPickerWrap { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   #modelPicker {
     background:#141a26; color:#eef3ff; border:1px solid #3c5478; border-radius:8px;
-    padding:7px 12px; font-size:14px; font-weight:600; min-width:300px; max-width:440px;
+    padding:7px 12px; font-size:14px; font-weight:600; min-width:240px; max-width:100%;
     cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,0.35);
   }
   #modelPicker:focus { outline:2px solid #5aa7ff; }
@@ -18,112 +18,133 @@
   .wip-toggle { display:inline-flex; align-items:center; gap:5px; margin-left:auto; font:600 11px/1.2 system-ui,sans-serif; color:#9bb3d4; cursor:pointer; user-select:none; padding:3px 8px; border-radius:6px; border:1px solid #2b3c58; background:#101622; }
   #gunSeg.mp-hidden, #vehSeg.mp-hidden { display:none !important; }
 
-
-/* === EVE ONLINE MINIMAL GLOWING-TEXT FULLSCREEN HUD (2026-12-05) === */
+/* === OFF-CANVAS REBUILD (2026-12-05, #7446611458): ZERO BUTTONS OVER 3D PLAYER === */
 body { background:#060a10 !important; color:#cfe8ff !important; padding:0 !important; }
 .wrap { max-width:100% !important; margin:0 !important; padding:0 !important; }
-.openbar, header.top, section.controls, .toolbar, .card.viewer > .status, .card.viewer > .actions, .card.viewer > .hint, .viewline { display:none !important; }
-.grid { gap:8px !important; }
-.card.viewer { background:#060a10 !important; border:0 !important; border-radius:0 !important; padding:0 !important; }
+.openbar, header.top, section.controls, .toolbar, .card.viewer > .status, .card.viewer > .actions, .card.viewer > .hint, .viewline, .vbar, #fsfire, #mtools, #tbar { display:none !important; }
+.grid { gap:0 !important; display:block !important; }
+.card.viewer { background:#060a10 !important; border:0 !important; border-radius:0 !important; padding:0 !important; display:flex; flex-direction:column; min-height:100dvh; }
+
+/* Unobstructed 3D player surface — ONLY canvases + non-interactive loading indicator */
 .vwrap {
-  width:100vw !important; height:92vh !important; height:92dvh !important; min-height:520px !important;
+  width:100% !important; height:64vh !important; height:64dvh !important; min-height:360px !important;
   border-radius:0 !important; background:radial-gradient(circle at 50% 45%, #111c2b 0%, #05080d 100%) !important;
   position:relative !important; overflow:hidden !important;
+  touch-action:none !important; -webkit-user-select:none; user-select:none;
+  border-top:1px solid rgba(56, 189, 248, 0.25);
+  border-bottom:1px solid rgba(56, 189, 248, 0.25);
 }
+.vwrap canvas, .gunview { width:100% !important; height:100% !important; touch-action:none !important; display:block; }
 .vwrap:fullscreen, .vwrap:-webkit-full-screen, .vwrap.pseudo-fs {
   width:100vw !important; height:100vh !important; height:100dvh !important;
 }
-.vbar { display:none !important; }
 
-/* Glowing HUD overlays inside #vwrap (persist natively in fullscreen) */
+/* OFF-CANVAS Top Weapon Bar (ABOVE #vwrap — NEVER overlaps 3D player) */
 .eve-hud-top {
-  position:absolute; top:10px; left:12px; right:12px; z-index:40;
-  display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px;
-  pointer-events:none;
+  position:static !important; z-index:40;
+  display:flex; flex-direction:column; gap:8px;
+  padding:10px 12px;
+  background:#0a111d;
+  box-sizing:border-box; width:100%;
 }
-.eve-hud-top > * { pointer-events:auto; }
+/* OFF-CANVAS Bottom Action & Telemetry Dock (BELOW #vwrap — NEVER overlaps 3D player) */
+.eve-hud-bot {
+  position:static !important; z-index:40;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:10px 12px;
+  background:#0a111d;
+  box-sizing:border-box; width:100%;
+}
 .eve-bar {
   display:flex; flex-wrap:wrap; align-items:center; gap:6px;
-  background:rgba(5, 11, 20, 0.58);
-  border:1px solid rgba(56, 189, 248, 0.28);
-  backdrop-filter:blur(6px);
-  padding:4px 8px; border-radius:4px;
-  box-shadow:0 0 14px rgba(14, 165, 233, 0.14);
+  background:rgba(12, 20, 34, 0.92);
+  border:1px solid rgba(56, 189, 248, 0.30);
+  padding:6px 8px; border-radius:6px;
+  box-sizing:border-box; max-width:100%;
 }
-.eve-btn, .eve-sel {
-  background:transparent !important;
-  color:#7dd3fc !important;
-  border:1px solid rgba(56, 189, 248, 0.28) !important;
-  border-radius:3px !important;
-  padding:3px 7px !important;
-  min-height:26px !important;
-  font:600 11px/1.2 "Segoe UI", system-ui, monospace !important;
-  letter-spacing:0.06em; text-transform:uppercase;
-  text-shadow:0 0 8px rgba(56, 189, 248, 0.65);
+.eve-quick-guns { display:flex; flex-wrap:wrap; gap:6px; width:100%; }
+.eve-pill {
+  background:#111d30; color:#bae6fd; border:1px solid rgba(56, 189, 248, 0.40);
+  border-radius:6px; padding:6px 10px; min-height:36px;
+  font:700 12px/1.2 system-ui, -apple-system, sans-serif;
   cursor:pointer; transition:all 0.15s ease;
 }
-.eve-btn:hover, .eve-sel:hover {
+.eve-pill:hover, .eve-pill.active {
+  background:#0ea5e9; color:#04101d; border-color:#7dd3fc;
+}
+.eve-loaded-badge {
+  font:600 11px/1.3 ui-monospace, Consolas, monospace;
+  color:#86efac; background:rgba(22, 101, 52, 0.32); border:1px solid rgba(74, 222, 128, 0.4);
+  padding:4px 8px; border-radius:4px; max-width:100%; overflow-wrap:anywhere;
+}
+.eve-btn, .eve-sel {
+  background:#111d30 !important;
   color:#e0f2fe !important;
+  border:1px solid rgba(56, 189, 248, 0.42) !important;
+  border-radius:6px !important;
+  padding:6px 10px !important;
+  min-height:38px !important;
+  font:600 12px/1.2 "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing:0.03em; text-transform:uppercase;
+  cursor:pointer; transition:all 0.15s ease; box-sizing:border-box;
+}
+.eve-btn:hover, .eve-sel:hover {
+  color:#fff !important;
   border-color:#38bdf8 !important;
-  background:rgba(56, 189, 248, 0.14) !important;
-  text-shadow:0 0 12px rgba(125, 211, 252, 0.95);
+  background:#182b47 !important;
 }
 .eve-btn[aria-pressed="true"], .eve-btn.active {
-  color:#fde68a !important;
+  color:#fef08a !important;
   border-color:#f59e0b !important;
-  background:rgba(245, 158, 11, 0.16) !important;
-  text-shadow:0 0 10px rgba(251, 191, 36, 0.9);
+  background:rgba(245, 158, 11, 0.22) !important;
 }
 .eve-btn.eve-fire {
-  color:#fecaca !important; border-color:#ef4444 !important;
-  background:rgba(220, 38, 38, 0.24) !important;
-  text-shadow:0 0 12px rgba(248, 113, 113, 0.95);
-  padding:4px 14px !important; font-size:12px !important;
+  color:#fff !important; border-color:#ef4444 !important;
+  background:#dc2626 !important;
+  padding:6px 18px !important; font-size:13px !important; font-weight:800 !important;
 }
-.eve-btn.eve-fire:hover { background:rgba(220, 38, 38, 0.48) !important; }
-.eve-sel { text-transform:none; max-width:260px; }
+.eve-btn.eve-fire:hover { background:#b91c1c !important; }
+.eve-sel { text-transform:none; max-width:100%; min-width:210px; }
 .eve-sel option { background:#0b1220; color:#e2e8f0; }
 .eve-sel option:disabled { color:#64748b; font-style:italic; }
 .eve-sel optgroup { background:#070c15; color:#38bdf8; font-weight:700; }
 
-.eve-hud-bot {
-  position:absolute; bottom:10px; left:12px; right:12px; z-index:40;
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
-  pointer-events:none;
-}
-.eve-hud-bot > * { pointer-events:auto; }
 .eve-stat {
   font:600 11px/1.2 ui-monospace, Consolas, monospace;
   color:#93c5fd; letter-spacing:0.05em; text-transform:uppercase;
-  text-shadow:0 0 8px rgba(56, 189, 248, 0.5);
   display:flex; flex-wrap:wrap; gap:10px; align-items:center;
 }
 .eve-stat b { color:#f8fafc; }
 
 #eveEmptyPrompt {
-  position:absolute; inset:0; z-index:25;
+  position:absolute; inset:0; z-index:10;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
   pointer-events:none; text-align:center; padding:24px;
 }
 #eveEmptyPrompt.hidden { display:none !important; }
 #eveEmptyPrompt .eve-title {
-  font:700 16px/1.3 "Segoe UI", system-ui, monospace; letter-spacing:0.14em; text-transform:uppercase;
-  color:#7dd3fc; text-shadow:0 0 16px rgba(56, 189, 248, 0.75);
+  font:700 16px/1.3 "Segoe UI", system-ui, monospace; letter-spacing:0.10em; text-transform:uppercase;
+  color:#7dd3fc; text-shadow:0 0 16px rgba(56, 189, 248, 0.65);
 }
 #eveEmptyPrompt .eve-sub {
-  font:500 12px/1.4 system-ui, sans-serif; color:#94a3b8; max-width:460px;
+  font:500 13px/1.4 system-ui, sans-serif; color:#cbd5e1; max-width:440px;
 }
-.eve-proj-strip { display:flex; flex-wrap:wrap; gap:4px; max-width:100%; }
+.eve-proj-strip { display:flex; flex-wrap:wrap; gap:5px; max-width:100%; }
 .eve-proj-btn {
-  background:transparent; color:#94a3b8; border:1px solid rgba(148,163,184,0.22);
-  border-radius:3px; padding:2px 6px; font:600 10px/1.2 monospace; letter-spacing:0.05em;
+  background:#0f172a; color:#94a3b8; border:1px solid rgba(148,163,184,0.3);
+  border-radius:5px; padding:5px 9px; min-height:32px; font:600 11px/1.2 system-ui, sans-serif;
   text-transform:uppercase; cursor:pointer;
 }
 .eve-proj-btn[aria-selected="true"] {
-  color:#38bdf8; border-color:#38bdf8; text-shadow:0 0 8px rgba(56,189,248,0.8);
-  background:rgba(56,189,248,0.12);
+  color:#04101d; border-color:#38bdf8; background:#38bdf8; font-weight:700;
 }
-
+@media (max-width: 640px) {
+  .vwrap { height:52dvh !important; min-height:300px !important; }
+  .eve-hud-top, .eve-hud-bot { padding:8px; gap:6px; }
+  .eve-bar { width:100%; padding:6px; }
+  .eve-sel { width:100% !important; min-width:0 !important; min-height:44px !important; font-size:14px !important; }
+  .eve-btn, .eve-pill { min-height:44px !important; font-size:13px !important; flex:1 1 auto; }
+}
 </style></head><body>
 <title>Shooting Range</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -355,16 +376,19 @@ button.fire.safe{filter:grayscale(.7)}
             <div id="modelPickerWrap" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
         <label for="modelPicker" id="modelPickerLabel" style="font-size:12px;font-weight:700;color:#38bdf8;white-space:nowrap;">Choose Model ▾</label>
         <select id="modelPicker" aria-label="Select Model" style="min-width:260px;background:#182234;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:7px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;">
-        <optgroup label="Passed Models">
-          <option value="gun:FORT12" selected>Fort-12 v4.1 (4K Rigged)</option>
+        <optgroup label="Current Featured Weapons (Click to Load)">
+          <option value="veh:ak47-type2-m7">AK-47 Type 2 (m8r2 + PSO-1 Hybrid r6 — CURRENT)</option>
+          <option value="gun:FORT12">Fort-12 v4.1 (4K Rigged)</option>
           <option value="gun:SVD">SVD Dragunov (4K Rigged)</option>
-          <option value="gun:AK">AK-47 (Working Internals)</option>
           <option value="gun:MAK">Makarov PM</option>
           <option value="gun:GAT7">Tempest-7 Gatling</option>
           <option value="veh:t64bv">T-64BV Main Battle Tank</option>
           <option value="veh:bmp3">BMP-3 IFV</option>
           <option value="veh:bm21">BM-21 Grad</option>
           <option value="veh:tractor">Tractor UA HD</option>
+        </optgroup>
+        <optgroup label="Legacy / Archive">
+          <option value="gun:AK">AK-47 (Legacy Procedural Internals)</option>
         </optgroup>
         </select>
         <span class="mp-badge" id="modelCountBadge" data-manifest-ts>Loading manifest…</span>
@@ -417,71 +441,83 @@ button.fire.safe{filter:grayscale(.7)}
   <main class="grid">
     <section class="card viewer" aria-label="Gun">
       <p class="viewline" id="viewline"><span id="gamehint" class="gamehint" role="status" aria-live="polite"></span> <span id="roomhud" class="roomhud" hidden></span></p>
+      <div class="eve-hud-top" id="eveHudTop" role="region" aria-label="Weapon and Asset Selector">
+        <div class="eve-quick-guns" id="eveQuickGuns">
+          <button type="button" class="eve-pill" data-pick="veh:ak47-type2-m7">AK-47 Type 2 (m8r2 + PSO-1 r6)</button>
+          <button type="button" class="eve-pill" data-pick="gun:MAK">Makarov PM</button>
+          <button type="button" class="eve-pill" data-pick="veh:owner-magnum-revolver-r2">Magnum Revolver</button>
+          <button type="button" class="eve-pill" data-pick="gun:SVD">SVD Dragunov</button>
+          <button type="button" class="eve-pill" data-pick="gun:FORT12">Fort-12</button>
+          <button type="button" class="eve-pill" data-pick="veh:t64bv">T-64BV Tank</button>
+        </div>
+        <div class="eve-bar" style="width:100%;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 auto;">
+            <select id="eveModelPicker" class="eve-sel" aria-label="Select Weapon or Asset">
+              <option value="">-- SELECT WEAPON / ASSET TO LOAD --</option>
+            </select>
+            <select id="eveAccPicker" class="eve-sel" aria-label="Select Gun Accessory">
+              <option value="none">ACC: IRON SIGHTS (DEFAULT)</option>
+            </select>
+            <span class="eve-loaded-badge" id="eveLoadedFileBadge">Standby — tap any weapon above to load</span>
+          </div>
+          <div class="eve-proj-strip" id="eveProjStrip"></div>
+        </div>
+      </div>
+
       <div class="vwrap" id="vwrap">
-        <div class="gunview" id="view-ak47"><canvas id="gl" aria-label="3D view of the AK Claude; drag to orbit, pinch or scroll to zoom"></canvas></div>
-        <div class="gunview" id="view-makarov" hidden><canvas id="gl-makarov" aria-label="3D view of the Makarov Claude; drag to orbit, pinch or scroll to zoom"></canvas></div>
-        <div class="gunview" id="view-gatling" hidden><canvas id="gl-gatling" aria-label="3D view of the Tempest-6 Gatling; drag to orbit, pinch or scroll to zoom"></canvas></div>
-        <div class="gunview" id="view-vehicle" hidden><canvas id="gl-vehicle" aria-label="3D view of the vehicle on the outdoor range; drag to orbit, pinch or scroll to zoom"></canvas></div>
-        <div class="vbar">
+        <div class="gunview" id="view-ak47"><canvas id="gl" aria-label="3D view of the AK-47; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
+        <div class="gunview" id="view-makarov" hidden><canvas id="gl-makarov" aria-label="3D view of the Makarov; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
+        <div class="gunview" id="view-gatling" hidden><canvas id="gl-gatling" aria-label="3D view of the Tempest Gatling; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
+        <div class="gunview" id="view-vehicle" hidden><canvas id="gl-vehicle" aria-label="3D view of the weapon or vehicle; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
+        <div class="vbar" hidden>
           <div class="grp"><label><input type="checkbox" id="cut"> Cutaway</label><label><input type="checkbox" id="glass" checked> Glass side</label><label><input type="checkbox" id="autorot"> Auto-rotate</label>
             <select id="cam" aria-label="Camera"><option value="gun">Gun</option><option value="target">Target</option><option value="shoulder">Over-shoulder</option></select></div>
           <div class="grp"><button type="button" id="resetView">Reset view</button><button type="button" id="fs" aria-pressed="false">Maximize</button><button type="button" id="trueFs" title="Browser full screen: comments are not available there">True full screen</button></div>
         </div>
         <div class="tbar" id="tbar" hidden><button type="button" id="pause" aria-pressed="false">Pause</button><button type="button" id="step" disabled>Step frame</button></div>
-        <button type="button" class="fire fsfire" id="fsfire" aria-label="Fire">FIRE</button>
-        <div class="mtools" id="mtools"><div class="mrow" id="mrow"><button type="button" class="mkeep" id="mcollapse" aria-expanded="true">Hide controls</button><button type="button" class="mkeep" id="mcomment" hidden>Add comment</button><button type="button" class="mkeep" id="mrestore">Restore layout</button></div></div>
+        <button type="button" class="fire fsfire" id="fsfire" aria-label="Fire" hidden>FIRE</button>
+        <div class="mtools" id="mtools" hidden><div class="mrow" id="mrow"><button type="button" class="mkeep" id="mcollapse" aria-expanded="true">Hide controls</button><button type="button" class="mkeep" id="mcomment" hidden>Add comment</button><button type="button" class="mkeep" id="mrestore">Restore layout</button></div></div>
         <div id="speedBadge" role="status" aria-live="polite" hidden>Speed 1x</div>
-        <div id="loading" hidden>Loading model...</div>
+        <div id="loading" hidden style="pointer-events:none;">Loading model...</div>
         <div id="eveEmptyPrompt">
-          <div class="eve-title">PHOTONBOUNCE TACTICAL RANGE // STANDBY</div>
-          <div class="eve-sub">Select a weapon, drone, or vehicle from the top-left dropdown to load on demand. Zero auto-load keeps browser RAM clean.</div>
+          <div class="eve-title">PHOTONBOUNCE TACTICAL RANGE // SELECT A WEAPON ABOVE</div>
+          <div class="eve-sub">Tap AK-47 Type 2 (m8r2 + PSO-1 r6) or any weapon in the bar above. Drag to orbit · Two-finger pinch or scroll to zoom.</div>
         </div>
-        <div class="eve-hud-top" id="eveHudTop">
-          <div class="eve-bar" style="flex-direction:column;align-items:flex-start;gap:4px;">
-            <div class="eve-proj-strip" id="eveProjStrip"></div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-              <select id="eveModelPicker" class="eve-sel" aria-label="Select Weapon or Asset">
-                <option value="">-- SELECT WEAPON / ASSET --</option>
-              </select>
-              <select id="eveAccPicker" class="eve-sel" aria-label="Select Gun Accessory">
-                <option value="none">ACC: IRON SIGHTS (DEFAULT)</option>
-              </select>
-            </div>
-          </div>
-          <div class="eve-bar" id="eveToolsBar">
-            <button type="button" class="eve-btn" id="eveResetView">RESET VIEW</button>
-            <button type="button" class="eve-btn" id="eveCutBtn" aria-pressed="false">CUTAWAY</button>
-            <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="true">GLASS</button>
-            <select id="eveSkinSel" class="eve-sel" style="max-width:125px;" aria-label="Skin">
-              <option value="factory">SKIN: FACTORY</option>
-              <option value="worn">SKIN: WORN</option>
-              <option value="glass">SKIN: GLASS</option>
-              <option value="gold">SKIN: GOLD</option>
-              <option value="chrome">SKIN: CHROME</option>
-              <option value="camo">SKIN: CAT CAMO</option>
-              <option value="black">SKIN: ONYX</option>
-            </select>
-            <select id="eveSoundSel" class="eve-sel" style="max-width:125px;" aria-label="Sound">
-              <option value="ai">AUDIO: AI/OPEN</option>
-              <option value="synth">AUDIO: SYNTH</option>
-            </select>
-            <button type="button" class="eve-btn" id="eveResetNpc">RESET RU NPC</button>
-            <button type="button" class="eve-btn" id="eveFullBtn" aria-pressed="false">FULLSCREEN</button>
-          </div>
+      </div>
+
+      <div class="eve-hud-bot" id="eveHudBot" role="region" aria-label="Weapon Actions and Tools">
+        <div class="eve-bar">
+          <button type="button" class="eve-btn eve-fire" id="eveFireBtn">FIRE</button>
+          <button type="button" class="eve-btn" id="eveReloadBtn">RELOAD</button>
+          <button type="button" class="eve-btn" id="eveScopeToggleBtn">PSO-1 SCOPE: ON</button>
+          <button type="button" class="eve-btn" id="eveModeBtn">MODE</button>
+          <button type="button" class="eve-btn" id="eveClearBtn">CLEAR JAM</button>
+          <button type="button" class="eve-btn" id="eveResetView">RESET VIEW</button>
         </div>
-        <div class="eve-hud-bot" id="eveHudBot">
-          <div class="eve-bar eve-stat" id="eveTelemetry">
-            <span>MAG <b id="eveMag">--</b></span>
-            <span>CHAMBER <b id="eveCh">STANDBY</b></span>
-            <span>TARGET <b id="eveNpcStat">RU RIFLEMAN · STANDING</b></span>
-          </div>
-          <div class="eve-bar">
-            <button type="button" class="eve-btn eve-fire" id="eveFireBtn">FIRE</button>
-            <button type="button" class="eve-btn" id="eveReloadBtn">RELOAD</button>
-            <button type="button" class="eve-btn" id="eveModeBtn">MODE</button>
-            <button type="button" class="eve-btn" id="eveClearBtn">CLEAR JAM</button>
-            <button type="button" class="eve-btn" id="eveCommentBtn">COMMENT</button>
-          </div>
+        <div class="eve-bar" id="eveToolsBar">
+          <button type="button" class="eve-btn" id="eveCutBtn" aria-pressed="false">CUTAWAY</button>
+          <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="true">GLASS</button>
+          <select id="eveSkinSel" class="eve-sel" style="min-width:120px;" aria-label="Skin">
+            <option value="factory">SKIN: FACTORY</option>
+            <option value="worn">SKIN: WORN</option>
+            <option value="glass">SKIN: GLASS</option>
+            <option value="gold">SKIN: GOLD</option>
+            <option value="chrome">SKIN: CHROME</option>
+            <option value="camo">SKIN: CAT CAMO</option>
+            <option value="black">SKIN: ONYX</option>
+          </select>
+          <select id="eveSoundSel" class="eve-sel" style="min-width:120px;" aria-label="Sound">
+            <option value="ai">AUDIO: AI/OPEN</option>
+            <option value="synth">AUDIO: SYNTH</option>
+          </select>
+          <button type="button" class="eve-btn" id="eveResetNpc">RESET RU NPC</button>
+          <button type="button" class="eve-btn" id="eveCommentBtn">COMMENT</button>
+          <button type="button" class="eve-btn" id="eveFullBtn" aria-pressed="false">FULLSCREEN</button>
+        </div>
+        <div class="eve-bar eve-stat" id="eveTelemetry">
+          <span>MAG <b id="eveMag">--</b></span>
+          <span>CHAMBER <b id="eveCh">STANDBY</b></span>
+          <span>TARGET <b id="eveNpcStat">RU RIFLEMAN · STANDING</b></span>
         </div>
       </div>
       <p id="agewarn" role="status" hidden style="margin:6px 0 0;font-size:13px;font-weight:700;color:#e0261c"></p>
@@ -670,7 +706,11 @@ function makeView(gun) {
   const renderer = hq.renderer;
   if (look) look.useEnv(renderer).then((ok) => { if (ok) { hemi.intensity = 0.25; key.intensity = 0.0; fill.intensity = 0.25; dirty = true; } });
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.autoRotateSpeed = 1.5;
+  controls.enableDamping = true; controls.dampingFactor = 0.10; controls.autoRotateSpeed = 1.5;
+  controls.enableZoom = true; controls.zoomSpeed = 1.8;
+  controls.enableRotate = true; controls.enablePan = true;
+  controls.minDistance = 0.18; controls.maxDistance = 18;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   applyGameControls(controls);
   controls.addEventListener("change", () => { dirty = true; });
   controls.addEventListener("start", () => { userMoved = true; });
@@ -4893,14 +4933,68 @@ if (DEBUG) {
     const ep = document.getElementById("eveModelPicker");
     const mp = document.getElementById("modelPicker");
     const prompt = document.getElementById("eveEmptyPrompt");
+    const badge = document.getElementById("eveLoadedFileBadge");
+    const scopeBtn = document.getElementById("eveScopeToggleBtn");
+
+    function updateLoadedBadge(val) {
+      if (!badge) return;
+      if (val === "veh:ak47-type2-m7") {
+        badge.textContent = "Loaded: models/ak47-type2-m8r2.glb + models/pso1-hybrid-r6.glb";
+      } else if (val && val.startsWith("veh:")) {
+        const k = val.slice(4);
+        const f = (typeof VIEWONLY !== "undefined" && VIEWONLY[k] && VIEWONLY[k].file) ? VIEWONLY[k].file : k;
+        badge.textContent = "Loaded: " + f;
+      } else if (val) {
+        badge.textContent = "Loaded: " + val;
+      }
+    }
+
+    function selectModelValue(val) {
+      if (!val || !mp) return;
+      window.__waitingForUserPick = false;
+      if (prompt) prompt.classList.add("hidden");
+      if (val === "veh:ak47-type2-m7" && typeof prefs !== "undefined") {
+        prefs["scope_ak47-type2-m7"] = true;
+      }
+      if (![...mp.options].some((o) => o.value === val)) {
+        const o = document.createElement("option");
+        o.value = val; o.textContent = val; mp.appendChild(o);
+      }
+      mp.value = val;
+      if (ep && [...ep.options].some((o) => o.value === val)) ep.value = val;
+      mp.dispatchEvent(new Event("change", { bubbles: true }));
+      populateAccessories(val);
+      updateLoadedBadge(val);
+      document.querySelectorAll("#eveQuickGuns .eve-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.pick === val);
+      });
+    }
+
     if (ep && mp) {
       ep.addEventListener("change", () => {
         if (!ep.value) return;
-        window.__waitingForUserPick = false;
-        if (prompt) prompt.classList.add("hidden");
-        mp.value = ep.value;
-        mp.dispatchEvent(new Event("change", { bubbles: true }));
-        populateAccessories(ep.value);
+        selectModelValue(ep.value);
+      });
+    }
+    document.querySelectorAll("#eveQuickGuns .eve-pill").forEach((btn) => {
+      btn.addEventListener("click", () => selectModelValue(btn.dataset.pick));
+    });
+    if (scopeBtn) {
+      scopeBtn.addEventListener("click", () => {
+        const attBtn = document.getElementById("att-pso1");
+        if (attBtn) {
+          attBtn.click();
+          setTimeout(() => {
+            const on = attBtn.getAttribute("aria-checked") === "true";
+            scopeBtn.textContent = on ? "PSO-1 SCOPE: ON" : "PSO-1 SCOPE: OFF";
+            scopeBtn.setAttribute("aria-pressed", String(on));
+          }, 50);
+        } else if (typeof setScopeMounted === "function" && typeof S !== "undefined" && S.vehicle) {
+          const on = !(typeof scopeOn === "function" && scopeOn(S.vehicle));
+          setScopeMounted(S.vehicle, on);
+          scopeBtn.textContent = on ? "PSO-1 SCOPE: ON" : "PSO-1 SCOPE: OFF";
+          scopeBtn.setAttribute("aria-pressed", String(on));
+        }
       });
     }
 
