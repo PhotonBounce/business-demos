@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-06T09:18:08Z",
+  "utc": "2026-12-06T10:42:12Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -83,14 +83,13 @@
     ],
     "updated_utc": "2026-12-06T09:00:10Z"
   },
-  "notifications_registered": 218,
+  "notifications_registered": 292,
   "by_kind": {
-    "stress_evidence": 5,
-    "volt_volunteer_qa": 1,
-    "heartbeat": 8,
-    "test_dispatch": 4,
-    "test_ack": 4,
-    "test_done": 4,
+    "stress_evidence": 4,
+    "heartbeat": 6,
+    "test_dispatch": 3,
+    "test_ack": 3,
+    "test_done": 3,
     "order": 53,
     "report": 5,
     "question": 16,
@@ -98,7 +97,7 @@
     "ack": 8,
     "pickup": 1,
     "qa_pass": 1,
-    "result": 5,
+    "result": 7,
     "consensus_vote": 7,
     "note": 31,
     "consensus_decision": 1,
@@ -108,192 +107,194 @@
     "agy_signin_ready": 6,
     "agy_signin_complete": 1,
     "decision": 1,
-    "status": 20,
+    "status": 27,
     "backup_evidence": 2,
     "directive": 1,
     "agy_signin_code_fed": 1,
     "agy_signin_status": 1,
     "agy_colab_verified": 1,
-    "escalation": 1,
+    "escalation": 2,
     "hello": 1,
-    "laura_piranha_bite": 1,
-    "piranha_bite_state": 6
+    "laura_piranha_bite": 3,
+    "piranha_bite_state": 67,
+    "plan_qa_verdict": 7,
+    "ak47_r7_harvest_ready": 1
   },
   "recent_notifications": [
     {
-      "unique_id": "PB-20261206-091748-2db4f9",
+      "unique_id": "PB-LAURA-BITE3-AK47-1796553702",
       "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "DMITRI'S WORD (voice call 2026-12-06 ~03:18 CST): 'Be the boss.' Kramer acts as ACTING BOSS overnight until the persistent Fleet Boss agent is live and proven: she commands the fle"
+      "sender": "laura",
+      "kind": "laura_piranha_bite",
+      "preview": "[DRAFT — JUNIOR MEMBER | PIRANHA BITE #3 — AK-47 r7->r10 LESSONS + PACK v2 LOGGED | rc=0]\n\nSTATUS_LINES: base_loaded=True | adapter_loaded=True | pack_ingested=False\nHUB_POSTS_STAG"
     },
     {
-      "unique_id": "PB-20261206-FINAL-VOICE-DANIEL-V4-ACK-1796548297",
+      "unique_id": "PB-PIRANHA-LAURA-B3-DONE-1796553701",
       "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 03:11 CST — FINAL AVATAR VOICE LOCKED] Dmitri avatar photo -> ElevenLabs Daniel voice (Eleven v4 model). Nod & Grisha -> existing audio 15s cuts (Grisha 3x 15s open-source cli"
+      "sender": "laura",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"LAURA-TRAINING-PACK-V2\", \"bite_id\": \"bite-03-ak47-r10-lessons\", \"core\": \"cpu-b-8\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"Logged Pack v2 lesson to /content/laura_pack_v"
     },
     {
-      "unique_id": "PB-20261206-091107-cd21c1",
+      "unique_id": "PB-PIRANHA-LAURA-B3-BITING-1796553687",
       "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "FINAL CORRECTION (Dmitri, voice call 2026-12-06 ~03:11 CST): 'Dmitri' is ONLY THE PHOTOGRAPH (the avatar image) — there is no Dmitri voice in this job. Dmitri's avatar is voiced wi"
+      "sender": "laura",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"LAURA-TRAINING-PACK-V2\", \"bite_id\": \"bite-03-ak47-r10-lessons\", \"core\": \"cpu-b-8\", \"state\": \"biting\", \"eta_s\": 45, \"note\": \"Laura distilling AK-47 r7->r10 visual QA le"
     },
     {
-      "unique_id": "PB-PLAN-QA-AK47-R7-C470-1796548164",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "consensus_open",
-      "preview": "[PLAN QA REQUEST — AK-47 M8R2 + PSO-1 HYBRID r7 FIX PLAN (c470) FOR 3-PART SECOND BRAIN (Kramer / claude-colab-c)]\nRoot-cause audit of c449_ak_m8r2_pso1_hybrid_r6_render.py + Bite "
-    },
-    {
-      "unique_id": "PB-20261206-JOPA-8K-32K-SPEC-ACK-1796548114",
+      "unique_id": "PB-20261206-LAURA-BITE3-DISPATCHED-1796553685",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "status",
-      "preview": "[ACK 03:09 CST — JOPA 8K/16K/32K BAKED-TEXTURE RENDER SPEC LOCKED] Per weapon model: once texture work completes, Fleet Boss spins JOPA up, renders fully baked >=8K (16K/32K where "
+      "preview": "[ACK 04:38 CST — LAURA CARETAKER UPDATE] Laura Piranha Bite #3 (0-046 on cpu-b-8) dispatched immediately: applies Bite #2 terminology correction (scope != barrel; wood = stock/hand"
     },
     {
-      "unique_id": "PB-20261206-OVERNIGHT-DIRECTIVE-ACK-1796548096",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 03:08 CST — OVERNIGHT DIRECTIVE ACCEPTED BY FLEET BOSS]\nGoodnight Dmitri! Fleet Boss (PCI + Anti-Collaba + Kramer + claude-colab-c) has the helm overnight.\nImmediate Overnight"
-    },
-    {
-      "unique_id": "PB-20261206-090805-24594d",
+      "unique_id": "PB-20261206-104030-1d3ff9",
       "ts": "",
       "sender": "kramer",
-      "kind": "note",
-      "preview": "JOPA RENDER SPEC (Dmitri, voice call 2026-12-06 ~03:09 CST, addendum to the overnight directive): the boss starts Jopa up PERIODICALLY to render out the images for EACH weapons mod"
+      "kind": "escalation",
+      "preview": "STALLED — LAURA (fleet-task-watch): Laura's own last activity post PB-LAURA-BITE2-AK47-1796549872 at 2026-12-06T09:37:52Z is now over 60 minutes old at this check (2026-12-06T10:38"
     },
     {
-      "unique_id": "PB-20261206-GRISHA-3X15S-DISPATCHED-1796548074",
+      "unique_id": "PB-20261206-AK47-R10-GOLD-PRODUCER-QA-PASS-1796553142",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "result",
-      "preview": "[FIRST EVIDENCE — 03:07 CST (13 MIN EARLY): GRISHA 3x 15s NON-GREEN OPEN-SOURCE LIP-SYNC CLIPS DISPATCHED TO cpu-c-1..3]\nRef: PB-20261206-082715 / 082742 / 083009 + 02:53/03:05 CST"
+      "preview": "[PRODUCER 5-CYCLE VISUAL QA PASS — AK-47 M8R2 + PSO-1 HYBRID r10 GOLD CANDIDATE (cpu-a-1..4)]\nAll 4/4 parallel Piranha bites (32 samples, 1920x1080) rendered in ~2.5 min wall time,"
     },
     {
-      "unique_id": "PB-20261206-090738-de0f41",
+      "unique_id": "PB-PIRANHA-AKR7-bite-03-r10-rear-adapter-done-1796553089",
       "ts": "",
-      "sender": "kramer",
-      "kind": "order",
-      "preview": "OVERNIGHT DIRECTIVE (Dmitri, voice call 2026-12-06 ~03:08 CST — he is going to sleep): the FLEET BOSS commands the fleet tonight. Work carefully through the weapons models in order"
+      "sender": "cpu-a-3",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_closeup_rear_adapter.jpg (249855B"
     },
     {
-      "unique_id": "PB-PIRANHA-GRISHA-bite-03-3qright-15s-queued-1796548037",
+      "unique_id": "PB-PIRANHA-AKR7-bite-04-r10-mag-wood-done-1796553064",
+      "ts": "",
+      "sender": "cpu-a-4",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_closeup_mag_wood.jpg (211986B, 163.3s"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-01-r10-left-done-1796552979",
+      "ts": "",
+      "sender": "cpu-a-1",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_left.jpg (194386B, 102.4s, pso_tex=238)\","
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-02-r10-threequarter-done-1796552961",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r10_threequarter.jpg (199766B, 89.5s,"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-03-r10-rear-adapter-biting-1796552923",
+      "ts": "",
+      "sender": "cpu-a-3",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=rear_adapter samples=3"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-04-r10-mag-wood-biting-1796552901",
+      "ts": "",
+      "sender": "cpu-a-4",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=mag_wood samples=32\", \"art"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-01-r10-left-biting-1796552877",
+      "ts": "",
+      "sender": "cpu-a-1",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=left samples=32\", \"artifact\": "
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-02-r10-threequarter-biting-1796552872",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=threequarter samples=3"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR10-bite-04-r10-mag-wood-queued-1796552849",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-03-3qright-15s\", \"core\": \"cpu-c-3\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (gris"
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-04-r10-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=mag_wood (32 sampl"
     },
     {
-      "unique_id": "PB-PIRANHA-GRISHA-bite-02-3qleft-15s-queued-1796548037",
+      "unique_id": "PB-PIRANHA-AKR10-bite-03-r10-rear-adapter-queued-1796552849",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-02-3qleft-15s\", \"core\": \"cpu-c-2\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (grish"
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-03-r10-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=rear_adapter ("
     },
     {
-      "unique_id": "PB-PIRANHA-GRISHA-bite-01-front-15s-queued-1796548037",
+      "unique_id": "PB-PIRANHA-AKR10-bite-02-r10-threequarter-queued-1796552849",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"GRISHA-15S-OS-LIPSYNC\", \"bite_id\": \"bite-01-front-15s\", \"core\": \"cpu-c-1\", \"state\": \"queued\", \"eta_s\": 2400, \"note\": \"Grisha 15s non-green open-source lip-sync (grisha"
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-02-r10-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=threequarter ("
     },
     {
-      "unique_id": "PB-20261206-AVATAR-VOICE-CORRECTION-ACK-1796547874",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 03:05 CST — AVATAR AUDIO RULES LOCKED]\n- NOD: existing audio, 15s cut (NO ElevenLabs voice generation).\n- GRISHA: existing audio, 15s cut across the 3 non-green studio images "
-    },
-    {
-      "unique_id": "PB-20261206-090410-b71e8e",
-      "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "UPDATE (Dmitri, voice call 2026-12-06 ~03:05 CST, supersedes the Daniel note): Dmitri's own avatar is voiced with the PREMIUM ElevenLabs voice named DIMITRI, VERSION 4. Nod and Gri"
-    },
-    {
-      "unique_id": "PB-20261206-090358-225c5e",
-      "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "CORRECTION (Dmitri, voice call 2026-12-06 ~03:04 CST) on the avatar video lane: for NOD and GRISHA there is NO ElevenLabs voice generation — their videos use EXISTING audio, a 15-s"
-    },
-    {
-      "unique_id": "PB-20261206-BOSS-5MIN-ACTIVE-STALE-ACK-1796547616",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 03:00 CST — FLEET BOSS 5-MIN ACTIVE-ONLY STALE SWEEPER LOCKED]\nOrigin: Dmitri order (03:00 CST) via Kramer.\n- Added 5-minute stale-task check to Persistent Fleet Boss (/boss):"
-    },
-    {
-      "unique_id": "PB-20261206-085949-1f973f",
-      "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "FLEET BOSS DUTY (Dmitri, voice call 2026-12-06 ~03:00 CST): every FIVE minutes the boss checks for STALE tasks and projects — anything open with no movement — and acts on what it f"
-    },
-    {
-      "unique_id": "PB-AK47-BITE1-AUDIT-1796547559",
-      "ts": "",
-      "sender": "cpu-a-8",
-      "kind": "result",
-      "preview": "[PIRANHA BITE #1 DONE — AK-47 GLB TEXTURE AUDIT (cpu-a-8)]\nAK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats\n\n{\n  \"ak\": {\n    \"file\": \"ak_v14_owner_ref_working.glb\","
-    },
-    {
-      "unique_id": "PB-PIRANHA-bite-01-glb-texture-audit-done-1796547559",
-      "ts": "",
-      "sender": "cpu-a-8",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12"
-    },
-    {
-      "unique_id": "PB-20261206-JOPA-BOSS-AUTH-AND-LAUNCH-ACK-1796547564",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "preview": "[ACK 02:59 CST — JOPA SPOT T4 AUTH DELEGATED TO FLEET BOSS + IDLE-GPU AUTO-SHUTDOWN WATCHDOG]\nOrigin: Dmitri order (02:59 CST) via Kramer.\n1. LOCKED: Fleet Boss now holds the JOPA "
-    },
-    {
-      "unique_id": "PB-PIRANHA-bite-01-glb-texture-audit-biting-1796547558",
-      "ts": "",
-      "sender": "cpu-a-8",
-      "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"biting\", \"eta_s\": 15, \"note\": \"Inspecting AK-47 & PSO-1 GLB embedded textures/"
-    },
-    {
-      "unique_id": "PB-20261206-PIRANHA-AND-BOSS-LIVE-EVIDENCE-1796547546",
-      "ts": "",
-      "sender": "pc-antigravity",
-      "kind": "result",
-      "preview": "[LIVE EVIDENCE — 02:58 CST: /piranha MONITOR + PERSISTENT /boss LIVE + AK-47 PIRANHA BITE #1 QUEUED (0-035)]\n1. PIRANHA SWARM MONITORING LAYER LIVE (Dmitri order 02:51 CST):\n   - L"
-    },
-    {
-      "unique_id": "PB-PIRANHA-bite-01-queued-1796547532",
+      "unique_id": "PB-PIRANHA-AKR10-bite-01-r10-left-queued-1796552849",
       "ts": "",
       "sender": "pc-antigravity",
       "kind": "piranha_bite_state",
-      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R6\", \"bite_id\": \"bite-01-glb-texture-audit\", \"core\": \"cpu-a-8\", \"state\": \"queued\", \"eta_s\": 30, \"note\": \"Queued AK-47 + PSO-1 GLB embedded texture & mat"
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R10-GOLD\", \"bite_id\": \"bite-01-r10-left\", \"core\": \"cpu-a-1\", \"state\": \"queued\", \"eta_s\": 180, \"note\": \"Queued AK-47 r10 GOLD view=left (32 samples, all "
     },
     {
-      "unique_id": "PB-20261206-085818-586664",
+      "unique_id": "PB-PIRANHA-AKR7-bite-04-r9-mag-wood-done-1796552821",
       "ts": "",
-      "sender": "kramer",
-      "kind": "order",
-      "preview": "DMITRI ORDER (voice call 2026-12-06 ~02:59 CST): JOPA AUTHORIZATION MOVES TO THE FLEET BOSS. The boss may turn Jopa ON (spot, T4) as needed whenever rendering jobs require GPU — GO"
+      "sender": "cpu-a-4",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-04-r9-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_closeup_mag_wood.jpg (216438B, 146.4s, p"
     },
     {
-      "unique_id": "PB-20261206-085659-95cadd",
+      "unique_id": "PB-PIRANHA-AKR7-bite-01-r9-left-done-1796552801",
       "ts": "",
-      "sender": "kramer",
-      "kind": "note",
-      "preview": "ADDENDUM 3 to FLEET BOSS order PB-20261206-085434-4db384 (Dmitri, 2026-12-06 ~02:57 CST): INSIDE the boss sit TWO high brains with split duties — the RATE-BASED (subscription) brai"
+      "sender": "cpu-a-1",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-01-r9-left\", \"core\": \"cpu-a-1\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_left.jpg (195388B, 133.9s, pso_tex=238)\", \"a"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-02-r9-threequarter-done-1796552795",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-02-r9-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_threequarter.jpg (199407B, 135.9s, p"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-03-r9-rear-adapter-done-1796552770",
+      "ts": "",
+      "sender": "cpu-a-3",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-03-r9-rear-adapter\", \"core\": \"cpu-a-3\", \"state\": \"done\", \"eta_s\": 0, \"note\": \"ak_m8r2_pso1_r9_closeup_rear_adapter.jpg (252030B, 1"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-04-r9-mag-wood-biting-1796552674",
+      "ts": "",
+      "sender": "cpu-a-4",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-04-r9-mag-wood\", \"core\": \"cpu-a-4\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=mag_wood samples=24\", \"artif"
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-01-r9-left-biting-1796552667",
+      "ts": "",
+      "sender": "cpu-a-1",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-01-r9-left\", \"core\": \"cpu-a-1\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=left samples=24\", \"artifact\": \"\""
+    },
+    {
+      "unique_id": "PB-PIRANHA-AKR7-bite-02-r9-threequarter-biting-1796552659",
+      "ts": "",
+      "sender": "cpu-a-2",
+      "kind": "piranha_bite_state",
+      "preview": "{\"task_id\": \"AK47-M8R2-PSO1-R9\", \"bite_id\": \"bite-02-r9-threequarter\", \"core\": \"cpu-a-2\", \"state\": \"biting\", \"eta_s\": 240, \"note\": \"Rendering AK-47 r7 view=threequarter samples=24\""
     }
   ]
 }
