@@ -1,12 +1,12 @@
 {
   "ok": true,
-  "utc": "2026-12-06T10:55:52Z",
+  "utc": "2026-12-06T11:45:04Z",
   "summary": {
     "total_tasks": 16,
-    "total_bites": 42,
+    "total_bites": 43,
     "queued": 4,
-    "biting": 3,
-    "done": 35,
+    "biting": 1,
+    "done": 38,
     "failed": 0
   },
   "tasks": [
@@ -33,7 +33,7 @@
           },
           "artifact": "c469_ak47_piranha_bite1_audit.py",
           "note": "AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -41,52 +41,52 @@
       "task_id": "GRISHA-15S-OS-LIPSYNC",
       "total": 3,
       "queued": 0,
-      "biting": 3,
-      "done": 0,
+      "biting": 0,
+      "done": 3,
       "failed": 0,
-      "pct": 0.0,
+      "pct": 100.0,
       "bites": [
         {
           "task_id": "GRISHA-15S-OS-LIPSYNC",
           "bite_id": "bite-01-front-15s",
           "core": "cpu-c-1",
-          "state": "biting",
-          "eta_s": 1500,
+          "state": "done",
+          "eta_s": 0,
           "params": {
             "dur_s": 15.0,
             "out": "grisha_15s_front.mp4"
           },
-          "artifact": "",
-          "note": "Re-dispatched r2 (store_outputs=grisha_15s_front.mp4, Wav2Lip cached on cpu-c)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_front.mp4",
+          "note": "grisha_15s_front.mp4 (4903739 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "GRISHA-15S-OS-LIPSYNC",
           "bite_id": "bite-02-3qleft-15s",
           "core": "cpu-c-2",
-          "state": "biting",
-          "eta_s": 1500,
+          "state": "done",
+          "eta_s": 0,
           "params": {
             "dur_s": 15.0,
             "out": "grisha_15s_3qleft.mp4"
           },
-          "artifact": "",
-          "note": "Re-dispatched r2 (store_outputs=grisha_15s_3qleft.mp4, Wav2Lip cached on cpu-c)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_3qleft.mp4",
+          "note": "grisha_15s_3qleft.mp4 (4601667 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "GRISHA-15S-OS-LIPSYNC",
           "bite_id": "bite-03-3qright-15s",
           "core": "cpu-c-3",
-          "state": "biting",
-          "eta_s": 1500,
+          "state": "done",
+          "eta_s": 0,
           "params": {
             "dur_s": 15.0,
             "out": "grisha_15s_3qright.mp4"
           },
-          "artifact": "",
-          "note": "Re-dispatched r2 (store_outputs=grisha_15s_3qright.mp4, Wav2Lip cached on cpu-c)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_3qright.mp4",
+          "note": "grisha_15s_3qright.mp4 (3974146 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -111,7 +111,7 @@
           },
           "artifact": "ak_m8r2_pso1_r7_left.jpg",
           "note": "ak_m8r2_pso1_r7_left.jpg (200127B, 117.7s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R7",
@@ -125,7 +125,7 @@
           },
           "artifact": "ak_m8r2_pso1_r7_threequarter.jpg",
           "note": "ak_m8r2_pso1_r7_threequarter.jpg (201387B, 48.5s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R7",
@@ -139,7 +139,7 @@
           },
           "artifact": "ak_m8r2_pso1_r7_closeup_rear_adapter.jpg",
           "note": "ak_m8r2_pso1_r7_closeup_rear_adapter.jpg (234639B, 147.7s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R7",
@@ -153,7 +153,7 @@
           },
           "artifact": "ak_m8r2_pso1_r7_closeup_mag_wood.jpg",
           "note": "ak_m8r2_pso1_r7_closeup_mag_wood.jpg (213409B, 138.3s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -178,7 +178,7 @@
           },
           "artifact": "ak_m8r2_pso1_r8_left.jpg",
           "note": "ak_m8r2_pso1_r8_left.jpg (197791B, 146.6s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R8",
@@ -192,7 +192,7 @@
           },
           "artifact": "ak_m8r2_pso1_r8_threequarter.jpg",
           "note": "ak_m8r2_pso1_r8_threequarter.jpg (203875B, 138.8s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R8",
@@ -206,7 +206,7 @@
           },
           "artifact": "ak_m8r2_pso1_r8_closeup_rear_adapter.jpg",
           "note": "ak_m8r2_pso1_r8_closeup_rear_adapter.jpg (266070B, 177.0s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R8",
@@ -220,7 +220,7 @@
           },
           "artifact": "ak_m8r2_pso1_r8_closeup_mag_wood.jpg",
           "note": "ak_m8r2_pso1_r8_closeup_mag_wood.jpg (221121B, 161.1s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -245,7 +245,7 @@
           },
           "artifact": "ak_m8r2_pso1_r9_left.jpg",
           "note": "ak_m8r2_pso1_r9_left.jpg (195388B, 133.9s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R9",
@@ -259,7 +259,7 @@
           },
           "artifact": "ak_m8r2_pso1_r9_threequarter.jpg",
           "note": "ak_m8r2_pso1_r9_threequarter.jpg (199407B, 135.9s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R9",
@@ -273,7 +273,7 @@
           },
           "artifact": "ak_m8r2_pso1_r9_closeup_rear_adapter.jpg",
           "note": "ak_m8r2_pso1_r9_closeup_rear_adapter.jpg (252030B, 138.2s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R9",
@@ -287,7 +287,7 @@
           },
           "artifact": "ak_m8r2_pso1_r9_closeup_mag_wood.jpg",
           "note": "ak_m8r2_pso1_r9_closeup_mag_wood.jpg (216438B, 146.4s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -312,7 +312,7 @@
           },
           "artifact": "",
           "note": "Queued AK-47 r10 GOLD view=left (32 samples, all 5 flush ribs)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10-GOLD",
@@ -326,7 +326,7 @@
           },
           "artifact": "",
           "note": "Queued AK-47 r10 GOLD view=threequarter (32 samples, all 5 flush ribs)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10-GOLD",
@@ -340,7 +340,7 @@
           },
           "artifact": "",
           "note": "Queued AK-47 r10 GOLD view=rear_adapter (32 samples, all 5 flush ribs)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10-GOLD",
@@ -354,7 +354,7 @@
           },
           "artifact": "",
           "note": "Queued AK-47 r10 GOLD view=mag_wood (32 samples, all 5 flush ribs)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -379,7 +379,7 @@
           },
           "artifact": "ak_m8r2_pso1_r10_left.jpg",
           "note": "ak_m8r2_pso1_r10_left.jpg (194386B, 102.4s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10",
@@ -393,7 +393,7 @@
           },
           "artifact": "ak_m8r2_pso1_r10_threequarter.jpg",
           "note": "ak_m8r2_pso1_r10_threequarter.jpg (199766B, 89.5s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10",
@@ -407,7 +407,7 @@
           },
           "artifact": "ak_m8r2_pso1_r10_closeup_rear_adapter.jpg",
           "note": "ak_m8r2_pso1_r10_closeup_rear_adapter.jpg (249855B, 165.3s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "AK47-M8R2-PSO1-R10",
@@ -421,18 +421,18 @@
           },
           "artifact": "ak_m8r2_pso1_r10_closeup_mag_wood.jpg",
           "note": "ak_m8r2_pso1_r10_closeup_mag_wood.jpg (211986B, 163.3s, pso_tex=238)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
     {
       "task_id": "LAURA-TRAINING-PACK-V2",
-      "total": 1,
+      "total": 2,
       "queued": 0,
-      "biting": 0,
+      "biting": 1,
       "done": 1,
       "failed": 0,
-      "pct": 100.0,
+      "pct": 50.0,
       "bites": [
         {
           "task_id": "LAURA-TRAINING-PACK-V2",
@@ -445,7 +445,20 @@
           },
           "artifact": "/content/laura_pack_v2_lessons.jsonl",
           "note": "Logged Pack v2 lesson to /content/laura_pack_v2_lessons.jsonl (rc=0)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
+        },
+        {
+          "task_id": "LAURA-TRAINING-PACK-V2",
+          "bite_id": "bite-04-4model-visual-qa-lessons",
+          "core": "cpu-b-8",
+          "state": "biting",
+          "eta_s": 45,
+          "params": {
+            "model": "Qwen2.5-0.5B+lora-v1"
+          },
+          "artifact": "",
+          "note": "Laura distilling Fort-12/SVD/Makarov/AK-47 Visual QA lessons into Pack v2",
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -469,7 +482,7 @@
           },
           "artifact": "fort12-v51.glb",
           "note": "fort12: 3 imgs, 7/13 textured mats, 101 nodes (0.15s)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPONS-QUEUE-AUDIT",
@@ -482,7 +495,7 @@
           },
           "artifact": "svd_complete_scoped.glb",
           "note": "svd: 3 imgs, 1/8 textured mats, 352 nodes (0.11s)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPONS-QUEUE-AUDIT",
@@ -495,7 +508,7 @@
           },
           "artifact": "makarov2-hd.glb",
           "note": "makarov: 3 imgs, 1/1 textured mats, 87 nodes (0.17s)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -520,7 +533,7 @@
           },
           "artifact": "makarov_r1_left.jpg",
           "note": "makarov_r1_left.jpg (267284B, 212.5s, enhanced=0)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-MAKAROV-R1",
@@ -534,7 +547,7 @@
           },
           "artifact": "makarov_r1_threequarter.jpg",
           "note": "makarov_r1_threequarter.jpg (283692B, 187.6s, enhanced=0)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -559,7 +572,7 @@
           },
           "artifact": "svd_r1_left.jpg",
           "note": "svd_r1_left.jpg (157867B, 153.5s, enhanced=7)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-SVD-R1",
@@ -573,7 +586,7 @@
           },
           "artifact": "svd_r1_threequarter.jpg",
           "note": "svd_r1_threequarter.jpg (162936B, 136.6s, enhanced=7)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -598,7 +611,7 @@
           },
           "artifact": "fort12_r1_left.jpg",
           "note": "fort12_r1_left.jpg (194424B, 187.9s, enhanced=6)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-FORT12-R1",
@@ -612,7 +625,7 @@
           },
           "artifact": "fort12_r1_threequarter.jpg",
           "note": "fort12_r1_threequarter.jpg (192174B, 202.9s, enhanced=6)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -637,7 +650,7 @@
           },
           "artifact": "fort12_r2_left.jpg",
           "note": "fort12_r2_left.jpg (179222B, 147.4s, enhanced=13)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-FORT12-R2",
@@ -651,7 +664,7 @@
           },
           "artifact": "fort12_r2_threequarter.jpg",
           "note": "fort12_r2_threequarter.jpg (181439B, 103.7s, enhanced=13)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -676,7 +689,7 @@
           },
           "artifact": "svd_r2_left.jpg",
           "note": "svd_r2_left.jpg (149189B, 77.3s, enhanced=5)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-SVD-R2",
@@ -690,7 +703,7 @@
           },
           "artifact": "svd_r2_threequarter.jpg",
           "note": "svd_r2_threequarter.jpg (151934B, 116.4s, enhanced=5)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -715,7 +728,7 @@
           },
           "artifact": "makarov_r2_left.jpg",
           "note": "makarov_r2_left.jpg (223743B, 163.6s, enhanced=1)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-MAKAROV-R2",
@@ -729,7 +742,7 @@
           },
           "artifact": "makarov_r2_threequarter.jpg",
           "note": "makarov_r2_threequarter.jpg (233341B, 165.9s, enhanced=1)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     },
@@ -754,7 +767,7 @@
           },
           "artifact": "fort12_r3_left.jpg",
           "note": "fort12_r3_left.jpg (178153B, 40.9s, enhanced=13)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         },
         {
           "task_id": "WEAPON-FORT12-R3",
@@ -768,7 +781,7 @@
           },
           "artifact": "fort12_r3_threequarter.jpg",
           "note": "fort12_r3_threequarter.jpg (178122B, 41.2s, enhanced=13)",
-          "updated_utc": "2026-12-06T10:55:52Z"
+          "updated_utc": "2026-12-06T11:45:04Z"
         }
       ]
     }
@@ -788,49 +801,49 @@
       },
       "artifact": "c469_ak47_piranha_bite1_audit.py",
       "note": "AK=0 imgs / 0/8 textured mats; PSO1=12 imgs / 6/12 textured mats",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-c-1": {
       "task_id": "GRISHA-15S-OS-LIPSYNC",
       "bite_id": "bite-01-front-15s",
       "core": "cpu-c-1",
-      "state": "biting",
-      "eta_s": 1500,
+      "state": "done",
+      "eta_s": 0,
       "params": {
         "dur_s": 15.0,
         "out": "grisha_15s_front.mp4"
       },
-      "artifact": "",
-      "note": "Re-dispatched r2 (store_outputs=grisha_15s_front.mp4, Wav2Lip cached on cpu-c)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_front.mp4",
+      "note": "grisha_15s_front.mp4 (4903739 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-c-2": {
       "task_id": "GRISHA-15S-OS-LIPSYNC",
       "bite_id": "bite-02-3qleft-15s",
       "core": "cpu-c-2",
-      "state": "biting",
-      "eta_s": 1500,
+      "state": "done",
+      "eta_s": 0,
       "params": {
         "dur_s": 15.0,
         "out": "grisha_15s_3qleft.mp4"
       },
-      "artifact": "",
-      "note": "Re-dispatched r2 (store_outputs=grisha_15s_3qleft.mp4, Wav2Lip cached on cpu-c)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_3qleft.mp4",
+      "note": "grisha_15s_3qleft.mp4 (4601667 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-c-3": {
       "task_id": "GRISHA-15S-OS-LIPSYNC",
       "bite_id": "bite-03-3qright-15s",
       "core": "cpu-c-3",
-      "state": "biting",
-      "eta_s": 1500,
+      "state": "done",
+      "eta_s": 0,
       "params": {
         "dur_s": 15.0,
         "out": "grisha_15s_3qright.mp4"
       },
-      "artifact": "",
-      "note": "Re-dispatched r2 (store_outputs=grisha_15s_3qright.mp4, Wav2Lip cached on cpu-c)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "artifact": "exacto/grisha/2026-12-06-os-15s/grisha_15s_3qright.mp4",
+      "note": "grisha_15s_3qright.mp4 (3974146 B) stored in media-exacto/exacto/grisha/2026-12-06-os-15s/",
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-1": {
       "task_id": "WEAPON-FORT12-R3",
@@ -844,7 +857,7 @@
       },
       "artifact": "fort12_r3_left.jpg",
       "note": "fort12_r3_left.jpg (178153B, 40.9s, enhanced=13)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-2": {
       "task_id": "WEAPON-FORT12-R3",
@@ -858,7 +871,7 @@
       },
       "artifact": "fort12_r3_threequarter.jpg",
       "note": "fort12_r3_threequarter.jpg (178122B, 41.2s, enhanced=13)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-3": {
       "task_id": "WEAPON-SVD-R2",
@@ -872,7 +885,7 @@
       },
       "artifact": "svd_r2_left.jpg",
       "note": "svd_r2_left.jpg (149189B, 77.3s, enhanced=5)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-4": {
       "task_id": "WEAPON-SVD-R2",
@@ -886,20 +899,20 @@
       },
       "artifact": "svd_r2_threequarter.jpg",
       "note": "svd_r2_threequarter.jpg (151934B, 116.4s, enhanced=5)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-b-8": {
       "task_id": "LAURA-TRAINING-PACK-V2",
-      "bite_id": "bite-03-ak47-r10-lessons",
+      "bite_id": "bite-04-4model-visual-qa-lessons",
       "core": "cpu-b-8",
-      "state": "done",
-      "eta_s": 0,
+      "state": "biting",
+      "eta_s": 45,
       "params": {
         "model": "Qwen2.5-0.5B+lora-v1"
       },
-      "artifact": "/content/laura_pack_v2_lessons.jsonl",
-      "note": "Logged Pack v2 lesson to /content/laura_pack_v2_lessons.jsonl (rc=0)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "artifact": "",
+      "note": "Laura distilling Fort-12/SVD/Makarov/AK-47 Visual QA lessons into Pack v2",
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-7": {
       "task_id": "WEAPONS-QUEUE-AUDIT",
@@ -912,7 +925,7 @@
       },
       "artifact": "makarov2-hd.glb",
       "note": "makarov: 3 imgs, 1/1 textured mats, 87 nodes (0.17s)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-6": {
       "task_id": "WEAPON-MAKAROV-R2",
@@ -926,7 +939,7 @@
       },
       "artifact": "makarov_r2_threequarter.jpg",
       "note": "makarov_r2_threequarter.jpg (233341B, 165.9s, enhanced=1)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     },
     "cpu-a-5": {
       "task_id": "WEAPON-MAKAROV-R2",
@@ -940,7 +953,7 @@
       },
       "artifact": "makarov_r2_left.jpg",
       "note": "makarov_r2_left.jpg (223743B, 163.6s, enhanced=1)",
-      "updated_utc": "2026-12-06T10:55:52Z"
+      "updated_utc": "2026-12-06T11:45:04Z"
     }
   }
 }
