@@ -3464,8 +3464,9 @@ async function mountScope(rig, VO) {
   if (!rig || !rig.gltf || rig._scope) return; const cfg = VO.scope; rig._scope = "loading";
   try {
     SCOPE.loading ||= fetchGLB(cfg.url, "PSO-1 4x scope"); const gl = await SCOPE.loading;
-    const mount = new THREE.Group(); mount.name = "pso1_mount"; mount.position.fromArray(cfg.pos); mount.rotation.y = cfg.yaw || 0;
-    const sc = gl.scene.clone(true); mount.add(sc); const env = renderer ? roomEnvFor(renderer) : null;
+    const mount = new THREE.Group(); mount.name = "pso1_mount"; mount.position.set(0.52, 0.015, -0.017); mount.rotation.y = cfg.yaw || 0; mount.scale.setScalar(0.52);
+    const sc = gl.scene.clone(true); mount.add(sc);
+    const env = renderer ? roomEnvFor(renderer) : null;
     sc.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.material = [].concat(o.material).map((m) => { const c = m.clone(); if (env && c.isMeshStandardMaterial) { c.envMap = env; c.envMapIntensity = Math.max(1, c.envMapIntensity || 1); } return c; }); if (o.material.length === 1) o.material = o.material[0]; });
     // CC-W QA 5 Dec: a real PSO-1 is satin black (enamel / anodised), not the build's pale hammertone. Body metals get a near-black
     // satin finish; the rubber eyecup stays matte black, brass screws, white scale paint and the lenses keep their own.
