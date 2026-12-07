@@ -423,7 +423,7 @@ button.fire.safe{filter:grayscale(.7)}
     <label class="ctl"><span>Target</span><select id="ttype"><option value="paper">Paper on a board</option><option value="steel">Steel plate</option></select></label>
     <label class="ctl chk"><input type="checkbox" id="ambience"> Ambience (wind)</label>
     <label class="ctl chk" id="npcBox"><input type="checkbox" id="npcs"> NPCs downrange (UA and RU privates)</label>
-    <label class="ctl"><span>Skin</span><select id="skin"><option value="factory">Factory</option><option value="worn">Old gun (battle-worn)</option><option value="glass">Full glass</option><option value="gold">Gold</option><option value="chrome">Chrome</option><option value="black">Onyx black</option><option value="pink">Pink (cerakote)</option><option value="camo">Camo (woodland)</option><option value="damascus">Damascus</option></select></label>
+    <label class="ctl"><span>Skin</span><select id="skin"><option value="factory">Default (Factory)</option><option value="glass">Glass</option><option value="worn">Worn (battle-worn)</option><option value="weathered">Weathered (heavy combat)</option><option value="chrome">Chrome</option><option value="gold">Gold</option><option value="camo">Camo (woodland)</option><option value="black">Black (Onyx)</option><option value="white">White (Arctic)</option><option value="pink">Pink (Cerakote)</option><option value="damascus">Damascus</option></select></label>
     <label class="ctl chk" id="voxelBox"><input type="checkbox" id="voxel"> Voxel blocks (any skin)</label>
     <label class="ctl" id="voxWrap" hidden><span>Voxel size <output id="voxv">fine</output></span><input type="range" id="voxsize" min="0" max="2" step="1" value="0" aria-label="Voxel size: fine, medium, coarse"></label>
     <label class="ctl"><span>Cases</span><select id="casemat">
@@ -500,13 +500,16 @@ button.fire.safe{filter:grayscale(.7)}
           <button type="button" class="eve-btn" id="eveCutBtn" aria-pressed="false">CUTAWAY</button>
           <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="true">GLASS</button>
           <select id="eveSkinSel" class="eve-sel" style="min-width:120px;" aria-label="Skin">
-            <option value="factory">SKIN: FACTORY</option>
-            <option value="worn">SKIN: WORN</option>
+            <option value="factory">SKIN: DEFAULT</option>
             <option value="glass">SKIN: GLASS</option>
-            <option value="gold">SKIN: GOLD</option>
+            <option value="worn">SKIN: WORN</option>
+            <option value="weathered">SKIN: WEATHERED</option>
             <option value="chrome">SKIN: CHROME</option>
-            <option value="camo">SKIN: CAT CAMO</option>
-            <option value="black">SKIN: ONYX</option>
+            <option value="gold">SKIN: GOLD</option>
+            <option value="camo">SKIN: CAMO</option>
+            <option value="black">SKIN: BLACK</option>
+            <option value="white">SKIN: WHITE</option>
+            <option value="pink">SKIN: PINK</option>
           </select>
           <select id="eveSoundSel" class="eve-sel" style="min-width:120px;" aria-label="Sound">
             <option value="ai">AUDIO: AI/OPEN</option>

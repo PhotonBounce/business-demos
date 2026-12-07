@@ -239,7 +239,7 @@ function condMaterial(base, cond) {
 // ---- skins: a finish over the outer parts (steel, wood, bakelite); internals and rounds keep the factory finish
 function canvasTex(draw, N = 512) { const c = document.createElement("canvas"); c.width = c.height = N; draw(c.getContext("2d"), N); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 function seeded(seed) { let x = seed; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; }
-export const SKINS = ["factory", "worn", "glass", "gold", "chrome", "black", "pink", "camo", "damascus"];
+export const SKINS = ["factory", "worn", "weathered", "glass", "gold", "chrome", "black", "white", "pink", "camo", "damascus"];
 const skinCache = {};
 function skinMaterial(skin) {
   if (skinCache[skin]) return skinCache[skin];
@@ -274,6 +274,27 @@ function skinMaterial(skin) {
         for (let k = 0; k < 26; k++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (8 + r() * 14); y += Math.sin(a) * (8 + r() * 14); g.lineTo(x, y); } g.stroke(); }
       for (let i = 0; i < 9; i++) { g.strokeStyle = "rgba(120,120,128,0.05)"; g.lineWidth = 9 + r() * 14; g.beginPath(); g.moveTo(r() * N, r() * N); g.bezierCurveTo(r() * N, r() * N, r() * N, r() * N, r() * N, r() * N); g.stroke(); }
     }) });
+  else if (skin === "weathered") m = edgeWear(new THREE.MeshStandardMaterial({
+    color: 0xd8d2c6, metalness: 0.58, roughness: 0.90,
+    normalMap: tex("textures/steel_normal.webp"), roughnessMap: tex("textures/steel_rough.webp"),
+    envMapIntensity: 0.55,
+    map: canvasTex((g, N) => {
+      const r = seeded(2022);
+      g.fillStyle = "#3b352c"; g.fillRect(0, 0, N, N);
+      for (let i = 0; i < 600; i++) {
+        const x = r() * N, y = r() * N, rad = 5 + r() * 34;
+        g.fillStyle = r() < 0.5 ? `rgba(92,52,26,${(0.12 + r() * 0.22).toFixed(3)})` : `rgba(42,38,32,${(0.14 + r() * 0.24).toFixed(3)})`;
+        g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fill();
+      }
+      for (let i = 0; i < 800; i++) {
+        const x = r() * N, y = r() * N, L = 14 + r() * 110, a = (r() - 0.5) * 1.1;
+        g.strokeStyle = r() < 0.55 ? `rgba(185,178,168,${(0.18 + r() * 0.34).toFixed(3)})` : `rgba(74,40,20,${(0.22 + r() * 0.32).toFixed(3)})`;
+        g.lineWidth = 0.7 + r() * 2.4;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+      }
+    }, 1024),
+  }), 1.45);
+  else if (skin === "white") m = new THREE.MeshPhysicalMaterial({ color: 0xf4f6f8, metalness: 0.08, roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.18, envMapIntensity: 0.85 });
   else if (skin === "pink") m = new THREE.MeshStandardMaterial({ color: 0xe48db0, metalness: 0.1, roughness: 0.62 });
   else if (skin === "camo") m = new THREE.MeshStandardMaterial({ metalness: 0.05, roughness: 0.85, map: canvasTex((g, N) => {   // woodland: four colours in blobs
     const r = seeded(1944); g.fillStyle = "#6b6b3d"; g.fillRect(0, 0, N, N);
