@@ -1044,7 +1044,7 @@ function buildRig(gltf, gun) {
         const r = mkRound();
         // Curved AK-47 banana arc: top feed lips (X=+0.025, Y=+0.056) down to floorplate (X=-0.058, Y=-0.108)
         const ang = -0.18 - u * 0.52;
-        const rx = 0.025 - u * 0.083 - Math.sin(u * Math.PI) * 0.014;
+        const rx = 0.048 - u * 0.068 - Math.sin(u * Math.PI) * 0.010;
         const ry = 0.056 - u * 0.164;
         const rz = 0.0115 + ((i % 2) ? 0.0038 : -0.0038);
         r.position.set(rx, ry, rz);
@@ -1186,7 +1186,7 @@ function applyPose(rig, p) {
     }
     if (rig.magMesh) rig.magMesh.visible = !p.magOut && !rig.stockHidden;
     if (rig.type2MagStack) {
-      rig.type2MagStack.visible = !p.magOut && !rig.stockHidden;
+      rig.type2MagStack.visible = !p.magOut && !rig.stockHidden && (!!rig.glass || rig.skin === "glass");
       rig.type2MagStack.position.set(0, -(p.magOff || 0), 0);
       rig.type2MagStack.rotation.z = -(p.magRock || 0);
       const cnt = Math.max(0, Math.min(30, p.mag != null ? p.mag : 30));
