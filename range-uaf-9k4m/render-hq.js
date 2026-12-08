@@ -505,7 +505,10 @@ export class Look {
     const full = (this.quality === "ultra" || !COARSE) && !globalThis.__LOWGL;
     // the split plane: the gun's centre plane (world z = 0); the Vykhor-6's own axis is off-centre, so it splits through the rotor axis
     let z0 = 0; if (rig.gun === "GAT" && rig.spin) { rig.outer.updateMatrixWorld(true); z0 = rig.spin.pivot.getWorldPosition(new THREE.Vector3()).z; }
-    const near = new THREE.Plane(new THREE.Vector3(0, 0, 1), -z0), far = new THREE.Plane(new THREE.Vector3(0, 0, -1), z0);
+    // Tempest-6/7 Gatling: glass hybrid section on the LEFT side (-Z); other guns keep standard near (+Z) glass side (Dmitri 10:43 CST order)
+    const flipGat = rig.gun === "GAT";
+    const near = flipGat ? new THREE.Plane(new THREE.Vector3(0, 0, -1), z0) : new THREE.Plane(new THREE.Vector3(0, 0, 1), -z0);
+    const far  = flipGat ? new THREE.Plane(new THREE.Vector3(0, 0, 1), -z0) : new THREE.Plane(new THREE.Vector3(0, 0, -1), z0);
     const shells = this.shellParts(rig);
     for (const part of shells) {
       part.traverse((o) => {

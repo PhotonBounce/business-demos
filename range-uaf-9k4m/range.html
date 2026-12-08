@@ -680,7 +680,7 @@ const GUNS = {
 // exacto-sim/vykhor7/glb), driven by the same rotary-gun sim as the Tempest-6; its nodes are mapped at load (spin_pivot spins, barrel_<r1..l1> are the bores).
 const GAT7_URL = "models/tempest7.glb.gz.b64.txt", GAT7_CUT_URL = "models/drone-vykhor7-cut.glb";
 const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-4k-rigged.glb.gz.b64.txt";
-const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [120, 1000] };   // standard, extended (the Tempest-6's extended feed is the 1,000-round backpack)
+const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [500, 1500] };   // Tempest-6/7: 500-rd standard drum, 1,500-rd backpack (Dmitri 10:43 CST order)
 const VIEW_IDS = { AK: ["gl", "view-ak47"], MAK: ["gl-makarov", "view-makarov"], GAT: ["gl-gatling", "view-gatling"], VEH: ["gl-vehicle", "view-vehicle"] };
 let GAME = prefs.game === true;   // game controls (click-to-fire): OFF by default again (owner, 18 Nov): left-drag orbits, wheel/pinch zooms, right-drag/two-finger pans, a click never fires
 const S = { cam: "gun", contactLog: [], casingLog: [], jamRate: 0, clearing: false, gun: "AK", vehicle: null, mode: { AK: "auto", MAK: "semi", GAT: "med" }, dist: { AK: 1.5, MAK: 1.5, GAT: 1.5 }, cond: "clean", lot: "surplus",
@@ -3287,6 +3287,10 @@ function buildGatRig(gltf) {
   rig.X = { free: 0, unlocked: 0, eject: 0, rim: 0, cock0: 0, cock1: 1, stroke: 0 };
   if (rig.spin) {   // the six bolts ride the cam as the rotor turns: one stroke per turn, 60 deg apart
     rig.bolts = []; ["r1", "r2", "r3", "l3", "l2", "l1"].forEach((sfx, i) => { for (const p of ["bolt_head", "bolt_carrier", "cam_roller", "firing_pin", "extractor"]) { const n = root.getObjectByName(p + "_" + sfx); if (n) rig.bolts.push({ n, base: n.position.clone(), i }); } });
+  }
+  // Tempest-6 Gatling: seat carry_handle_rear_aperture & carry_handle_front_post flush into carry_handle (zero floating parts above top handle)
+  for (const fn of ["carry_handle_rear_aperture", "carry_handle_front_post"]) {
+    const nd = root.getObjectByName(fn); if (nd) nd.position.y -= 0.005;
   }
   addGatReload(rig, root);
   addTrigger(rig, root.getObjectByName("trigger") || root.getObjectByName("butterfly_trigger"), "z");
