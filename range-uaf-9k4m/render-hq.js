@@ -84,15 +84,16 @@ function boxUV(mesh, scale) {
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.userData.boxUV = true;
 }
 
-// edge wear: subtle satin bare-steel sheen on machined edges (anti-aliased, no harsh 1px fwidth stair-stepping)
+// edge wear: a curvature-like mask from the screen-space change of the normal; bright, smoother bare steel on edges
 function edgeWear(mat, amount = 1) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uWear = { value: amount };
     sh.fragmentShader = "uniform float uWear;\n" + sh.fragmentShader
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n float curv = smoothstep(0.65, 1.9, length(fwidth(normalize(vNormal)))) * uWear;\n roughnessFactor = mix(roughnessFactor, 0.34, curv * 0.45);")
-      .replace("#include <color_fragment>", "#include <color_fragment>\n { float c2 = smoothstep(0.65, 1.9, length(fwidth(normalize(vNormal)))) * uWear; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.46, 0.48, 0.51), c2 * 0.14); }");
+      // smoothstep keeps the voxel stair-steps of flat faces out of the mask: only real edges and corners wear
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n float curv = smoothstep(0.35, 1.2, length(fwidth(normalize(vNormal)))) * uWear;\n roughnessFactor = mix(roughnessFactor, 0.2, curv * 0.8);")
+      .replace("#include <color_fragment>", "#include <color_fragment>\n { float c2 = smoothstep(0.35, 1.2, length(fwidth(normalize(vNormal)))) * uWear; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.6, 0.62), c2 * 0.35); }");
   };
-  mat.customProgramCacheKey = () => "wear2_" + amount;
+  mat.customProgramCacheKey = () => "wear" + amount;
   return mat;
 }
 
@@ -168,20 +169,22 @@ function akWoodMaps(N) {
   const rc = mkCanvas(M2), gr = rc.getContext("2d"); gr.fillStyle = "rgb(140,140,140)"; gr.fillRect(0, 0, M2, M2); gr.globalAlpha = 0.4; gr.drawImage(hc, 0, 0); gr.globalAlpha = 1;
   return (procCache["w" + N] = { color: canvasMap(c, true), rough: canvasMap(rc, false), normal: canvasMap(heightToNormal(hc, M2, 0.9), false) });
 }
-// signed curvature from view-space derivatives: subtle machined-steel edge sheen + cavity darkening without 1px fwidth rim pixelation
+// signed curvature from screen-space derivatives (view space, 1/m): convex corners and high points wear to bright
+// bare steel, concave cavities collect darker grime; flat faces (and their tessellation stair-steps) stay untouched
 function akWear(mat, wear = 1, grime = 1) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uWear = { value: wear }; sh.uniforms.uGrime = { value: grime };
     const curv = ` vec3 cN = normalize(vNormal), cP = -vViewPosition; vec3 cdpx = dFdx(cP), cdpy = dFdy(cP);
  float cK = dot(dFdx(cN), cdpx) / max(dot(cdpx, cdpx), 1e-14) + dot(dFdy(cN), cdpy) / max(dot(cdpy, cdpy), 1e-14);
- float cFace = smoothstep(0.30, 0.68, abs(dot(cN, normalize(cP))));
- cK *= cFace;
- float cWear = smoothstep(850.0, 2600.0, cK) * uWear * 0.28, cGrime = smoothstep(420.0, 1500.0, -cK) * uGrime * 0.45;`;
+ float cEdge = smoothstep(0.5, 1.4, length(fwidth(cN)));
+ float cFace = smoothstep(0.18, 0.5, abs(dot(cN, normalize(cP))));   // silhouette pixels: the screen-space derivatives blow up there and light the rim with white specks
+ cEdge *= cFace; cK *= cFace;
+ float cWear = max(smoothstep(400.0, 1500.0, cK), cEdge * 0.6) * uWear, cGrime = smoothstep(300.0, 1200.0, -cK) * uGrime;`;
     sh.fragmentShader = "uniform float uWear; uniform float uGrime;\n" + sh.fragmentShader
-      .replace("#include <color_fragment>", `#include <color_fragment>\n {${curv}\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.50, 0.52, 0.56), clamp(cWear * 0.42, 0.0, 0.30)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.045, 0.04), cGrime * 0.55); }`)
-      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n {${curv}\n roughnessFactor = mix(roughnessFactor, 0.28, clamp(cWear * 0.55, 0.0, 0.5)); roughnessFactor = mix(roughnessFactor, 0.96, cGrime * 0.6); }`);
+      .replace("#include <color_fragment>", `#include <color_fragment>\n {${curv}\n diffuseColor.rgb *= 1.0 - 0.22 * (1.0 - clamp(cWear * 2.0, 0.0, 1.0)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.81, 0.84), clamp(cWear * 0.85, 0.0, 1.0)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.045, 0.04), cGrime * 0.75); }`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n {${curv}\n roughnessFactor = mix(roughnessFactor, 0.1, cWear * 0.95); roughnessFactor = mix(roughnessFactor, min(1.0, roughnessFactor * 1.15 + 0.08), (1.0 - clamp(cWear * 2.0, 0.0, 1.0)) * 0.5); roughnessFactor = mix(roughnessFactor, 1.0, cGrime * 0.8); }`);
   };
-  mat.customProgramCacheKey = () => "akwear4_" + wear + "_" + grime;
+  mat.customProgramCacheKey = () => "akwear3" + wear + "_" + grime;
   return mat;
 }
 const AK_CARRIER = /^(bolt_carrier|piston|bolt$)/;
@@ -193,7 +196,7 @@ function makeMaterials(quality) {
   M.wood = new THREE.MeshPhysicalMaterial({ map: tex(`textures/wood_albedo_${hi}.webp`, true), normalMap: tex(`textures/wood_normal_${hi}.webp`),
     roughnessMap: tex(`textures/wood_rough_${hi}.webp`), roughness: 0.85, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.25, color: 0xd8a27a });
   M.wood.normalScale.set(0.8, 0.8);
-  M.steel = edgeWear(new THREE.MeshPhysicalMaterial({ color: 0x242a34, metalness: 0.94, roughness: 0.56, roughnessMap: tex("textures/steel_rough.webp"), normalMap: tex("textures/steel_normal.webp"), clearcoat: 0.28, clearcoatRoughness: 0.30, envMapIntensity: 1.05 }), 0.7);
+  M.steel = edgeWear(new THREE.MeshStandardMaterial({ color: 0x4d535c, metalness: 1, roughness: 1, roughnessMap: tex("textures/steel_rough.webp"), normalMap: tex("textures/steel_normal.webp"), envMapIntensity: 0.975 }), 1);
   M.steel.normalScale.set(0.35, 0.35);
   M.phosphate = edgeWear(new THREE.MeshStandardMaterial({ color: 0x55554e, metalness: 0.7, roughness: 1, roughnessMap: tex("textures/phosphate_rough.webp") }), 0.5);
   M.spring = new THREE.MeshStandardMaterial({ color: 0x24262a, metalness: 0.9, roughness: 0.45 });
@@ -202,21 +205,20 @@ function makeMaterials(quality) {
   M.lacquer = new THREE.MeshPhysicalMaterial({ color: 0x5b5a3a, metalness: 0.6, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.3 });   // Soviet lacquered steel case
   M.gilding = new THREE.MeshStandardMaterial({ color: 0xc07a45, metalness: 1, roughness: 0.22 });
   M.lead = new THREE.MeshStandardMaterial({ color: 0x55575a, metalness: 0.4, roughness: 0.7 });
-  M.bakelite = new THREE.MeshPhysicalMaterial({ color: 0x521d13, metalness: 0.04, roughness: 0.38, normalMap: tex("textures/wood_normal_2k.webp"), clearcoat: 0.78, clearcoatRoughness: 0.22, sheen: 0.25, sheenColor: new THREE.Color(0x7a3222) });
-  // AK-47 finishes: wired directly to Blackwell 4K (4096x4096) WebP PBR maps (zero low-res canvas noise)
+  M.bakelite = new THREE.MeshPhysicalMaterial({ color: 0x2c1a10, metalness: 0, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.35, sheen: 0.2, sheenColor: new THREE.Color(0x5a3a26) });
+  // the AK's own finishes (the Makarov keeps the set above): 4K on Ultra desktop, 2K on High desktop, 1K on phones
   if (typeof document !== "undefined") {
-    const stRough = tex("textures/steel_rough.webp"), stNorm = tex("textures/steel_normal.webp"), phRough = tex("textures/phosphate_rough.webp");
-    const wdCol = tex("textures/wood_albedo_2k.webp", true), wdNorm = tex("textures/wood_normal_2k.webp"), wdRough = tex("textures/wood_rough_2k.webp");
-    M.akPark = akWear(new THREE.MeshStandardMaterial({ color: 0x222529, metalness: 0.62, roughness: 0.88, roughnessMap: stRough, normalMap: stNorm, envMapIntensity: 0.85 }), 0.75, 0.8);
-    M.akPark.normalScale.set(0.38, 0.38);
-    M.akBlued = akWear(new THREE.MeshPhysicalMaterial({ color: 0x1d2e47, metalness: 0.96, roughness: 0.46, roughnessMap: stRough, normalMap: stNorm, envMapIntensity: 1.04, clearcoat: 0.25, clearcoatRoughness: 0.32, anisotropy: 0.75, anisotropyRotation: 0 }), 0.65, 0.8);
-    M.akBlued.normalScale.set(0.35, 0.35);
-    M.akCarrier = akWear(new THREE.MeshPhysicalMaterial({ color: 0x7a7e86, metalness: 0.98, roughness: 0.36, roughnessMap: stRough, normalMap: stNorm, envMapIntensity: 0.975, anisotropy: 0.85, anisotropyRotation: 0 }), 0.5, 0.7);
-    M.akCarrier.normalScale.set(0.32, 0.32);
-    M.akWood = akWear(new THREE.MeshPhysicalMaterial({ map: wdCol, roughnessMap: wdRough, normalMap: wdNorm, color: 0xe6b58f, roughness: 0.72, metalness: 0, clearcoat: 0.9, clearcoatRoughness: 0.14, envMapIntensity: 0.75 }), 0.2, 0.5);
-    M.akWood.normalScale.set(0.45, 0.45);
-    M.akPhos = akWear(new THREE.MeshStandardMaterial({ color: 0x7e7e76, metalness: 0.72, roughness: 0.95, roughnessMap: phRough, normalMap: stNorm }), 0.4, 0.7);
-    M.akPhos.normalScale.set(0.28, 0.28);
+    const N = COARSE || quality === "medium" || quality === "low" ? 1024 : quality === "ultra" ? 4096 : 2048, st = akSteelMaps(N), wd = akWoodMaps(N);
+    // AKM receiver: phosphated, then black enamel -> dark satin with the steel showing through on worn edges
+    M.akPark = akWear(new THREE.MeshStandardMaterial({ color: 0x1c1e21, map: st.color, metalness: 0.4, roughness: 0.97, roughnessMap: st.rough, normalMap: st.normal, envMapIntensity: 0.78 }), 1.5, 1);   // dark parkerized flats, bright worn edges
+    M.akPark.normalScale.set(0.55, 0.55);
+    M.akBlued = akWear(new THREE.MeshPhysicalMaterial({ color: 0x1d2e47, map: st.color, metalness: 1, roughness: 0.5, roughnessMap: st.rough, normalMap: st.normal, envMapIntensity: 1.04, clearcoat: 0.25, clearcoatRoughness: 0.35, anisotropy: 0.75, anisotropyRotation: 0 }), 1.2, 1);   // barrel: a slight blued hue and a lengthwise anisotropic sheen
+    M.akBlued.normalScale.set(0.5, 0.5);
+    M.akCarrier = akWear(new THREE.MeshPhysicalMaterial({ color: 0x6d7076, map: st.color, metalness: 1, roughness: 0.42, roughnessMap: st.rough, normalMap: st.normal, envMapIntensity: 0.975, anisotropy: 0.85, anisotropyRotation: 0 }), 0.8, 0.9);   // bolt carrier: bright machined steel, brushed sheen
+    M.akCarrier.normalScale.set(0.5, 0.5);
+    M.akWood = akWear(new THREE.MeshPhysicalMaterial({ map: wd.color, roughnessMap: wd.rough, normalMap: wd.normal, roughness: 0.75, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.715 }), 0.35, 0.8);
+    M.akWood.normalScale.set(0.35, 0.35);
+    M.akPhos = akWear(new THREE.MeshStandardMaterial({ color: 0x8a8a80, map: st.color, metalness: 0.7, roughness: 1, roughnessMap: tex("textures/phosphate_rough.webp") }), 0.6, 1);
   }
   return M;
 }
@@ -239,32 +241,12 @@ function condMaterial(base, cond) {
 // ---- skins: a finish over the outer parts (steel, wood, bakelite); internals and rounds keep the factory finish
 function canvasTex(draw, N = 512) { const c = document.createElement("canvas"); c.width = c.height = N; draw(c.getContext("2d"), N); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 function seeded(seed) { let x = seed; return () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; }
-export const SKINS = ["factory", "worn", "weathered", "glass", "gold", "chrome", "black", "white", "pink", "camo", "damascus"];
+export const SKINS = ["factory", "glass", "gold", "chrome", "black", "pink", "camo", "damascus", "worn", "fde", "urban", "titanium", "arctic", "carbon"];
 const skinCache = {};
 function skinMaterial(skin) {
   if (skinCache[skin]) return skinCache[skin];
   let m = null;
-  if (skin === "worn") m = edgeWear(new THREE.MeshStandardMaterial({
-    color: 0xffffff, metalness: 0.72, roughness: 0.82,
-    normalMap: tex("textures/steel_normal.webp"), roughnessMap: tex("textures/steel_rough.webp"),
-    envMapIntensity: 0.72,
-    map: canvasTex((g, N) => {
-      const r = seeded(1945);
-      g.fillStyle = "#26282b"; g.fillRect(0, 0, N, N);
-      for (let i = 0; i < 420; i++) {
-        const x = r() * N, y = r() * N, rad = 4 + r() * 26;
-        g.fillStyle = r() < 0.55 ? `rgba(18,16,14,${(0.10 + r() * 0.20).toFixed(3)})` : `rgba(82,62,42,${(0.06 + r() * 0.14).toFixed(3)})`;
-        g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fill();
-      }
-      for (let i = 0; i < 650; i++) {
-        const x = r() * N, y = r() * N, L = 12 + r() * 90, a = (r() - 0.5) * 0.7;
-        g.strokeStyle = r() < 0.65 ? `rgba(175,180,188,${(0.16 + r() * 0.34).toFixed(3)})` : `rgba(12,12,12,${(0.25 + r() * 0.35).toFixed(3)})`;
-        g.lineWidth = 0.6 + r() * 2.1;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
-      }
-    }, 1024),
-  }), 1.25);
-  else if (skin === "glass") m = glassFresnel(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.0015, ior: 1.5, attenuationColor: new THREE.Color(0xf2fbff), attenuationDistance: 5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.04, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  if (skin === "glass") m = glassFresnel(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.0015, ior: 1.5, attenuationColor: new THREE.Color(0xf2fbff), attenuationDistance: 5, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.04, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
   else if (skin === "gold") m = edgeWear(new THREE.MeshStandardMaterial({ color: 0xffc356, metalness: 1, roughness: 0.08, envMapIntensity: 0.9 }), 0.5);   // polished 24k (sRGB 255,195,86), slight wear on the edges
   else if (skin === "chrome") m = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.02, envMapIntensity: 1.0 });   // mirror: the environment map is the whole look (intensity already glare-capped)
   else if (skin === "black") m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 0.8, envMapIntensity: 0.85,   // Onyx black: polished deep black stone, faint grey veining
@@ -274,27 +256,6 @@ function skinMaterial(skin) {
         for (let k = 0; k < 26; k++) { a += (r() - 0.5) * 0.9; x += Math.cos(a) * (8 + r() * 14); y += Math.sin(a) * (8 + r() * 14); g.lineTo(x, y); } g.stroke(); }
       for (let i = 0; i < 9; i++) { g.strokeStyle = "rgba(120,120,128,0.05)"; g.lineWidth = 9 + r() * 14; g.beginPath(); g.moveTo(r() * N, r() * N); g.bezierCurveTo(r() * N, r() * N, r() * N, r() * N, r() * N, r() * N); g.stroke(); }
     }) });
-  else if (skin === "weathered") m = edgeWear(new THREE.MeshStandardMaterial({
-    color: 0xd8d2c6, metalness: 0.58, roughness: 0.90,
-    normalMap: tex("textures/steel_normal.webp"), roughnessMap: tex("textures/steel_rough.webp"),
-    envMapIntensity: 0.55,
-    map: canvasTex((g, N) => {
-      const r = seeded(2022);
-      g.fillStyle = "#3b352c"; g.fillRect(0, 0, N, N);
-      for (let i = 0; i < 600; i++) {
-        const x = r() * N, y = r() * N, rad = 5 + r() * 34;
-        g.fillStyle = r() < 0.5 ? `rgba(92,52,26,${(0.12 + r() * 0.22).toFixed(3)})` : `rgba(42,38,32,${(0.14 + r() * 0.24).toFixed(3)})`;
-        g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fill();
-      }
-      for (let i = 0; i < 800; i++) {
-        const x = r() * N, y = r() * N, L = 14 + r() * 110, a = (r() - 0.5) * 1.1;
-        g.strokeStyle = r() < 0.55 ? `rgba(185,178,168,${(0.18 + r() * 0.34).toFixed(3)})` : `rgba(74,40,20,${(0.22 + r() * 0.32).toFixed(3)})`;
-        g.lineWidth = 0.7 + r() * 2.4;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
-      }
-    }, 1024),
-  }), 1.45);
-  else if (skin === "white") m = new THREE.MeshPhysicalMaterial({ color: 0xf4f6f8, metalness: 0.08, roughness: 0.34, clearcoat: 0.45, clearcoatRoughness: 0.18, envMapIntensity: 0.85 });
   else if (skin === "pink") m = new THREE.MeshStandardMaterial({ color: 0xe48db0, metalness: 0.1, roughness: 0.62 });
   else if (skin === "camo") m = new THREE.MeshStandardMaterial({ metalness: 0.05, roughness: 0.85, map: canvasTex((g, N) => {   // woodland: four colours in blobs
     const r = seeded(1944); g.fillStyle = "#6b6b3d"; g.fillRect(0, 0, N, N);
@@ -307,6 +268,27 @@ function skinMaterial(skin) {
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N; const w = Math.sin((v * 22 + 1.6 * Math.sin(u * 9) + 0.6 * Math.sin(u * 23 + v * 7)) * Math.PI); const c = 120 + 95 * Math.sign(w) * Math.pow(Math.abs(w), 0.35); const i = 4 * (y * N + x); img.data[i] = img.data[i + 1] = c; img.data[i + 2] = c + 6; img.data[i + 3] = 255; }
     g.putImageData(img, 0, 0);
   }) });
+
+  else if (skin === "worn") m = edgeWear(new THREE.MeshStandardMaterial({ color: 0x4b4642, metalness: 0.72, roughness: 0.62, envMapIntensity: 0.65, map: canvasTex((g, N) => {
+    const r = seeded(3031); g.fillStyle = "#484440"; g.fillRect(0, 0, N, N);
+    for (let i = 0; i < 240; i++) { g.strokeStyle = `rgba(${130+Math.floor(r()*70)},${120+Math.floor(r()*60)},${110+Math.floor(r()*50)},${(0.08+r()*0.18).toFixed(2)})`; g.lineWidth = 0.6 + r()*2.4; g.beginPath(); const x=r()*N, y=r()*N; g.moveTo(x,y); g.lineTo(x+(r()-0.5)*70, y+(r()-0.5)*16); g.stroke(); }
+  }) }), 0.85);
+  else if (skin === "fde") m = new THREE.MeshStandardMaterial({ color: 0xb99d74, metalness: 0.08, roughness: 0.78 });
+  else if (skin === "urban") m = new THREE.MeshStandardMaterial({ metalness: 0.1, roughness: 0.78, map: canvasTex((g, N) => {
+    const r = seeded(8842); g.fillStyle = "#8a929a"; g.fillRect(0, 0, N, N);
+    const cols = ["#2c3138", "#58606a", "#bcc4cc", "#3e4650"];
+    for (let i = 0; i < 420; i++) { g.fillStyle = cols[Math.floor(r()*cols.length)]; g.fillRect(Math.floor(r()*32)*16, Math.floor(r()*32)*16, (1+Math.floor(r()*3))*16, (1+Math.floor(r()*2))*16); }
+  }) });
+  else if (skin === "titanium") m = edgeWear(new THREE.MeshStandardMaterial({ color: 0xa6aeb8, metalness: 0.92, roughness: 0.24, envMapIntensity: 0.92, map: canvasTex((g, N) => { const r = seeded(4091); g.fillStyle = "#9aa3ae"; g.fillRect(0, 0, N, N); for (let y = 0; y < N; y += 2) { g.fillStyle = `rgba(${195+Math.floor(r()*35)},${202+Math.floor(r()*35)},${212+Math.floor(r()*35)},0.18)`; g.fillRect(0, y, N, 1); } }) }), 0.45);
+  else if (skin === "arctic") m = new THREE.MeshStandardMaterial({ color: 0xeaf0f5, metalness: 0.06, roughness: 0.65, map: canvasTex((g, N) => {
+    const r = seeded(5519); g.fillStyle = "#edf2f7"; g.fillRect(0, 0, N, N);
+    for (const [col, k] of [["#cbd5e1", 28], ["#94a3b8", 16]]) for (let i = 0; i < k; i++) { g.fillStyle = col; g.beginPath(); const x=r()*N, y=r()*N; g.moveTo(x,y); g.lineTo(x+40+r()*60, y+(r()-0.5)*40); g.lineTo(x+(r()-0.5)*50, y+35+r()*45); g.closePath(); g.fill(); }
+  }) });
+  else if (skin === "carbon") m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.35, roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.08, map: canvasTex((g, N) => {
+    g.fillStyle = "#121418"; g.fillRect(0, 0, N, N);
+    for (let y = 0; y < N; y += 16) for (let x = 0; x < N; x += 16) { g.fillStyle = ((x/16 + y/16) % 2 === 0) ? "#23272f" : "#16191f"; g.fillRect(x, y, 14, 14); }
+  }) });
+
   if (m) m.userData.skin = skin;
   return (skinCache[skin] = m);
 }
@@ -404,7 +386,6 @@ export class Look {
     scene.add(this.key, this.key.target);
     // contact shadow catcher just under the gun (the "display" shadow in the gun view)
     this.catcher = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.28 }));
-    this.catcher.material.depthWrite = false;   // a shadow overlay only: it must never hide smoke or muzzle-flash sprites behind its square
     this.catcher.rotation.x = -Math.PI / 2; this.catcher.receiveShadow = true; scene.add(this.catcher);
   }
   async useEnv(renderer) { const env = await loadEnv(renderer); if (env) { this.scene.environment = env; this.scene.environmentIntensity = 1.15; } return !!env; }
@@ -427,6 +408,33 @@ export class Look {
         // the Vykhor-6 GLB ships with NO vertex normals: the shader then normalises (0,0,0) = NaN, which lit nothing and, through the Ultra bloom, blacked out the whole frame
         if (!o.geometry.attributes.normal) { o.geometry.computeVertexNormals(); o.geometry.userData.madeNormals = true; }
         if (!o.userData.origMat) o.userData.origMat = o.material;
+        if (rig.isType2 || rig.isPbrRig) {
+          const om = o.userData.origMat;
+          this.type2Mats = this.type2Mats || new Map();
+          if (om && !this.type2Mats.has(om.uuid)) {
+            const c = om.clone(); c.envMapIntensity = 1.08;
+            if (rig.isType2 && !COARSE) {
+              const nm = (om.name || "").toLowerCase();
+              const grp = nm.includes("wood") ? "wood" : nm.includes("receiver") ? "receiver" : nm.includes("magazine") ? "magazine" : nm.includes("parts") ? "parts" : null;
+              if (grp) {
+                const a8 = tex(`textures/ak47_8k/${grp}_albedo_8k.webp`, true, 1); a8.flipY = false;
+                const n8 = tex(`textures/ak47_8k/${grp}_normal_8k.webp`, false, 1); n8.flipY = false;
+                const o8 = tex(`textures/ak47_8k/${grp}_orm_8k.webp`, false, 1); o8.flipY = false;
+                c.map = a8; c.normalMap = n8; c.roughnessMap = o8; c.metalnessMap = o8; c.aoMap = o8;
+                c.needsUpdate = true;
+              }
+            }
+            this.type2Mats.set(om.uuid, c);
+          }
+          let m = om ? this.type2Mats.get(om.uuid) : M.steel;
+          if (rig.skin === "glass") m = glassPartMat(name, /bolt|trigger/i.test(name));
+          else if (rig.skin && rig.skin !== "factory") { const sm = skinMaterial(rig.skin); if (sm) m = sm; }
+          if (cond !== "clean" && condSet && condSet[cond]) {
+            const key = m.uuid + cond; if (!this.condCache.has(key)) this.condCache.set(key, condMaterial(m, cond)); m = this.condCache.get(key);
+          }
+          o.material = m; o.castShadow = rig.skin !== "glass"; o.receiveShadow = this.quality === "ultra"; o.renderOrder = rig.skin === "glass" ? (m.opacity > 0.3 ? 3 : 4) : 0;
+          return;
+        }
         if (cls === "wood" || cls === "steel" || cls === "brass" || cls === "phosphate") boxUV(o, cls === "wood" ? (gun === "AK" ? 3.2 : 2.2) : 14);
         let m = isCase && caseMat ? caseMat : (M[cls] || M.steel);
         if (gun === "GAT" && !isCase) {   // the Vykhor-6 keeps the GLB's own materials (steel, titanium, polymer, copper...), lifted so the environment shows them
@@ -436,7 +444,7 @@ export class Look {
         }
         if (gun === "AK" && !isCase && M.akPark) m = cls === "wood" ? M.akWood : cls === "steel" ? (AK_BLUED.test(name) ? M.akBlued : AK_CARRIER.test(name) ? M.akCarrier : M.akPark) : cls === "phosphate" ? M.akPhos : m;
         if (rig.skin === "glass") m = glassPartMat(name, !["steel", "wood", "bakelite"].includes(cls));
-        else if (rig.skin && rig.skin !== "factory" && (cls === "steel" || cls === "wood" || cls === "bakelite" || (gun === "GAT" && !isCase && !/brass|copper|bullet|case|round|primer|belt/i.test(name)))) { const sm = skinMaterial(rig.skin); if (sm) { m = sm; if (sm.map) boxUV(o, 6); } }
+        else if (rig.skin && rig.skin !== "factory" && (cls === "steel" || cls === "wood" || cls === "bakelite")) { const sm = skinMaterial(rig.skin); if (sm) { m = sm; if (sm.map) boxUV(o, 6); } }
         if (cond !== "clean" && condSet[cond] && condSet[cond].includes(name)) {
           const key = m.uuid + cond; if (!this.condCache.has(key)) this.condCache.set(key, condMaterial(m, cond)); m = this.condCache.get(key);
         }
@@ -449,17 +457,6 @@ export class Look {
   }
   // split each outer shell part at the gun's lateral centre plane (world z = 0): the half facing the default camera
   // (+z) becomes glass, the far half stays opaque. The glass copy is a child of the part, so it moves with the slide.
-  setStaticSkin(root, skin) {
-    if (!root) return;
-    const sm = skin && skin !== "factory" ? skinMaterial(skin) : null;
-    root.traverse((o) => {
-      if (!o.isMesh) return;
-      if (!o.userData.__origMat) o.userData.__origMat = o.material;
-      if (!sm) { o.material = o.userData.__origMat; return; }
-      if (sm.map && !o.geometry.attributes.uv) boxUV(o, 6);
-      o.material = sm;
-    });
-  }
   setSkin(rig, skin) { rig.skin = SKINS.includes(skin) ? skin : "factory"; this.dress(rig); }
   setCaseMat(rig, mat) { if ((rig.caseMat || null) === (mat || null) && rig.dressedCase) return; rig.caseMat = mat || null; rig.dressedCase = true; this.dress(rig); }
   setCondition(rig, cond) { if ((rig.cond || "clean") === cond && rig.dressedCond) return; rig.cond = cond; rig.dressedCond = true; this.dress(rig); }
@@ -469,6 +466,12 @@ export class Look {
   // receiver, dust cover, gas tube, handguards. Parts lying wholly on the near side over the works count too.
   shellParts(rig) {
     if (rig.shellParts) return rig.shellParts;
+    if (rig.isType2 || rig.isPbrRig) {
+      const rec = rig.container.getObjectByName("AK47_Type2_receiver") || rig.container.getObjectByName("ext_dust_cover");
+      rig.shellParts = rec ? [rec] : [];
+      rig.shellNames = rig.shellParts.map((p) => p.name);
+      return rig.shellParts;
+    }
     const kids = rig.container.children;
     if (rig.gun !== "AK") return (rig.shellParts = SHELL[rig.gun].map((n) => rig.container.getObjectByName(n)).filter(Boolean));   // by name anywhere under the model: a part can sit in a pivot (the Vykhor-6 feeder cover swings on one)
     rig.outer.updateMatrixWorld(true);

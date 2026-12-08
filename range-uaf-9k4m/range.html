@@ -377,7 +377,7 @@ button.fire.safe{filter:grayscale(.7)}
         <label for="modelPicker" id="modelPickerLabel" style="font-size:12px;font-weight:700;color:#38bdf8;white-space:nowrap;">Choose Model ▾</label>
         <select id="modelPicker" aria-label="Select Model" style="min-width:260px;background:#182234;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:7px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;">
         <optgroup label="Current Featured Weapons (Click to Load)">
-          <option value="veh:ak47-type2-m7">AK-47 Type 2 (m8r2 + PSO-1 Hybrid r6 — CURRENT)</option>
+          <option value="gun:AK">AK-47 Type 2 (8K Rigged v2 — CURRENT)</option>
           <option value="gun:FORT12">Fort-12 v4.1 (4K Rigged)</option>
           <option value="gun:SVD">SVD Dragunov (4K Rigged)</option>
           <option value="gun:MAK">Makarov PM</option>
@@ -443,7 +443,7 @@ button.fire.safe{filter:grayscale(.7)}
       <p class="viewline" id="viewline"><span id="gamehint" class="gamehint" role="status" aria-live="polite"></span> <span id="roomhud" class="roomhud" hidden></span></p>
       <div class="eve-hud-top" id="eveHudTop" role="region" aria-label="Weapon and Asset Selector">
         <div class="eve-quick-guns" id="eveQuickGuns">
-          <button type="button" class="eve-pill" data-pick="veh:ak47-type2-m7">AK-47 Type 2 (m8r2 + PSO-1 r6)</button>
+          <button type="button" class="eve-pill" data-pick="gun:AK">AK-47 Type 2 (8K Rigged v2)</button>
           <button type="button" class="eve-pill" data-pick="veh:makarov-hd">Makarov PM (4K HD)</button>
           <button type="button" class="eve-pill" data-pick="veh:owner-magnum-revolver">Magnum Revolver</button>
           <button type="button" class="eve-pill" data-pick="veh:svd-16k-hd">SVD Dragunov + PSO-1</button>
@@ -472,7 +472,7 @@ button.fire.safe{filter:grayscale(.7)}
         <div class="gunview" id="view-gatling" hidden><canvas id="gl-gatling" aria-label="3D view of the Tempest Gatling; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
         <div class="gunview" id="view-vehicle" hidden><canvas id="gl-vehicle" aria-label="3D view of the weapon or vehicle; drag to orbit, two-finger pinch or scroll to zoom"></canvas></div>
         <div class="vbar" hidden>
-          <div class="grp"><label><input type="checkbox" id="cut"> Cutaway</label><label><input type="checkbox" id="glass" checked> Glass side</label><label><input type="checkbox" id="autorot"> Auto-rotate</label>
+          <div class="grp"><label><input type="checkbox" id="cut"> Cutaway</label><label><input type="checkbox" id="glass"> Glass side</label><label><input type="checkbox" id="autorot"> Auto-rotate</label>
             <select id="cam" aria-label="Camera"><option value="gun">Gun</option><option value="target">Target</option><option value="shoulder">Over-shoulder</option></select></div>
           <div class="grp"><button type="button" id="resetView">Reset view</button><button type="button" id="fs" aria-pressed="false">Maximize</button><button type="button" id="trueFs" title="Browser full screen: comments are not available there">True full screen</button></div>
         </div>
@@ -483,7 +483,7 @@ button.fire.safe{filter:grayscale(.7)}
         <div id="loading" hidden style="pointer-events:none;">Loading model...</div>
         <div id="eveEmptyPrompt">
           <div class="eve-title">PHOTONBOUNCE TACTICAL RANGE // SELECT A WEAPON ABOVE</div>
-          <div class="eve-sub">Tap AK-47 Type 2 (m8r2 + PSO-1 r6) or any weapon in the bar above. Drag to orbit · Two-finger pinch or scroll to zoom.</div>
+          <div class="eve-sub">Tap AK-47 Type 2 (8K Rigged v2) or any weapon in the bar above. Drag to orbit · Two-finger pinch or scroll to zoom.</div>
         </div>
       </div>
 
@@ -666,8 +666,8 @@ const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n
 const arrow = (s) => String(s).replace(/ -> /g, " → ");
 
 const GUNS = {
-  AK: { name: "AK Claude", modes: [["safe", "SAFE"], ["auto", "AUTO"], ["semi", "SEMI"]], dists: [1.5, 25, 100, 300],   // 5 ft (1.5 m) close paper target default + long range
-        models: { asm: "models/ak-claude.glb.gz.b64.txt", cut: "models/ak-claude-cutaway.glb.gz.b64.txt" }, cip: 355, ext: EXT.AK,
+  AK: { name: "AK-47 Type 2 (8K Rigged v2)", modes: [["safe", "SAFE"], ["auto", "AUTO"], ["semi", "SEMI"]], dists: [1.5, 25, 100, 300],
+        models: { asm: "models/ak47-type2-rigged-v2.glb.gz.b64.txt", cut: "models/ak47-type2-rigged-v2.glb.gz.b64.txt" }, cip: 355, ext: EXT.AK,
         tgtW: { 1.5: 45, 25: 30, 100: 50, 300: 100 }, cal: 7.92 },
   MAK: { name: "Makarov Claude", modes: [["semi", "SEMI (first pull double action)"]], dists: [1.5, 10, 25, 50],
         models: { asm: "models/makarov-claude.glb.gz.b64.txt", cut: "models/makarov-claude-cutaway.glb.gz.b64.txt" }, cip: 160, ext: EXT.MAK,
@@ -679,7 +679,7 @@ const GUNS = {
 // TEMPEST-7 (owner 20 Nov, thread 07934cef "have both in shooting range and board"): the Vykhor-7 GLB (vykhor7-gun, 824 KB, no textures, mudel-master
 // exacto-sim/vykhor7/glb), driven by the same rotary-gun sim as the Tempest-6; its nodes are mapped at load (spin_pivot spins, barrel_<r1..l1> are the bores).
 const GAT7_URL = "models/tempest7.glb.gz.b64.txt", GAT7_CUT_URL = "models/drone-vykhor7-cut.glb";
-const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-c147-glass-pso1.glb.gz.b64.txt";
+const FORT12_URL = "models/fort12-v41-rigged.glb.gz.b64.txt", SVD_URL = "models/svd-4k-rigged.glb.gz.b64.txt";
 const CAPS = { AK: [30, 75], MAK: [8, 12], GAT: [120, 1000] };   // standard, extended (the Tempest-6's extended feed is the 1,000-round backpack)
 const VIEW_IDS = { AK: ["gl", "view-ak47"], MAK: ["gl-makarov", "view-makarov"], GAT: ["gl-gatling", "view-gatling"], VEH: ["gl-vehicle", "view-vehicle"] };
 let GAME = prefs.game === true;   // game controls (click-to-fire): OFF by default again (owner, 18 Nov): left-drag orbits, wheel/pinch zooms, right-drag/two-finger pans, a click never fires
@@ -735,7 +735,7 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-2, 1,
 let dirty = true;
 // ---- NPCs downrange (toolbar toggle): a Ukrainian and a Russian private, 15 m apart, 25 m out, idling and switching to AIM when the gun fires.
 // Lazy: nothing is fetched until the toggle is first switched on. SkeletonUtils.clone keeps each skinned body independent; an AnimationMixer per body plays idle / aim.
-const NPC = { on: false, ready: false, loading: null, group: null, list: [], files: { ua: "models/npc-ua-private.glb.gz.b64.txt", ru: "models/npc-ru-private.glb.gz.b64.txt" }, ak: "models/ak-claude.glb.gz.b64.txt", dist: 25, gap: 15, holdS: 2.5, ground: 0, mx: 0, mz: 0 };
+const NPC = { on: false, ready: false, loading: null, group: null, list: [], files: { ua: "models/npc-ua-private.glb.gz.b64.txt", ru: "models/npc-ru-private.glb.gz.b64.txt" }, ak: "models/ak47-type2-rigged-v2.glb.gz.b64.txt", dist: 25, gap: 15, holdS: 2.5, ground: 0, mx: 0, mz: 0 };
 let userMoved = false;
 function setSceneBg() { scene.background = new THREE.Color(css("--scene") || "#e9e7e1"); dirty = true; }
 setSceneBg();
@@ -904,7 +904,7 @@ function addTrigger(rig, node, axis, extra) {
   const sign = c1.sub(c0).dot(rig.rear) >= 0 ? 1 : -1;
   rig.trig = { pv, axis, sign, v: 0, ang: 10 * Math.PI / 180, da: false, name: node.name };
 }
-function poseTrigger(rig) { const T = rig.trig; if (T) T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
+function poseTrigger(rig) { const T = rig.trig; if (!T) return; if (T.bone) { T.bone.b.quaternion.copy(T.bone.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(T.bone.latL, T.v * T.ang)); return; } T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
 function stepTrigger(rawDt) {
   const r = activeRig, T = r && r.trig; if (!T) return;
   const f = S.speed, since = CLOCK.t - (S.pressAt == null ? -1e9 : S.pressAt);
@@ -968,6 +968,7 @@ function fitRound(caseNode, jacketNode, unit, fixedAxis) {
 }
 // replace the geometry of one round's part nodes with the real-parts versions; `parts` = {case, primer, mix, powder, jacket, lead, core} (nodes may be missing: extra parts are added as children of the case)
 function applyRound(rig, parts, calKey, opts = {}) {
+  if (!parts || !parts.case) return false;
   const c = CART[calKey], M = fitRound(parts.case, parts.jacket, rig.unit, opts.fixedAxis); if (!M) return false;
   const full = cartGeos(c, false), lod = cartGeos(c, true), put = (node, geo) => { if (!node) return; geo = geo.clone().applyMatrix4(M); if (node.isMesh) { node.geometry.dispose(); node.geometry = geo; } else node.traverse((m) => { if (m.isMesh && !m.userData.cartDone) { m.geometry.dispose(); m.geometry = geo; m.userData.cartDone = true; } }); };
   const lodOf = (g) => g.clone().applyMatrix4(M);
@@ -988,14 +989,56 @@ function buildRig(gltf, gun) {
   outer.add(orient); orient.add(gltf.scene);
   orient.rotation.y = gun === "AK" ? Math.PI : -Math.PI / 2;
   const byName = (n) => gltf.scene.getObjectByName(n);
-  const barrel = byName("barrel"), container = barrel.parent;
-  const unit = 1 / container.scale.x;                        // local units per metre
+  const type2Root = byName("AK47_Type2_Rig");
+  const isType2 = gun === "AK" && !!type2Root;
+  const isPbrRig = !isType2 && !!byName("root_weapon");
+  const barrel = byName("barrel") || byName("AK47_Type2_parts") || gltf.scene;
+  const container = type2Root || (barrel.parent || gltf.scene);
+  const unit = 1 / (container.scale.x || 1);
   const rear = gun === "AK" ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
   const names = []; container.traverse((o) => { if (o.name && o.parent === container) names.push(o.name); });
   const nodes = (pred) => container.children.filter((o) => pred(o.name));
-  const rig = { gun, outer, orient, container, unit, rear, parts: {}, kick: 0 };
+  const rig = { gun, isType2, isPbrRig, outer, orient, container, unit, rear, parts: {}, kick: 0 };
   const save = (arr) => arr.map((n) => ({ n, base: n.position.clone() }));
-  if (gun === "AK") {
+  if (gun === "AK" && isType2) {
+    const findBone = (n) => { let b = null; gltf.scene.traverse((o) => { if (!b && o.isBone && o.name === n) b = o; }); return b; };
+    const meshByName = (n) => container.children.find((o) => o.isMesh && o.name === n);
+    outer.updateMatrixWorld(true);
+    const localVec = (bone, worldDir) => {
+      if (!bone || !bone.parent) return worldDir.clone();
+      bone.parent.updateMatrixWorld(true);
+      return worldDir.clone().transformDirection(new THREE.Matrix4().copy(bone.parent.matrixWorld).invert()).normalize();
+    };
+    const mkBone = (n) => {
+      const b = findBone(n); if (!b) return null;
+      return { b, basePos: b.position.clone(), baseQuat: b.quaternion.clone(), rearL: localVec(b, new THREE.Vector3(-1, 0, 0)), downL: localVec(b, new THREE.Vector3(0, -1, 0)), latL: localVec(b, new THREE.Vector3(0, 0, 1)) };
+    };
+    rig.bones = { bolt: mkBone("bolt_carrier"), trig: mkBone("trigger"), mag: mkBone("magazine"), safe: mkBone("safety_selector"), stock: mkBone("stock") };
+    rig.magMesh = meshByName("magazine");
+    const recMesh = meshByName("AK47_Type2_receiver");
+    if (recMesh && !container.getObjectByName("ak47_underside_plate")) {
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.074, 0.008, 0.035), recMesh.material);
+      plate.name = "ak47_underside_plate"; plate.position.set(-0.031, 0.048, 0.0115);
+      plate.castShadow = true; plate.receiveShadow = true; container.add(plate);
+    }
+    rig.carrier = []; rig.bolt = null;
+    rig.hammerAxis = "z"; rig.hammerFired = 75 * Math.PI / 180; rig.hammerCockedIsModel = true;
+    rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
+    rig.magNodes = rig.magMesh ? [{ n: rig.magMesh, base: rig.magMesh.position.clone() }] : [];
+    if (rig.bones.safe) rig.selector = { bone: rig.bones.safe, z0: 0 };
+    if (rig.bones.trig) rig.trig = { bone: rig.bones.trig, v: 0, ang: 14 * Math.PI / 180, da: false, name: "trigger" };
+    rig.X = { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke };
+  } else if (isPbrRig) {
+    if (gun === "AK") orient.rotation.y = Math.PI / 2;
+    rig.carrier = save([byName("bone_bolt_slide")].filter(Boolean));
+    rig.bolt = null; rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
+    rig.magNodes = save([byName("bone_magazine")].filter(Boolean));
+    const sel = byName("bone_selector"); if (sel) rig.selector = { n: sel, z0: sel.rotation.z };
+    const tr = byName("bone_trigger"); if (tr) rig.trig = { pv: tr, axis: "z", sign: 1, v: 0, ang: 12 * Math.PI / 180, da: false, name: "bone_trigger" };
+    rig.X = gun === "AK"
+      ? { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke }
+      : { eject: -MAK.V.ejector_z / 1000, case: MAK.V.case_len / 1000, feed: MAK.C.x_feed, cock0: 0, cock1: 0.012, stroke: MAK.V.slide_travel / 1000 };
+  } else if (gun === "AK") {
     const L = (u, v, w) => new THREE.Vector3((u / 1000 - container.position.x) * unit, (v / 1000 - container.position.y) * unit, (w / 1000 - container.position.z) * unit);
     rig.carrier = save(["bolt_carrier", "piston", "piston_rivet"].map(byName).filter(Boolean));
     const boltNodes = ["bolt", "extractor", "firing_pin"].map(byName).filter(Boolean);
@@ -1059,7 +1102,7 @@ function buildRig(gltf, gun) {
   rig.flash = fl; rig.flashLight = light;
   rig.pose = { x: 0, h: gun === "AK" ? 1 : 0, caseOff: 0, caseVis: true, bulletVis: true, roundOff: 0, mag: 0 };
   look.glassOn = $("glass").checked; look.dress(rig);
-  if (gun === "MAK") { try { closeMakGaps(rig, byName); } catch (e) { console.error("mak gaps", e); } }
+  if (gun === "MAK" && !rig.isPbrRig) { try { closeMakGaps(rig, byName); } catch (e) { console.error("mak gaps", e); } }
   if (S.cut) cutCartridges(rig);
   return rig;
 }
@@ -1083,10 +1126,24 @@ function closeMakGaps(rig, byName) {
 }
 
 function applyPose(rig, p) {
-  if (rig.gun === "GAT") { rig.pose = { ...p }; return; }   // the rotary gun has no carrier to pose; the rotor turns in the frame loop
+  if (rig.gun === "GAT") { rig.pose = { ...p }; return; }
+  if (rig.isType2 && rig.bones) {
+    const B = rig.bones;
+    if (B.bolt) B.bolt.b.position.copy(B.bolt.basePos).addScaledVector(B.bolt.rearL, p.x || 0);
+    if (B.mag) {
+      B.mag.b.position.copy(B.mag.basePos).addScaledVector(B.mag.downL, p.magOff || 0);
+      B.mag.b.quaternion.copy(B.mag.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.mag.latL, -(p.magRock || 0)));
+    }
+    if (rig.magMesh) rig.magMesh.visible = !p.magOut && !rig.stockHidden;
+    if (B.stock) {
+      const flex = (rig.kick || 0) * 0.06;
+      B.stock.b.quaternion.copy(B.stock.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.stock.latL, flex));
+    }
+    rig.pose = { ...p }; dirty = true; return;
+  }
   const U = rig.unit, r = rig.rear;
   for (const { n, base } of rig.carrier) n.position.copy(base).addScaledVector(r, p.x * U);
-  if (rig.gun === "AK") {
+  if (rig.gun === "AK" && rig.bolt) {
     const X = rig.X;
     const boltTravel = Math.max(0, p.x - X.unlocked);
     const rot = Math.min(1, Math.max(0, (p.x - X.free) / (X.unlocked - X.free))) * AK.C.K.BOLT_ROT * Math.PI / 180;
@@ -2054,11 +2111,11 @@ function doFire(inBurst = false) {
   S.shotLog.push({ t: now, sched: inBurst ? S.curSched : (S.firstSched ?? now), type: ev.type, auto: inBurst, cyc: ev.cyc || null });
   if (ev.type === "blocked" || ev.type === "click") {
     msg(ev.text, ev.type === "blocked");
-    if (ev.type === "click" && !wasLocked) audio.dry(S.gun);       // the hammer falls on an empty chamber
+    if (ev.type === "click" && !wasLocked) { audio.dry(S.gun); if (activeRig && activeRig.isType2) playAkV2Wav("trigger"); }       // the hammer falls on an empty chamber
     if (ev.type === "click" && activeRig && S.gun === "MAK") applyPose(activeRig, { ...activeRig.pose, h: 0 });
     refresh(); maybeAutoReload(); return ev;
   }
-  S.lastShotAudio = ev.gat ? audio.gatShot(ev, { noDrop: true, grit: gritOf(), suppressed: !!(S.att && S.att.supp) }) : audio.shot(ev, { noDrop: !!activeRig && !reduceMQ.matches, grit: gritOf(), suppressed: !!(S.att && S.att.supp) });
+  S.lastShotAudio = ev.gat ? audio.gatShot(ev, { noDrop: true, grit: gritOf(), suppressed: !!(S.att && S.att.supp) }) : audio.shot(ev, { noDrop: !!activeRig && !reduceMQ.matches, grit: gritOf(), suppressed: !!(S.att && S.att.supp) }); if (activeRig && activeRig.isType2) { playAkV2Wav("fire", 0, 0.95); playAkV2Wav("bolt", 45, 0.65); }
   if (ev.randomJam && ev.randomJam !== "misfire") later(0.07 * S.speed, () => audio.event(ev.randomJam === "stovepipe" ? "jam_stovepipe" : "jam_dbl_feed", S.gun));
   else if (ev.randomJam === "misfire") audio.event("jam_click", S.gun);
   S.shotNo += 1; S.lastEv = ev; npcOnShot();
@@ -2107,7 +2164,7 @@ function startReload(auto = false) {
   const needRack = !st0.chambered && !st0.jam, slideLocked = !!st0.locked, T = reloadTimes(gun, needRack);
   S.reloading = true; $("fire").classList.add("held"); const tStart = CLOCK.t;
   msg(auto ? "Magazine empty: auto-reload..." : "Reloading: magazine out...");
-  audio.magOut(gun);
+  audio.magOut(gun); if (activeRig && activeRig.isType2) playAkV2Wav("mag_out", 0, 0.9);
   const step = (t, fn) => later(t * f, () => { if (token === S.reloadToken) fn(); });
   const rig0 = activeRig;
   if (rig0 && rig0.magNodes && rig0.magNodes.length) {
@@ -2118,7 +2175,7 @@ function startReload(auto = false) {
   }
   if (gun === "GAT") startGatReload(rig0, step, T, f);
   step(T.insert, () => {
-    audio.magIn(gun);
+    audio.magIn(gun); if (activeRig && activeRig.isType2) playAkV2Wav("mag_in", 0, 0.9);
     const { racked } = S.session.reload();
     S.lastReloadRacked = racked;
     logLine(esc(`Reload: fresh magazine (${S.session.status().mag} rounds)${racked ? (gun === "MAK" ? ", slide released to chamber, hammer decocked" : ", charging handle racked") : ""}.`), "clear");
@@ -2126,7 +2183,7 @@ function startReload(auto = false) {
     if (activeRig && !racked) applyPose(activeRig, { ...restPose() });
   });
   if (needRack) step(T.rack, () => {
-    audio.rack(gun, { eject: null, slideRelease: gun === "MAK" && slideLocked });
+    audio.rack(gun, { eject: null, slideRelease: gun === "MAK" && slideLocked }); if (activeRig && activeRig.isType2) playAkV2Wav("bolt", 0, 0.9);
     if (activeRig) startRack(null, restPose(), gun === "MAK" && slideLocked);
   });
   step(T.done, () => {
@@ -2169,7 +2226,7 @@ function clearRandom(type) {
     msg("Strip the magazine..."); audio.event("clear_mag_strip", gun); if (rig && rig.magNodes && rig.magNodes.length) { if (reduceMQ.matches) applyPose(rig, { ...rig.pose, magOut: true }); else animMagOut(rig, step, 0, false); }
     step(0.45, () => { msg("Rack once: the stuck case comes out..."); rack(true, false); });
     step(1.25, () => { msg("Rack twice: the double-fed round falls free..."); rack(true, true); });
-    step(2.05, () => { msg("Reload: magazine back in..."); audio.magIn(gun); if (rig && rig.magNodes && rig.magNodes.length) { if (reduceMQ.matches) applyPose(rig, { ...rig.pose, magOut: false }); else animMagIn(rig, step, 0, null); } });
+    step(2.05, () => { msg("Reload: magazine back in..."); audio.magIn(gun); if (activeRig && activeRig.isType2) playAkV2Wav("mag_in", 0, 0.9); if (rig && rig.magNodes && rig.magNodes.length) { if (reduceMQ.matches) applyPose(rig, { ...rig.pose, magOut: false }); else animMagIn(rig, step, 0, null); } });
     step(2.5, () => { msg("Rack: chamber a round..."); rack(false); });
     tEnd = 3.25;
   }
@@ -2313,7 +2370,31 @@ $("distSeg").addEventListener("click", (e) => {
   S.impacts = []; drawTarget(); placeRange(); roomTarget();
 });
 $("mode").addEventListener("change", () => { S.mode[S.gun] = $("mode").value; if (S.gun === "GAT") S.session.setRate(S.mode.GAT); $("fire").classList.toggle("safe", S.gun === "AK" && S.mode.AK === "safe"); syncModeBtn(); });
-function applySelector3D() { const r = activeRig; if (!r || !r.selector) return; r.selector.n.rotation.z = r.selector.z0 + ({ safe: 0, auto: 23, semi: 46 }[S.mode.AK] || 0) * Math.PI / 180; dirty = true; }
+const AKV2_WAVS = { fire: "sounds/ak47_v2/ak47_fire.wav", bolt: "sounds/ak47_v2/ak47_bolt_cycle.wav", mag_out: "sounds/ak47_v2/ak47_mag_out.wav", mag_in: "sounds/ak47_v2/ak47_mag_in.wav", safety: "sounds/ak47_v2/ak47_safety_click.wav", trigger: "sounds/ak47_v2/ak47_trigger_click.wav" };
+let akV2Ctx = null; const akV2Bufs = {};
+function unlockAkV2Audio() { try { if (!akV2Ctx) akV2Ctx = new (window.AudioContext || window.webkitAudioContext)(); if (akV2Ctx.state === "suspended") akV2Ctx.resume(); } catch {} }
+document.addEventListener("pointerdown", unlockAkV2Audio, { passive: true });
+document.addEventListener("keydown", unlockAkV2Audio, { passive: true });
+function playAkV2Wav(key, delayMs = 0, gainVal = 0.92) {
+  const url = AKV2_WAVS[key]; if (!url) return;
+  const go = () => {
+    try {
+      unlockAkV2Audio();
+      if (akV2Ctx && akV2Bufs[key]) { const s = akV2Ctx.createBufferSource(); s.buffer = akV2Bufs[key]; const g = akV2Ctx.createGain(); g.gain.value = gainVal; s.connect(g); g.connect(akV2Ctx.destination); s.start(0); return; }
+      if (akV2Ctx && !akV2Bufs[key + "_l"]) { akV2Bufs[key + "_l"] = true; fetch(url).then((r) => r.arrayBuffer()).then((ab) => akV2Ctx.decodeAudioData(ab)).then((b) => { akV2Bufs[key] = b; }).catch(() => {}); }
+      const el = new Audio(url); el.volume = Math.min(1, gainVal); el.play().catch(() => {});
+    } catch {}
+  };
+  if (delayMs > 0) setTimeout(go, delayMs); else go();
+}
+function applySelector3D(withSound = false) {
+  const r = activeRig; if (!r || !r.selector) return;
+  const deg = ({ safe: 0, auto: 23, semi: 46 }[S.mode.AK] || 0) * Math.PI / 180;
+  if (r.selector.bone) { const B = r.selector.bone; B.b.quaternion.copy(B.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.latL, deg)); }
+  else if (r.selector.n) r.selector.n.rotation.z = r.selector.z0 + deg;
+  if (withSound && r.isType2) playAkV2Wav("safety");
+  dirty = true;
+}
 function syncModeBtn() { applySelector3D(); const G = GUNS[S.gun]; const m = G.modes.find(([v]) => v === S.mode[S.gun]) || G.modes[0]; const b = $("modeBtn"), t = m[1].split(" ")[0]; setLbl(b, t); b.setAttribute("aria-label", "Fire selector: " + t + (G.modes.length > 1 ? " (tap to switch)" : "")); b.title = b.getAttribute("aria-label"); b.disabled = G.modes.length < 2; }
 function setLbl(b, t) { const v = b.querySelector(".val"); if (v) { v.textContent = t; v.hidden = !t || t === "CLEAR"; return; } const l = b.querySelector(".lbl"); if (l) l.textContent = t; else b.textContent = t; }
 $("modeBtn").addEventListener("click", () => { const G = GUNS[S.gun]; if (G.modes.length < 2) return; const i = G.modes.findIndex(([v]) => v === S.mode[S.gun]); S.mode[S.gun] = G.modes[(i + 1) % G.modes.length][0]; $("mode").value = S.mode[S.gun]; if (S.gun === "GAT") S.session.setRate(S.mode.GAT); $("fire").classList.toggle("safe", S.gun === "AK" && S.mode.AK === "safe"); syncModeBtn(); msg("Selector: " + $("modeBtn").textContent + (S.mode[S.gun] === "auto" ? " (hold FIRE)" : "")); });
@@ -3919,7 +4000,7 @@ $("npcs").addEventListener("change", async () => {
 //     claude.ai settles it (open the artifact with #asset=gatling and read the console). postMessage from the parent
 //     is the one method that does not depend on how the iframe URL is built, so the board should use it if the hash does not arrive.
 // The "Open in browser" link at the top carries the current asset hash, so a new tab opens on the same asset.
-const DEFAULT_ASSET = "ak47-type2-m7";   // newest playable AK-47 Type 2 m8r2 + PSO-1 Hybrid r6 (6 Dec direct order)
+const DEFAULT_ASSET = "ak";   // newest playable AK-47 Type 2 m8r2 + PSO-1 Hybrid r6 (6 Dec direct order)
 const ASSET_KEYS = ["ak", "makarov", "gatling", "tempest7", "tractor", "t64"];
 const ASSET_RE = new RegExp("^(?:asset=)?(" + ASSET_KEYS.join("|") + ")$", "i");
 // 4 Dec: any view-only model also opens by its manifest id (#asset=fort12-v51, #asset=veh:benz1886r) - the hub's "Open in range" links use it
