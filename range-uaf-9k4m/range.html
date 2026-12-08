@@ -1066,9 +1066,23 @@ function buildRig(gltf, gun) {
     rig.X = { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke };
   } else if (isPbrRig) {
     orient.rotation.y = gun === "AK" ? Math.PI / 2 : 0;   // SVD length along Z -> +X; Fort-12 length along X -> +X (zero 90-deg sideways muzzle flash!)
-    rig.carrier = save([byName("bone_bolt_slide")].filter(Boolean));
-    rig.bolt = null; rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
-    rig.magNodes = save([byName("bone_magazine")].filter(Boolean));
+    // Fort-12 Defect #2: seat protruding slide_stop_pin & slide_stop_lever flush against left frame wall above trigger
+    if (gun === "MAK") {
+      for (const pn of ["slide_stop_pin", "slide_stop_lever"]) {
+        const nd = byName(pn); if (nd) nd.position.z += 0.0022;
+      }
+    }
+    outer.updateMatrixWorld(true);
+    const pbrLocalVec = (node, worldDir) => {
+      if (!node || !node.parent) return worldDir.clone();
+      node.parent.updateMatrixWorld(true);
+      return worldDir.clone().transformDirection(new THREE.Matrix4().copy(node.parent.matrixWorld).invert()).normalize();
+    };
+    const bSlide = byName("bone_bolt_slide"), bMag = byName("bone_magazine");
+    rig.pbrSlide = bSlide ? { b: bSlide, basePos: bSlide.position.clone(), rearL: pbrLocalVec(bSlide, new THREE.Vector3(-1, 0, 0)) } : null;
+    rig.pbrMag = bMag ? { b: bMag, basePos: bMag.position.clone(), baseQuat: bMag.quaternion.clone(), downL: pbrLocalVec(bMag, gun === "MAK" ? new THREE.Vector3(-0.22, -0.975, 0) : new THREE.Vector3(0, -1, 0)) } : null;
+    rig.carrier = []; rig.bolt = null; rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
+    rig.magNodes = bMag ? [{ n: bMag, base: bMag.position.clone() }] : [];
     const sel = byName("bone_selector"); if (sel) rig.selector = { n: sel, z0: sel.rotation.z };
     const tr = byName("bone_trigger"); if (tr) rig.trig = { pv: tr, axis: "z", sign: 1, v: 0, ang: 12 * Math.PI / 180, da: false, name: "bone_trigger" };
     rig.X = gun === "AK"
@@ -1189,6 +1203,15 @@ function applyPose(rig, p) {
     if (B.stock) {
       const flex = (rig.kick || 0) * 0.06;
       B.stock.b.quaternion.copy(B.stock.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.stock.latL, flex));
+    }
+    rig.pose = { ...p }; dirty = true; return;
+  }
+  if (rig.isPbrRig) {
+    if (rig.pbrSlide) rig.pbrSlide.b.position.copy(rig.pbrSlide.basePos).addScaledVector(rig.pbrSlide.rearL, p.x || 0);
+    if (rig.pbrMag) {
+      rig.pbrMag.b.quaternion.copy(rig.pbrMag.baseQuat);   // preserve exact seated grip-well alignment (never identity()!)
+      rig.pbrMag.b.position.copy(rig.pbrMag.basePos).addScaledVector(rig.pbrMag.downL, p.magOff || 0);
+      rig.pbrMag.b.visible = !p.magOut;
     }
     rig.pose = { ...p }; dirty = true; return;
   }
@@ -2572,9 +2595,16 @@ $("jams").addEventListener("change", () => { S.jamRate = +$("jams").value; jamRn
 $("ambience").checked = !!prefs.ambience;
 $("ambience").addEventListener("change", () => { savePref("ambience", $("ambience").checked); audio.setAmbience($("ambience").checked); });
 // skin per gun, remembered per viewer
-const skinFor = (g) => (["factory", "worn", "glass", "gold", "chrome", "black", "pink", "camo", "damascus"].includes(prefs["skin_" + g]) ? prefs["skin_" + g] : "factory");
+const skinFor = (g) => (["factory", "glass", "gold", "chrome", "black", "pink", "camo", "damascus", "worn", "fde", "urban", "titanium", "arctic", "carbon"].includes(prefs["skin_" + g]) ? prefs["skin_" + g] : "factory");
 $("skin").value = skinFor(S.gun);
-$("skin").addEventListener("change", () => { const sk = $("skin").value; savePref("skin_" + S.gun, sk); for (const [k, r] of Object.entries(models)) if (k.startsWith(S.gun + ":")) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); } const vRig = (S.vehicle ? activeRig : null) || vehRig; if (vRig && vRig.outer && look.setStaticSkin) { look.setStaticSkin(vRig.outer, sk); litSkins(vRig.outer); if (sk === "camo" && isVehicleKey(S.vehicle)) camoVehicle(vRig.outer); } applySelector3D(); dirty = true; });
+$("skin").addEventListener("change", () => {
+  const sk = $("skin").value; savePref("skin_" + S.gun, sk);
+  if (activeRig && !S.vehicle) { look.setSkin(activeRig, sk); if (S.cut) cutCartridges(activeRig); }
+  for (const [k, r] of Object.entries(models)) if (r !== activeRig && (k.startsWith(S.gun + ":") || (S.sub && k.startsWith(S.sub.toUpperCase() + ":")))) { look.setSkin(r, sk); if (k.endsWith(":cut")) cutCartridges(r); }
+  const vRig = (S.vehicle ? activeRig : null) || vehRig;
+  if (vRig && vRig.outer && look.setStaticSkin) { look.setStaticSkin(vRig.outer, sk); litSkins(vRig.outer); if (sk === "camo" && isVehicleKey(S.vehicle)) camoVehicle(vRig.outer); }
+  applySelector3D(); dirty = true;
+});
 // Voxel is its own toggle now (owner, 18 Nov), saved apart from the skin; the blocks take the chosen skin's material. (An old saved skin "voxel" turns the toggle on.)
 if (["AK", "MAK", "GAT"].some((g) => prefs["skin_" + g] === "voxel")) { savePref("voxel", true); for (const g of ["AK", "MAK", "GAT"]) if (prefs["skin_" + g] === "voxel") savePref("skin_" + g, "factory"); }
 $("voxel").checked = !!prefs.voxel; $("voxel").addEventListener("change", () => { savePref("voxel", $("voxel").checked); $("voxWrap").hidden = !$("voxel").checked; });
