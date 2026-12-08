@@ -1065,7 +1065,7 @@ function buildRig(gltf, gun) {
     if (rig.bones.trig) rig.trig = { bone: rig.bones.trig, v: 0, ang: 14 * Math.PI / 180, da: false, name: "trigger" };
     rig.X = { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke };
   } else if (isPbrRig) {
-    if (gun === "AK") orient.rotation.y = Math.PI / 2;
+    orient.rotation.y = gun === "AK" ? Math.PI / 2 : 0;   // SVD length along Z -> +X; Fort-12 length along X -> +X (zero 90-deg sideways muzzle flash!)
     rig.carrier = save([byName("bone_bolt_slide")].filter(Boolean));
     rig.bolt = null; rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
     rig.magNodes = save([byName("bone_magazine")].filter(Boolean));
