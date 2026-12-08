@@ -1024,6 +1024,42 @@ function buildRig(gltf, gun) {
     rig.carrier = []; rig.bolt = null;
     rig.hammerAxis = "z"; rig.hammerFired = 75 * Math.PI / 180; rig.hammerCockedIsModel = true;
     rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
+    // 30-round CIP 7.62x39mm curved banana magazine stack + chambered/feeding round (Dmitri 10:34 CST order)
+    try {
+      const cg = cartGeos(CART["7.62x39"], true, 8);
+      const caseM = new THREE.MeshStandardMaterial({ color: 0xd6ad55, metalness: 0.88, roughness: 0.28 });
+      const bulM = new THREE.MeshStandardMaterial({ color: 0xc96f38, metalness: 0.92, roughness: 0.22 });
+      const mkRound = () => {
+        const g = new THREE.Group();
+        const cm = new THREE.Mesh(cg.case, caseM), bm = new THREE.Mesh(cg.jacket, bulM);
+        cm.scale.setScalar(0.001); bm.scale.setScalar(0.001);
+        g.add(cm, bm);
+        g.rotation.z = Math.PI / 2;   // orient bullet tip toward -X (muzzle)
+        return g;
+      };
+      const magStack = new THREE.Group(); magStack.name = "type2_mag_stack";
+      rig.type2MagSlots = [];
+      for (let i = 0; i < 30; i++) {
+        const u = i / 29;
+        const r = mkRound();
+        // Curved AK-47 banana arc: top feed lips (X=+0.025, Y=+0.056) down to floorplate (X=-0.058, Y=-0.108)
+        const ang = -0.18 - u * 0.52;
+        const rx = 0.025 - u * 0.083 - Math.sin(u * Math.PI) * 0.014;
+        const ry = 0.056 - u * 0.164;
+        const rz = 0.0115 + ((i % 2) ? 0.0038 : -0.0038);
+        r.position.set(rx, ry, rz);
+        r.rotation.z = Math.PI / 2 + ang;
+        magStack.add(r);
+        rig.type2MagSlots.push(r);
+      }
+      container.add(magStack);
+      rig.type2MagStack = magStack;
+      const ch = mkRound(); ch.name = "type2_chamber_round";
+      ch.position.set(-0.012, 0.079, 0.0115);
+      container.add(ch);
+      rig.type2Chamber = ch;
+      rig.type2ChamberBase = ch.position.clone();
+    } catch (e) { console.warn("type2 rounds", e); }
     rig.magNodes = rig.magMesh ? [{ n: rig.magMesh, base: rig.magMesh.position.clone() }] : [];
     if (rig.bones.safe) rig.selector = { bone: rig.bones.safe, z0: 0 };
     if (rig.bones.trig) rig.trig = { bone: rig.bones.trig, v: 0, ang: 14 * Math.PI / 180, da: false, name: "trigger" };
@@ -1135,6 +1171,21 @@ function applyPose(rig, p) {
       B.mag.b.quaternion.copy(B.mag.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.mag.latL, -(p.magRock || 0)));
     }
     if (rig.magMesh) rig.magMesh.visible = !p.magOut && !rig.stockHidden;
+    if (rig.type2MagStack) {
+      rig.type2MagStack.visible = !p.magOut && !rig.stockHidden;
+      rig.type2MagStack.position.set(0, -(p.magOff || 0), 0);
+      rig.type2MagStack.rotation.z = -(p.magRock || 0);
+      const cnt = Math.max(0, Math.min(30, p.mag != null ? p.mag : 30));
+      const slots = rig.type2MagSlots || [];
+      for (let i = 0; i < slots.length; i++) slots[i].visible = i < cnt;
+    }
+    if (rig.type2Chamber && rig.type2ChamberBase) {
+      const feeding = (p.roundOff || 0) > 0.001;
+      rig.type2Chamber.visible = !!(p.caseVis || p.bulletVis || feeding);
+      const xShift = (p.caseOff || 0) + (p.roundOff || 0);
+      const yLift = feeding ? -0.018 * Math.min(1, (p.roundOff || 0) / 0.04) : 0;
+      rig.type2Chamber.position.set(rig.type2ChamberBase.x + xShift, rig.type2ChamberBase.y + yLift, rig.type2ChamberBase.z);
+    }
     if (B.stock) {
       const flex = (rig.kick || 0) * 0.06;
       B.stock.b.quaternion.copy(B.stock.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(B.stock.latL, flex));
@@ -1417,6 +1468,29 @@ function placeRange() {
   const postH = grp.position.y - floor.mesh.position.y;
   for (const z of [-0.45 * W, 0.45 * W]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, postH, 0.04), new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 0.9 })); post.position.set(0.03, -postH / 2, z); grp.add(post); }
   for (const im of S.impacts) if (im.shown) addHole3D(im);
+  // Russian NPC standing directly behind the paper target, holding it in front of its torso (Dmitri 10:36 CST order)
+  if (!window.__ruTargetNpcPromise) {
+    window.__ruTargetNpcPromise = fetchGLB("models/npc-ru-private.glb.gz.b64.txt", "Russian NPC Target").then((gltf) => {
+      const mNpc = gltf.scene;
+      const nb = new THREE.Box3().setFromObject(mNpc), nsz = nb.getSize(new THREE.Vector3());
+      const sc = nsz.y > 0.05 ? (1.76 / nsz.y) : 1;
+      mNpc.scale.setScalar(sc);
+      const nb2 = new THREE.Box3().setFromObject(mNpc);
+      mNpc.position.y = -nb2.min.y;
+      mNpc.rotation.y = -Math.PI / 2;   // face shooter (-X)
+      const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
+      window.__ruTargetNpc = wrap;
+      return wrap;
+    }).catch((e) => { console.warn("ru target npc", e); return null; });
+  }
+  const attachRuNpc = (wrap) => {
+    if (!wrap || !tgt3.group) return;
+    if (wrap.parent !== tgt3.group) tgt3.group.add(wrap);
+    wrap.position.set(0.28, -postH, 0);
+    dirty = true;
+  };
+  if (window.__ruTargetNpc) attachRuNpc(window.__ruTargetNpc);
+  else window.__ruTargetNpcPromise.then(attachRuNpc);
   placeNpcs(groundY, m);
   look.catcher.visible = S.cam === "gun";
   setCam(S.cam, true);
@@ -1434,13 +1508,21 @@ function addHole3D(im) {
   grpH.position.set(im.x / 100, im.y / 100, 0.0012);      // paper-local metres: +x right, +y up
   grpH.userData.im = im; tgt3.paper.add(grpH); tgt3.holes.push(grpH); dirty = true;
 }
+const projGeo = new THREE.ConeGeometry(0.011, 0.055, 8); projGeo.rotateZ(-Math.PI / 2);
+const projMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4.5, 2.6, 0.7), toneMapped: false });
 function stepTracers(t) {
   for (let i = tgt3.tracers.length - 1; i >= 0; i--) {
     const tr = tgt3.tracers[i], u = (t - tr.t0) / tr.dur;
-    if (u >= 1.05) { scene.remove(tr.line); tr.line.geometry.dispose(); tgt3.tracers.splice(i, 1); dirty = true; continue; }
-    const head = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u))), tail = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u - 0.18)));
+    if (u >= 1.05) {
+      scene.remove(tr.line); tr.line.geometry.dispose();
+      if (tr.bullet) scene.remove(tr.bullet);
+      tgt3.tracers.splice(i, 1); dirty = true; continue;
+    }
+    const head = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u))), tail = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u - 0.25)));
     const pa = tr.line.geometry.attributes.position; pa.setXYZ(0, tail.x, tail.y, tail.z); pa.setXYZ(1, head.x, head.y, head.z); pa.needsUpdate = true;
-    tr.line.geometry.computeBoundingSphere(); dirty = true;
+    tr.line.geometry.computeBoundingSphere();
+    if (tr.bullet) tr.bullet.position.copy(head);
+    dirty = true;
   }
 }
 const tracerMat = new THREE.LineBasicMaterial({ color: new THREE.Color(4, 2.2, 0.8), toneMapped: false, transparent: true, opacity: 0.9 });
@@ -1477,7 +1559,8 @@ function launchBullet(ev, im) {
   later(tLeave, () => {
     const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
     const line = new THREE.Line(geo, tracerMat); line.frustumCulled = false; scene.add(line);
-    tgt3.tracers.push({ a, b, t0: CLOCK.t, dur: tArrive - tLeave, line });
+    const bullet = new THREE.Mesh(projGeo, projMat); bullet.position.copy(a); scene.add(bullet);
+    tgt3.tracers.push({ a, b, t0: CLOCK.t, dur: Math.max(0.16, tArrive - tLeave), line, bullet });
   });
   const gunNow = S.gun, sess = S.session;
   later(tArrive, () => {

@@ -421,6 +421,7 @@ export class Look {
                 const n8 = tex(`textures/ak47_8k/${grp}_normal_8k.webp`, false, 1); n8.flipY = false;
                 const o8 = tex(`textures/ak47_8k/${grp}_orm_8k.webp`, false, 1); o8.flipY = false;
                 c.map = a8; c.normalMap = n8; c.roughnessMap = o8; c.metalnessMap = o8; c.aoMap = o8;
+                if (grp === "wood") { c.color = new THREE.Color(0xd87c3e); c.roughness = 0.44; c.metalness = 0.0; }
                 c.needsUpdate = true;
               }
             }
@@ -468,7 +469,8 @@ export class Look {
     if (rig.shellParts) return rig.shellParts;
     if (rig.isType2 || rig.isPbrRig) {
       const rec = rig.container.getObjectByName("AK47_Type2_receiver") || rig.container.getObjectByName("ext_dust_cover");
-      rig.shellParts = rec ? [rec] : [];
+      const mag = rig.isType2 ? rig.container.children.find((o) => o.isMesh && o.name === "magazine") : null;
+      rig.shellParts = [rec, mag].filter(Boolean);
       rig.shellNames = rig.shellParts.map((p) => p.name);
       return rig.shellParts;
     }
