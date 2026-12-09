@@ -766,10 +766,11 @@ function makeView(gun) {
 }
 let renderer = null, controls = null, hqView = null;
 function useView(gun) {
-  const v = makeView(gun); renderer = v.renderer; controls = v.controls; hqView = v.hq;
-  for (const g of Object.keys(VIEWS)) VIEWS[g].controls.enabled = g === gun;
+  // Reuse single shared WebGL context (#gl / #view-ak47) so weapon/pistol/vehicle switches never hit a blank 2nd WebGL context & save GPU RAM
+  const v = makeView("AK"); renderer = v.renderer; controls = v.controls; hqView = v.hq;
+  controls.enabled = true;
   controls.autoRotate = S.autoRotate;
-  for (const [g, [, id]] of Object.entries(VIEW_IDS)) $(id).hidden = gun !== g;
+  for (const [g, [, id]] of Object.entries(VIEW_IDS)) $(id).hidden = g !== "AK";
   resize(); dirty = true;
 }
 const hemi = new THREE.HemisphereLight(0xffffff, 0x404040, 1.6); scene.add(hemi);
@@ -1162,6 +1163,19 @@ function buildRig(gltf, gun) {
       return worldDir.clone().transformDirection(new THREE.Matrix4().copy(node.parent.matrixWorld).invert()).normalize();
     };
     const bSlide = byName("bone_bolt_slide"), bMag = byName("bone_magazine");
+    if (gun === "AK" && bMag) {
+      // SVD reload fix: attach sibling ext_mag_* (excl. catch) & mag_round_* meshes onto bone_magazine so the 3D mag visibly drops & reseats on reload
+      const svdMagParts = [];
+      gltf.scene.traverse((o) => {
+        if (o !== bMag && o.name && (/^ext_mag_(?!catch)/i.test(o.name) || /^mag_round_\d+/i.test(o.name))) {
+          svdMagParts.push(o);
+        }
+      });
+      for (const o of svdMagParts) {
+        if (o.parent !== bMag) bMag.attach(o);
+      }
+      outer.updateMatrixWorld(true);
+    }
     rig.pbrSlide = bSlide ? { b: bSlide, basePos: bSlide.position.clone(), rearL: pbrLocalVec(bSlide, new THREE.Vector3(-1, 0, 0)) } : null;
     rig.pbrMag = bMag ? { b: bMag, basePos: bMag.position.clone(), baseQuat: bMag.quaternion.clone(), downL: pbrLocalVec(bMag, gun === "MAK" ? new THREE.Vector3(-0.22, -0.975, 0) : new THREE.Vector3(0, -1, 0)) } : null;
     rig.carrier = []; rig.bolt = null; rig.caseNodes = []; rig.bulletNodes = []; rig.magRounds = [[]];
@@ -1652,20 +1666,50 @@ function addHole3D(im) {
   grpH.position.set(im.x / 100, im.y / 100, 0.0012);      // paper-local metres: +x right, +y up
   grpH.userData.im = im; tgt3.paper.add(grpH); tgt3.holes.push(grpH);
 
-  // Add bullet wound + crimson blood spatter directly onto the Russian NPC standing in front of the target
+  // Add bullet wound + crimson blood spatter directly onto the Russian NPC body mesh (raycast hit + surface normal, centre-mass chest framed)
   const npcWrap = window.__ruTargetNpc;
   if (npcWrap && npcWrap.userData && npcWrap.userData.wounds && tgt3.group) {
     const npcH = npcWrap.scale.x || 1;
-    const localY = Math.max(0.12, Math.min(0.92, 0.5 + (im.y / 100) / npcH));
-    const localZ = Math.max(-0.22, Math.min(0.22, (im.x / 100) / npcH));
+    // Map paper-target impact onto centre-mass torso/chest (0.58..0.82 in normalized 1.0m NPC space)
+    const rawY = 0.70 + (im.y / 100) / npcH;
+    const localY = Math.max(0.56, Math.min(0.84, rawY));
+    const localZ = Math.max(-0.11, Math.min(0.11, (im.x / 100) / npcH));
     const woundGrp = new THREE.Group();
-    const splat = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.032, r * 5.2 / npcH), 14), new THREE.MeshBasicMaterial({ color: 0x8b0a14, transparent: true, opacity: 0.92, side: THREE.DoubleSide }));
-    const inner = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.016, r * 2.4 / npcH), 12), new THREE.MeshBasicMaterial({ color: 0x2a0205, side: THREE.DoubleSide }));
-    inner.position.z = 0.001;
+    const splat = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.026, r * 4.5 / npcH), 14), new THREE.MeshBasicMaterial({ color: 0x990b15, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.012, r * 2.1 / npcH), 12), new THREE.MeshBasicMaterial({ color: 0x1a0204, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -3 }));
+    inner.position.z = 0.0012;
     woundGrp.add(splat, inner);
-    woundGrp.rotation.y = -Math.PI / 2;   // face shooter (-X)
-    woundGrp.position.set(-0.14, localY, localZ);
+    npcWrap.updateMatrixWorld(true);
+    let placed = false;
+    try {
+      const mNpc = npcWrap.children[0];
+      if (mNpc) {
+        const wOrig = new THREE.Vector3(-0.6, localY, localZ).applyMatrix4(npcWrap.matrixWorld);
+        const wTgt = new THREE.Vector3(0.0, localY, localZ).applyMatrix4(npcWrap.matrixWorld);
+        const wDir = wTgt.clone().sub(wOrig).normalize();
+        const rc = new THREE.Raycaster(wOrig, wDir, 0.01, 1.5);
+        const hits = rc.intersectObject(mNpc, true);
+        if (hits && hits.length) {
+          const h = hits[0];
+          const lPt = npcWrap.worldToLocal(h.point.clone());
+          let lNorm = new THREE.Vector3(-1, 0, 0);
+          if (h.face) {
+            const wNorm = h.face.normal.clone().transformDirection(h.object.matrixWorld).normalize();
+            lNorm = wNorm.clone().transformDirection(npcWrap.matrixWorld.clone().invert()).normalize();
+            if (lNorm.x > 0) lNorm.negate();
+          }
+          woundGrp.position.copy(lPt).addScaledVector(lNorm, 0.006);
+          woundGrp.lookAt(woundGrp.position.clone().add(lNorm));
+          placed = true;
+        }
+      }
+    } catch {}
+    if (!placed) {
+      woundGrp.rotation.y = -Math.PI / 2;   // face shooter (-X)
+      woundGrp.position.set(-0.115, localY, localZ);
+    }
     npcWrap.userData.wounds.add(woundGrp);
+    npcWrap.updateMatrixWorld(true);
     const wp = new THREE.Vector3();
     woundGrp.getWorldPosition(wp);
     spawnBloodMist(wp);
@@ -2598,7 +2642,7 @@ function selectGat(want7) {   // switch between the two rotary guns (same sim, d
 }
 function setGun(g) {
   if (S.gun === g) return;
-  releaseFire(); S.gun = g;
+  releaseFire(); S.gun = g; userMoved = false;
   for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(gunBtnOn(b, g) && !S.vehicle));
   useView(S.vehicle ? "VEH" : g);
   clearFloor(); buildModeAndDist(); newSession(); showModel(); condEffects(); roomTarget();
