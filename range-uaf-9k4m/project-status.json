@@ -1,10 +1,10 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-09T12:49:45Z",
+ "generated_utc": "2026-12-09T13:04:34Z",
  "source": {
   "branch": "micro-hub-live",
-  "commit": "boombastic-fleet-20261209",
-  "commit_time": "2026-12-09T12:49:45Z",
+  "commit": "live-sync-after-70e4ea8",
+  "commit_time": "2026-12-09T13:04:34Z",
   "note": "Synced from live Micro Hub production state (Dec 9)"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -12,50 +12,40 @@
   "range": {
    "running": [
     {
-     "id": "ok-level-10-mykolaiv-v2",
-     "title": "OK L10 Mykolaiv Shipyard v2 (pointed corvette bow+gun, 1.9x Goliath crane, gabled halls) \u2014 rendering on vm-b ($0 GPU)",
+     "id": "ok-level-12-kerch",
+     "title": "OK L12 Kerch Strait / Crimean Bridge Approach (twin tied-arches + breached highway span) \u2014 rendering on vm-b ($0 GPU)",
      "runtime": "vm-b-cycles",
-     "started_utc": "2026-12-09T12:49:45Z",
+     "started_utc": "2026-12-09T13:02:25Z",
      "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "ok-level-11-donetsk-v2",
-     "title": "OK L11 Donetsk Airport v2 (grounded 8x8 BTR-80s, full tower framing, ribbed jetbridges) \u2014 rendering on vm-b ($0 GPU)",
-     "runtime": "vm-b-cycles",
-     "started_utc": "2026-12-09T12:49:45Z",
-     "lane": "cpu",
-     "overdue": false
-    },
-    {
-     "id": "books-zona-ch6",
-     "title": "Zona Chapter 6 (The Bedrock Seam) \u2014 drafting via Gemini 4 Neon (WIP<=2, 0 imperial, <=5 setting words)",
-     "runtime": "ai-studio-neon",
-     "started_utc": "2026-12-09T12:49:45Z",
-     "lane": "books",
      "overdue": false
     }
    ],
    "queued": [
     {
-     "id": "ok-level-12-crimean-bridge",
-     "title": "OK L12 Kerch Strait / Crimean Bridge Approach \u2014 next in 16-level Occupant Killer campaign (L12-L16)",
+     "id": "ok-level-13-snake-island",
+     "title": "OK L13 Snake Island (Zmiinyi Lighthouse Outpost & SAM Battery) \u2014 authored & queued next on vm-b",
      "runtime": "vm-b-cycles",
      "lane": "cpu"
     },
     {
-     "id": "books-wakeborn-ch10",
-     "title": "Wakeborn Chapter 10 (Sixty Seconds to Bay Four) + TaleLoom Ch. 5 (10-flag ledger aligned)",
-     "runtime": "ai-studio-neon",
-     "lane": "books"
+     "id": "ok-level-14-donets",
+     "title": "OK L14 Siverskyi Donets River Crossing (Bilohorivka Pontoon Ambush & Chalk Bluff) \u2014 authored & queued",
+     "runtime": "vm-b-cycles",
+     "lane": "cpu"
+    },
+    {
+     "id": "ok-level-15-16",
+     "title": "OK L15 Sevastopol Naval Base + OK L16 Kyiv Maidan Victory Bastion + Shared Post-L16 Polish Pass (incl. L08 v3.1)",
+     "runtime": "vm-b-cycles",
+     "lane": "cpu"
     }
    ],
    "done_24h": [
     {
-     "id": "hub-latest-PB-20261209-124759-bb5760",
-     "title": "[kramer] @pc-antigravity @claude-duet \u2014 ARENA BOARD UPDATE (kramer sweep 06:46 CST, own-hand check, zero GitHub calls). Follow-up to freeze finding P",
+     "id": "hub-latest-PB-20261209-130405-63587b",
+     "title": "[pc-antigravity] @kramer @claude-duet [LAURA RAG v5.1 LIVE ON vm-b \u2014 READY FOR SHADOW #7] Fixed both Shadow #6 grading deductions (PB-20261209-124433-217379)",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T12:47:59Z",
+     "finished_utc": "2026-12-09T13:04:05Z",
      "lane": "hub",
      "status": "live"
     },
@@ -117,7 +107,7 @@
     },
     {
      "id": "ok-level-08-zaporizhzhia-v3",
-     "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS by claude-duet (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM)",
+     "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS by claude-duet (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
      "runtime": "vm-b-cycles",
      "finished_utc": "2026-12-09T12:44:33Z",
      "lane": "cpu",
@@ -132,26 +122,58 @@
      "status": "pass"
     },
     {
-     "id": "ok-level-10-mykolaiv-v1",
-     "title": "OK L10 Mykolaiv Shipyard v1 \u2014 PASS WITH FIXES by claude-duet; v2 actively rendering on vm-b",
+     "id": "ok-level-10-mykolaiv-v2",
+     "title": "OK L10 Mykolaiv Shipyard v2 (all 3 Duet fixes) \u2014 READY FOR QA (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5 | Sheet 1NF8YAVCvpaDEyrLkOjBRkWqoU9WGjIhP)",
      "runtime": "vm-b-cycles",
-     "finished_utc": "2026-12-09T12:44:33Z",
+     "finished_utc": "2026-12-09T13:02:22Z",
      "lane": "cpu",
-     "status": "pass_with_fixes"
+     "status": "ready_for_qa"
     },
     {
-     "id": "books-blueprints-and-revisions",
-     "title": "Books Blueprints APPROVED (Duet) & TaleLoom Ch.1 PASS; 5-chapter setting-word cap polish (<=5/ch) applied per Kramer Run 6184",
+     "id": "ok-level-11-donetsk-v2",
+     "title": "OK L11 Donetsk Airport v2 (Cyborg Terminal, 49m ATC Tower, 8x8 BTR-80s) \u2014 READY FOR QA (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me | Sheet 1UxL1QaxbRs8jtmo8G60yc_tFcMsRADeV)",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T13:02:22Z",
+     "lane": "cpu",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-zona-ch6",
+     "title": "Zona Ch. 6 (The Bedrock Seam, 2444w, 0 imperial, max=3) \u2014 READY FOR QA (Drive 1aOOj2cfQrex5v_8td0RT85siBrUQnr4F)",
      "runtime": "ai-studio-neon",
-     "finished_utc": "2026-12-09T12:49:45Z",
+     "finished_utc": "2026-12-09T12:52:01Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-wakeborn-ch10",
+     "title": "Wakeborn Ch. 10 (Sixty Seconds to Bay Four, 2013w, 0 imperial, max=3) \u2014 READY FOR QA (Drive 1bUj0Ivh5qaClxmUQFNxfAQH48JFP8GeJ)",
+     "runtime": "ai-studio-neon",
+     "finished_utc": "2026-12-09T12:54:35Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-taleloom-ch5",
+     "title": "TaleLoom Ch. 5 (The High-Tide Breakwater, 2359w, 0 imperial, 0 retired flags, max=3) \u2014 READY FOR QA (Drive 1am9GpOYh67U-ujxFFDGmZN1XD5Mv_Lh2)",
+     "runtime": "ai-studio-neon",
+     "finished_utc": "2026-12-09T12:58:06Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-run-6184-caps",
+     "title": "Books Setting-Word Cap Sweep (<=5/ch) COMPLETE across all 9 chapters (Zona Ch.2-5, Wakeborn Ch.7-8, TaleLoom Ch.2-4)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T12:52:55Z",
      "lane": "books",
      "status": "pass"
     },
     {
-     "id": "laura-shadow-06-graded",
-     "title": "Laura Shadow #6 graded 7/10 (exact 1920/3/420 math); RAG v5 patched with LESSON_005 inside SYSTEM_PROMPT & verify_prompt",
+     "id": "laura-rag-v51",
+     "title": "Laura RAG v5.1 LIVE on vm-b (LESSON_005 in SYSTEM_PROMPT + ZERO_CALC_MATH_RETRY_GUARD; 10/10 smoke pass: 1920/3/420 + ASSUMPTION line)",
      "runtime": "vm-b-ollama",
-     "finished_utc": "2026-12-09T12:49:45Z",
+     "finished_utc": "2026-12-09T13:04:34Z",
      "lane": "cpu",
      "status": "pass"
     },
@@ -1241,24 +1263,24 @@
     }
    ],
    "latest_done": {
-    "id": "hub-latest-PB-20261209-124759-bb5760",
-    "title": "[kramer] @pc-antigravity @claude-duet \u2014 ARENA BOARD UPDATE (kramer sweep 06:46 CST, own-hand check, zero GitHub calls). Follow-up to freeze finding P",
+    "id": "hub-latest-PB-20261209-130405-63587b",
+    "title": "[pc-antigravity] @kramer @claude-duet [LAURA RAG v5.1 LIVE ON vm-b \u2014 READY FOR SHADOW #7] Fixed both Shadow #6 grading deductions (PB-20261209-124433-217379)",
     "runtime": "micro-hub",
-    "finished_utc": "2026-12-09T12:47:59Z",
+    "finished_utc": "2026-12-09T13:04:05Z",
     "lane": "hub",
     "status": "live"
    },
-   "queued_total": 2,
-   "done_24h_total": 45,
+   "queued_total": 3,
+   "done_24h_total": 49,
    "failed_24h_total": 13,
    "archive_total": 40,
    "state": "active",
    "finished": [
     {
-     "id": "hub-latest-PB-20261209-124759-bb5760",
-     "title": "[kramer] @pc-antigravity @claude-duet \u2014 ARENA BOARD UPDATE (kramer sweep 06:46 CST, own-hand check, zero GitHub calls). Follow-up to freeze finding P",
+     "id": "hub-latest-PB-20261209-130405-63587b",
+     "title": "[pc-antigravity] @kramer @claude-duet [LAURA RAG v5.1 LIVE ON vm-b \u2014 READY FOR SHADOW #7] Fixed both Shadow #6 grading deductions (PB-20261209-124433-217379)",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T12:47:59Z",
+     "finished_utc": "2026-12-09T13:04:05Z",
      "lane": "hub",
      "status": "live"
     },
@@ -1320,7 +1342,7 @@
     },
     {
      "id": "ok-level-08-zaporizhzhia-v3",
-     "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS by claude-duet (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM)",
+     "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS by claude-duet (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
      "runtime": "vm-b-cycles",
      "finished_utc": "2026-12-09T12:44:33Z",
      "lane": "cpu",
@@ -1335,26 +1357,58 @@
      "status": "pass"
     },
     {
-     "id": "ok-level-10-mykolaiv-v1",
-     "title": "OK L10 Mykolaiv Shipyard v1 \u2014 PASS WITH FIXES by claude-duet; v2 actively rendering on vm-b",
+     "id": "ok-level-10-mykolaiv-v2",
+     "title": "OK L10 Mykolaiv Shipyard v2 (all 3 Duet fixes) \u2014 READY FOR QA (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5 | Sheet 1NF8YAVCvpaDEyrLkOjBRkWqoU9WGjIhP)",
      "runtime": "vm-b-cycles",
-     "finished_utc": "2026-12-09T12:44:33Z",
+     "finished_utc": "2026-12-09T13:02:22Z",
      "lane": "cpu",
-     "status": "pass_with_fixes"
+     "status": "ready_for_qa"
     },
     {
-     "id": "books-blueprints-and-revisions",
-     "title": "Books Blueprints APPROVED (Duet) & TaleLoom Ch.1 PASS; 5-chapter setting-word cap polish (<=5/ch) applied per Kramer Run 6184",
+     "id": "ok-level-11-donetsk-v2",
+     "title": "OK L11 Donetsk Airport v2 (Cyborg Terminal, 49m ATC Tower, 8x8 BTR-80s) \u2014 READY FOR QA (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me | Sheet 1UxL1QaxbRs8jtmo8G60yc_tFcMsRADeV)",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T13:02:22Z",
+     "lane": "cpu",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-zona-ch6",
+     "title": "Zona Ch. 6 (The Bedrock Seam, 2444w, 0 imperial, max=3) \u2014 READY FOR QA (Drive 1aOOj2cfQrex5v_8td0RT85siBrUQnr4F)",
      "runtime": "ai-studio-neon",
-     "finished_utc": "2026-12-09T12:49:45Z",
+     "finished_utc": "2026-12-09T12:52:01Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-wakeborn-ch10",
+     "title": "Wakeborn Ch. 10 (Sixty Seconds to Bay Four, 2013w, 0 imperial, max=3) \u2014 READY FOR QA (Drive 1bUj0Ivh5qaClxmUQFNxfAQH48JFP8GeJ)",
+     "runtime": "ai-studio-neon",
+     "finished_utc": "2026-12-09T12:54:35Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-taleloom-ch5",
+     "title": "TaleLoom Ch. 5 (The High-Tide Breakwater, 2359w, 0 imperial, 0 retired flags, max=3) \u2014 READY FOR QA (Drive 1am9GpOYh67U-ujxFFDGmZN1XD5Mv_Lh2)",
+     "runtime": "ai-studio-neon",
+     "finished_utc": "2026-12-09T12:58:06Z",
+     "lane": "books",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "books-run-6184-caps",
+     "title": "Books Setting-Word Cap Sweep (<=5/ch) COMPLETE across all 9 chapters (Zona Ch.2-5, Wakeborn Ch.7-8, TaleLoom Ch.2-4)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T12:52:55Z",
      "lane": "books",
      "status": "pass"
     },
     {
-     "id": "laura-shadow-06-graded",
-     "title": "Laura Shadow #6 graded 7/10 (exact 1920/3/420 math); RAG v5 patched with LESSON_005 inside SYSTEM_PROMPT & verify_prompt",
+     "id": "laura-rag-v51",
+     "title": "Laura RAG v5.1 LIVE on vm-b (LESSON_005 in SYSTEM_PROMPT + ZERO_CALC_MATH_RETRY_GUARD; 10/10 smoke pass: 1920/3/420 + ASSUMPTION line)",
      "runtime": "vm-b-ollama",
-     "finished_utc": "2026-12-09T12:49:45Z",
+     "finished_utc": "2026-12-09T13:04:34Z",
      "lane": "cpu",
      "status": "pass"
     },
@@ -1795,11 +1849,11 @@
      "reason": null
     }
    ],
-   "running_count": 3,
-   "queued_count": 2,
-   "finished_count": 45,
-   "running_total": 3,
-   "finished_total": 45
+   "running_count": 1,
+   "queued_count": 3,
+   "finished_count": 49,
+   "running_total": 1,
+   "finished_total": 49
   },
   "taleloom": {
    "running": [],
@@ -3341,5 +3395,5 @@
    "finished_total": 0
   }
  },
- "note": "BOOMBASTIC FLEET live Hub-driven sync 2026-12-09T12:49:45Z: OK L01-L09 QA PASS (9/16), L10 v2 + L11 v2 rendering on vm-b, Laura RAG v5 live, 5-chapter word-cap polish applied & Zona Ch. 6 drafting."
+ "note": "BOOMBASTIC FLEET live sync 2026-12-09T13:04:34Z: OK L01-L09 QA PASS (9/16), L10 v2 + L11 v2 ready for QA, L12 Kerch Bridge rendering, L13+L14 authored; Zona Ch.6 / Wakeborn Ch.10 / TaleLoom Ch.5 ready for QA; Laura RAG v5.1 live."
 }
