@@ -42,10 +42,46 @@ body { background:#060a10 !important; color:#cfe8ff !important; padding:0 !impor
 /* OFF-CANVAS Top Weapon Bar (ABOVE #vwrap — NEVER overlaps 3D player) */
 .eve-hud-top {
   position:static !important; z-index:40;
-  display:flex; flex-direction:column; gap:8px;
-  padding:10px 12px;
+  display:flex; flex-direction:column; gap:6px;
+  padding:8px 12px;
   background:#0a111d;
+  border-bottom:1px solid rgba(56, 189, 248, 0.25);
   box-sizing:border-box; width:100%;
+}
+.eve-dropdown-row {
+  display:grid;
+  grid-template-columns: minmax(150px, 0.95fr) minmax(200px, 1.35fr) minmax(180px, 1.2fr);
+  gap:8px;
+  width:100%;
+  align-items:center;
+}
+.eve-dd-field {
+  display:flex; align-items:center; gap:6px; min-width:0;
+}
+.eve-dd-field label {
+  font:700 10.5px/1 system-ui, sans-serif;
+  text-transform:uppercase; letter-spacing:0.06em;
+  color:#7dd3fc; white-space:nowrap;
+}
+.eve-dd-field select {
+  flex:1 1 auto; min-width:0 !important; width:100% !important;
+  min-height:34px !important; padding:5px 8px !important;
+  font-size:12.5px !important;
+}
+.eve-banner-strip {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:4px 8px;
+  background:rgba(12, 20, 34, 0.85);
+  border:1px solid rgba(56, 189, 248, 0.22);
+  border-radius:6px;
+  font:600 11.5px/1.3 system-ui, sans-serif; color:#cbd5e1;
+}
+.eve-banner-strip .eve-brand-title {
+  font:800 12px/1.2 "Segoe UI", system-ui, monospace;
+  letter-spacing:0.08em; text-transform:uppercase; color:#38bdf8;
+}
+@media (max-width: 760px) {
+  .eve-dropdown-row { grid-template-columns: 1fr; gap:6px; }
 }
 /* OFF-CANVAS Bottom Action & Telemetry Dock (BELOW #vwrap — NEVER overlaps 3D player) */
 .eve-hud-bot {
@@ -442,27 +478,23 @@ button.fire.safe{filter:grayscale(.7)}
     <section class="card viewer" aria-label="Gun">
       <p class="viewline" id="viewline"><span id="gamehint" class="gamehint" role="status" aria-live="polite"></span> <span id="roomhud" class="roomhud" hidden></span></p>
       <div class="eve-hud-top" id="eveHudTop" role="region" aria-label="Weapon and Asset Selector">
-        <div class="eve-quick-guns" id="eveQuickGuns">
-          <button type="button" class="eve-pill" data-pick="gun:AK">AK-47 Type 2 (8K Rigged v2)</button>
-          <button type="button" class="eve-pill" data-pick="veh:makarov-hd">Makarov PM (4K HD)</button>
-          <button type="button" class="eve-pill" data-pick="veh:owner-magnum-revolver">Magnum Revolver</button>
-          <button type="button" class="eve-pill" data-pick="veh:svd-16k-hd">SVD Dragunov + PSO-1</button>
-          <button type="button" class="eve-pill" data-pick="veh:fort12-v51">Fort-12 v5.1</button>
-          <button type="button" class="eve-pill" data-pick="veh:pkm-hd">PKM 4K HD</button>
-          <button type="button" class="eve-pill" data-pick="veh:t64bv">T-64BV Tank</button>
-          <button type="button" class="eve-pill" data-pick="veh:drone-fpv10-v5">FPV-10 Drone</button>
-        </div>
-        <div class="eve-bar" style="width:100%;justify-content:space-between;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 auto;">
-            <select id="eveModelPicker" class="eve-sel" aria-label="Select Weapon or Asset">
-              <option value="">-- SELECT WEAPON / ASSET TO LOAD --</option>
-            </select>
-            <select id="eveAccPicker" class="eve-sel" aria-label="Select Gun Accessory">
-              <option value="none">ACC: IRON SIGHTS (DEFAULT)</option>
-            </select>
-            <span class="eve-loaded-badge" id="eveLoadedFileBadge">Standby — tap any weapon above to load</span>
+        <div class="eve-dropdown-row" id="eveDropdownRow">
+          <div class="eve-dd-field">
+            <label for="eveCatPicker">Category</label>
+            <select id="eveCatPicker" class="eve-sel" aria-label="Model Category"></select>
           </div>
-          <div class="eve-proj-strip" id="eveProjStrip"></div>
+          <div class="eve-dd-field">
+            <label for="eveModelPicker">Model</label>
+            <select id="eveModelPicker" class="eve-sel" aria-label="Actual Model"></select>
+          </div>
+          <div class="eve-dd-field">
+            <label for="eveAccPicker">Accessories</label>
+            <select id="eveAccPicker" class="eve-sel" aria-label="Accessories and Variations"></select>
+          </div>
+        </div>
+        <div class="eve-banner-strip" id="eveRangeBanner">
+          <span><span class="eve-brand-title">Photon Bounce Tactical Range</span> &middot; <span id="eveModelDesc">AK-47 Type 2 (8K Rigged v2) — Drag to orbit, scroll/pinch to zoom, press FIRE to shoot.</span></span>
+          <span class="eve-loaded-badge" id="eveLoadedFileBadge">Loaded: models/ak47-type2-rigged-v2.glb</span>
         </div>
       </div>
 
@@ -481,10 +513,6 @@ button.fire.safe{filter:grayscale(.7)}
         <div class="mtools" id="mtools" hidden><div class="mrow" id="mrow"><button type="button" class="mkeep" id="mcollapse" aria-expanded="true">Hide controls</button><button type="button" class="mkeep" id="mcomment" hidden>Add comment</button><button type="button" class="mkeep" id="mrestore">Restore layout</button></div></div>
         <div id="speedBadge" role="status" aria-live="polite" hidden>Speed 1x</div>
         <div id="loading" hidden style="pointer-events:none;">Loading model...</div>
-        <div id="eveEmptyPrompt">
-          <div class="eve-title">PHOTONBOUNCE TACTICAL RANGE // SELECT A WEAPON ABOVE</div>
-          <div class="eve-sub">Tap AK-47 Type 2 (8K Rigged v2) or any weapon in the bar above. Drag to orbit · Two-finger pinch or scroll to zoom.</div>
-        </div>
       </div>
 
       <div class="eve-hud-bot" id="eveHudBot" role="region" aria-label="Weapon Actions and Tools">
@@ -499,6 +527,21 @@ button.fire.safe{filter:grayscale(.7)}
         <div class="eve-bar" id="eveToolsBar">
           <button type="button" class="eve-btn" id="eveCutBtn" aria-pressed="false">CUTAWAY</button>
           <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="true">GLASS</button>
+          <select id="eveAmmoSel" class="eve-sel" style="min-width:155px;" aria-label="Ammo Selector">
+            <optgroup label="Range Ammo Lot">
+              <option value="lot:surplus">AMMO: AGED SURPLUS</option>
+              <option value="lot:fresh">AMMO: FRESH PRODUCTION</option>
+            </optgroup>
+            <optgroup label="Inspect 3D Ammo Models (7)">
+              <option value="veh:9m22-rocket">3D: 9M22 Grad Rocket</option>
+              <option value="veh:ammo-bmp3-100-atgm">3D: BMP-3 100mm ATGM</option>
+              <option value="veh:ammo-bmp3-100-hefrag">3D: BMP-3 100mm HE-FRAG</option>
+              <option value="veh:ammo-t64-apfsds">3D: T-64 125mm APFSDS</option>
+              <option value="veh:ammo-t64-heat">3D: T-64 125mm HEAT</option>
+              <option value="veh:ammo-t64-hefrag">3D: T-64 125mm HE-FRAG</option>
+              <option value="veh:javelin-missile">3D: Javelin Missile</option>
+            </optgroup>
+          </select>
           <select id="eveSkinSel" class="eve-sel" style="min-width:120px;" aria-label="Skin">
             <option value="factory">SKIN: DEFAULT</option>
             <option value="glass">SKIN: GLASS</option>
@@ -1039,30 +1082,56 @@ function buildRig(gltf, gun) {
       };
       const magStack = new THREE.Group(); magStack.name = "type2_mag_stack";
       rig.type2MagSlots = [];
+      // Fit all 30 rounds strictly INSIDE rig.magMesh bounds (zero bullets protruding outside magazine walls)
+      const magBox = rig.magMesh ? bboxLocal(rig.magMesh) : null;
+      const mCtr = magBox ? magBox.getCenter(new THREE.Vector3()) : new THREE.Vector3(0.0, -0.03, 0.0115);
+      const mSz = magBox ? magBox.getSize(new THREE.Vector3()) : new THREE.Vector3(0.075, 0.17, 0.026);
+      const xMinIn = magBox ? (magBox.min.x + mSz.x * 0.24) : -0.042;
+      const xMaxIn = magBox ? (magBox.max.x - mSz.x * 0.24) : 0.032;
+      const yTopIn = magBox ? (magBox.max.y - mSz.y * 0.14) : 0.046;
+      const yBotIn = magBox ? (magBox.min.y + mSz.y * 0.14) : -0.095;
       for (let i = 0; i < 30; i++) {
         const u = i / 29;
         const r = mkRound();
-        // Curved AK-47 banana arc: top feed lips (X=+0.025, Y=+0.056) down to floorplate (X=-0.058, Y=-0.108)
-        const ang = -0.18 - u * 0.52;
-        const rx = 0.048 - u * 0.068 - Math.sin(u * Math.PI) * 0.010;
-        const ry = 0.056 - u * 0.164;
-        const rz = 0.0115 + ((i % 2) ? 0.0038 : -0.0038);
+        r.scale.setScalar(0.82);   // keep strictly inside steel magazine cavity with wall clearance
+        const ang = -0.14 - u * 0.44;
+        const rx = xMaxIn - u * (xMaxIn - xMinIn) * 0.72 - Math.sin(u * Math.PI) * 0.006;
+        const ry = yTopIn - u * (yTopIn - yBotIn);
+        const rz = mCtr.z + ((i % 2) ? 0.0026 : -0.0026);
         r.position.set(rx, ry, rz);
         r.rotation.z = Math.PI / 2 + ang;
         magStack.add(r);
         rig.type2MagSlots.push(r);
       }
+      magStack.visible = !!(S.cut || S.glass);   // only visible in Cutaway or Glass mode (never pokes through opaque steel)
       container.add(magStack);
       rig.type2MagStack = magStack;
       const ch = mkRound(); ch.name = "type2_chamber_round";
-      ch.position.set(-0.012, 0.079, 0.0115);
+      ch.scale.setScalar(0.86);
+      ch.position.set(-0.012, 0.079, mCtr.z);
+      ch.visible = !!(S.cut || S.glass);
       container.add(ch);
       rig.type2Chamber = ch;
       rig.type2ChamberBase = ch.position.clone();
     } catch (e) { console.warn("type2 rounds", e); }
     rig.magNodes = rig.magMesh ? [{ n: rig.magMesh, base: rig.magMesh.position.clone() }] : [];
     if (rig.bones.safe) rig.selector = { bone: rig.bones.safe, z0: 0 };
-    if (rig.bones.trig) rig.trig = { bone: rig.bones.trig, v: 0, ang: 14 * Math.PI / 180, da: false, name: "trigger" };
+    // Measure trigger pull sign so the trigger blade ALWAYS pivots visibly backward when firing
+    if (rig.bones.trig) {
+      const trigMesh = meshByName("trigger");
+      let trigSign = -1;
+      if (trigMesh) {
+        const probeTrig = () => { outer.updateMatrixWorld(true); return bboxLocal(trigMesh).getCenter(new THREE.Vector3()); };
+        const q0 = rig.bones.trig.baseQuat.clone();
+        const c0 = probeTrig();
+        rig.bones.trig.b.quaternion.copy(q0).multiply(new THREE.Quaternion().setFromAxisAngle(rig.bones.trig.latL, 0.35));
+        const c1 = probeTrig();
+        rig.bones.trig.b.quaternion.copy(q0);
+        outer.updateMatrixWorld(true);
+        trigSign = c1.sub(c0).dot(rig.rear) >= 0 ? 1 : -1;
+      }
+      rig.trig = { bone: rig.bones.trig, v: 0, ang: trigSign * 24 * Math.PI / 180, da: false, name: "trigger" };
+    }
     rig.X = { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke };
   } else if (isPbrRig) {
     orient.rotation.y = gun === "AK" ? Math.PI / 2 : 0;   // SVD length along Z -> +X; Fort-12 length along X -> +X (zero 90-deg sideways muzzle flash!)
@@ -1491,17 +1560,19 @@ function placeRange() {
   const postH = grp.position.y - floor.mesh.position.y;
   for (const z of [-0.45 * W, 0.45 * W]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, postH, 0.04), new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 0.9 })); post.position.set(0.03, -postH / 2, z); grp.add(post); }
   for (const im of S.impacts) if (im.shown) addHole3D(im);
-  // Russian NPC standing directly behind the paper target, holding it in front of its torso (Dmitri 10:36 CST order)
+  // Russian NPC standing slightly IN FRONT of the target, scaled to match target height & framed with it, accepting bullet wounds + blood effects
   if (!window.__ruTargetNpcPromise) {
     window.__ruTargetNpcPromise = fetchGLB("models/npc-ru-private.glb.gz.b64.txt", "Russian NPC Target").then((gltf) => {
       const mNpc = gltf.scene;
       const nb = new THREE.Box3().setFromObject(mNpc), nsz = nb.getSize(new THREE.Vector3());
-      const sc = nsz.y > 0.05 ? (1.76 / nsz.y) : 1;
-      mNpc.scale.setScalar(sc);
+      const normSc = nsz.y > 0.05 ? (1.0 / nsz.y) : 1;   // normalize to 1.0m unit height so placeRange scales exactly to W
+      mNpc.scale.setScalar(normSc);
       const nb2 = new THREE.Box3().setFromObject(mNpc);
       mNpc.position.y = -nb2.min.y;
       mNpc.rotation.y = -Math.PI / 2;   // face shooter (-X)
       const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
+      const wounds = new THREE.Group(); wounds.name = "ru_target_wounds"; wrap.add(wounds);
+      wrap.userData.wounds = wounds;
       window.__ruTargetNpc = wrap;
       return wrap;
     }).catch((e) => { console.warn("ru target npc", e); return null; });
@@ -1509,7 +1580,11 @@ function placeRange() {
   const attachRuNpc = (wrap) => {
     if (!wrap || !tgt3.group) return;
     if (wrap.parent !== tgt3.group) tgt3.group.add(wrap);
-    wrap.position.set(0.28, -postH, 0);
+    // Match target height (W * 0.96), framed vertically with target (-W * 0.48), positioned slightly IN FRONT of target (-0.18m toward shooter)
+    const npcH = Math.max(0.42, W * 0.96);
+    wrap.scale.setScalar(npcH);
+    wrap.position.set(-0.18, -npcH * 0.5, 0);
+    if (wrap.userData.wounds) wrap.userData.wounds.clear();
     dirty = true;
   };
   if (window.__ruTargetNpc) attachRuNpc(window.__ruTargetNpc);
@@ -1518,6 +1593,38 @@ function placeRange() {
   look.catcher.visible = S.cam === "gun";
   setCam(S.cam, true);
   dirty = true;
+}
+function spawnBloodMist(worldPos) {
+  try {
+    const burst = new THREE.Group();
+    const dropMat = new THREE.MeshBasicMaterial({ color: 0x990b15, transparent: true, opacity: 0.92, depthWrite: false });
+    const dropGeo = new THREE.SphereGeometry(0.014, 6, 6);
+    const drops = [];
+    for (let i = 0; i < 8; i++) {
+      const m = new THREE.Mesh(dropGeo, dropMat);
+      m.position.copy(worldPos);
+      const vx = (Math.random() * 0.8 + 0.35);
+      const vy = (Math.random() - 0.3) * 0.7;
+      const vz = (Math.random() - 0.5) * 0.8;
+      burst.add(m);
+      drops.push({ m, vx, vy, vz });
+    }
+    scene.add(burst);
+    const t0 = performance.now();
+    const tick = () => {
+      const dt = (performance.now() - t0) / 1000;
+      if (dt > 0.45) { scene.remove(burst); dropGeo.dispose(); dropMat.dispose(); dirty = true; return; }
+      for (const d of drops) {
+        d.m.position.x = worldPos.x + d.vx * dt;
+        d.m.position.y = worldPos.y + d.vy * dt - 1.8 * dt * dt;
+        d.m.position.z = worldPos.z + d.vz * dt;
+      }
+      dropMat.opacity = Math.max(0, 0.92 * (1 - dt / 0.45));
+      dirty = true;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } catch (e) {}
 }
 function addHole3D(im) {
   if (!tgt3.paper) return;
@@ -1529,7 +1636,28 @@ function addHole3D(im) {
   core.position.z = 0.0004;
   grpH.add(tear, core);
   grpH.position.set(im.x / 100, im.y / 100, 0.0012);      // paper-local metres: +x right, +y up
-  grpH.userData.im = im; tgt3.paper.add(grpH); tgt3.holes.push(grpH); dirty = true;
+  grpH.userData.im = im; tgt3.paper.add(grpH); tgt3.holes.push(grpH);
+
+  // Add bullet wound + crimson blood spatter directly onto the Russian NPC standing in front of the target
+  const npcWrap = window.__ruTargetNpc;
+  if (npcWrap && npcWrap.userData && npcWrap.userData.wounds && tgt3.group) {
+    const npcH = npcWrap.scale.x || 1;
+    const localY = Math.max(0.12, Math.min(0.92, 0.5 + (im.y / 100) / npcH));
+    const localZ = Math.max(-0.22, Math.min(0.22, (im.x / 100) / npcH));
+    const woundGrp = new THREE.Group();
+    const splat = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.032, r * 5.2 / npcH), 14), new THREE.MeshBasicMaterial({ color: 0x8b0a14, transparent: true, opacity: 0.92, side: THREE.DoubleSide }));
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.016, r * 2.4 / npcH), 12), new THREE.MeshBasicMaterial({ color: 0x2a0205, side: THREE.DoubleSide }));
+    inner.position.z = 0.001;
+    woundGrp.add(splat, inner);
+    woundGrp.rotation.y = -Math.PI / 2;   // face shooter (-X)
+    woundGrp.position.set(-0.14, localY, localZ);
+    npcWrap.userData.wounds.add(woundGrp);
+    const wp = new THREE.Vector3();
+    woundGrp.getWorldPosition(wp);
+    spawnBloodMist(wp);
+    if (window.__ruNpcHit) window.__ruNpcHit();
+  }
+  dirty = true;
 }
 const projGeo = new THREE.ConeGeometry(0.011, 0.055, 8); projGeo.rotateZ(-Math.PI / 2);
 const projMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4.5, 2.6, 0.7), toneMapped: false });
@@ -5084,8 +5212,10 @@ if (DEBUG) {
     if (!val) return;
     val = String(val).trim().replace(/^vo:/i, 'veh:');
     window.__waitingForUserPick = false;
-    const prompt = document.getElementById('eveEmptyPrompt');
-    if (prompt) prompt.classList.add('hidden');
+    if (window.__eveSelectModel) {
+      window.__eveSelectModel(val);
+      return;
+    }
     const mp = document.getElementById('modelPicker') || document.getElementById('modelpicker');
     if (!mp) return;
     if (![...mp.options].some(o => o.value === val)) {
@@ -5094,17 +5224,6 @@ if (DEBUG) {
     }
     mp.value = val;
     mp.dispatchEvent(new Event('change', { bubbles: true }));
-    const ep = document.getElementById('eveModelPicker');
-    if (ep && [...ep.options].some(o => o.value === val)) ep.value = val;
-    const badge = document.getElementById('eveLoadedFileBadge');
-    if (badge) {
-      if (val === 'veh:ak47-type2-m7') badge.textContent = 'Loaded: models/ak47-type2-m8r2.glb + models/pso1-hybrid-r6.glb';
-      else if (val.startsWith('veh:')) { const k = val.slice(4); badge.textContent = 'Loaded: ' + ((typeof VIEWONLY !== 'undefined' && VIEWONLY[k] && VIEWONLY[k].file) || k); }
-      else badge.textContent = 'Loaded: ' + val;
-    }
-    document.querySelectorAll('#eveQuickGuns .eve-pill').forEach((b) => {
-      b.classList.toggle('active', b.dataset.pick === val);
-    });
   }
   window.addEventListener('message', (ev) => {
     if (ev && ev.data && ev.data.type === 'selectModel' && typeof ev.data.value === 'string') {
@@ -5114,11 +5233,7 @@ if (DEBUG) {
   const sp = new URLSearchParams(location.search);
   const want = sp.get('select') || sp.get('pick');
   if (want) setTimeout(() => applySelect(want), 150);
-  else {
-    window.__waitingForUserPick = true;
-    const prompt = document.getElementById('eveEmptyPrompt');
-    if (prompt) prompt.classList.remove('hidden');
-  }
+  else window.__waitingForUserPick = false;
 })();
 
 </script>
@@ -5128,116 +5243,202 @@ if (DEBUG) {
 </script>
 
 <script>
-/* === EVE ONLINE HUD + ACCESSORIES + PLANNED ITEMS + RU NPC TARGET (2026-12-05) === */
+/* === 3-DROPDOWN TACTICAL RANGE HUD + AMMO DROPDOWN + RU NPC TARGET (2026-12-09 AUDIT FIX) === */
 (function () {
   "use strict";
-  const PLANNED_ASSETS = [
-    { label: "T-64BV 64K Master + Full Interior (4 Cores) [IN PROGRESS]", status: "IN PROGRESS" },
-    { label: "PKM Full Mechanical Rig + Reload [IN PROGRESS]", status: "IN PROGRESS" },
-    { label: "SVD Full Mechanical Rig + Optics [IN PROGRESS]", status: "IN PROGRESS" },
-    { label: "Makarov PM 64K Master + 16K Renders [IN PROGRESS]", status: "IN PROGRESS" },
-    { label: "Owner Magnum Revolver 64K Hollow Bore [IN PROGRESS]", status: "IN PROGRESS" },
-    { label: "AK-74M + GP-25 Underbarrel [PLANNED]", status: "PLANNED" },
-    { label: "RPK-74 Squad Automatic [PLANNED]", status: "PLANNED" },
-    { label: "BTR-4E Bucephalus Interior [PLANNED]", status: "PLANNED" },
-    { label: "BMP-2 IFV Interior [PLANNED]", status: "PLANNED" }
+
+  const CATALOG = [
+    {
+      cat: "rifles",
+      label: "Rifles & Carbines",
+      models: [
+        { value: "gun:AK", label: "AK-47 Type 2 (8K Rigged v2 — Live Fire)", desc: "7.62x39mm rigged live-fire rifle with moving trigger, bolt carrier, reload & shell ejection.", file: "models/ak47-type2-rigged-v2.glb" },
+        { value: "gun:SVD", label: "SVD Dragunov (4K Rigged — Live Fire & Reload)", desc: "7.62x54R rigged sniper rifle with moving bolt, trigger & magazine reload.", file: "models/svd-4k-rigged.glb" },
+        { value: "veh:svd-16k-hd", label: "SVD Dragunov c127 + PSO-1 Scope (Inspect)", desc: "High-detail SVD + PSO-1 4x optic showcase model.", file: "models/svd-16k-hd.glb" },
+        { value: "veh:owner-ak-whole-rifle", label: "Owner AK Assault Rifle (Whole)", desc: "Owner reference AK-47 assault rifle.", file: "models/owner-ak-whole-rifle.glb" }
+      ]
+    },
+    {
+      cat: "pistols",
+      label: "Pistols & Revolvers",
+      models: [
+        { value: "gun:FORT12", label: "Fort-12 (4K Rigged — Live Fire)", desc: "Ukrainian 9x18mm service pistol, rigged live-fire.", file: "models/fort12-v41-rigged.glb" },
+        { value: "veh:fort12-v51", label: "Fort-12 v5.1 Rigged (Latest)", desc: "RPC Fort-12 v5.1 9x18mm hero build.", file: "models/fort12-v51.glb" },
+        { value: "veh:fort12-v51-cutaway", label: "Fort-12 v5.1 Cutaway", desc: "Sectioned cutaway showing internal mechanics.", file: "models/fort12-v51-cutaway.glb" },
+        { value: "gun:MAK", label: "Makarov PM (Live Fire)", desc: "9x18mm blowback pistol with live-fire cycling.", file: "models/makarov-claude.glb" },
+        { value: "veh:makarov-hd", label: "Makarov PM (4K HD)", desc: "4K HD Makarov PM.", file: "models/makarov-hd.glb" },
+        { value: "veh:makarov-hd-cutaway", label: "Makarov PM Cutaway (4K)", desc: "Sectioned Makarov PM cutaway.", file: "models/makarov-hd-cutaway.glb" },
+        { value: "veh:owner-magnum-revolver", label: "Magnum Revolver (4K)", desc: "Heavy magnum revolver.", file: "models/owner-magnum-revolver.glb" }
+      ]
+    },
+    {
+      cat: "heavy",
+      label: "Heavy & Support",
+      models: [
+        { value: "veh:pkm-hd", label: "PKM 7.62x54R (4K HD)", desc: "General-purpose machine gun 4K HD build.", file: "models/pkm-hd.glb" },
+        { value: "gun:GAT7", label: "Tempest-7 Gatling (Live Fire)", desc: "Multi-barrel rotary cannon with spin-up and live fire.", file: "models/tempest7.glb" },
+        { value: "gun:GAT6", label: "Tempest-6 Gatling (Live Fire)", desc: "Earlier 6-barrel rotary cannon.", file: "models/gatling-hd.glb" }
+      ]
+    },
+    {
+      cat: "ammo",
+      label: "Ammo & Rounds (7)",
+      models: [
+        { value: "veh:9m22-rocket", label: "9M22 Grad Rocket (122mm)", desc: "122mm BM-21 Grad rocket with folding fins.", file: "models/9m22-rocket.glb" },
+        { value: "veh:ammo-bmp3-100-atgm", label: "BMP-3 100mm ATGM (9M117)", desc: "Gun-launched 100mm anti-tank guided missile.", file: "models/ammo-bmp3-100-atgm.glb" },
+        { value: "veh:ammo-bmp3-100-hefrag", label: "BMP-3 100mm HE-FRAG", desc: "100mm high-explosive fragmentation shell.", file: "models/ammo-bmp3-100-hefrag.glb" },
+        { value: "veh:ammo-t64-apfsds", label: "T-64BV 125mm APFSDS (3BM42)", desc: "125mm armor-piercing fin-stabilized discarding sabot.", file: "models/ammo-t64-apfsds.glb" },
+        { value: "veh:ammo-t64-heat", label: "T-64BV 125mm HEAT (3BK18M)", desc: "125mm high-explosive anti-tank finned shell.", file: "models/ammo-t64-heat.glb" },
+        { value: "veh:ammo-t64-hefrag", label: "T-64BV 125mm HE-FRAG (3OF26)", desc: "125mm high-explosive fragmentation tank shell.", file: "models/ammo-t64-hefrag.glb" },
+        { value: "veh:javelin-missile", label: "FGM-148 Javelin Missile", desc: "Top-attack fire-and-forget anti-armor missile.", file: "models/javelin-missile.glb" }
+      ]
+    },
+    {
+      cat: "vehicles",
+      label: "Vehicles & Armor",
+      models: [
+        { value: "veh:t64bv", label: "T-64BV Main Battle Tank", desc: "125mm 2A46 autoloader + 7.62mm PKT coax + 12.7mm NSVT.", file: "models/t64bv-hdskin.glb" },
+        { value: "veh:bmp3", label: "BMP-3 IFV", desc: "100mm 2A70 + 30mm 2A72 autocannon.", file: "models/bmp3-hdskin.glb" },
+        { value: "veh:bm21", label: "BM-21 Grad MLRS", desc: "40-tube 122mm rocket launcher.", file: "models/bm21-hdskin.glb" },
+        { value: "veh:tractor", label: "Tractor UA + Tempest-6", desc: "Ukrainian farm tractor mounting rotary cannon.", file: "models/tractor-hd.glb" },
+        { value: "veh:benz1886r", label: "Benz 1886 Patent-Motorwagen", desc: "Rigged historical patent motorwagen.", file: "models/benz1886r-rigged.glb" }
+      ]
+    },
+    {
+      cat: "drones",
+      label: "Drones (7)",
+      models: [
+        { value: "veh:drone-fpv10-v5", label: "FPV-10 Kamikaze Drone", desc: "10-inch FPV strike drone with PG-7V warhead.", file: "models/drone-fpv10-v5.glb" },
+        { value: "veh:drone-vampire-v5", label: "Vampire Heavy Drop Hexacopter", desc: "Heavy bomber hexacopter.", file: "models/drone-vampire-v5.glb" },
+        { value: "veh:drone-loiterx-v5", label: "Loiter-X Guided Strike Drone", desc: "Fixed-wing loitering munition.", file: "models/drone-loiterx-v5.glb" },
+        { value: "veh:drone-reconquad-v5", label: "ReconQuad ISR Drone", desc: "Thermal/optical reconnaissance quadcopter.", file: "models/drone-reconquad-v5.glb" },
+        { value: "veh:drone-shahed136", label: "Shahed-136 Delta Drone", desc: "One-way delta-wing UAV.", file: "models/drone-shahed136.glb" },
+        { value: "veh:drone-vykhor7", label: "Vykhor-7 Gun-Drone", desc: "7.62mm rotary gun-drone.", file: "models/drone-vykhor7.glb" },
+        { value: "veh:drone-vykhor7-cut", label: "Vykhor-7 Gun-Drone Cutaway", desc: "Sectioned Vykhor-7 internals.", file: "models/drone-vykhor7-cut.glb" }
+      ]
+    },
+    {
+      cat: "npcs",
+      label: "NPCs & Soldiers",
+      models: [
+        { value: "veh:npc-ua-rifleman-r2", label: "UA Rifleman r2", desc: "Ukrainian infantry rifleman.", file: "models/npc-ua-rifleman-r2.glb" },
+        { value: "veh:npc-ru-rifleman-r2", label: "RU Rifleman r2", desc: "Russian infantry rifleman.", file: "models/npc-ru-rifleman-r2.glb" },
+        { value: "veh:owner-ua-soldier-rigged", label: "UA Soldier (Rigged)", desc: "Rigged Ukrainian soldier.", file: "models/owner-ua-soldier-rigged.glb" },
+        { value: "veh:owner-ua-soldier-dancing-rigged", label: "UA Soldier (Dancing Rig)", desc: "Animated Ukrainian soldier.", file: "models/owner-ua-soldier-dancing-rigged.glb" },
+        { value: "veh:owner-ru-soldier", label: "RU Soldier", desc: "Russian soldier reference.", file: "models/owner-ru-soldier.glb" }
+      ]
+    },
+    {
+      cat: "accessories",
+      label: "AK Accessories (12)",
+      models: [
+        { value: "veh:ak-acc-pso1-r6", label: "PSO-1 4x Scope r6", desc: "4x24 optical scope.", file: "models/ak-acc-pso1-r6.glb" },
+        { value: "veh:ak-acc-gp25-r7", label: "GP-25 Underbarrel Launcher", desc: "40mm underbarrel grenade launcher.", file: "models/ak-acc-gp25-r7.glb" },
+        { value: "veh:ak-acc-bayonet6kh4-r2", label: "6Kh4 Bayonet + Scabbard", desc: "AKM bayonet assembly.", file: "models/ak-acc-bayonet6kh4-r2.glb" },
+        { value: "veh:ak-acc-pbs1-r1", label: "PBS-1 Suppressor", desc: "7.62x39 subsonic suppressor.", file: "models/ak-acc-pbs1-r1.glb" },
+        { value: "veh:ak-acc-akmmag-r2", label: "AKM 30-Rd Steel Mag", desc: "Ribbed stamped-steel 30-round magazine.", file: "models/ak-acc-akmmag-r2.glb" },
+        { value: "veh:ak-acc-plummag-r2", label: "Plum Bakelite Mag", desc: "Polymer plum 30-round magazine.", file: "models/ak-acc-plummag-r2.glb" },
+        { value: "veh:ak-acc-rpk40-r1", label: "RPK 40-Rd Extended Mag", desc: "40-round curved magazine.", file: "models/ak-acc-rpk40-r1.glb" },
+        { value: "veh:ak-acc-rpk75-r2", label: "RPK 75-Rd Drum Mag", desc: "75-round drum magazine.", file: "models/ak-acc-rpk75-r2.glb" },
+        { value: "veh:ak-acc-akmbrake-r1", label: "AKM Slant Muzzle Brake", desc: "Compensator muzzle device.", file: "models/ak-acc-akmbrake-r1.glb" },
+        { value: "veh:ak-acc-sling-r1", label: "Canvas Rifle Sling", desc: "Standard issue canvas sling.", file: "models/ak-acc-sling-r1.glb" },
+        { value: "veh:ak-acc-cleaning-r1", label: "Buttstock Cleaning Kit", desc: "Capsule cleaning kit.", file: "models/ak-acc-cleaning-r1.glb" },
+        { value: "veh:ak-acc-pouch-r1", label: "3-Cell Magazine Pouch", desc: "Canvas magazine pouch.", file: "models/ak-acc-pouch-r1.glb" }
+      ]
+    }
   ];
 
-  const ACCESSORIES_BY_GUN = {
+  const ACCESSORIES_BY_MODEL = {
     ak: [
-      { value: "pso1_hybrid_r6", label: "ACC: PSO-1 HYBRID R6 SEE-THROUGH 4x (ACTIVE)", disabled: false },
-      { value: "none", label: "ACC: IRON SIGHTS (DETACH SCOPE)", disabled: false },
-      { value: "pbs1", label: "ACC: PBS-1 SUPPRESSOR [IN PROGRESS]", disabled: true },
-      { value: "gp25", label: "ACC: GP-25 GRENADE LAUNCHER [PLANNED]", disabled: true },
-      { value: "drum75", label: "ACC: 75-RD DRUM MAG [PLANNED]", disabled: true }
+      { value: "mode:standard", label: "Standard (Iron Sights)" },
+      { value: "mode:glass", label: "Glass Side (See Internals & Mag)" },
+      { value: "mode:cutaway", label: "Cutaway View" },
+      { value: "scope:pso1", label: "Toggle PSO-1 4x Scope" },
+      { value: "pick:veh:ak-acc-pso1-r6", label: "Inspect: PSO-1 Scope r6" },
+      { value: "pick:veh:ak-acc-gp25-r7", label: "Inspect: GP-25 Launcher" },
+      { value: "pick:veh:ak-acc-pbs1-r1", label: "Inspect: PBS-1 Suppressor" },
+      { value: "pick:veh:ak-acc-bayonet6kh4-r2", label: "Inspect: 6Kh4 Bayonet" },
+      { value: "pick:veh:ak-acc-rpk75-r2", label: "Inspect: RPK 75-Rd Drum" }
     ],
     svd: [
-      { value: "none", label: "ACC: SVD BASE + SCOPE (ACTIVE)", disabled: false },
-      { value: "pso1_hybrid_r6", label: "ACC: PSO-1 HYBRID R6 SEE-THROUGH [IN PROGRESS]", disabled: true },
-      { value: "bipod", label: "ACC: S-1 BIPOD [PLANNED]", disabled: true },
-      { value: "suppressor", label: "ACC: TGP-V SUPPRESSOR [PLANNED]", disabled: true }
+      { value: "mode:standard", label: "Rigged 4K (Live Fire + Reload)" },
+      { value: "mode:glass", label: "Glass Side View" },
+      { value: "mode:cutaway", label: "Cutaway View" },
+      { value: "pick:veh:svd-16k-hd", label: "Variant: SVD c127 + PSO-1" }
     ],
-    pkm: [
-      { value: "none", label: "ACC: PKM IRON SIGHTS + 100-RD BOX", disabled: false },
-      { value: "bipod", label: "ACC: INTEGRATED BIPOD RIG [IN PROGRESS]", disabled: true },
-      { value: "1p29", label: "ACC: 1P29 OPTIC [PLANNED]", disabled: true }
+    fort12: [
+      { value: "mode:standard", label: "Standard Rigged (Live Fire)" },
+      { value: "mode:glass", label: "Glass Side View" },
+      { value: "pick:veh:fort12-v51", label: "Variant: Fort-12 v5.1 Hero" },
+      { value: "pick:veh:fort12-v51-cutaway", label: "Variant: Fort-12 v5.1 Cutaway" }
     ],
-    pistol: [
-      { value: "none", label: "ACC: FACTORY IRON SIGHTS", disabled: false },
-      { value: "threaded_supp", label: "ACC: PB/9MM SUPPRESSOR [IN PROGRESS]", disabled: true },
-      { value: "ext_mag", label: "ACC: EXTENDED MAG / SPEEDLOADER [PLANNED]", disabled: true },
-      { value: "red_dot", label: "ACC: MICRO RED DOT [PLANNED]", disabled: true }
+    mak: [
+      { value: "mode:standard", label: "Standard Rigged (Live Fire)" },
+      { value: "mode:glass", label: "Glass Side View" },
+      { value: "pick:veh:makarov-hd", label: "Variant: Makarov PM 4K HD" },
+      { value: "pick:veh:makarov-hd-cutaway", label: "Variant: Makarov PM Cutaway" }
+    ],
+    generic: [
+      { value: "mode:standard", label: "Standard View" },
+      { value: "mode:glass", label: "Glass / X-Ray View" },
+      { value: "mode:cutaway", label: "Cutaway View" }
     ]
   };
+
+  function findModelMeta(val) {
+    for (const grp of CATALOG) {
+      for (const m of grp.models) {
+        if (m.value === val) return { cat: grp.cat, model: m };
+      }
+    }
+    return null;
+  }
+
+  function populateCategories() {
+    const cp = document.getElementById("eveCatPicker");
+    if (!cp) return;
+    cp.innerHTML = "";
+    for (const grp of CATALOG) {
+      const o = document.createElement("option");
+      o.value = grp.cat;
+      o.textContent = grp.label;
+      cp.appendChild(o);
+    }
+  }
+
+  function populateModelsForCategory(catId, preferredVal) {
+    const ep = document.getElementById("eveModelPicker");
+    if (!ep) return;
+    const grp = CATALOG.find((g) => g.cat === catId) || CATALOG[0];
+    ep.innerHTML = "";
+    for (const m of grp.models) {
+      const o = document.createElement("option");
+      o.value = m.value;
+      o.textContent = m.label;
+      ep.appendChild(o);
+    }
+    if (preferredVal && grp.models.some((m) => m.value === preferredVal)) {
+      ep.value = preferredVal;
+    } else if (grp.models.length) {
+      ep.value = grp.models[0].value;
+    }
+  }
 
   function populateAccessories(val) {
     const acc = document.getElementById("eveAccPicker");
     if (!acc) return;
     const s = String(val || "").toLowerCase();
-    let list = ACCESSORIES_BY_GUN.ak;
-    if (/svd/.test(s)) list = ACCESSORIES_BY_GUN.svd;
-    else if (/pkm|km762/.test(s)) list = ACCESSORIES_BY_GUN.pkm;
-    else if (/mak|fort|revolver|magnum/.test(s)) list = ACCESSORIES_BY_GUN.pistol;
+    let list = ACCESSORIES_BY_MODEL.generic;
+    if (s === "gun:ak" || s.includes("ak47") || s.includes("ak-acc")) list = ACCESSORIES_BY_MODEL.ak;
+    else if (s === "gun:svd" || s.includes("svd")) list = ACCESSORIES_BY_MODEL.svd;
+    else if (s === "gun:fort12" || s.includes("fort12")) list = ACCESSORIES_BY_MODEL.fort12;
+    else if (s === "gun:mak" || s.includes("makarov")) list = ACCESSORIES_BY_MODEL.mak;
     acc.innerHTML = "";
     for (const item of list) {
       const o = document.createElement("option");
       o.value = item.value;
       o.textContent = item.label;
-      if (item.disabled) o.disabled = true;
       acc.appendChild(o);
-    }
-  }
-
-  function syncEvePickerFromMain() {
-    const mp = document.getElementById("modelPicker");
-    const ep = document.getElementById("eveModelPicker");
-    const strip = document.getElementById("eveProjStrip");
-    const srcTabs = document.getElementById("projectTabs");
-    if (!mp || !ep) return;
-
-    if (strip && srcTabs) {
-      strip.innerHTML = "";
-      srcTabs.querySelectorAll(".proj-tab").forEach((btn) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "eve-proj-btn";
-        b.textContent = btn.textContent;
-        b.setAttribute("aria-selected", btn.getAttribute("aria-selected") || "false");
-        b.addEventListener("click", () => {
-          btn.click();
-          setTimeout(syncEvePickerFromMain, 60);
-        });
-        strip.appendChild(b);
-      });
-    }
-
-    const prev = ep.value;
-    ep.innerHTML = '<option value="">-- SELECT WEAPON / ASSET TO LOAD --</option>';
-    mp.querySelectorAll("optgroup").forEach((og) => {
-      const nog = document.createElement("optgroup");
-      nog.label = og.label;
-      og.querySelectorAll("option").forEach((opt) => {
-        const no = document.createElement("option");
-        no.value = opt.value;
-        no.textContent = opt.textContent;
-        nog.appendChild(no);
-      });
-      ep.appendChild(nog);
-    });
-    const pg = document.createElement("optgroup");
-    pg.label = "In Progress / Planned Pipeline";
-    for (const p of PLANNED_ASSETS) {
-      const no = document.createElement("option");
-      no.value = "";
-      no.disabled = true;
-      no.textContent = p.label;
-      pg.appendChild(no);
-    }
-    ep.appendChild(pg);
-    if (!window.__waitingForUserPick && prev && [...ep.options].some((o) => o.value === prev)) {
-      ep.value = prev;
-    } else if (!window.__waitingForUserPick && mp.value) {
-      ep.value = mp.value;
     }
   }
 
@@ -5246,76 +5447,124 @@ if (DEBUG) {
   let ruNpcDown = false;
   function updateNpcTelemetry() {
     const el = document.getElementById("eveNpcStat");
-    if (el) el.textContent = ruNpcDown ? `RU RIFLEMAN · DOWN (${ruNpcHits} HITS)` : `RU RIFLEMAN · STANDING (${ruNpcHits} HITS)`;
+    if (el) el.textContent = ruNpcDown ? `RU RIFLEMAN · HIT (${ruNpcHits} WOUNDS)` : `RU RIFLEMAN · STANDING (${ruNpcHits} HITS)`;
   }
   window.__ruNpcHit = function () {
     ruNpcHits++;
     ruNpcDown = true;
     updateNpcTelemetry();
     const tgtEl = document.getElementById("group");
-    if (tgtEl) tgtEl.textContent = `RU Rifleman NPC hit (${ruNpcHits}) — target down!`;
-    if (window.__ruNpcMesh) {
-      window.__ruNpcMesh.userData.fallTarget = Math.PI * 0.48;
-    }
+    if (tgtEl) tgtEl.textContent = `RU Rifleman NPC hit (${ruNpcHits} wounds)!`;
   };
   window.__ruNpcReset = function () {
+    ruNpcHits = 0;
     ruNpcDown = false;
     updateNpcTelemetry();
-    if (window.__ruNpcMesh) {
-      window.__ruNpcMesh.userData.fallTarget = 0;
+    if (window.__ruTargetNpc && window.__ruTargetNpc.userData && window.__ruTargetNpc.userData.wounds) {
+      window.__ruTargetNpc.userData.wounds.clear();
     }
   };
 
   function wireEveHud() {
+    const cp = document.getElementById("eveCatPicker");
     const ep = document.getElementById("eveModelPicker");
+    const acc = document.getElementById("eveAccPicker");
     const mp = document.getElementById("modelPicker");
-    const prompt = document.getElementById("eveEmptyPrompt");
     const badge = document.getElementById("eveLoadedFileBadge");
+    const descEl = document.getElementById("eveModelDesc");
     const scopeBtn = document.getElementById("eveScopeToggleBtn");
 
-    function updateLoadedBadge(val) {
-      if (!badge) return;
-      if (val === "veh:ak47-type2-m7") {
-        badge.textContent = "Loaded: models/ak47-type2-m8r2.glb + models/pso1-hybrid-r6.glb";
-      } else if (val && val.startsWith("veh:")) {
-        const k = val.slice(4);
-        const f = (typeof VIEWONLY !== "undefined" && VIEWONLY[k] && VIEWONLY[k].file) ? VIEWONLY[k].file : k;
-        badge.textContent = "Loaded: " + f;
-      } else if (val) {
-        badge.textContent = "Loaded: " + val;
+    function updateBanner(val) {
+      const hit = findModelMeta(val);
+      if (badge) {
+        badge.textContent = hit ? ("Loaded: " + hit.model.file) : ("Loaded: " + val);
+      }
+      if (descEl) {
+        descEl.textContent = hit ? `${hit.model.label} — ${hit.model.desc}` : `${val} — Drag to orbit, scroll/pinch to zoom.`;
       }
     }
 
     function selectModelValue(val) {
       if (!val || !mp) return;
       window.__waitingForUserPick = false;
-      if (prompt) prompt.classList.add("hidden");
-      if (val === "veh:ak47-type2-m7" && typeof prefs !== "undefined") {
-        prefs["scope_ak47-type2-m7"] = true;
+      const meta = findModelMeta(val);
+      if (meta && cp) {
+        if (cp.value !== meta.cat) {
+          cp.value = meta.cat;
+          populateModelsForCategory(meta.cat, val);
+        } else if (ep) {
+          ep.value = val;
+        }
       }
       if (![...mp.options].some((o) => o.value === val)) {
         const o = document.createElement("option");
         o.value = val; o.textContent = val; mp.appendChild(o);
       }
       mp.value = val;
-      if (ep && [...ep.options].some((o) => o.value === val)) ep.value = val;
       mp.dispatchEvent(new Event("change", { bubbles: true }));
       populateAccessories(val);
-      updateLoadedBadge(val);
-      document.querySelectorAll("#eveQuickGuns .eve-pill").forEach((b) => {
-        b.classList.toggle("active", b.dataset.pick === val);
+      updateBanner(val);
+    }
+    window.__eveSelectModel = selectModelValue;
+
+    populateCategories();
+    populateModelsForCategory("rifles", "gun:AK");
+    populateAccessories("gun:AK");
+    updateBanner("gun:AK");
+
+    if (cp) {
+      cp.addEventListener("change", () => {
+        populateModelsForCategory(cp.value);
+        if (ep && ep.value) selectModelValue(ep.value);
+      });
+    }
+    if (ep) {
+      ep.addEventListener("change", () => {
+        if (ep.value) selectModelValue(ep.value);
+      });
+    }
+    if (acc) {
+      acc.addEventListener("change", () => {
+        const v = acc.value || "";
+        const cutChk = document.getElementById("cut");
+        const glassChk = document.getElementById("glass");
+        if (v.startsWith("pick:")) {
+          selectModelValue(v.slice(5));
+        } else if (v === "mode:standard") {
+          if (cutChk && cutChk.checked) cutChk.click();
+          if (glassChk && glassChk.checked) glassChk.click();
+        } else if (v === "mode:glass") {
+          if (cutChk && cutChk.checked) cutChk.click();
+          if (glassChk && !glassChk.checked) glassChk.click();
+        } else if (v === "mode:cutaway") {
+          if (glassChk && glassChk.checked) glassChk.click();
+          if (cutChk && !cutChk.checked) cutChk.click();
+        } else if (v === "scope:pso1" && scopeBtn) {
+          scopeBtn.click();
+        }
+        // Keep AK-47 internal magazine stack visible ONLY in cutaway or glass mode
+        if (typeof activeRig !== "undefined" && activeRig && activeRig.type2MagStack) {
+          const showInt = !!( (cutChk && cutChk.checked) || (glassChk && glassChk.checked) );
+          activeRig.type2MagStack.visible = showInt;
+          if (activeRig.type2Chamber) activeRig.type2Chamber.visible = showInt;
+        }
       });
     }
 
-    if (ep && mp) {
-      ep.addEventListener("change", () => {
-        if (!ep.value) return;
-        selectModelValue(ep.value);
+    const ammoSel = document.getElementById("eveAmmoSel");
+    const origLot = document.getElementById("lot");
+    if (ammoSel) {
+      ammoSel.addEventListener("change", () => {
+        const v = ammoSel.value || "";
+        if (v.startsWith("lot:") && origLot) {
+          origLot.value = v.slice(4);
+          origLot.dispatchEvent(new Event("change", { bubbles: true }));
+        } else if (v.startsWith("veh:")) {
+          selectModelValue(v);
+        }
       });
     }
-    document.querySelectorAll("#eveQuickGuns .eve-pill").forEach((btn) => {
-      btn.addEventListener("click", () => selectModelValue(btn.dataset.pick));
-    });
+
     if (scopeBtn) {
       scopeBtn.addEventListener("click", () => {
         const attBtn = document.getElementById("att-pso1");
@@ -5331,18 +5580,6 @@ if (DEBUG) {
           setScopeMounted(S.vehicle, on);
           scopeBtn.textContent = on ? "PSO-1 SCOPE: ON" : "PSO-1 SCOPE: OFF";
           scopeBtn.setAttribute("aria-pressed", String(on));
-        }
-      });
-    }
-
-    const acc = document.getElementById("eveAccPicker");
-    if (acc) {
-      acc.addEventListener("change", () => {
-        const wantScope = acc.value === "pso1_hybrid_r6";
-        const attBtn = document.getElementById("att-pso1");
-        if (attBtn) {
-          const isOn = attBtn.getAttribute("aria-checked") === "true";
-          if (isOn !== wantScope) attBtn.click();
         }
       });
     }
@@ -5366,15 +5603,6 @@ if (DEBUG) {
       };
       syncModeLbl();
       modeBtn.addEventListener("click", () => {
-        if (typeof S !== "undefined" && S.vehicle && /^ak47/i.test(S.vehicle) && S.mode) {
-          const order = ["auto", "semi", "safe"];
-          const next = order[(order.indexOf(S.mode.AK || "auto") + 1) % order.length];
-          S.mode.AK = next;
-          if (modeSel && [...modeSel.options].some((o) => o.value === next)) modeSel.value = next;
-          syncModeLbl();
-          if (typeof msg === "function") msg(`AK-47 Type 2 selector: ${next.toUpperCase()}`);
-          return;
-        }
         if (origMode) origMode.click();
         setTimeout(syncModeLbl, 40);
       });
@@ -5403,20 +5631,33 @@ if (DEBUG) {
       fireBtn.addEventListener("contextmenu", (e) => e.preventDefault());
     }
 
+    const syncType2MagVis = () => {
+      const cutChk = document.getElementById("cut");
+      const glassChk = document.getElementById("glass");
+      const showInt = !!((cutChk && cutChk.checked) || (glassChk && glassChk.checked));
+      if (typeof activeRig !== "undefined" && activeRig && activeRig.type2MagStack) {
+        activeRig.type2MagStack.visible = showInt;
+        if (activeRig.type2Chamber) activeRig.type2Chamber.visible = showInt;
+      }
+    };
+
     const cutBtn = document.getElementById("eveCutBtn");
     const cutChk = document.getElementById("cut");
     if (cutBtn && cutChk) {
       cutBtn.addEventListener("click", () => {
         cutChk.click();
         cutBtn.setAttribute("aria-pressed", String(cutChk.checked));
+        setTimeout(syncType2MagVis, 30);
       });
     }
     const glassBtn = document.getElementById("eveGlassBtn");
     const glassChk = document.getElementById("glass");
     if (glassBtn && glassChk) {
+      glassBtn.setAttribute("aria-pressed", String(glassChk.checked));
       glassBtn.addEventListener("click", () => {
         glassChk.click();
         glassBtn.setAttribute("aria-pressed", String(glassChk.checked));
+        setTimeout(syncType2MagVis, 30);
       });
     }
     const skinSel = document.getElementById("eveSkinSel");
@@ -5477,16 +5718,8 @@ if (DEBUG) {
       const m1 = document.getElementById("magc"), m2 = document.getElementById("eveMag");
       const c1 = document.getElementById("chtxt"), c2 = document.getElementById("eveCh");
       if (m1 && m2) m2.textContent = m1.textContent;
-      if (c1 && c2 && !window.__waitingForUserPick) c2.textContent = c1.textContent;
-      if (!window.__waitingForUserPick && prompt && !prompt.classList.contains("hidden")) {
-        prompt.classList.add("hidden");
-      }
+      if (c1 && c2) c2.textContent = c1.textContent;
     }, 350);
-
-    window.addEventListener("arena:manifest-ready", () => setTimeout(syncEvePickerFromMain, 120));
-    setTimeout(syncEvePickerFromMain, 400);
-    setTimeout(syncEvePickerFromMain, 1400);
-    populateAccessories("ak");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireEveHud);

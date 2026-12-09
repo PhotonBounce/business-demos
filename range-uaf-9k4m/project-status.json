@@ -1,10 +1,10 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T16:46:47Z",
+  "generated_utc": "2026-12-09T17:17:06Z",
   "source": {
     "branch": "micro-hub-live",
     "commit": "deliverables-dec9-after-77ab5fd",
-    "commit_time": "2026-12-09T16:46:47Z",
+    "commit_time": "2026-12-09T17:17:06Z",
     "note": "Synced from live Micro Hub production state (Dec 9)"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -3850,14 +3850,14 @@
       "group": "WAKEBORN",
       "title": "Wakeborn Chapter 13: Twelve Hundred Sleepers",
       "version": "v2 (Duet fixes applied)",
-      "qa_verdict": "AWAITING VERIFY",
+      "qa_verdict": "QA PASS",
       "url": "https://drive.google.com/file/d/1FDGtvI2tu-27wHiHwFzEUcY_b_udeOp2/view"
     },
     {
       "group": "WAKEBORN",
       "title": "Wakeborn Chapter 14: First Morning (Book 1 Finale)",
       "version": "v1 (draft complete)",
-      "qa_verdict": "AWAITING QA",
+      "qa_verdict": "QA PASS",
       "url": "https://drive.google.com/file/d/1milPj3pu1yNPwhRNvf36r1mc_BSjApNt/view"
     },
     {
@@ -3927,14 +3927,14 @@
       "group": "ZONA",
       "title": "Zona Chapter 9: The Outer Barrier",
       "version": "v2 (Duet fixes applied)",
-      "qa_verdict": "AWAITING VERIFY",
+      "qa_verdict": "QA PASS",
       "url": "https://drive.google.com/file/d/1ECE7l2BaXfM4WhDd4nilVVlLKIj9ApTg/view"
     },
     {
       "group": "ZONA",
       "title": "Zona Chapter 10: The Open Ledger (Book 1 Finale)",
       "version": "v2 (Duet fixes applied)",
-      "qa_verdict": "AWAITING VERIFY",
+      "qa_verdict": "QA PASS",
       "url": "https://drive.google.com/file/d/1H3C6YwTov9OZnA68AygUONv7_NjBNb8q/view"
     },
     {
@@ -4032,13 +4032,13 @@
       "group": "MICROSITES",
       "title": "6 WI/MKE AI Microsites Bundle (A-F)",
       "version": "v3 (privacy+injection+GA4 fixed)",
-      "qa_verdict": "AWAITING QA",
+      "qa_verdict": "QA PASS",
       "url": "https://drive.google.com/file/d/126DWZy5s-CPqTu6za090G-Q4pTRXUpq2/view"
     }
   ],
   "laura_shadow_summary": {
     "graded_count": 10,
-    "latest": "Shadow #8: 10/10 PASS | Shadow #9: 7/10 | Shadow #10: 5/10 -> Laura RAG v5.3 deployed (Lesson #006+#007 + CALC deduping, verified 70/280/3150/52m30s)",
-    "updated_utc": "2026-12-09T16:46:47Z"
+    "latest": "Shadow #11 answered 4/4 exact (910 frames / 182 min / 3h 2m) via Laura RAG v5.3; awaiting Duet grade",
+    "updated_utc": "2026-12-09T17:17:06Z"
   }
 }
