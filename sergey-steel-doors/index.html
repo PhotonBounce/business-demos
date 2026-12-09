@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milwaukee Custom Steel &amp; Glass Doors | Handcrafted by Sergey Lavrikov</title>
+<meta name="description" content="Handcrafted custom black steel and tempered glass interior doors, room partitions, and loft doors built to order in Milwaukee, WI by master craftsman Sergey Lavrikov.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Milwaukee Steel & Glass Doors — Sergey Lavrikov",
+  "description": "Custom handcrafted black steel and glass interior doors, French doors, sliding loft doors, and architectural partitions made to order in Milwaukee, Wisconsin.",
+  "areaServed": ["Milwaukee, WI", "Waukesha, WI", "Brookfield, WI", "Mequon, WI", "Whitefish Bay, WI", "Southeastern Wisconsin"],
+  "email": "maranafa222@gmail.com",
+  "priceRange": "$$$"
+}
+</script>
+<style>
+  :root {
+    --bg: #0c0d10;
+    --bg-alt: #13151b;
+    --surface: #181b22;
+    --surface-2: #20242e;
+    --border: rgba(255,255,255,0.10);
+    --text: #f3f1ec;
+    --muted: #a6abb8;
+    --accent: #d4a85c;
+    --accent-hover: #e5bc73;
+    --accent-ink: #111215;
+    --radius: 14px;
+    --shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f6f4ef;
+    --bg-alt: #ece8df;
+    --surface: #ffffff;
+    --surface-2: #f2efe8;
+    --border: rgba(18,20,24,0.12);
+    --text: #15171c;
+    --muted: #5a5f6c;
+    --accent: #9f6f26;
+    --accent-hover: #81591d;
+    --accent-ink: #ffffff;
+    --shadow: 0 18px 42px rgba(20,22,28,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .25s ease, color .25s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1240px, 92%); margin: 0 auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .04em; }
+  .brand-mark {
+    width: 34px; height: 34px; border: 2px solid var(--accent);
+    display: grid; grid-template-columns: 1fr 2fr; gap: 2px; padding: 3px; border-radius: 4px;
+  }
+  .brand-mark span { background: var(--accent); opacity: .85; }
+  .brand small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+  nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  nav a { font-size: 14px; color: var(--muted); font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--accent); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    border: 1px solid transparent; cursor: pointer; transition: all .2s ease; white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.02em;
+    margin-bottom: 18px; font-weight: 800;
+  }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    padding-top: 22px; border-top: 1px solid var(--border);
+  }
+  .stat strong { display: block; font-size: 22px; color: var(--accent); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .hero-card img { width: 100%; border-radius: 12px; aspect-ratio: 3/4; object-fit: cover; }
+  .hero-caption {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 4px 2px; font-size: 13px; color: var(--muted);
+  }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { max-width: 720px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; margin-bottom: 10px; }
+  .sec-head p { color: var(--muted); font-size: 16px; }
+
+  /* 8-Model Gallery */
+  .models-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+  }
+  .model-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: transform .22s ease, border-color .22s ease;
+    display: flex; flex-direction: column;
+  }
+  .model-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .model-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .model-img-wrap { aspect-ratio: 3/4; overflow: hidden; background: #101216; position: relative; }
+  .model-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .model-card:hover .model-img-wrap img { transform: scale(1.03); }
+  .model-badge {
+    position: absolute; top: 10px; left: 10px; background: rgba(12,13,16,0.82); color: #f3f1ec;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 4px 9px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .model-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .model-body h3 { font-size: 16px; font-weight: 700; }
+  .model-body p { font-size: 13px; color: var(--muted); flex: 1; }
+  .model-body .btn { width: 100%; padding: 9px 12px; font-size: 13px; margin-top: 6px; }
+
+  /* Interactive Configurator */
+  .config-grid {
+    display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: start;
+  }
+  .preview-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px; box-shadow: var(--shadow); position: sticky; top: 88px;
+  }
+  .preview-stage {
+    position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 3/4;
+    background: #14161b; border: 4px solid #1b1d22; transition: border-color .25s ease;
+  }
+  .preview-stage img { width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
+  .glass-overlay {
+    position: absolute; inset: 0; pointer-events: none; transition: all .3s ease;
+  }
+  .glass-clear { background: transparent; }
+  .glass-fluted {
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 4px, rgba(0,0,0,0.06) 4px, rgba(0,0,0,0.06) 9px);
+    backdrop-filter: blur(2.2px);
+  }
+  .glass-frosted {
+    background: rgba(242,245,248,0.34);
+    backdrop-filter: blur(5.5px);
+  }
+  .glass-smoked {
+    background: linear-gradient(160deg, rgba(42,30,18,0.42), rgba(16,18,22,0.52));
+  }
+  .preview-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 14px; flex-wrap: wrap;
+  }
+  .price-pill {
+    font-size: 20px; font-weight: 800; color: var(--accent);
+  }
+  .config-controls {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px; display: flex; flex-direction: column; gap: 22px;
+  }
+  .ctrl-group label {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .18s ease;
+  }
+  .pill:hover { border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dim-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .dim-card span { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .dim-card input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .spec-summary {
+    background: var(--bg-alt); border: 1px dashed var(--border); border-radius: 12px;
+    padding: 14px 16px; font-size: 14px; color: var(--muted);
+  }
+  .spec-summary strong { color: var(--text); }
+
+  /* How It Is Built */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .step-num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .12em; margin-bottom: 10px; }
+  .step-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: var(--muted); }
+
+  /* Glass & Applications */
+  .apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .app-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px;
+  }
+  .app-card h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent); }
+  .app-card p { font-size: 14px; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { display: grid; gap: 12px; max-width: 880px; }
+  details {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px;
+  }
+  summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; color: var(--accent); font-size: 20px; }
+  details[open] summary::after { content: "−"; }
+  details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px;
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .form-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+  /* Footer & Back-to-top */
+  footer { padding: 36px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  .foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .back-top {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    width: 44px; height: 44px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink); border: none;
+    font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 1024px) {
+    .models-grid, .steps-grid, .apps-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid, .config-grid, .contact-grid { grid-template-columns: 1fr; }
+    .preview-box { position: static; }
+  }
+  @media (max-width: 560px) {
+    .models-grid, .steps-grid, .apps-grid, .dim-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hero { padding: 38px 0 48px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="container nav-bar">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><span></span><span></span></div>
+      <div>
+        Milwaukee Steel Doors
+        <small>Handcrafted by Sergey Lavrikov</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#models">8 Models</a>
+      <a href="#configurator">Configurator</a>
+      <a href="#craft">How It's Built</a>
+      <a href="#applications">Project Types</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-ghost" id="themeToggle" aria-label="Toggle dark or light concept">☀ Light Mode</button>
+      <a href="#contact" class="btn btn-primary">Free Quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Milwaukee, WI · Independent Steel Craftsman</span>
+        <h1>Custom Black Steel &amp; Glass Doors, Built by Hand for Your Space.</h1>
+        <p>Every door is measured on-site, hand-welded from architectural cold-rolled steel, powder-coated, and glazed with tempered safety glass by Sergey Lavrikov — never mass-produced in a factory.</p>
+        <div class="hero-ctas">
+          <a href="#configurator" class="btn btn-primary">Configure Your Door</a>
+          <a href="#models" class="btn btn-ghost">Explore All 8 Models &rarr;</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>8 Models</strong><span>Real custom grid profiles</span></div>
+          <div class="stat"><strong>100% Custom</strong><span>Built to your exact opening</span></div>
+          <div class="stat"><strong>Milwaukee</strong><span>Direct craftsman install</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/webp/model-01.webp" alt="Model 01 Asymmetric Left-Rail black steel and glass interior door by Sergey Lavrikov">
+        <div class="hero-caption">
+          <span>Sergey's Real Photo · Model 01</span>
+          <a href="#configurator" style="color:var(--accent);font-weight:600;">Customize Model 01 &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">The 8-Model Collection</span>
+        <h2>Real Steel &amp; Glass Door Designs</h2>
+        <p>All eight photographs below are Sergey's actual door models. Click any model to load it directly into the live configurator and preview glass options, finishes, and sizing.</p>
+      </div>
+      <div class="models-grid" id="modelsGrid"></div>
+    </div>
+  </section>
+
+  <section id="configurator">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Interactive Door Configurator</span>
+        <h2>Design Your Custom Steel Door</h2>
+        <p>Choose your base model, glass privacy level, steel finish, mounting configuration, and approximate opening size to get an instant ballpark estimate and spec sheet.</p>
+      </div>
+      <div class="config-grid">
+        <div class="preview-box">
+          <div class="preview-stage" id="previewStage">
+            <img id="previewImg" src="assets/webp/model-01.webp" alt="Selected custom steel door preview">
+            <div class="glass-overlay glass-clear" id="glassOverlay"></div>
+          </div>
+          <div class="preview-meta">
+            <div>
+              <strong id="previewTitle">Model 01 — Asymmetric Left-Rail 6-Lite</strong>
+              <div style="font-size:13px;color:var(--muted);" id="previewSub">Clear Tempered · Matte Black · Single Swing</div>
+            </div>
+            <div class="price-pill" id="priceEstimate">$2,450 – $2,950</div>
+          </div>
+        </div>
+
+        <div class="config-controls">
+          <div class="ctrl-group">
+            <label>1. Select Door Model (01–08)</label>
+            <div class="pill-row" id="modelPills"></div>
+          </div>
+          <div class="ctrl-group">
+            <label>2. Glass Option (Tempered Safety Glass)</label>
+            <div class="pill-row" id="glassPills"></div>
+          </div>
+          <div class="ctrl-group">
+            <label>3. Steel Frame Finish (Powder-Coated)</label>
+            <div class="pill-row" id="finishPills"></div>
+          </div>
+          <div class="ctrl-group">
+            <label>4. Door Type / Mounting</label>
+            <div class="pill-row" id="mountPills"></div>
+          </div>
+          <div class="ctrl-group">
+            <label>5. Approximate Opening Size</label>
+            <div class="dim-grid">
+              <div class="dim-card">
+                <span>Width <strong id="widthVal">36"</strong></span>
+                <input type="range" id="widthRange" min="28" max="72" value="36" step="2">
+              </div>
+              <div class="dim-card">
+                <span>Height <strong id="heightVal">84"</strong></span>
+                <input type="range" id="heightRange" min="78" max="108" value="84" step="2">
+              </div>
+            </div>
+          </div>
+          <div class="spec-summary" id="specSummary"></div>
+          <button type="button" class="btn btn-primary" id="sendSpecBtn">Use This Configuration in Quote Form &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">How Each Door Is Built</span>
+        <h2>True Welded Steel Joinery — Never Bolt-Together Kits</h2>
+        <p>From laser measurement to final latch adjustment, Sergey oversees every weld, grind, powder-coat cure, and glass seal personally.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">STEP 01</div>
+          <h3>Laser Site Measure</h3>
+          <p>Exact plumb, level, and reveal measurements at your Milwaukee home or office so the door fits tight with smooth perimeter clearance.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02</div>
+          <h3>Precision TIG Welding</h3>
+          <p>Heavy-gauge cold-rolled steel tube and narrow architectural muntins are jig-welded square and ground flush for crisp, clean corners.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03</div>
+          <h3>Powder Coat &amp; Glazing</h3>
+          <p>Oven-cured architectural matte powder coat resists chips and fingerprints, paired with 1/4" tempered safety glass and acoustic perimeter seals.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 04</div>
+          <h3>Direct Installation</h3>
+          <p>Heavy-duty ball-bearing hinges, magnetic latch hardware, and clean white-glove installation directly by the craftsman who built it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="applications">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Types of Work</span>
+        <h2>Where Custom Steel &amp; Glass Doors Shine</h2>
+        <p>Keep natural daylight flowing across rooms while adding architectural structure and quiet acoustic separation.</p>
+      </div>
+      <div class="apps-grid">
+        <div class="app-card">
+          <h3>Home Offices</h3>
+          <p>Sound-buffered workspace separation that keeps your home open, bright, and camera-ready for calls.</p>
+        </div>
+        <div class="app-card">
+          <h3>French &amp; Dining Doors</h3>
+          <p>Double-leaf hinged doors with matching transoms or sidelites that anchor living and dining spaces.</p>
+        </div>
+        <div class="app-card">
+          <h3>Sliding Loft Doors</h3>
+          <p>Space-saving top-hung steel track systems for closets, pantries, and modern bedroom suites.</p>
+        </div>
+        <div class="app-card">
+          <h3>Partitions &amp; Wine Rooms</h3>
+          <p>Floor-to-ceiling fixed steel-and-glass walls and climate-sealed wine room enclosures built to spec.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Craftsman FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Are these real steel doors or painted aluminum / wood?</summary>
+          <p>100% real welded architectural steel — giving you ultra-slim sightlines and lifetime structural rigidity that wood and hollow aluminum cannot match.</p>
+        </details>
+        <details>
+          <summary>What glass options are available for privacy?</summary>
+          <p>We offer Clear tempered glass for maximum light, Fluted (reeded) architectural glass for soft privacy with linear texture, Frosted acid-etched glass for full privacy, and Smoked Bronze/Grey tint.</p>
+        </details>
+        <details>
+          <summary>What is the typical turnaround time in Milwaukee?</summary>
+          <p>Because each door is fabricated to your exact opening, typical lead time is 3–5 weeks from on-site measurement to finished installation.</p>
+        </details>
+        <details>
+          <summary>Do you serve areas outside Milwaukee?</summary>
+          <p>Yes — Milwaukee, Waukesha, Brookfield, Mequon, Whitefish Bay, Shorewood, Pewaukee, Lake Country, and surrounding Southeastern Wisconsin.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Direct Craftsman Quote</span>
+        <h2 style="font-size:clamp(26px,3.2vw,36px);margin-bottom:12px;">Request a Custom Measurement &amp; Quote</h2>
+        <p style="color:var(--muted);margin-bottom:20px;">Tell Sergey about your opening, preferred model, and glass choice. No showroom middlemen — you speak directly with the builder.</p>
+        <div class="contact-card" style="padding:20px;">
+          <p style="margin-bottom:8px;"><strong>Service Area:</strong> Greater Milwaukee &amp; Southeastern Wisconsin</p>
+          <p style="margin-bottom:8px;"><strong>Builder:</strong> Sergey Lavrikov (Independent Steel Craftsman)</p>
+          <p style="margin-bottom:0;"><strong>Status:</strong> Concept &amp; Build-Prep Prototype (Domain pending Sergey's final pick)</p>
+        </div>
+      </div>
+      <form class="contact-card" id="quoteForm">
+        <div class="field">
+          <label for="qName">Your Name</label>
+          <input id="qName" type="text" placeholder="Jane Smith" required>
+        </div>
+        <div class="field">
+          <label for="qContact">Phone or Email</label>
+          <input id="qContact" type="text" placeholder="(414) 555-0199 or email@example.com" required>
+        </div>
+        <div class="field">
+          <label for="qCity">City / Neighborhood</label>
+          <input id="qCity" type="text" placeholder="Whitefish Bay / Brookfield / Milwaukee">
+        </div>
+        <div class="field">
+          <label for="qDetails">Selected Door Configuration &amp; Notes</label>
+          <textarea id="qDetails" placeholder="Model, glass type, opening size, single/double door..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Quote Request</button>
+        <p class="form-note" id="formStatus">Prototype mode: form validates locally and previews your spec message. Live email dispatch activates when domain &amp; hosting go live.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-row">
+    <span>&copy; 2026 Milwaukee Custom Steel &amp; Glass Doors · Handcrafted by Sergey Lavrikov</span>
+    <span>Build-Prep Prototype · All 8 Real Model Photos Included · Zero Factory Middlemen</span>
+  </div>
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&uarr;</button>
+
+<script>
+const MODELS = [
+  { id: 1, code: "Model 01", name: "Asymmetric Left-Rail 6-Lite", desc: "Slim vertical side rail paired with two horizontal transoms for balanced architectural light.", img: "assets/webp/model-01.webp", base: 2450 },
+  { id: 2, code: "Model 02", name: "Minimalist Right-Twin Vertical", desc: "Two slender hinge-side vertical mullions leaving a sweeping panoramic glass plane.", img: "assets/webp/model-02.webp", base: 2350 },
+  { id: 3, code: "Model 03", name: "Double-Column Waist-Band", desc: "Symmetrical twin vertical bars intersected by a crisp double lock-rail band.", img: "assets/webp/model-03.webp", base: 2550 },
+  { id: 4, code: "Model 04", name: "Classic 8-Lite French Loft", desc: "Timeless 2x4 industrial grid that anchors modern offices, studios, and living spaces.", img: "assets/webp/model-04.webp", base: 2500 },
+  { id: 5, code: "Model 05", name: "Asymmetric Cross-Grid", desc: "Twin vertical and twin lower horizontal bars with warm architectural depth.", img: "assets/webp/model-05.webp", base: 2600 },
+  { id: 6, code: "Model 06", name: "Architectural Inset Frame", desc: "Floating inner steel rectangle tied at crown and sill for high-ceiling gallery drama.", img: "assets/webp/model-06.webp", base: 2650 },
+  { id: 7, code: "Model 07", name: "Tri-Band Panoramic", desc: "Two clean horizontal transoms dividing full-width glass with zero vertical clutter.", img: "assets/webp/model-07.webp", base: 2300 },
+  { id: 8, code: "Model 08", name: "Perimeter Border Gallery", desc: "Full 4-side perimeter grid framing a grand central pane — bespoke tailored elegance.", img: "assets/webp/model-08.webp", base: 2700 }
+];
+const GLASS = [
+  { id: "clear", label: "Clear Tempered", cls: "glass-clear", add: 0 },
+  { id: "fluted", label: "Fluted / Reeded", cls: "glass-fluted", add: 320 },
+  { id: "frosted", label: "Frosted Privacy", cls: "glass-frosted", add: 240 },
+  { id: "smoked", label: "Smoked Bronze", cls: "glass-smoked", add: 280 }
+];
+const FINISHES = [
+  { id: "black", label: "Matte Black", border: "#141518", add: 0 },
+  { id: "graphite", label: "Charcoal Graphite", border: "#353942", add: 120 },
+  { id: "bronze", label: "Oil-Rubbed Bronze", border: "#4a382b", add: 180 },
+  { id: "steel", label: "Clear-Coat Raw Steel", border: "#666b75", add: 150 }
+];
+const MOUNTS = [
+  { id: "single", label: "Single Swing", mult: 1.0 },
+  { id: "double", label: "Double French Pair", mult: 1.85 },
+  { id: "sliding", label: "Sliding Loft Track", mult: 1.15 },
+  { id: "partition", label: "Door + Fixed Sidelite", mult: 1.45 }
+];
+
+const state = { model: 1, glass: "clear", finish: "black", mount: "single", width: 36, height: 84 };
+
+function fmt(n) { return "$" + Math.round(n / 50) * 50; }
+
+function renderGallery() {
+  const grid = document.getElementById("modelsGrid");
+  grid.innerHTML = MODELS.map(m => `
+    <article class="model-card ${state.model === m.id ? 'active' : ''}" data-id="${m.id}">
+      <div class="model-img-wrap">
+        <span class="model-badge">${m.code}</span>
+        <img src="${m.img}" alt="${m.code} ${m.name} custom black steel door" loading="lazy">
+      </div>
+      <div class="model-body">
+        <h3>${m.name}</h3>
+        <p>${m.desc}</p>
+        <button type="button" class="btn btn-ghost" onclick="selectModel(${m.id}, true)">Configure ${m.code}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderPills(id, items, key, fn) {
+  document.getElementById(id).innerHTML = items.map(it =>
+    `<button type="button" class="pill ${state[key] === it.id ? 'active' : ''}" onclick="${fn}('${it.id}')">${it.label || it.code}</button>`
+  ).join("");
+}
+
+function updateConfigurator() {
+  const m = MODELS.find(x => x.id === state.model);
+  const g = GLASS.find(x => x.id === state.glass);
+  const f = FINISHES.find(x => x.id === state.finish);
+  const mt = MOUNTS.find(x => x.id === state.mount);
+
+  document.getElementById("previewImg").src = m.img;
+  document.getElementById("previewImg").alt = `${m.code} ${m.name}`;
+  document.getElementById("glassOverlay").className = "glass-overlay " + g.cls;
+  document.getElementById("previewStage").style.borderColor = f.border;
+  document.getElementById("previewTitle").textContent = `${m.code} — ${m.name}`;
+  document.getElementById("previewSub").textContent = `${g.label} · ${f.label} · ${mt.label} (${state.width}" × ${state.height}")`;
+
+  const sizeFactor = Math.max(1, (state.width * state.height) / (36 * 84));
+  const low = (m.base + g.add + f.add) * mt.mult * (0.75 + 0.25 * sizeFactor);
+  const high = low * 1.18;
+  document.getElementById("priceEstimate").textContent = `${fmt(low)} – ${fmt(high)}`;
+  document.getElementById("widthVal").textContent = state.width + '"';
+  document.getElementById("heightVal").textContent = state.height + '"';
+
+  document.getElementById("specSummary").innerHTML =
+    `<strong>Live Spec Sheet:</strong> ${m.code} (${m.name}) · <strong>Glass:</strong> ${g.label} · <strong>Finish:</strong> ${f.label} · <strong>Type:</strong> ${mt.label} · <strong>Approx. Opening:</strong> ${state.width}" W × ${state.height}" H · <strong>Ballpark:</strong> ${fmt(low)} – ${fmt(high)} (confirmed after free on-site laser measure).`;
+
+  renderGallery();
+  renderPills("modelPills", MODELS, "model", "selectModelNum");
+  renderPills("glassPills", GLASS, "glass", "selectGlass");
+  renderPills("finishPills", FINISHES, "finish", "selectFinish");
+  renderPills("mountPills", MOUNTS, "mount", "selectMount");
+}
+
+window.selectModel = (id, scroll) => {
+  state.model = id;
+  updateConfigurator();
+  if (scroll) document.getElementById("configurator").scrollIntoView({ behavior: "smooth" });
+};
+window.selectModelNum = (id) => { state.model = Number(id); updateConfigurator(); };
+window.selectGlass = (id) => { state.glass = id; updateConfigurator(); };
+window.selectFinish = (id) => { state.finish = id; updateConfigurator(); };
+window.selectMount = (id) => { state.mount = id; updateConfigurator(); };
+
+document.getElementById("widthRange").addEventListener("input", e => { state.width = Number(e.target.value); updateConfigurator(); });
+document.getElementById("heightRange").addEventListener("input", e => { state.height = Number(e.target.value); updateConfigurator(); });
+
+document.getElementById("sendSpecBtn").addEventListener("click", () => {
+  const txt = document.getElementById("specSummary").textContent.replace("Live Spec Sheet: ", "");
+  document.getElementById("qDetails").value = txt;
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("themeToggle").textContent = next === "dark" ? "☀ Light Mode" : "🌙 Dark Mode";
+});
+
+document.getElementById("quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("qName").value.trim();
+  const c = document.getElementById("qContact").value.trim();
+  const d = document.getElementById("qDetails").value.trim();
+  document.getElementById("formStatus").textContent =
+    `Ready for Sergey! Quote summary prepared for ${n} (${c}): ${d || 'Custom steel door inquiry'}.`;
+});
+
+updateConfigurator();
+</script>
+</body>
+</html>
