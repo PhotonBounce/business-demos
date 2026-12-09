@@ -948,7 +948,7 @@ function addTrigger(rig, node, axis, extra) {
   const sign = c1.sub(c0).dot(rig.rear) >= 0 ? 1 : -1;
   rig.trig = { pv, axis, sign, v: 0, ang: 10 * Math.PI / 180, da: false, name: node.name };
 }
-function poseTrigger(rig) { const T = rig.trig; if (!T) return; if (T.bone) { T.bone.b.quaternion.copy(T.bone.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(T.bone.latL, T.v * T.ang)); return; } T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
+function poseTrigger(rig) { const T = rig.trig; if (!T) return; if (T.bone) { T.bone.b.quaternion.copy(T.bone.baseQuat).premultiply(new THREE.Quaternion().setFromAxisAngle(T.bone.latL, T.v * T.ang)); return; } T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
 function stepTrigger(rawDt) {
   const r = activeRig, T = r && r.trig; if (!T) return;
   const f = S.speed, since = CLOCK.t - (S.pressAt == null ? -1e9 : S.pressAt);
@@ -1125,7 +1125,7 @@ function buildRig(gltf, gun) {
         const probeTrig = () => { outer.updateMatrixWorld(true); return bboxLocal(trigMesh).getCenter(new THREE.Vector3()); };
         const q0 = rig.bones.trig.baseQuat.clone();
         const c0 = probeTrig();
-        rig.bones.trig.b.quaternion.copy(q0).multiply(new THREE.Quaternion().setFromAxisAngle(rig.bones.trig.latL, 0.35));
+        rig.bones.trig.b.quaternion.copy(q0).premultiply(new THREE.Quaternion().setFromAxisAngle(rig.bones.trig.latL, 0.35));
         const c1 = probeTrig();
         rig.bones.trig.b.quaternion.copy(q0);
         outer.updateMatrixWorld(true);
@@ -1421,7 +1421,7 @@ function magDir(rig, parent) {
 }
 // magazine out: slides down the well, then falls free (dropMag) or is pulled clear (strip); fresh one: rises from below the grip and seats
 function animMagOut(rig, step, t0, drop, loaded) {
-  const N = 12, dist = rig.pbrMag ? 0.14 : 0.06, dt = rig.pbrMag ? 0.025 : 0.012, rock = rig.gun === "AK" ? 24 * Math.PI / 180 : 0;   // AK/SVD: visible drop; skip heavy 90-mesh spawnFlying clone on pbrMag
+  const N = rig.pbrMag ? 4 : 8, dist = rig.pbrMag ? 0.14 : 0.06, dt = rig.pbrMag ? 0.07 : 0.012, rock = rig.gun === "AK" ? 24 * Math.PI / 180 : 0;   // AK/SVD: visible drop; skip heavy 90-mesh spawnFlying clone on pbrMag
   for (let i = 1; i <= N; i++) step(t0 + dt * i, () => { if (rig === activeRig) applyPose(rig, { ...rig.pose, magOut: false, magOff: dist * (i / N) * (i / N), magRock: rock * (i / N) }); });
   step(t0 + dt * N + 0.02, () => {
     if (rig !== activeRig) return;
@@ -2073,7 +2073,7 @@ function startShotAnim(ev) {
   let tMax = 0, xMax = 0; for (const [t, x] of xt) if (x > xMax) { xMax = x; tMax = t; }
   const xEj = rig.X.eject, ej = xt.find((q) => q[1] >= xEj), tEj = ej ? ej[0] : null;   // eject even if no frame lands inside the stroke
   const final = jamOrRestPose(ev, xt);
-  if (rig.trig) { const da = gun === "MAK" && ev.mode === "DA"; rig.trig.da = da; rig.trig.ang = (gun === "MAK" ? (da ? 12 : 8) : 10) * Math.PI / 180; }
+  if (rig.trig && !rig.trig.bone) { const da = gun === "MAK" && ev.mode === "DA"; rig.trig.da = da; rig.trig.ang = (gun === "MAK" ? (da ? 12 : 8) : 10) * Math.PI / 180; }
   if (reduce) { applyPose(rig, final); return 0; }
   // the parts' stroke is the simulator's own (about 0.1 s for the AK, 0.06 s for the Makarov): at 1x that is 4-6 frames, too quick to read.
   // The picture spreads it over a visible cycle (AK: up to one AUTO period; Makarov: 0.14 s) - the same curve, shown slower; the sound and the flash keep their times.
