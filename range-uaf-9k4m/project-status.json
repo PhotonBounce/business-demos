@@ -1,6 +1,6 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T17:49:00Z",
+  "generated_utc": "2026-12-09T21:38:14Z",
   "source": {
     "branch": "micro-hub-live",
     "commit": "deliverables-dec9-after-77ab5fd",
@@ -2809,7 +2809,7 @@
       "finished_total": 0
     }
   },
-  "note": "ALL 16/16 OK Levels QA PASS (blockout closed) | All 3 Book 1s (TaleLoom/Zona/Wakeborn) QA PASS | 6 Microsites v3 QA PASS | Arena Audit Wave 1 live (1061f60)",
+  "note": "Arena Audit 94903f1 live (2026-12-09T21:38:14Z) \u2014 NPC torso wounds, Fort-12 in-frame, SVD 3D mag reload & GA4 G-04Y17NKCFN verified",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3233,8 +3233,9 @@
     }
   ],
   "laura_shadow_summary": {
-    "graded_count": 12,
+    "graded_count": 15,
     "latest": "Shadow #11: 10/10 PASS (Duet accepted) | Shadow #12: 6/10 (Lesson #008) -> Laura RAG v5.4 deployed (R1/R2/R3 CALC chaining) | Shadow #13 live",
-    "updated_utc": "2026-12-09T18:39:00Z"
+    "updated_utc": "2026-12-09T21:38:14Z",
+    "status": "Shadow #15 graded (v5.6 policy pack live on vm-b)"
   }
 }
