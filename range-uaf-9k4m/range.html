@@ -526,7 +526,7 @@ button.fire.safe{filter:grayscale(.7)}
         </div>
         <div class="eve-bar" id="eveToolsBar">
           <button type="button" class="eve-btn" id="eveCutBtn" aria-pressed="false">CUTAWAY</button>
-          <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="true">GLASS</button>
+          <button type="button" class="eve-btn" id="eveGlassBtn" aria-pressed="false">GLASS</button>
           <select id="eveAmmoSel" class="eve-sel" style="min-width:155px;" aria-label="Ammo Selector">
             <optgroup label="Range Ammo Lot">
               <option value="lot:surplus">AMMO: AGED SURPLUS</option>
@@ -1103,13 +1103,13 @@ function buildRig(gltf, gun) {
         magStack.add(r);
         rig.type2MagSlots.push(r);
       }
-      magStack.visible = !!(S.cut || S.glass);   // only visible in Cutaway or Glass mode (never pokes through opaque steel)
+      magStack.visible = !!(S.cut || ($("glass") && $("glass").checked));   // only visible in Cutaway or Glass mode (never pokes through opaque steel)
       container.add(magStack);
       rig.type2MagStack = magStack;
       const ch = mkRound(); ch.name = "type2_chamber_round";
       ch.scale.setScalar(0.86);
       ch.position.set(-0.012, 0.079, mCtr.z);
-      ch.visible = !!(S.cut || S.glass);
+      ch.visible = !!(S.cut || ($("glass") && $("glass").checked));
       container.add(ch);
       rig.type2Chamber = ch;
       rig.type2ChamberBase = ch.position.clone();
@@ -1146,7 +1146,7 @@ function buildRig(gltf, gun) {
       gltf.scene.traverse((o) => {
         if (o.name && /^mag_round_\d+/i.test(o.name)) {
           o.position.z -= 0.015;
-          o.visible = !!(S.cut || S.glass);
+          o.visible = !!(S.cut || ($("glass") && $("glass").checked));
           svdMagRounds.push(o);
         }
         if (o.name && /^SVD_(Bayonet|Bipod|Sling)_/i.test(o.name)) {
@@ -2601,7 +2601,7 @@ function setGun(g) {
   releaseFire(); S.gun = g;
   for (const b of $("gunSeg").children) b.setAttribute("aria-pressed", String(gunBtnOn(b, g) && !S.vehicle));
   useView(S.vehicle ? "VEH" : g);
-  clearFloor(); buildModeAndDist(); newSession(); if (location.hash.includes('asset=') || location.search.includes('asset=')) { showModel(); } else { window.__waitingForUserPick = true; const ld = document.getElementById('loading'); if (ld) ld.hidden = true; } condEffects(); roomTarget();
+  clearFloor(); buildModeAndDist(); newSession(); showModel(); condEffects(); roomTarget();
   updateAgeWarn();
 }
 function buildModeAndDist() {
@@ -3014,8 +3014,21 @@ $("cut").addEventListener("change", () => { S.cut = $("cut").checked;
   const VO = S.vehicle && VIEWONLY[S.vehicle], to = VO && (S.cut ? VO.cutKey : VO.asmKey);   // a view-only model with a cutaway build: Cutaway swaps between the pair
   if (to && VIEWONLY[to]) { location.hash = "asset=" + to; return; }
   showModel(); });
-$("glass").checked = prefs.glass !== false;
-$("glass").addEventListener("change", () => { savePref("glass", $("glass").checked); for (const r of Object.values(models)) look.setGlass(r, $("glass").checked); dirty = true; });
+$("glass").checked = prefs.glass === true;
+$("glass").addEventListener("change", () => {
+  const gOn = $("glass").checked;
+  savePref("glass", gOn);
+  const showInt = !!(S.cut || gOn);
+  for (const r of Object.values(models)) {
+    look.setGlass(r, gOn);
+    if (r.type2MagStack) r.type2MagStack.visible = showInt;
+    if (r.type2Chamber) r.type2Chamber.visible = showInt;
+    if (r.svdMagRounds) for (const o of r.svdMagRounds) o.visible = showInt;
+  }
+  const gb = document.getElementById("eveGlassBtn");
+  if (gb) gb.setAttribute("aria-pressed", String(gOn));
+  dirty = true;
+});
 $("cam").addEventListener("change", () => setCam($("cam").value));
 $("quality").value = S.qualityMode === "auto" ? "auto" : S.quality;
 $("quality").addEventListener("change", () => {
