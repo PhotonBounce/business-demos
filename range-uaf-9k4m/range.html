@@ -948,7 +948,7 @@ function addTrigger(rig, node, axis, extra) {
   const sign = c1.sub(c0).dot(rig.rear) >= 0 ? 1 : -1;
   rig.trig = { pv, axis, sign, v: 0, ang: 10 * Math.PI / 180, da: false, name: node.name };
 }
-function poseTrigger(rig) { const T = rig.trig; if (!T) return; if (T.bone) { T.bone.b.quaternion.copy(T.bone.baseQuat).premultiply(new THREE.Quaternion().setFromAxisAngle(T.bone.latL, T.v * T.ang)); return; } T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
+function poseTrigger(rig) { const T = rig.trig; if (!T) return; if (T.bone) { T.bone.b.quaternion.copy(T.bone.baseQuat).multiply(new THREE.Quaternion().setFromAxisAngle(T.bone.latL, T.v * T.ang)); return; } T.pv.rotation[T.axis] = T.sign * T.v * T.ang; }
 function stepTrigger(rawDt) {
   const r = activeRig, T = r && r.trig; if (!T) return;
   const f = S.speed, since = CLOCK.t - (S.pressAt == null ? -1e9 : S.pressAt);
