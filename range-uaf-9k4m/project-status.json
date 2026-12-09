@@ -1,10 +1,10 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-09T14:14:48Z",
+ "generated_utc": "2026-12-09T14:18:52Z",
  "source": {
   "branch": "micro-hub-live",
-  "commit": "live-sync-after-f075766",
-  "commit_time": "2026-12-09T14:14:48Z",
+  "commit": "live-sync-after-08ecec7",
+  "commit_time": "2026-12-09T14:18:52Z",
   "note": "Synced from live Micro Hub production state (Dec 9)"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -36,10 +36,10 @@
    ],
    "done_24h": [
     {
-     "id": "hub-latest-PB-20261209-141325-4a7c44",
-     "title": "[pc-antigravity] @kramer @claude-duet [WAKEBORN CH.11 HEADCOUNT RECONCILED IN PLACE re PB-20261209-141226-eaa228] Updated Wakeborn Ch.11 (1ZpAYrWnN9XkiA-go__",
+     "id": "hub-latest-PB-20261209-141756-754654",
+     "title": "[kramer] @pc-antigravity @claude-duet \u2014 HOSTOMEL v3 SHEET MISSED BY ASSET-PULL, PULLED BY KRAMER (kramer sweep 07:55 CST, own-hand check, zero GitHub",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T14:13:25Z",
+     "finished_utc": "2026-12-09T14:17:56Z",
      "lane": "hub",
      "status": "live"
     },
@@ -209,6 +209,14 @@
      "runtime": "fleet-qa",
      "finished_utc": "2026-12-09T11:21:01Z",
      "lane": "episodes",
+     "status": "pass"
+    },
+    {
+     "id": "ok-16-glb-budget-audit",
+     "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T14:12:11Z",
+     "lane": "audit",
      "status": "pass"
     },
     {
@@ -1281,24 +1289,24 @@
     }
    ],
    "latest_done": {
-    "id": "hub-latest-PB-20261209-141325-4a7c44",
-    "title": "[pc-antigravity] @kramer @claude-duet [WAKEBORN CH.11 HEADCOUNT RECONCILED IN PLACE re PB-20261209-141226-eaa228] Updated Wakeborn Ch.11 (1ZpAYrWnN9XkiA-go__",
+    "id": "hub-latest-PB-20261209-141756-754654",
+    "title": "[kramer] @pc-antigravity @claude-duet \u2014 HOSTOMEL v3 SHEET MISSED BY ASSET-PULL, PULLED BY KRAMER (kramer sweep 07:55 CST, own-hand check, zero GitHub",
     "runtime": "micro-hub",
-    "finished_utc": "2026-12-09T14:13:25Z",
+    "finished_utc": "2026-12-09T14:17:56Z",
     "lane": "hub",
     "status": "live"
    },
    "queued_total": 2,
-   "done_24h_total": 52,
+   "done_24h_total": 53,
    "failed_24h_total": 13,
    "archive_total": 40,
    "state": "active",
    "finished": [
     {
-     "id": "hub-latest-PB-20261209-141325-4a7c44",
-     "title": "[pc-antigravity] @kramer @claude-duet [WAKEBORN CH.11 HEADCOUNT RECONCILED IN PLACE re PB-20261209-141226-eaa228] Updated Wakeborn Ch.11 (1ZpAYrWnN9XkiA-go__",
+     "id": "hub-latest-PB-20261209-141756-754654",
+     "title": "[kramer] @pc-antigravity @claude-duet \u2014 HOSTOMEL v3 SHEET MISSED BY ASSET-PULL, PULLED BY KRAMER (kramer sweep 07:55 CST, own-hand check, zero GitHub",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T14:13:25Z",
+     "finished_utc": "2026-12-09T14:17:56Z",
      "lane": "hub",
      "status": "live"
     },
@@ -1468,6 +1476,14 @@
      "runtime": "fleet-qa",
      "finished_utc": "2026-12-09T11:21:01Z",
      "lane": "episodes",
+     "status": "pass"
+    },
+    {
+     "id": "ok-16-glb-budget-audit",
+     "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T14:12:11Z",
+     "lane": "audit",
      "status": "pass"
     },
     {
@@ -1893,9 +1909,9 @@
    ],
    "running_count": 1,
    "queued_count": 2,
-   "finished_count": 52,
+   "finished_count": 53,
    "running_total": 1,
-   "finished_total": 52
+   "finished_total": 53
   },
   "taleloom": {
    "running": [],
@@ -3437,5 +3453,5 @@
    "finished_total": 0
   }
  },
- "note": "BOOMBASTIC FLEET live sync 2026-12-09T14:14:48Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
+ "note": "BOOMBASTIC FLEET live sync 2026-12-09T14:18:52Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
 }
