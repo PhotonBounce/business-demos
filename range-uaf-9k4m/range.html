@@ -1117,21 +1117,9 @@ function buildRig(gltf, gun) {
     } catch (e) { console.warn("type2 rounds", e); }
     rig.magNodes = rig.magMesh ? [{ n: rig.magMesh, base: rig.magMesh.position.clone() }] : [];
     if (rig.bones.safe) rig.selector = { bone: rig.bones.safe, z0: 0 };
-    // Measure trigger pull sign so the trigger blade ALWAYS pivots visibly backward when firing
+    // AK-47 Type 2 trigger bone: rotate -28 deg around parent-space world Z (latL) so trigger tip swings ~5mm rearward toward pistol grip
     if (rig.bones.trig) {
-      const trigMesh = meshByName("trigger");
-      let trigSign = -1;
-      if (trigMesh) {
-        const probeTrig = () => { outer.updateMatrixWorld(true); return bboxLocal(trigMesh).getCenter(new THREE.Vector3()); };
-        const q0 = rig.bones.trig.baseQuat.clone();
-        const c0 = probeTrig();
-        rig.bones.trig.b.quaternion.copy(q0).premultiply(new THREE.Quaternion().setFromAxisAngle(rig.bones.trig.latL, 0.35));
-        const c1 = probeTrig();
-        rig.bones.trig.b.quaternion.copy(q0);
-        outer.updateMatrixWorld(true);
-        trigSign = c1.sub(c0).dot(rig.rear) >= 0 ? 1 : -1;
-      }
-      rig.trig = { bone: rig.bones.trig, v: 0, ang: trigSign * 24 * Math.PI / 180, da: false, name: "trigger" };
+      rig.trig = { bone: rig.bones.trig, v: 0, ang: -28 * Math.PI / 180, da: false, name: "trigger" };
     }
     rig.X = { free: AK.G.x_free, unlocked: AK.G.x_unlocked, eject: AK.G.x_eject, rim: AK.G.x_rim_contact, cock0: 0.015, cock1: 0.06, stroke: AK.G.x_stroke };
   } else if (isPbrRig) {
@@ -1625,13 +1613,13 @@ function placeRange() {
 function spawnBloodMist(worldPos) {
   try {
     const burst = new THREE.Group();
-    const dropMat = new THREE.MeshBasicMaterial({ color: 0x990b15, transparent: true, opacity: 0.92, depthWrite: false });
-    const dropGeo = new THREE.SphereGeometry(0.014, 6, 6);
+    const dropMat = new THREE.MeshBasicMaterial({ color: 0xc80d1a, transparent: true, opacity: 0.96, depthWrite: false });
+    const dropGeo = new THREE.SphereGeometry(0.020, 6, 6);
     const drops = [];
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 16; i++) {
       const m = new THREE.Mesh(dropGeo, dropMat);
       m.position.copy(worldPos);
-      const vx = (Math.random() * 0.8 + 0.35);
+      const vx = -(Math.random() * 0.55 + 0.15);   // spray outward toward shooter (-X) so impact mist is clearly visible off front torso
       const vy = (Math.random() - 0.3) * 0.7;
       const vz = (Math.random() - 0.5) * 0.8;
       burst.add(m);
@@ -1641,13 +1629,13 @@ function spawnBloodMist(worldPos) {
     const t0 = performance.now();
     const tick = () => {
       const dt = (performance.now() - t0) / 1000;
-      if (dt > 0.45) { scene.remove(burst); dropGeo.dispose(); dropMat.dispose(); dirty = true; return; }
+      if (dt > 0.65) { scene.remove(burst); dropGeo.dispose(); dropMat.dispose(); dirty = true; return; }
       for (const d of drops) {
         d.m.position.x = worldPos.x + d.vx * dt;
-        d.m.position.y = worldPos.y + d.vy * dt - 1.8 * dt * dt;
+        d.m.position.y = worldPos.y + d.vy * dt - 1.5 * dt * dt;
         d.m.position.z = worldPos.z + d.vz * dt;
       }
-      dropMat.opacity = Math.max(0, 0.92 * (1 - dt / 0.45));
+      dropMat.opacity = Math.max(0, 0.96 * (1 - dt / 0.65));
       dirty = true;
       requestAnimationFrame(tick);
     };
@@ -1666,17 +1654,20 @@ function addHole3D(im) {
   grpH.position.set(im.x / 100, im.y / 100, 0.0012);      // paper-local metres: +x right, +y up
   grpH.userData.im = im; tgt3.paper.add(grpH); tgt3.holes.push(grpH);
 
-  // Add bullet wound + crimson blood spatter directly onto the Russian NPC body mesh (raycast hit + surface normal, centre-mass chest framed)
+  // Add bullet wound + crimson blood spatter directly onto the Russian NPC body mesh (raycast hit + surface normal, 4+ distinct chest points)
   const npcWrap = window.__ruTargetNpc;
   if (npcWrap && npcWrap.userData && npcWrap.userData.wounds && tgt3.group) {
     const npcH = npcWrap.scale.x || 1;
-    // Map paper-target impact onto centre-mass torso/chest (0.58..0.82 in normalized 1.0m NPC space)
-    const rawY = 0.70 + (im.y / 100) / npcH;
+    // Spread tight 1.5m groups across distinct centre-mass torso points so 4 hits visibly produce 4 separate wound decals
+    const wIdx = npcWrap.userData.wounds.children.length;
+    const spreadPattern = [[0.0, 0.0], [0.055, -0.045], [-0.045, 0.050], [0.045, 0.048], [-0.055, -0.040], [0.0, 0.065], [0.060, 0.0], [-0.060, 0.0]];
+    const [spY, spZ] = spreadPattern[wIdx % spreadPattern.length];
+    const rawY = 0.70 + (im.y / 100) / npcH + spY;
     const localY = Math.max(0.56, Math.min(0.84, rawY));
-    const localZ = Math.max(-0.11, Math.min(0.11, (im.x / 100) / npcH));
+    const localZ = Math.max(-0.10, Math.min(0.10, (im.x / 100) / npcH + spZ));
     const woundGrp = new THREE.Group();
-    const splat = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.026, r * 4.5 / npcH), 14), new THREE.MeshBasicMaterial({ color: 0x990b15, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2 }));
-    const inner = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.012, r * 2.1 / npcH), 12), new THREE.MeshBasicMaterial({ color: 0x1a0204, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -3 }));
+    const splat = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.022, r * 3.8 / npcH), 14), new THREE.MeshBasicMaterial({ color: 0x990b15, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(Math.max(0.010, r * 1.8 / npcH), 12), new THREE.MeshBasicMaterial({ color: 0x1a0204, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -3 }));
     inner.position.z = 0.0012;
     woundGrp.add(splat, inner);
     npcWrap.updateMatrixWorld(true);

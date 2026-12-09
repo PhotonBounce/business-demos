@@ -1,6 +1,6 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T21:38:14Z",
+  "generated_utc": "2026-12-09T22:38:39Z",
   "source": {
     "branch": "micro-hub-live",
     "commit": "deliverables-dec9-after-77ab5fd",
@@ -2809,7 +2809,7 @@
       "finished_total": 0
     }
   },
-  "note": "Arena Audit 94903f1 live (2026-12-09T21:38:14Z) \u2014 NPC torso wounds, Fort-12 in-frame, SVD 3D mag reload & GA4 G-04Y17NKCFN verified",
+  "note": "Arena Audit Cycle 2 final batch (2026-12-09T22:38:39Z) \u2014 AK -28deg rearward trigger, 4-decal raycast NPC chest wounds+outward blood spray, SVD 3D mag reload, Fort-12 in-frame",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3233,9 +3233,9 @@
     }
   ],
   "laura_shadow_summary": {
-    "graded_count": 15,
+    "graded_count": 16,
     "latest": "Shadow #11: 10/10 PASS (Duet accepted) | Shadow #12: 6/10 (Lesson #008) -> Laura RAG v5.4 deployed (R1/R2/R3 CALC chaining) | Shadow #13 live",
-    "updated_utc": "2026-12-09T21:38:14Z",
-    "status": "Shadow #15 graded (v5.6 policy pack live on vm-b)"
+    "updated_utc": "2026-12-09T22:38:39Z",
+    "status": "Shadow #16c graded 7/10 (SOS Physio refusal gate CLEARED, v5.7 live on vm-b)"
   }
 }
