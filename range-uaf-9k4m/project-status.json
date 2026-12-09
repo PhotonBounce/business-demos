@@ -1,10 +1,10 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T17:17:06Z",
+  "generated_utc": "2026-12-09T17:49:00Z",
   "source": {
     "branch": "micro-hub-live",
     "commit": "deliverables-dec9-after-77ab5fd",
-    "commit_time": "2026-12-09T17:17:06Z",
+    "commit_time": "2026-12-09T17:49:00Z",
     "note": "Synced from live Micro Hub production state (Dec 9)"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -20,20 +20,7 @@
           "overdue": false
         }
       ],
-      "queued": [
-        {
-          "id": "books-zona-ch9-10",
-          "title": "Zona Ch.9-10 (Book 1 Finale) via Gemini 4 Neon \u2014 queued on WIP clear",
-          "runtime": "ai-studio-neon",
-          "lane": "books"
-        },
-        {
-          "id": "books-wakeborn-ch13-14",
-          "title": "Wakeborn Ch.13-14 (Book 1 Finale) via Gemini 4 Neon \u2014 queued on WIP clear",
-          "runtime": "ai-studio-neon",
-          "lane": "books"
-        }
-      ],
+      "queued": [],
       "done_24h": [
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
@@ -2076,158 +2063,7 @@
     "taleloom": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "9-513-2026-12-05-taleloom-the-chimes-ch004-mp4v2-cpu-r2",
-          "title": "TaleLoom The Chimes ch004",
-          "finished_utc": "2026-12-05T21:50:42Z",
-          "ok": true,
-          "minutes": 54.9,
-          "runtime": "cpu-b-3",
-          "outputs": [
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch004_1080p.mp4",
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch004_1080p_card.jpg",
-            "exacto/taleloom/the-chimes/audio-full/joined/taleloom_the_chimes_ch004_full.mp3",
-            "exacto/taleloom/the-chimes/video-full/TL-the-chimes-ch004-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-532-2026-12-05-taleloom-the-princess-and-the-pea-ch001-mp4v2-cpu",
-          "title": "TaleLoom The Princess and the Pea ch001",
-          "finished_utc": "2026-12-05T21:44:07Z",
-          "ok": true,
-          "minutes": 3.7,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/taleloom/the-princess-and-the-pea/video-full/taleloom_the_princess_and_the_pea_ch001_1080p.mp4",
-            "exacto/taleloom/the-princess-and-the-pea/video-full/taleloom_the_princess_and_the_pea_ch001_1080p_card.jpg",
-            "exacto/taleloom/the-princess-and-the-pea/audio-full/joined/taleloom_the_princess_and_the_pea_ch001_full.mp3",
-            "exacto/taleloom/the-princess-and-the-pea/video-full/TL-the-princess-and-the-pea-ch001-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-511-2026-12-05-taleloom-the-chimes-ch002-mp4v2-cpu-r2",
-          "title": "r2",
-          "finished_utc": "2026-12-05T04:46:34Z",
-          "ok": true,
-          "minutes": 86.6,
-          "runtime": "vm-a-1",
-          "outputs": [
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch002_1080p.mp4",
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch002_1080p_card.jpg",
-            "exacto/taleloom/the-chimes/audio-full/joined/taleloom_the_chimes_ch002_full.mp3",
-            "exacto/taleloom/the-chimes/video-full/TL-the-chimes-ch002-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-526-2026-12-05-taleloom-the-story-of-the-other-wise-man-ch005-mp4v2-cpu",
-          "title": "TaleLoom The Story of the Other Wise Man ch005",
-          "finished_utc": "2026-12-05T03:33:43Z",
-          "ok": true,
-          "minutes": 17.0,
-          "runtime": "cpu-c-6",
-          "outputs": [
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch005_1080p.mp4",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch005_1080p_card.jpg",
-            "exacto/taleloom/the-story-of-the-other-wise-man/audio-full/joined/taleloom_the_story_of_the_other_wise_man_ch005_full.mp3",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/TL-the-story-of-the-other-wise-man-ch005-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-522-2026-12-05-taleloom-the-story-of-the-other-wise-man-ch001-mp4v2-cpu",
-          "title": "TaleLoom The Story of the Other Wise Man ch001",
-          "finished_utc": "2026-12-05T03:32:50Z",
-          "ok": true,
-          "minutes": 35.0,
-          "runtime": "cpu-b-4",
-          "outputs": [
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch001_1080p.mp4",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch001_1080p_card.jpg",
-            "exacto/taleloom/the-story-of-the-other-wise-man/audio-full/joined/taleloom_the_story_of_the_other_wise_man_ch001_full.mp3",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/TL-the-story-of-the-other-wise-man-ch001-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-525-2026-12-05-taleloom-the-story-of-the-other-wise-man-ch004-mp4v2-cpu",
-          "title": "TaleLoom The Story of the Other Wise Man ch004",
-          "finished_utc": "2026-12-05T03:28:24Z",
-          "ok": true,
-          "minutes": 12.4,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch004_1080p.mp4",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch004_1080p_card.jpg",
-            "exacto/taleloom/the-story-of-the-other-wise-man/audio-full/joined/taleloom_the_story_of_the_other_wise_man_ch004_full.mp3",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/TL-the-story-of-the-other-wise-man-ch004-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-527-2026-12-05-taleloom-a-visit-from-st-nicholas-ch001-mp4v2-cpu",
-          "title": "TaleLoom A Visit from St. Nicholas ch001",
-          "finished_utc": "2026-12-05T03:26:29Z",
-          "ok": true,
-          "minutes": 3.9,
-          "runtime": "vm-a-4",
-          "outputs": [
-            "exacto/taleloom/a-visit-from-st-nicholas/video-full/taleloom_a_visit_from_st_nicholas_ch001_1080p.mp4",
-            "exacto/taleloom/a-visit-from-st-nicholas/video-full/taleloom_a_visit_from_st_nicholas_ch001_1080p_card.jpg",
-            "exacto/taleloom/a-visit-from-st-nicholas/audio-full/joined/taleloom_a_visit_from_st_nicholas_ch001_full.mp3",
-            "exacto/taleloom/a-visit-from-st-nicholas/video-full/TL-a-visit-from-st-nicholas-ch001-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-523-2026-12-05-taleloom-the-story-of-the-other-wise-man-ch002-mp4v2-cpu",
-          "title": "TaleLoom The Story of the Other Wise Man ch002",
-          "finished_utc": "2026-12-05T03:21:51Z",
-          "ok": true,
-          "minutes": 22.4,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch002_1080p.mp4",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch002_1080p_card.jpg",
-            "exacto/taleloom/the-story-of-the-other-wise-man/audio-full/joined/taleloom_the_story_of_the_other_wise_man_ch002_full.mp3",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/TL-the-story-of-the-other-wise-man-ch002-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-510-2026-12-05-taleloom-the-chimes-ch001-mp4v2-cpu",
-          "title": "TaleLoom The Chimes ch001",
-          "finished_utc": "2026-12-05T03:13:08Z",
-          "ok": true,
-          "minutes": 58.2,
-          "runtime": "vm-a-2",
-          "outputs": [
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch001_1080p.mp4",
-            "exacto/taleloom/the-chimes/video-full/taleloom_the_chimes_ch001_1080p_card.jpg",
-            "exacto/taleloom/the-chimes/audio-full/joined/taleloom_the_chimes_ch001_full.mp3",
-            "exacto/taleloom/the-chimes/video-full/TL-the-chimes-ch001-MP4V2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "9-524-2026-12-05-taleloom-the-story-of-the-other-wise-man-ch003-mp4v2-cpu",
-          "title": "TaleLoom The Story of the Other Wise Man ch003",
-          "finished_utc": "2026-12-05T03:08:56Z",
-          "ok": true,
-          "minutes": 9.2,
-          "runtime": "vm-a-3",
-          "outputs": [
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch003_1080p.mp4",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/taleloom_the_story_of_the_other_wise_man_ch003_1080p_card.jpg",
-            "exacto/taleloom/the-story-of-the-other-wise-man/audio-full/joined/taleloom_the_story_of_the_other_wise_man_ch003_full.mp3",
-            "exacto/taleloom/the-story-of-the-other-wise-man/video-full/TL-the-story-of-the-other-wise-man-ch003-MP4V2.json"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "9-521-2026-12-05-taleloom-cricket-on-the-hearth-ch003-mp4v2-cpu",
@@ -2609,32 +2445,7 @@
     "kalshi": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4",
-          "title": "PAPER ONLY. Backtest + strategy experiments over the REAL run3 decision log (decisions-d.jsonl) and ledger",
-          "finished_utc": "2026-12-05T03:27:46Z",
-          "ok": true,
-          "minutes": 0.5,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/kalshi/backtest/2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4-result.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "2-110-2026-12-05-kalshi-slm-data-cpu-b-8",
-          "title": "kalshi slm data cpu b 8",
-          "finished_utc": "2026-12-05T01:39:03Z",
-          "ok": true,
-          "minutes": 0.3,
-          "runtime": "cpu-b-8",
-          "outputs": [
-            "exacto/slm/kalshi/2026-12-05/kalshi-slm-MANIFEST.json"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8-r2",
@@ -2733,215 +2544,7 @@
     "kdp": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "1-700z-2026-12-05-kdp-calendar-preflight-all-fixed-cpu",
-          "title": "kdp calendar preflight all fixed",
-          "finished_utc": "2026-12-05T21:31:32Z",
-          "ok": true,
-          "minutes": 2.4,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/PREFLIGHT-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700k-2026-12-05-kdp-holiday-orthodox-christmas-hc-cover-embed-fonts-cpu",
-          "title": "kdp holiday orthodox christmas hc cover embed fonts",
-          "finished_utc": "2026-12-05T04:30:18Z",
-          "ok": true,
-          "minutes": 0.3,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700i-2026-12-05-kdp-holiday-three-kings-hc-cover-embed-fonts-cpu-r2",
-          "title": "requeue",
-          "finished_utc": "2026-12-05T04:29:15Z",
-          "ok": true,
-          "minutes": 1.1,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700d-2026-12-05-kdp-ape-interior-embed-fonts-cpu",
-          "title": "kdp ape interior embed fonts",
-          "finished_utc": "2026-12-05T04:27:07Z",
-          "ok": true,
-          "minutes": 1.6,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-interior.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-interior-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-interior-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-interior-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700g-2026-12-05-kdp-holiday-kwanzaa-hc-cover-embed-fonts-cpu",
-          "title": "kdp holiday kwanzaa hc cover embed fonts",
-          "finished_utc": "2026-12-05T04:23:27Z",
-          "ok": true,
-          "minutes": 0.4,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700l-2026-12-05-kdp-holiday-orthodox-christmas-hc-interior-embed-fonts-cpu",
-          "title": "kdp holiday orthodox christmas hc interior embed fonts",
-          "finished_utc": "2026-12-05T04:17:13Z",
-          "ok": true,
-          "minutes": 0.5,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-interior.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-interior-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-interior-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-orthodox-christmas-hc/twelve-dishes-and-the-first-star-orthodox-christmas-hardcover-interior-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700f-2026-12-05-kdp-ape-hc-cover-embed-fonts-cpu",
-          "title": "kdp ape hc cover embed fonts",
-          "finished_utc": "2026-12-05T04:15:50Z",
-          "ok": true,
-          "minutes": 0.5,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700g-2026-12-05-kdp-holiday-kwanzaa-hc-cover-embed-fonts-cpu-r2",
-          "title": "requeue",
-          "finished_utc": "2026-12-05T03:29:51Z",
-          "ok": true,
-          "minutes": 0.4,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700e-2026-12-05-kdp-ape-pb-cover-embed-fonts-cpu",
-          "title": "kdp ape pb cover embed fonts",
-          "finished_utc": "2026-12-05T03:26:44Z",
-          "ok": true,
-          "minutes": 1.9,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-paperback-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-paperback-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-paperback-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/ape-families/ape-families-2027-weekly-planner-paperback-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700h-2026-12-05-kdp-holiday-kwanzaa-hc-interior-embed-fonts-cpu",
-          "title": "kdp holiday kwanzaa hc interior embed fonts",
-          "finished_utc": "2026-12-05T02:54:41Z",
-          "ok": true,
-          "minutes": 0.2,
-          "runtime": "cpu-b-4",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-interior.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-interior-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-interior-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-kwanzaa-hc/seven-principles-of-light-kwanzaa-hardcover-interior-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700c-2026-12-05-kdp-santa-interior-title-fix-embed-cpu",
-          "title": "kdp santa interior title fix embed",
-          "finished_utc": "2026-12-05T02:52:12Z",
-          "ok": true,
-          "minutes": 1.1,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-interior.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-interior-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-interior-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-interior-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700b-2026-12-05-kdp-santa-hc-cover-copy-fix-cpu",
-          "title": "kdp santa hc cover copy fix",
-          "finished_utc": "2026-12-05T02:51:46Z",
-          "ok": true,
-          "minutes": 1.2,
-          "runtime": "cpu-b-6",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-hardcover-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-hardcover-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-hardcover-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-hardcover-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700j-2026-12-05-kdp-holiday-three-kings-hc-interior-embed-fonts-cpu",
-          "title": "kdp holiday three kings hc interior embed fonts",
-          "finished_utc": "2026-12-05T02:50:53Z",
-          "ok": true,
-          "minutes": 0.3,
-          "runtime": "cpu-a-7",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-interior.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-interior-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-interior-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/holiday-three-kings-hc/crown-of-the-star-three-kings-day-hardcover-interior-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "1-700a-2026-12-05-kdp-santa-pb-cover-copy-fix-cpu",
-          "title": "kdp santa pb cover copy fix",
-          "finished_utc": "2026-12-05T02:50:47Z",
-          "ok": true,
-          "minutes": 0.8,
-          "runtime": "cpu-a-2",
-          "outputs": [
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-paperback-cover.pdf",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-paperback-cover-RESULT.json",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-paperback-cover-proof-overview.jpg",
-            "exacto/calendars/2026-12-05-kdp-fixed/off-duty-santa/off-duty-santa-2027-weekly-planner-paperback-cover-proof-crop1-300dpi.jpg"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "1-700i-2026-12-05-kdp-holiday-three-kings-hc-cover-embed-fonts-cpu",
@@ -2982,120 +2585,7 @@
     "fleet": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "0-003-2026-12-05-all-vm-mirror-nudge-killdrill-cpu-b8",
-          "title": "all vm mirror nudge killdrill cpu b8",
-          "finished_utc": "2026-12-05T22:52:33Z",
-          "ok": true,
-          "minutes": 0.2,
-          "runtime": "cpu-b-8",
-          "outputs": [
-            "reports/all-vm-mirror-killdrill-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-002-2026-12-05-lightning-2lane-relay-drill-cpu",
-          "title": "lightning 2lane relay drill",
-          "finished_utc": "2026-12-05T22:47:35Z",
-          "ok": true,
-          "minutes": 0.3,
-          "runtime": "cpu-b-3",
-          "outputs": [
-            "reports/lightning-2lane-rtt-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-002-2026-12-05-lightning-2lane-relay-drill-cpu-b8",
-          "title": "lightning 2lane relay drill cpu b8",
-          "finished_utc": "2026-12-05T22:46:50Z",
-          "ok": true,
-          "minutes": 0.3,
-          "runtime": "cpu-b-8",
-          "outputs": [
-            "reports/lightning-2lane-rtt-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-448-2026-12-05-laura-train-quiz-smalltask-cpu-b8-r2",
-          "title": "laura train quiz smalltask cpu b8 r2",
-          "finished_utc": "2026-12-05T22:06:50Z",
-          "ok": true,
-          "minutes": 5.0,
-          "runtime": "cpu-b-8",
-          "outputs": [
-            "reports/laura-knowledge-quiz-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-448-2026-12-05-laura-train-quiz-smalltask-cpu-b8",
-          "title": "laura train quiz smalltask cpu b8",
-          "finished_utc": "2026-12-05T21:59:34Z",
-          "ok": true,
-          "minutes": 1.6,
-          "runtime": "cpu-b-8",
-          "outputs": [
-            "reports/laura-knowledge-quiz-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-447-2026-12-05-agy-colab-1-boot-cpu",
-          "title": "agy colab 1 boot",
-          "finished_utc": "2026-12-05T21:51:51Z",
-          "ok": true,
-          "minutes": 0.9,
-          "runtime": "cpu-b-3",
-          "outputs": [
-            "reports/agy-colab-1-boot-2026-12-05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-002-2026-12-05-laura-q2-fleet-cpu-a-8",
-          "title": "laura q2 fleet cpu a 8",
-          "finished_utc": "2026-12-05T20:57:29Z",
-          "ok": true,
-          "minutes": 1.2,
-          "runtime": "cpu-a-8",
-          "outputs": [],
-          "reason": null
-        },
-        {
-          "id": "0-001-2026-12-05-laura-hi-test-cpu-a-8",
-          "title": "laura hi test cpu a 8",
-          "finished_utc": "2026-12-05T19:33:51Z",
-          "ok": true,
-          "minutes": 0.8,
-          "runtime": "cpu-a-8",
-          "outputs": [],
-          "reason": null
-        },
-        {
-          "id": "0-000a-2026-12-05-drive-offload-classify-cpu",
-          "title": "drive offload classify",
-          "finished_utc": "2026-12-05T14:41:44Z",
-          "ok": true,
-          "minutes": 0.1,
-          "runtime": "cpu-b-3",
-          "outputs": [],
-          "reason": null
-        },
-        {
-          "id": "0-990a-2026-12-05-drive-offload-classify-cpu",
-          "title": "drive offload classify",
-          "finished_utc": "2026-12-05T14:41:35Z",
-          "ok": true,
-          "minutes": 0.1,
-          "runtime": "cpu-b-3",
-          "outputs": [],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "0-448-2026-12-05-laura-train-quiz-smalltask-cpu-r2",
@@ -3146,50 +2636,7 @@
     "wakeborn": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "0-055-3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r3",
-          "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
-          "finished_utc": "2026-12-06T00:39:40Z",
-          "ok": true,
-          "minutes": 73.7,
-          "runtime": "cpu-b-5",
-          "outputs": [
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/00-opening.mp3",
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/99-closing.mp3",
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/sample-60s.mp3",
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch01.mp3",
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH01.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "3-505-2026-12-05-wakeborn-llw-v12-ch02-voice-draft-cpu",
-          "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 2 'Earliest Living Holder'",
-          "finished_utc": "2026-12-05T02:59:35Z",
-          "ok": true,
-          "minutes": 44.9,
-          "runtime": "vm-a-3",
-          "outputs": [
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/ch02.mp3",
-            "audiobooks/wakeborn-light-lag-witness-v12-draft-c503/PRONUNCIATION-PREP-CH02.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "2-504-2026-12-05-wakeborn-llw-v12-manuscript-check-cpu",
-          "title": "Wakeborn Light-Lag Witness DRAFT v1.2",
-          "finished_utc": "2026-12-05T02:14:09Z",
-          "ok": true,
-          "minutes": 0.1,
-          "runtime": "vm-a-2",
-          "outputs": [
-            "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.json",
-            "exacto/books/wakeborn-light-lag-witness-v12/qa/CHECK-c431.md"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
@@ -3244,188 +2691,7 @@
     "grisha": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s11-3q-left-cpu-b-5",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s11 3q left cpu b 5",
-          "finished_utc": "2026-12-05T04:08:07Z",
-          "ok": true,
-          "minutes": 46.4,
-          "runtime": "cpu-b-5",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s11-3q-left.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s11-3q-left-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s11-3q-left_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s11.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s09-3q-right-cpu-b-3-r2",
-          "title": "r2",
-          "finished_utc": "2026-12-05T03:58:24Z",
-          "ok": true,
-          "minutes": 38.1,
-          "runtime": "cpu-b-3",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s09-3q-right.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s09-3q-right-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s09-3q-right_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s09.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s04-front-cpu-a-4",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s04 front cpu a 4",
-          "finished_utc": "2026-12-05T02:51:05Z",
-          "ok": true,
-          "minutes": 35.1,
-          "runtime": "cpu-a-4",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s04-front.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s04-front-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s04-front_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s04.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s05-3q-right-cpu-a-5",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s05 3q right cpu a 5",
-          "finished_utc": "2026-12-05T02:49:40Z",
-          "ok": true,
-          "minutes": 35.5,
-          "runtime": "cpu-a-5",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s05-3q-right.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s05-3q-right-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s05-3q-right_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s05.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s12-wide-cpu-b-6",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s12 wide cpu b 6",
-          "finished_utc": "2026-12-05T02:47:22Z",
-          "ok": true,
-          "minutes": 33.6,
-          "runtime": "cpu-b-6",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s12-wide_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s12.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s08-front-cpu-b-2",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s08 front cpu b 2",
-          "finished_utc": "2026-12-05T02:45:45Z",
-          "ok": true,
-          "minutes": 32.1,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s08-front_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s08.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s07-3q-left-cpu-b-1",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s07 3q left cpu b 1",
-          "finished_utc": "2026-12-05T02:45:01Z",
-          "ok": true,
-          "minutes": 31.0,
-          "runtime": "cpu-b-1",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s07-3q-left_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s07.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s10-front-cpu-b-4",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s10 front cpu b 4",
-          "finished_utc": "2026-12-05T02:44:36Z",
-          "ok": true,
-          "minutes": 29.1,
-          "runtime": "cpu-b-4",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s10-front_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s10.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s01-front-cpu-a-1",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s01 front cpu a 1",
-          "finished_utc": "2026-12-05T02:44:09Z",
-          "ok": true,
-          "minutes": 30.8,
-          "runtime": "cpu-a-1",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s01-front_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s01.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s06-wide-cpu-a-6",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s06 wide cpu a 6",
-          "finished_utc": "2026-12-05T02:43:35Z",
-          "ok": true,
-          "minutes": 27.2,
-          "runtime": "cpu-a-6",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s06-wide_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s06.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s02-wide-cpu-a-2",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s02 wide cpu a 2",
-          "finished_utc": "2026-12-05T02:42:05Z",
-          "ok": true,
-          "minutes": 28.4,
-          "runtime": "cpu-a-2",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s02-wide_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s02.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s03-3q-left-cpu-a-3",
-          "title": "lipsync 2026 12 05 grisha ep3 60s micclear s03 3q left cpu a 3",
-          "finished_utc": "2026-12-05T02:41:04Z",
-          "ok": true,
-          "minutes": 26.3,
-          "runtime": "cpu-a-3",
-          "outputs": [
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left-head.mp4",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/s03-3q-left_mouth_24.jpg",
-            "exacto/grisha/2026-12-05-ep3-60s-lipsync-multiangle/QA_s03.json"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s09-3q-right-cpu-b-3",
@@ -3469,47 +2735,7 @@
     "occupant": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
-          "title": "released",
-          "finished_utc": "2026-12-05T19:37:23Z",
-          "ok": true,
-          "minutes": 12.1,
-          "runtime": "cpu-a-1",
-          "outputs": [
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1.glb",
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-FACES.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu-r2",
-          "title": "hostomel l1 fix hangar drop",
-          "finished_utc": "2026-12-05T04:35:13Z",
-          "ok": true,
-          "minutes": 2.5,
-          "runtime": "vm-a-4",
-          "outputs": [
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar_r2.glb",
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR-r2.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-443a-2026-12-05-hostomel-l1-fix-hangar-drop-cpu",
-          "title": "Proven locally",
-          "finished_utc": "2026-12-05T04:01:03Z",
-          "ok": true,
-          "minutes": 15.6,
-          "runtime": "vm-a-2",
-          "outputs": [
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/hostomel_l1_fix1_hangar.glb",
-            "exacto/world-dressing/2026-12-05-hostomel-l1-fix1/FIX-HANGAR.json"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [
         {
           "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
@@ -3551,37 +2777,7 @@
     "zona": {
       "running": [],
       "queued": [],
-      "done_24h": [
-        {
-          "id": "3-501-2026-12-05-zona-s1-v21-ch01-voice-cpu",
-          "title": "zona s1 v21 ch01 voice",
-          "finished_utc": "2026-12-05T03:22:20Z",
-          "ok": true,
-          "minutes": 68.2,
-          "runtime": "vm-a-4",
-          "outputs": [
-            "audiobooks/zona-chronicles-s1-v21-c501/00-opening.mp3",
-            "audiobooks/zona-chronicles-s1-v21-c501/99-closing.mp3",
-            "audiobooks/zona-chronicles-s1-v21-c501/sample-60s.mp3",
-            "audiobooks/zona-chronicles-s1-v21-c501/ch01.mp3",
-            "audiobooks/zona-chronicles-s1-v21-c501/PRONUNCIATION-PREP-CH01.json"
-          ],
-          "reason": null
-        },
-        {
-          "id": "2-502-2026-12-05-zona-s1-v21-manuscript-check-cpu",
-          "title": "Zona Chronicles Storyline 1 DRAFT v2.1",
-          "finished_utc": "2026-12-05T02:14:04Z",
-          "ok": true,
-          "minutes": 0.2,
-          "runtime": "cpu-b-7",
-          "outputs": [
-            "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.json",
-            "exacto/books/zona-chronicles-s1-v21/qa/CHECK-c431.md"
-          ],
-          "reason": null
-        }
-      ],
+      "done_24h": [],
       "failed_24h": [],
       "archive": [],
       "latest_done": {
@@ -3613,7 +2809,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live sync 2026-12-09T15:19:11Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA.",
+  "note": "ALL 16/16 OK Levels QA PASS (blockout closed) | All 3 Book 1s (TaleLoom/Zona/Wakeborn) QA PASS | 6 Microsites v3 QA PASS | Arena Audit Wave 1 live (54357ca)",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",

@@ -1140,6 +1140,17 @@ function buildRig(gltf, gun) {
       for (const pn of ["slide_stop_pin", "slide_stop_lever"]) {
         const nd = byName(pn); if (nd) nd.position.z += 0.0022;
       }
+    } else if (gun === "AK") {
+      // SVD Defect #8: recess mag_round_* strictly inside magazine walls (zero protrusion out back of mag) & show only in Cutaway/Glass
+      const svdMagRounds = [];
+      gltf.scene.traverse((o) => {
+        if (o.name && /^mag_round_\d+/i.test(o.name)) {
+          o.position.z -= 0.015;
+          o.visible = !!(S.cut || S.glass);
+          svdMagRounds.push(o);
+        }
+      });
+      rig.svdMagRounds = svdMagRounds;
     }
     outer.updateMatrixWorld(true);
     const pbrLocalVec = (node, worldDir) => {
@@ -5635,9 +5646,12 @@ if (DEBUG) {
       const cutChk = document.getElementById("cut");
       const glassChk = document.getElementById("glass");
       const showInt = !!((cutChk && cutChk.checked) || (glassChk && glassChk.checked));
-      if (typeof activeRig !== "undefined" && activeRig && activeRig.type2MagStack) {
-        activeRig.type2MagStack.visible = showInt;
+      if (typeof activeRig !== "undefined" && activeRig) {
+        if (activeRig.type2MagStack) activeRig.type2MagStack.visible = showInt;
         if (activeRig.type2Chamber) activeRig.type2Chamber.visible = showInt;
+        if (Array.isArray(activeRig.svdMagRounds)) {
+          for (const mr of activeRig.svdMagRounds) mr.visible = showInt;
+        }
       }
     };
 
