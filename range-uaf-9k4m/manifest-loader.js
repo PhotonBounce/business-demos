@@ -34,6 +34,7 @@
   }
 
   function mountControls(manifest) {
+    if (window.self !== window.top) return; // embedded iframe: parent hub already renders single Comment/Report bar
     if (document.getElementById("pb-arena-manifest-bar")) return;
     const bar = document.createElement("div");
     bar.id = "pb-arena-manifest-bar";

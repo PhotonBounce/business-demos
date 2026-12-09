@@ -50,8 +50,8 @@ body { background:#060a10 !important; color:#cfe8ff !important; padding:0 !impor
 }
 .eve-dropdown-row {
   display:grid;
-  grid-template-columns: minmax(150px, 0.95fr) minmax(200px, 1.35fr) minmax(180px, 1.2fr);
-  gap:8px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1.15fr);
+  gap:6px;
   width:100%;
   align-items:center;
 }
@@ -80,7 +80,7 @@ body { background:#060a10 !important; color:#cfe8ff !important; padding:0 !impor
   font:800 12px/1.2 "Segoe UI", system-ui, monospace;
   letter-spacing:0.08em; text-transform:uppercase; color:#38bdf8;
 }
-@media (max-width: 760px) {
+@media (max-width: 520px) {
   .eve-dropdown-row { grid-template-columns: 1fr; gap:6px; }
 }
 /* OFF-CANVAS Bottom Action & Telemetry Dock (BELOW #vwrap — NEVER overlaps 3D player) */
@@ -1141,13 +1141,16 @@ function buildRig(gltf, gun) {
         const nd = byName(pn); if (nd) nd.position.z += 0.0022;
       }
     } else if (gun === "AK") {
-      // SVD Defect #8: recess mag_round_* strictly inside magazine walls (zero protrusion out back of mag) & show only in Cutaway/Glass
+      // SVD Defect #8 + Cycle 1: recess mag_round_* strictly inside magazine walls & hide detached floating accessories (bayonet/bipod/sling)
       const svdMagRounds = [];
       gltf.scene.traverse((o) => {
         if (o.name && /^mag_round_\d+/i.test(o.name)) {
           o.position.z -= 0.015;
           o.visible = !!(S.cut || S.glass);
           svdMagRounds.push(o);
+        }
+        if (o.name && /^SVD_(Bayonet|Bipod|Sling)_/i.test(o.name)) {
+          o.visible = false;
         }
       });
       rig.svdMagRounds = svdMagRounds;
@@ -1571,15 +1574,14 @@ function placeRange() {
   const postH = grp.position.y - floor.mesh.position.y;
   for (const z of [-0.45 * W, 0.45 * W]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, postH, 0.04), new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 0.9 })); post.position.set(0.03, -postH / 2, z); grp.add(post); }
   for (const im of S.impacts) if (im.shown) addHole3D(im);
-  // Russian NPC standing slightly IN FRONT of the target, scaled to match target height & framed with it, accepting bullet wounds + blood effects
+  // Russian NPC standing flat on the ground slightly IN FRONT of the target, scaled to match target stand height, accepting bullet wounds + blood effects
   if (!window.__ruTargetNpcPromise) {
     window.__ruTargetNpcPromise = fetchGLB("models/npc-ru-private.glb.gz.b64.txt", "Russian NPC Target").then((gltf) => {
       const mNpc = gltf.scene;
-      const nb = new THREE.Box3().setFromObject(mNpc), nsz = nb.getSize(new THREE.Vector3());
-      const normSc = nsz.y > 0.05 ? (1.0 / nsz.y) : 1;   // normalize to 1.0m unit height so placeRange scales exactly to W
+      // Verified GLB raw mesh height is 1.8193m with boots at y = -0.0020m; avoid SkinnedMesh Box3 distortion
+      const normSc = 1.0 / 1.8193;
       mNpc.scale.setScalar(normSc);
-      const nb2 = new THREE.Box3().setFromObject(mNpc);
-      mNpc.position.y = -nb2.min.y;
+      mNpc.position.set(0, 0.002, 0);
       mNpc.rotation.y = -Math.PI / 2;   // face shooter (-X)
       const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
       const wounds = new THREE.Group(); wounds.name = "ru_target_wounds"; wrap.add(wounds);
@@ -1591,10 +1593,11 @@ function placeRange() {
   const attachRuNpc = (wrap) => {
     if (!wrap || !tgt3.group) return;
     if (wrap.parent !== tgt3.group) tgt3.group.add(wrap);
-    // Match target height (W * 0.96), framed vertically with target (-W * 0.48), positioned slightly IN FRONT of target (-0.18m toward shooter)
-    const npcH = Math.max(0.42, W * 0.96);
+    // Boots flat on the ground (-postH in tgt3.group local space), total height matching ground-to-top-of-target-board, 0.22m in front of target
+    const standTopH = postH + W * 0.52;
+    const npcH = Math.max(0.55, Math.min(1.80, standTopH * 0.96));
     wrap.scale.setScalar(npcH);
-    wrap.position.set(-0.18, -npcH * 0.5, 0);
+    wrap.position.set(-0.22, -postH, 0);
     if (wrap.userData.wounds) wrap.userData.wounds.clear();
     dirty = true;
   };
@@ -1681,6 +1684,7 @@ function stepTracers(t) {
       tgt3.tracers.splice(i, 1); dirty = true; continue;
     }
     const head = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u))), tail = tr.a.clone().lerp(tr.b, Math.min(1, Math.max(0, u - 0.25)));
+    if (!Number.isFinite(u) || !Number.isFinite(tail.x) || !Number.isFinite(tail.y) || !Number.isFinite(tail.z) || !Number.isFinite(head.x) || !Number.isFinite(head.y) || !Number.isFinite(head.z)) continue;
     const pa = tr.line.geometry.attributes.position; pa.setXYZ(0, tail.x, tail.y, tail.z); pa.setXYZ(1, head.x, head.y, head.z); pa.needsUpdate = true;
     tr.line.geometry.computeBoundingSphere();
     if (tr.bullet) tr.bullet.position.copy(head);

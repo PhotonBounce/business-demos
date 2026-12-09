@@ -2809,7 +2809,7 @@
       "finished_total": 0
     }
   },
-  "note": "ALL 16/16 OK Levels QA PASS (blockout closed) | All 3 Book 1s (TaleLoom/Zona/Wakeborn) QA PASS | 6 Microsites v3 QA PASS | Arena Audit Wave 1 live (54357ca)",
+  "note": "ALL 16/16 OK Levels QA PASS (blockout closed) | All 3 Book 1s (TaleLoom/Zona/Wakeborn) QA PASS | 6 Microsites v3 QA PASS | Arena Audit Wave 1 live (1061f60)",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3233,8 +3233,8 @@
     }
   ],
   "laura_shadow_summary": {
-    "graded_count": 10,
-    "latest": "Shadow #11 answered 4/4 exact (910 frames / 182 min / 3h 2m) via Laura RAG v5.3; awaiting Duet grade",
-    "updated_utc": "2026-12-09T17:17:06Z"
+    "graded_count": 12,
+    "latest": "Shadow #11: 10/10 PASS (Duet accepted) | Shadow #12: 6/10 (Lesson #008) -> Laura RAG v5.4 deployed (R1/R2/R3 CALC chaining) | Shadow #13 live",
+    "updated_utc": "2026-12-09T18:39:00Z"
   }
 }
