@@ -1421,11 +1421,11 @@ function magDir(rig, parent) {
 }
 // magazine out: slides down the well, then falls free (dropMag) or is pulled clear (strip); fresh one: rises from below the grip and seats
 function animMagOut(rig, step, t0, drop, loaded) {
-  const N = 8, dist = 0.06, rock = rig.gun === "AK" ? 24 * Math.PI / 180 : 0;   // AK: the bottom swings forward about the front lug, then the magazine falls; a pistol magazine drops straight
-  for (let i = 1; i <= N; i++) step(t0 + 0.012 * i, () => { if (rig === activeRig) applyPose(rig, { ...rig.pose, magOut: false, magOff: dist * (i / N) * (i / N), magRock: rock * (i / N) }); });
-  step(t0 + 0.012 * N + 0.01, () => {
+  const N = 12, dist = rig.pbrMag ? 0.14 : 0.06, dt = rig.pbrMag ? 0.025 : 0.012, rock = rig.gun === "AK" ? 24 * Math.PI / 180 : 0;   // AK/SVD: visible drop; skip heavy 90-mesh spawnFlying clone on pbrMag
+  for (let i = 1; i <= N; i++) step(t0 + dt * i, () => { if (rig === activeRig) applyPose(rig, { ...rig.pose, magOut: false, magOff: dist * (i / N) * (i / N), magRock: rock * (i / N) }); });
+  step(t0 + dt * N + 0.02, () => {
     if (rig !== activeRig) return;
-    if (drop && !reduceMQ.matches && rig.magNodes && !rig.stockHidden) {
+    if (drop && !rig.pbrMag && !reduceMQ.matches && rig.magNodes && !rig.stockHidden) {
       const v = magAxisWorld(rig).clone().multiplyScalar(-1.1).add(new THREE.Vector3(0.05, 0, 0.04));
       spawnFlying(rig.magNodes.filter(({ n }) => n.visible), 1, v, "mag", { loaded, seed: 4242 + S.reloadToken });
     }
