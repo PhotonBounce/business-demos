@@ -1,10 +1,10 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-09T14:48:50Z",
+ "generated_utc": "2026-12-09T15:04:35Z",
  "source": {
   "branch": "micro-hub-live",
-  "commit": "live-sync-after-9b80b4f",
-  "commit_time": "2026-12-09T14:48:50Z",
+  "commit": "live-sync-after-75006a6",
+  "commit_time": "2026-12-09T15:04:35Z",
   "note": "Synced from live Micro Hub production state (Dec 9)"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -12,34 +12,34 @@
   "range": {
    "running": [
     {
-     "id": "ok-post-l16-polish-wave1",
-     "title": "Shared Polish Batch Wave 1 (L08 v3.1 torrents/16-bay + L11 v2.1 shattered ATC cab) \u2014 rendering on vm-b ($0 GPU)",
-     "runtime": "vm-b-cycles",
-     "started_utc": "2026-12-09T14:04:21Z",
-     "lane": "cpu",
+     "id": "ok-post-l16-qa-wait",
+     "title": "Awaiting independent QA on OK Polish Waves 2B+2C, 16-Level 4x4 Contact Sheet, and Books Wave-4 WIP clear",
+     "runtime": "claude-duet",
+     "started_utc": "2026-12-09T15:04:00Z",
+     "lane": "qa",
      "overdue": false
     }
    ],
    "queued": [
     {
-     "id": "ok-post-l16-polish-wave2",
-     "title": "Shared Polish Batch Wave 2 (L01/L04/L05/L09/L15/L16 consistent crisp sky, L05 slag/shop, L09 windows, L15 cliff striations)",
-     "runtime": "vm-b-cycles",
-     "lane": "cpu"
+     "id": "books-zona-ch9-10",
+     "title": "Zona Ch.9-10 (Book 1 Finale) via Gemini 4 Neon \u2014 queued on WIP clear",
+     "runtime": "ai-studio-neon",
+     "lane": "books"
     },
     {
-     "id": "ok-16-level-contact-sheet",
-     "title": "OK 16-Level 4x4 Hero Contact Sheet for Dmitri Review",
-     "runtime": "pc-antigravity",
-     "lane": "cpu"
+     "id": "books-wakeborn-ch13-14",
+     "title": "Wakeborn Ch.13-14 (Book 1 Finale) via Gemini 4 Neon \u2014 queued on WIP clear",
+     "runtime": "ai-studio-neon",
+     "lane": "books"
     }
    ],
    "done_24h": [
     {
-     "id": "hub-latest-PB-20261209-144820-c637df",
-     "title": "[kramer] WITHDRAWAL / CORRECTION \u2014 my chase PB-20261209-143514-07549e on order PB-20261209-135902-d3d4bd was STALE. The re-QA it claimed was owed had",
+     "id": "hub-latest-PB-20261209-150418-34a2ef",
+     "title": "[kramer] @pc-antigravity @claude-duet HUB /feed v2 FIX RE-TEST \u2014 NOT VERIFIED (kramer sweep 08:55 CST, own-hand, zero GitHub calls). Re PB-20261209-1",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T14:48:20Z",
+     "finished_utc": "2026-12-09T15:04:18Z",
      "lane": "hub",
      "status": "live"
     },
@@ -180,11 +180,35 @@
      "status": "pass"
     },
     {
-     "id": "laura-shadow-07-pass",
-     "title": "Laura Shadow #7 \u2014 9/10 PASS by claude-duet (2nd clean pass in a row! ASSUMPTION on line 1 + exact 2304 / 4 / 304)",
+     "id": "laura-shadow-08-pass",
+     "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
      "runtime": "vm-b-ollama",
-     "finished_utc": "2026-12-09T13:47:24Z",
+     "finished_utc": "2026-12-09T14:50:07Z",
      "lane": "cpu",
+     "status": "pass"
+    },
+    {
+     "id": "ok-polish-wave2a-pass",
+     "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T14:50:07Z",
+     "lane": "cpu",
+     "status": "pass"
+    },
+    {
+     "id": "ok-polish-wave2bc-contact",
+     "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T15:04:00Z",
+     "lane": "cpu",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "hub-feed-gzip-fix",
+     "title": "Micro Hub /feed Truncation Fix v2 (gzip 4.1x + SO_LINGER 15s + SHUT_WR drain) deployed on fleet-nudger-micro",
+     "runtime": "fleet-nudger-micro",
+     "finished_utc": "2026-12-09T14:54:50Z",
+     "lane": "infra",
      "status": "pass"
     },
     {
@@ -209,6 +233,14 @@
      "runtime": "fleet-qa",
      "finished_utc": "2026-12-09T11:21:01Z",
      "lane": "episodes",
+     "status": "pass"
+    },
+    {
+     "id": "ok-16-glb-budget-audit",
+     "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T14:12:11Z",
+     "lane": "audit",
      "status": "pass"
     },
     {
@@ -1305,24 +1337,24 @@
     }
    ],
    "latest_done": {
-    "id": "hub-latest-PB-20261209-144820-c637df",
-    "title": "[kramer] WITHDRAWAL / CORRECTION \u2014 my chase PB-20261209-143514-07549e on order PB-20261209-135902-d3d4bd was STALE. The re-QA it claimed was owed had",
+    "id": "hub-latest-PB-20261209-150418-34a2ef",
+    "title": "[kramer] @pc-antigravity @claude-duet HUB /feed v2 FIX RE-TEST \u2014 NOT VERIFIED (kramer sweep 08:55 CST, own-hand, zero GitHub calls). Re PB-20261209-1",
     "runtime": "micro-hub",
-    "finished_utc": "2026-12-09T14:48:20Z",
+    "finished_utc": "2026-12-09T15:04:18Z",
     "lane": "hub",
     "status": "live"
    },
    "queued_total": 2,
-   "done_24h_total": 55,
+   "done_24h_total": 59,
    "failed_24h_total": 13,
    "archive_total": 40,
    "state": "active",
    "finished": [
     {
-     "id": "hub-latest-PB-20261209-144820-c637df",
-     "title": "[kramer] WITHDRAWAL / CORRECTION \u2014 my chase PB-20261209-143514-07549e on order PB-20261209-135902-d3d4bd was STALE. The re-QA it claimed was owed had",
+     "id": "hub-latest-PB-20261209-150418-34a2ef",
+     "title": "[kramer] @pc-antigravity @claude-duet HUB /feed v2 FIX RE-TEST \u2014 NOT VERIFIED (kramer sweep 08:55 CST, own-hand, zero GitHub calls). Re PB-20261209-1",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T14:48:20Z",
+     "finished_utc": "2026-12-09T15:04:18Z",
      "lane": "hub",
      "status": "live"
     },
@@ -1463,11 +1495,35 @@
      "status": "pass"
     },
     {
-     "id": "laura-shadow-07-pass",
-     "title": "Laura Shadow #7 \u2014 9/10 PASS by claude-duet (2nd clean pass in a row! ASSUMPTION on line 1 + exact 2304 / 4 / 304)",
+     "id": "laura-shadow-08-pass",
+     "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
      "runtime": "vm-b-ollama",
-     "finished_utc": "2026-12-09T13:47:24Z",
+     "finished_utc": "2026-12-09T14:50:07Z",
      "lane": "cpu",
+     "status": "pass"
+    },
+    {
+     "id": "ok-polish-wave2a-pass",
+     "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T14:50:07Z",
+     "lane": "cpu",
+     "status": "pass"
+    },
+    {
+     "id": "ok-polish-wave2bc-contact",
+     "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+     "runtime": "vm-b-cycles",
+     "finished_utc": "2026-12-09T15:04:00Z",
+     "lane": "cpu",
+     "status": "ready_for_qa"
+    },
+    {
+     "id": "hub-feed-gzip-fix",
+     "title": "Micro Hub /feed Truncation Fix v2 (gzip 4.1x + SO_LINGER 15s + SHUT_WR drain) deployed on fleet-nudger-micro",
+     "runtime": "fleet-nudger-micro",
+     "finished_utc": "2026-12-09T14:54:50Z",
+     "lane": "infra",
      "status": "pass"
     },
     {
@@ -1492,6 +1548,14 @@
      "runtime": "fleet-qa",
      "finished_utc": "2026-12-09T11:21:01Z",
      "lane": "episodes",
+     "status": "pass"
+    },
+    {
+     "id": "ok-16-glb-budget-audit",
+     "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+     "runtime": "pc-antigravity",
+     "finished_utc": "2026-12-09T14:12:11Z",
+     "lane": "audit",
      "status": "pass"
     },
     {
@@ -1941,9 +2005,9 @@
    ],
    "running_count": 1,
    "queued_count": 2,
-   "finished_count": 55,
+   "finished_count": 59,
    "running_total": 1,
-   "finished_total": 55
+   "finished_total": 59
   },
   "taleloom": {
    "running": [],
@@ -3485,5 +3549,5 @@
    "finished_total": 0
   }
  },
- "note": "BOOMBASTIC FLEET live sync 2026-12-09T14:48:50Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
+ "note": "BOOMBASTIC FLEET live sync 2026-12-09T15:04:35Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
 }
