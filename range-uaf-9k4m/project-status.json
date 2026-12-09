@@ -1,22 +1,16 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T09:19:09Z",
+  "generated_utc": "2026-12-09T09:25:15Z",
   "source": {
     "branch": "micro-hub-live",
     "commit": "boombastic-fleet-20261209",
-    "commit_time": "2026-12-09T06:31:12Z"
+    "commit_time": "2026-12-09T09:25:15Z",
+    "note": "Synced from live Micro Hub production state (Dec 9)"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
   "projects": {
     "range": {
-      "running": [
-        {
-          "id": "fort12-mm14-v2-rerender",
-          "name": "Fort-12 MM-14 Pixel Camo Surgical 79-Frame Re-Render (Hopa L4)",
-          "status": "running",
-          "started_utc": "2026-12-09T09:13:30Z"
-        }
-      ],
+      "running": [],
       "queued": [
         {
           "id": "ok-level-01-hostomel",
@@ -1108,12 +1102,18 @@
         ],
         "reason": null
       },
-      "queued_total": 104,
+      "queued_total": 1,
       "done_24h_total": 176,
       "failed_24h_total": 13,
       "archive_total": 158,
-      "state": "running",
+      "state": "queued",
       "finished": [
+        {
+          "id": "fort12-mm14-v2-rerender",
+          "name": "Fort-12 30s HD Rigged Turntable v2 (MM-14 Pixel Camo fixed, 900f, READY FOR QA)",
+          "status": "done",
+          "finished_utc": "2026-12-09T09:21:26Z"
+        },
         {
           "id": "fort12-5views-r8-approved",
           "name": "Fort-12 5-View Approved Stills (4 exteriors + R8 cutaway)",
@@ -1133,9 +1133,11 @@
           "finished_utc": "2026-12-09T09:13:12Z"
         }
       ],
-      "running_count": 1,
+      "running_count": 0,
       "queued_count": 1,
-      "finished_count": 3
+      "finished_count": 4,
+      "running_total": 0,
+      "finished_total": 4
     },
     "taleloom": {
       "running": [],
@@ -1645,7 +1647,7 @@
         ],
         "reason": null
       },
-      "queued_total": 16,
+      "queued_total": 0,
       "done_24h_total": 10,
       "failed_24h_total": 10,
       "archive_total": 18,
@@ -1666,7 +1668,9 @@
       ],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 2
+      "finished_count": 2,
+      "running_total": 0,
+      "finished_total": 2
     },
     "kalshi": {
       "running": [],
@@ -1780,7 +1784,7 @@
         ],
         "reason": null
       },
-      "queued_total": 1,
+      "queued_total": 0,
       "done_24h_total": 2,
       "failed_24h_total": 2,
       "archive_total": 4,
@@ -1788,7 +1792,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "kdp": {
       "running": [],
@@ -2035,7 +2041,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "fleet": {
       "running": [],
@@ -2197,7 +2205,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "wakeborn": {
       "running": [],
@@ -2293,7 +2303,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "grisha": {
       "running": [],
@@ -2516,7 +2528,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "occupant": {
       "running": [],
@@ -2596,7 +2610,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     },
     "zona": {
       "running": [],
@@ -2658,7 +2674,9 @@
       "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 0
+      "finished_count": 0,
+      "running_total": 0,
+      "finished_total": 0
     }
   },
   "note": "Refreshed 2026-12-09 UTC: cleared stale Dec 5-6 running/queued entries; live fleet telemetry runs on Always-Free Micro Hub."
