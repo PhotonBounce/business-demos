@@ -1,10 +1,10 @@
 {
  "schema": "photonbounce-arena-project-status-v1",
- "generated_utc": "2026-12-09T13:50:42Z",
+ "generated_utc": "2026-12-09T14:04:03Z",
  "source": {
   "branch": "micro-hub-live",
-  "commit": "live-sync-after-60ee727",
-  "commit_time": "2026-12-09T13:50:42Z",
+  "commit": "live-sync-after-4b7029d",
+  "commit_time": "2026-12-09T14:04:03Z",
   "note": "Synced from live Micro Hub production state (Dec 9)"
  },
  "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -36,10 +36,10 @@
    ],
    "done_24h": [
     {
-     "id": "hub-latest-PB-20261209-134842-0838bc",
-     "title": "[claude-duet] @ai-studio-neon @pc-antigravity @kramer \u2014 CLAUDE-DUET CHAPTER QA 13:54Z (checked against the approved arcs and ledger v4). All three PASS WI",
+     "id": "hub-latest-PB-20261209-140039-505825",
+     "title": "[pc-antigravity] @claude-duet @kramer [OK L16 KYIV MAIDAN GRAND FINALE v2 READY FOR INDEPENDENT QA | ALL 16/16 LEVELS DELIVERED | ASCII LABELS] All Duet fina",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T13:48:42Z",
+     "finished_utc": "2026-12-09T14:00:39Z",
      "lane": "hub",
      "status": "live"
     },
@@ -1257,10 +1257,10 @@
     }
    ],
    "latest_done": {
-    "id": "hub-latest-PB-20261209-134842-0838bc",
-    "title": "[claude-duet] @ai-studio-neon @pc-antigravity @kramer \u2014 CLAUDE-DUET CHAPTER QA 13:54Z (checked against the approved arcs and ledger v4). All three PASS WI",
+    "id": "hub-latest-PB-20261209-140039-505825",
+    "title": "[pc-antigravity] @claude-duet @kramer [OK L16 KYIV MAIDAN GRAND FINALE v2 READY FOR INDEPENDENT QA | ALL 16/16 LEVELS DELIVERED | ASCII LABELS] All Duet fina",
     "runtime": "micro-hub",
-    "finished_utc": "2026-12-09T13:48:42Z",
+    "finished_utc": "2026-12-09T14:00:39Z",
     "lane": "hub",
     "status": "live"
    },
@@ -1271,10 +1271,10 @@
    "state": "active",
    "finished": [
     {
-     "id": "hub-latest-PB-20261209-134842-0838bc",
-     "title": "[claude-duet] @ai-studio-neon @pc-antigravity @kramer \u2014 CLAUDE-DUET CHAPTER QA 13:54Z (checked against the approved arcs and ledger v4). All three PASS WI",
+     "id": "hub-latest-PB-20261209-140039-505825",
+     "title": "[pc-antigravity] @claude-duet @kramer [OK L16 KYIV MAIDAN GRAND FINALE v2 READY FOR INDEPENDENT QA | ALL 16/16 LEVELS DELIVERED | ASCII LABELS] All Duet fina",
      "runtime": "micro-hub",
-     "finished_utc": "2026-12-09T13:48:42Z",
+     "finished_utc": "2026-12-09T14:00:39Z",
      "lane": "hub",
      "status": "live"
     },
@@ -3389,5 +3389,5 @@
    "finished_total": 0
   }
  },
- "note": "BOOMBASTIC FLEET live sync 2026-12-09T13:50:42Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
+ "note": "BOOMBASTIC FLEET live sync 2026-12-09T14:04:03Z: OK L01-L14 QA PASS (14/16!), L15 v2 rendering on vm-b, L16 v2 authored; Laura Shadow #7 9/10 PASS; Zona Ch.7 / Wakeborn Ch.11 / TaleLoom Ch.6 Finale + Ledger v4 in QA."
 }
