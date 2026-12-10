@@ -31,167 +31,15 @@
         },
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
-          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
           "runtime": "micro-hub",
           "finished_utc": "2026-12-09T15:17:55Z",
           "lane": "hub",
           "status": "live"
         },
         {
-          "id": "ok-level-01-hostomel-v3",
-          "title": "OK L01 Hostomel Airport v3 \u2014 QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T11:41:12Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-02-avdiivka-v2",
-          "title": "OK L02 Avdiivka Coking Plant v2 \u2014 FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:17:31Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-03-bakhmut-v2",
-          "title": "OK L03 Bakhmut Ruins v2 \u2014 FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:38:26Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-04-kherson-v2",
-          "title": "OK L04 Kherson Antonivskyi Bridge v2 \u2014 FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-05-mariupol-v1",
-          "title": "OK L05 Mariupol Azovstal v1 \u2014 QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-06-chornobyl-v2",
-          "title": "OK L06 Chornobyl Duga-1 Radar v2 \u2014 QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:02:34Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-07-odessa-v3",
-          "title": "OK L07 Odessa Port v3 \u2014 QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-08-zaporizhzhia-v3",
-          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-09-kharkiv-v2",
-          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 \u2014 QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-10-mykolaiv-v2",
-          "title": "OK L10 Mykolaiv Shipyard v2 \u2014 QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-11-donetsk-v2",
-          "title": "OK L11 Donetsk Airport v2 \u2014 QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-12-kerch",
-          "title": "OK L12 Kerch Strait / Crimean Bridge \u2014 QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:26:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-13-snake-v2",
-          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) \u2014 QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-14-donets-v2",
-          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) \u2014 QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-15-sevastopol-v2",
-          "title": "OK L15 Sevastopol Naval Base v2 \u2014 QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-16-kyiv-v2",
-          "title": "OK L16 Kyiv Maidan Finale v2 \u2014 QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "laura-shadow-08-pass",
-          "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
-          "runtime": "vm-b-ollama",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -203,6 +51,22 @@
           "runtime": "fleet-nudger-micro",
           "finished_utc": "2026-12-09T14:54:50Z",
           "lane": "infra",
+          "status": "pass"
+        },
+        {
+          "id": "laura-shadow-08-pass",
+          "title": "Laura Shadow #8 (percentage/rate) — 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
+          "runtime": "vm-b-ollama",
+          "finished_utc": "2026-12-09T14:50:07Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-polish-wave2a-pass",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:50:07Z",
+          "lane": "cpu",
           "status": "pass"
         },
         {
@@ -214,8 +78,112 @@
           "status": "ready_for_qa"
         },
         {
+          "id": "ok-16-glb-budget-audit",
+          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "runtime": "pc-antigravity",
+          "finished_utc": "2026-12-09T14:12:11Z",
+          "lane": "audit",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-15-sevastopol-v2",
+          "title": "OK L15 Sevastopol Naval Base v2 — QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:08:16Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-16-kyiv-v2",
+          "title": "OK L16 Kyiv Maidan Finale v2 — QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:08:16Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-13-snake-v2",
+          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) — QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:47:24Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-14-donets-v2",
+          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) — QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:47:24Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-12-kerch",
+          "title": "OK L12 Kerch Strait / Crimean Bridge — QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:26:07Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-10-mykolaiv-v2",
+          "title": "OK L10 Mykolaiv Shipyard v2 — QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:05:19Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-11-donetsk-v2",
+          "title": "OK L11 Donetsk Airport v2 — QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:05:19Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-07-odessa-v3",
+          "title": "OK L07 Odessa Port v3 — QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-08-zaporizhzhia-v3",
+          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 — QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-09-kharkiv-v2",
+          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 — QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-06-chornobyl-v2",
+          "title": "OK L06 Chornobyl Duga-1 Radar v2 — QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:02:34Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-01-hostomel-v3",
+          "title": "OK L01 Hostomel Airport v3 — QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T11:41:12Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
           "id": "kdp-audit-proof-35",
-          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED \u2014 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
+          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED — 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
           "runtime": "pc-browser",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "audit",
@@ -223,76 +191,47 @@
         },
         {
           "id": "nod-pilot-script-v6",
-          "title": "Nod Pilot Script v6 \u2014 QA PASS & LOCKED (PB-20261209-112101-a0327c)",
+          "title": "Nod Pilot Script v6 — QA PASS & LOCKED (PB-20261209-112101-a0327c)",
           "runtime": "fleet-qa",
           "finished_utc": "2026-12-09T11:21:01Z",
           "lane": "episodes",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "id": "ok-level-04-kherson-v2",
+          "title": "OK L04 Kherson Antonivskyi Bridge v2 — FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
           "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:50:07Z",
+          "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
           "status": "pass"
         },
         {
-          "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+          "id": "ok-level-05-mariupol-v1",
+          "title": "OK L05 Mariupol Azovstal v1 — QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
           "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T15:04:00Z",
+          "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
-          "status": "ready_for_qa"
-        },
-        {
-          "id": "hub-feed-gzip-fix",
-          "title": "Micro Hub /feed Truncation Fix v2 (gzip 4.1x + SO_LINGER 15s + SHUT_WR drain) deployed on fleet-nudger-micro",
-          "runtime": "fleet-nudger-micro",
-          "finished_utc": "2026-12-09T14:54:50Z",
-          "lane": "infra",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
+          "id": "ok-level-03-bakhmut-v2",
+          "title": "OK L03 Bakhmut Ruins v2 — FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T10:38:26Z",
+          "lane": "cpu",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
+          "id": "ok-level-02-avdiivka-v2",
+          "title": "OK L02 Avdiivka Coking Plant v2 — FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T10:17:31Z",
+          "lane": "cpu",
           "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
+        }
+      ],
+      "failed_24h": [],
+      "archive": [
         {
           "id": "0-956094-2026-12-05-fort12-cine-final1080-0599-0602-cpu",
           "title": "fort12 cine final1080 0599 0602",
@@ -712,9 +651,7 @@
             "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0479_still_0481.jpg"
           ],
           "reason": null
-        }
-      ],
-      "failed_24h": [
+        },
         {
           "id": "0-001-2026-12-05-ak-m8r2-pso1-hybrid-r6-render-cpu-a8-r3",
           "title": "ak m8r2 pso1 hybrid r6 render cpu a8 r3",
@@ -844,9 +781,7 @@
           "runtime": "cpu-c-3",
           "outputs": [],
           "reason": "TIMEOUT"
-        }
-      ],
-      "archive": [
+        },
         {
           "id": "0-2968d-2026-12-04-ak-t2m8-hguard-close-8k-cpu",
           "title": "ak t2m8 hguard close 8k",
@@ -1364,181 +1299,29 @@
       ],
       "latest_done": {
         "id": "hub-latest-PB-20261209-151755-a6d896",
-        "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+        "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
         "runtime": "micro-hub",
         "finished_utc": "2026-12-09T15:17:55Z",
         "lane": "hub",
         "status": "live"
       },
-      "queued_total": 2,
-      "done_24h_total": 63,
-      "failed_24h_total": 13,
-      "archive_total": 40,
+      "queued_total": 0,
+      "done_24h_total": 26,
+      "failed_24h_total": 0,
+      "archive_total": 83,
       "state": "active",
       "finished": [
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
-          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
           "runtime": "micro-hub",
           "finished_utc": "2026-12-09T15:17:55Z",
           "lane": "hub",
           "status": "live"
         },
         {
-          "id": "ok-level-01-hostomel-v3",
-          "title": "OK L01 Hostomel Airport v3 \u2014 QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T11:41:12Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-02-avdiivka-v2",
-          "title": "OK L02 Avdiivka Coking Plant v2 \u2014 FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:17:31Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-03-bakhmut-v2",
-          "title": "OK L03 Bakhmut Ruins v2 \u2014 FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:38:26Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-04-kherson-v2",
-          "title": "OK L04 Kherson Antonivskyi Bridge v2 \u2014 FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-05-mariupol-v1",
-          "title": "OK L05 Mariupol Azovstal v1 \u2014 QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-06-chornobyl-v2",
-          "title": "OK L06 Chornobyl Duga-1 Radar v2 \u2014 QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:02:34Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-07-odessa-v3",
-          "title": "OK L07 Odessa Port v3 \u2014 QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-08-zaporizhzhia-v3",
-          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-09-kharkiv-v2",
-          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 \u2014 QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-10-mykolaiv-v2",
-          "title": "OK L10 Mykolaiv Shipyard v2 \u2014 QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-11-donetsk-v2",
-          "title": "OK L11 Donetsk Airport v2 \u2014 QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-12-kerch",
-          "title": "OK L12 Kerch Strait / Crimean Bridge \u2014 QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:26:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-13-snake-v2",
-          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) \u2014 QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-14-donets-v2",
-          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) \u2014 QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-15-sevastopol-v2",
-          "title": "OK L15 Sevastopol Naval Base v2 \u2014 QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-16-kyiv-v2",
-          "title": "OK L16 Kyiv Maidan Finale v2 \u2014 QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "laura-shadow-08-pass",
-          "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
-          "runtime": "vm-b-ollama",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -1550,6 +1333,22 @@
           "runtime": "fleet-nudger-micro",
           "finished_utc": "2026-12-09T14:54:50Z",
           "lane": "infra",
+          "status": "pass"
+        },
+        {
+          "id": "laura-shadow-08-pass",
+          "title": "Laura Shadow #8 (percentage/rate) — 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
+          "runtime": "vm-b-ollama",
+          "finished_utc": "2026-12-09T14:50:07Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-polish-wave2a-pass",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:50:07Z",
+          "lane": "cpu",
           "status": "pass"
         },
         {
@@ -1561,8 +1360,112 @@
           "status": "ready_for_qa"
         },
         {
+          "id": "ok-16-glb-budget-audit",
+          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "runtime": "pc-antigravity",
+          "finished_utc": "2026-12-09T14:12:11Z",
+          "lane": "audit",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-15-sevastopol-v2",
+          "title": "OK L15 Sevastopol Naval Base v2 — QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:08:16Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-16-kyiv-v2",
+          "title": "OK L16 Kyiv Maidan Finale v2 — QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T14:08:16Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-13-snake-v2",
+          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) — QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:47:24Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-14-donets-v2",
+          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) — QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:47:24Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-12-kerch",
+          "title": "OK L12 Kerch Strait / Crimean Bridge — QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:26:07Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-10-mykolaiv-v2",
+          "title": "OK L10 Mykolaiv Shipyard v2 — QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:05:19Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-11-donetsk-v2",
+          "title": "OK L11 Donetsk Airport v2 — QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T13:05:19Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-07-odessa-v3",
+          "title": "OK L07 Odessa Port v3 — QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-08-zaporizhzhia-v3",
+          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 — QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-09-kharkiv-v2",
+          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 — QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:44:33Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-06-chornobyl-v2",
+          "title": "OK L06 Chornobyl Duga-1 Radar v2 — QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T12:02:34Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
+          "id": "ok-level-01-hostomel-v3",
+          "title": "OK L01 Hostomel Airport v3 — QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T11:41:12Z",
+          "lane": "cpu",
+          "status": "pass"
+        },
+        {
           "id": "kdp-audit-proof-35",
-          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED \u2014 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
+          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED — 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
           "runtime": "pc-browser",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "audit",
@@ -1570,508 +1473,57 @@
         },
         {
           "id": "nod-pilot-script-v6",
-          "title": "Nod Pilot Script v6 \u2014 QA PASS & LOCKED (PB-20261209-112101-a0327c)",
+          "title": "Nod Pilot Script v6 — QA PASS & LOCKED (PB-20261209-112101-a0327c)",
           "runtime": "fleet-qa",
           "finished_utc": "2026-12-09T11:21:01Z",
           "lane": "episodes",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "id": "ok-level-04-kherson-v2",
+          "title": "OK L04 Kherson Antonivskyi Bridge v2 — FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
           "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:50:07Z",
+          "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
           "status": "pass"
         },
         {
-          "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
+          "id": "ok-level-05-mariupol-v1",
+          "title": "OK L05 Mariupol Azovstal v1 — QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
           "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T15:04:00Z",
+          "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
-          "status": "ready_for_qa"
-        },
-        {
-          "id": "hub-feed-gzip-fix",
-          "title": "Micro Hub /feed Truncation Fix v2 (gzip 4.1x + SO_LINGER 15s + SHUT_WR drain) deployed on fleet-nudger-micro",
-          "runtime": "fleet-nudger-micro",
-          "finished_utc": "2026-12-09T14:54:50Z",
-          "lane": "infra",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
+          "id": "ok-level-03-bakhmut-v2",
+          "title": "OK L03 Bakhmut Ruins v2 — FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T10:38:26Z",
+          "lane": "cpu",
           "status": "pass"
         },
         {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
+          "id": "ok-level-02-avdiivka-v2",
+          "title": "OK L02 Avdiivka Coking Plant v2 — FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
+          "runtime": "vm-b-cycles",
+          "finished_utc": "2026-12-09T10:17:31Z",
+          "lane": "cpu",
           "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "0-956094-2026-12-05-fort12-cine-final1080-0599-0602-cpu",
-          "title": "fort12 cine final1080 0599 0602",
-          "finished_utc": "2026-12-06T00:44:58Z",
-          "ok": true,
-          "minutes": 40.5,
-          "runtime": "cpu-c-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0599.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0599_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0599_still_0601.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956091-2026-12-05-fort12-cine-final1080-0587-0590-cpu",
-          "title": "fort12 cine final1080 0587 0590",
-          "finished_utc": "2026-12-06T00:44:05Z",
-          "ok": true,
-          "minutes": 45.4,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0587.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0587_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0587_still_0589.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956093-2026-12-05-fort12-cine-final1080-0595-0598-cpu",
-          "title": "fort12 cine final1080 0595 0598",
-          "finished_utc": "2026-12-06T00:43:41Z",
-          "ok": true,
-          "minutes": 41.5,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0595.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0595_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0595_still_0597.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956084-2026-12-05-fort12-cine-final1080-0559-0562-cpu",
-          "title": "fort12 cine final1080 0559 0562",
-          "finished_utc": "2026-12-06T00:42:40Z",
-          "ok": true,
-          "minutes": 56.1,
-          "runtime": "cpu-a-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0559.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0559_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0559_still_0561.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956081-2026-12-05-fort12-cine-final1080-0547-0550-cpu",
-          "title": "fort12 cine final1080 0547 0550",
-          "finished_utc": "2026-12-06T00:41:04Z",
-          "ok": true,
-          "minutes": 58.0,
-          "runtime": "cpu-a-2",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0547.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0547_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0547_still_0549.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956089-2026-12-05-fort12-cine-final1080-0579-0582-cpu",
-          "title": "fort12 cine final1080 0579 0582",
-          "finished_utc": "2026-12-06T00:40:19Z",
-          "ok": true,
-          "minutes": 42.6,
-          "runtime": "cpu-c-6",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0579.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0579_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0579_still_0581.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956090-2026-12-05-fort12-cine-final1080-0583-0586-cpu",
-          "title": "fort12 cine final1080 0583 0586",
-          "finished_utc": "2026-12-06T00:39:56Z",
-          "ok": true,
-          "minutes": 41.8,
-          "runtime": "cpu-c-2",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0583.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0583_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0583_still_0585.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956088-2026-12-05-fort12-cine-final1080-0575-0578-cpu",
-          "title": "fort12 cine final1080 0575 0578",
-          "finished_utc": "2026-12-06T00:37:01Z",
-          "ok": true,
-          "minutes": 44.5,
-          "runtime": "cpu-b-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0575.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0575_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0575_still_0577.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956063-2026-12-05-fort12-cine-final1080-0475-0478-cpu",
-          "title": "fort12 cine final1080 0475 0478",
-          "finished_utc": "2026-12-06T00:32:53Z",
-          "ok": true,
-          "minutes": 111.5,
-          "runtime": "cpu-a-6",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0475.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0475_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0475_still_0477.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956087-2026-12-05-fort12-cine-final1080-0571-0574-cpu",
-          "title": "fort12 cine final1080 0571 0574",
-          "finished_utc": "2026-12-06T00:31:22Z",
-          "ok": true,
-          "minutes": 39.0,
-          "runtime": "cpu-c-7",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0571.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0571_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0571_still_0573.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956086-2026-12-05-fort12-cine-final1080-0567-0570-cpu",
-          "title": "fort12 cine final1080 0567 0570",
-          "finished_utc": "2026-12-06T00:28:56Z",
-          "ok": true,
-          "minutes": 39.7,
-          "runtime": "cpu-b-7",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0567.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0567_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0567_still_0569.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956083-2026-12-05-fort12-cine-final1080-0555-0558-cpu",
-          "title": "fort12 cine final1080 0555 0558",
-          "finished_utc": "2026-12-06T00:26:44Z",
-          "ok": true,
-          "minutes": 42.7,
-          "runtime": "cpu-b-6",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0555.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0555_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0555_still_0557.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956082-2026-12-05-fort12-cine-final1080-0551-0554-cpu",
-          "title": "fort12 cine final1080 0551 0554",
-          "finished_utc": "2026-12-06T00:26:15Z",
-          "ok": true,
-          "minutes": 42.9,
-          "runtime": "cpu-b-4",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0551.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0551_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0551_still_0553.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956085-2026-12-05-fort12-cine-final1080-0563-0566-cpu",
-          "title": "fort12 cine final1080 0563 0566",
-          "finished_utc": "2026-12-06T00:26:10Z",
-          "ok": true,
-          "minutes": 38.7,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0563.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0563_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0563_still_0565.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956077-2026-12-05-fort12-cine-final1080-0531-0534-cpu",
-          "title": "fort12 cine final1080 0531 0534",
-          "finished_utc": "2026-12-06T00:22:21Z",
-          "ok": true,
-          "minutes": 60.6,
-          "runtime": "cpu-a-5",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0531.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0531_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0531_still_0533.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956078-2026-12-05-fort12-cine-final1080-0535-0538-cpu",
-          "title": "fort12 cine final1080 0535 0538",
-          "finished_utc": "2026-12-06T00:21:55Z",
-          "ok": true,
-          "minutes": 48.1,
-          "runtime": "cpu-b-3",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0535.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0535_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0535_still_0537.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956076-2026-12-05-fort12-cine-final1080-0527-0530-cpu",
-          "title": "fort12 cine final1080 0527 0530",
-          "finished_utc": "2026-12-06T00:20:04Z",
-          "ok": true,
-          "minutes": 60.6,
-          "runtime": "cpu-a-3",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0527.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0527_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0527_still_0529.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956080-2026-12-05-fort12-cine-final1080-0543-0546-cpu",
-          "title": "fort12 cine final1080 0543 0546",
-          "finished_utc": "2026-12-06T00:19:42Z",
-          "ok": true,
-          "minutes": 41.9,
-          "runtime": "cpu-c-5",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0543.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0543_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0543_still_0545.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956079-2026-12-05-fort12-cine-final1080-0539-0542-cpu",
-          "title": "fort12 cine final1080 0539 0542",
-          "finished_utc": "2026-12-06T00:19:37Z",
-          "ok": true,
-          "minutes": 43.0,
-          "runtime": "cpu-c-3",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0539.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0539_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0539_still_0541.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956075-2026-12-05-fort12-cine-final1080-0523-0526-cpu",
-          "title": "fort12 cine final1080 0523 0526",
-          "finished_utc": "2026-12-06T00:04:13Z",
-          "ok": true,
-          "minutes": 45.0,
-          "runtime": "cpu-c-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0523.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0523_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0523_still_0525.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956062-2026-12-05-fort12-cine-final1080-0471-0474-cpu",
-          "title": "fort12 cine final1080 0471 0474",
-          "finished_utc": "2026-12-06T00:01:54Z",
-          "ok": true,
-          "minutes": 83.0,
-          "runtime": "cpu-c-8",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0471.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0471_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0471_still_0473.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956071-2026-12-05-fort12-cine-final1080-0507-0510-cpu",
-          "title": "fort12 cine final1080 0507 0510",
-          "finished_utc": "2026-12-05T23:59:09Z",
-          "ok": true,
-          "minutes": 58.5,
-          "runtime": "cpu-a-4",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0507.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0507_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0507_still_0509.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956073-2026-12-05-fort12-cine-final1080-0515-0518-cpu",
-          "title": "fort12 cine final1080 0515 0518",
-          "finished_utc": "2026-12-05T23:58:27Z",
-          "ok": true,
-          "minutes": 49.0,
-          "runtime": "cpu-b-2",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0515.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0515_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0515_still_0517.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956074-2026-12-05-fort12-cine-final1080-0519-0522-cpu",
-          "title": "fort12 cine final1080 0519 0522",
-          "finished_utc": "2026-12-05T23:57:56Z",
-          "ok": true,
-          "minutes": 45.4,
-          "runtime": "cpu-c-2",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0519.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0519_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0519_still_0521.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956061-2026-12-05-fort12-cine-final1080-0467-0470-cpu",
-          "title": "fort12 cine final1080 0467 0470",
-          "finished_utc": "2026-12-05T23:57:30Z",
-          "ok": true,
-          "minutes": 79.3,
-          "runtime": "cpu-c-6",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0467.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0467_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0467_still_0469.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956072-2026-12-05-fort12-cine-final1080-0511-0514-cpu",
-          "title": "fort12 cine final1080 0511 0514",
-          "finished_utc": "2026-12-05T23:52:23Z",
-          "ok": true,
-          "minutes": 50.1,
-          "runtime": "cpu-b-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0511.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0511_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0511_still_0513.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956060-2026-12-05-fort12-cine-final1080-0463-0466-cpu",
-          "title": "fort12 cine final1080 0463 0466",
-          "finished_utc": "2026-12-05T23:52:06Z",
-          "ok": true,
-          "minutes": 74.0,
-          "runtime": "cpu-c-7",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0463.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0463_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0463_still_0465.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956070-2026-12-05-fort12-cine-final1080-0503-0506-cpu",
-          "title": "fort12 cine final1080 0503 0506",
-          "finished_utc": "2026-12-05T23:48:55Z",
-          "ok": true,
-          "minutes": 48.8,
-          "runtime": "cpu-b-7",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0503.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0503_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0503_still_0505.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956059-2026-12-05-fort12-cine-final1080-0459-0462-cpu",
-          "title": "fort12 cine final1080 0459 0462",
-          "finished_utc": "2026-12-05T23:47:12Z",
-          "ok": true,
-          "minutes": 69.3,
-          "runtime": "cpu-c-4",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0459.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0459_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0459_still_0461.jpg"
-          ],
-          "reason": null
-        },
-        {
-          "id": "0-956064-2026-12-05-fort12-cine-final1080-0479-0482-cpu",
-          "title": "fort12 cine final1080 0479 0482",
-          "finished_utc": "2026-12-05T23:46:24Z",
-          "ok": true,
-          "minutes": 64.5,
-          "runtime": "cpu-a-1",
-          "outputs": [
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/chunks/f12c_final1080_0479.mp4",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/qa/f12c_final1080_0479_RESULT.json",
-            "exacto/weapons/fort12-cinematic/2026-12-05/final1080/stills/f12c_final1080_0479_still_0481.jpg"
-          ],
-          "reason": null
         }
       ],
       "running_count": 1,
-      "queued_count": 2,
-      "finished_count": 63,
+      "queued_count": 0,
+      "finished_count": 25,
       "running_total": 1,
-      "finished_total": 63
+      "finished_total": 25
     },
     "taleloom": {
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "9-521-2026-12-05-taleloom-cricket-on-the-hearth-ch003-mp4v2-cpu",
           "title": "TaleLoom The Cricket on the Hearth ch003",
@@ -2171,9 +1623,7 @@
           "runtime": "cpu-c-8",
           "outputs": [],
           "reason": "TIMEOUT"
-        }
-      ],
-      "archive": [
+        },
         {
           "id": "0-946b1-2026-12-04-ak-acc-pso1-hybrid-8k-r6-side-right-tl-cpu",
           "title": "r6 (owner 08",
@@ -2425,9 +1875,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 10,
-      "failed_24h_total": 10,
-      "archive_total": 18,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 28,
       "state": "idle",
       "finished": [
         {
@@ -2453,7 +1903,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "2-111-2026-12-05-kalshi-slm-train-cpu-b-8-r2",
           "title": "r2",
@@ -2473,9 +1924,7 @@
           "runtime": "cpu-b-8",
           "outputs": [],
           "reason": "TIMEOUT"
-        }
-      ],
-      "archive": [
+        },
         {
           "id": "2-112-2026-12-04-kalshi-slm-eval-cpu-b-8-r2",
           "title": "SLM adapter vs untuned base vs D_fair_value baseline on the held-out days; numbers, no verdict.",
@@ -2537,9 +1986,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 2,
-      "failed_24h_total": 2,
-      "archive_total": 4,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 6,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2552,7 +2001,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "1-700i-2026-12-05-kdp-holiday-three-kings-hc-cover-embed-fonts-cpu",
           "title": "kdp holiday three kings hc cover embed fonts",
@@ -2564,7 +2014,6 @@
           "reason": "SCRIPT_EXIT"
         }
       ],
-      "archive": [],
       "latest_done": {
         "id": "1-700z-2026-12-05-kdp-calendar-preflight-all-fixed-cpu",
         "title": "kdp calendar preflight all fixed",
@@ -2578,9 +2027,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 14,
-      "failed_24h_total": 1,
-      "archive_total": 0,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 1,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2593,7 +2042,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "0-448-2026-12-05-laura-train-quiz-smalltask-cpu-r2",
           "title": "laura train quiz smalltask",
@@ -2615,7 +2065,6 @@
           "reason": "INPUT_MISSING"
         }
       ],
-      "archive": [],
       "latest_done": {
         "id": "0-003-2026-12-05-all-vm-mirror-nudge-killdrill-cpu-b8",
         "title": "all vm mirror nudge killdrill cpu b8",
@@ -2629,9 +2078,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 10,
-      "failed_24h_total": 2,
-      "archive_total": 0,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 2,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2644,7 +2093,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r2",
           "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
@@ -2666,7 +2116,6 @@
           "reason": "SCRIPT_EXIT"
         }
       ],
-      "archive": [],
       "latest_done": {
         "id": "0-055-3-503-2026-12-05-wakeborn-llw-v12-ch01-voice-draft-cpu-r3",
         "title": "Wakeborn Light-Lag Witness DRAFT v1.2 ch 1 'Arrival Is a Verb'",
@@ -2684,9 +2133,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 3,
-      "failed_24h_total": 2,
-      "archive_total": 0,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 2,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2699,7 +2148,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s09-3q-right-cpu-b-3",
           "title": "lipsync 2026 12 05 grisha ep3 60s micclear s09 3q right cpu b 3",
@@ -2711,7 +2161,6 @@
           "reason": "SCRIPT_EXIT"
         }
       ],
-      "archive": [],
       "latest_done": {
         "id": "0-000-lipsync-2026-12-05-grisha-ep3-60s-micclear-s11-3q-left-cpu-b-5",
         "title": "lipsync 2026 12 05 grisha ep3 60s micclear s11 3q left cpu b 5",
@@ -2728,9 +2177,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 12,
-      "failed_24h_total": 1,
-      "archive_total": 0,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 1,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2743,7 +2192,8 @@
       "running": [],
       "queued": [],
       "done_24h": [],
-      "failed_24h": [
+      "failed_24h": [],
+      "archive": [
         {
           "id": "0-441a-2026-12-05-hostomel-l1-nav-lighting-pass-cpu",
           "title": "Local proof (1280x720)",
@@ -2755,7 +2205,6 @@
           "reason": "TIMEOUT"
         }
       ],
-      "archive": [],
       "latest_done": {
         "id": "0-443b-2026-12-05-hostomel-l1-fix-faces-normals-zfight-cpu",
         "title": "released",
@@ -2770,9 +2219,9 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 3,
-      "failed_24h_total": 1,
-      "archive_total": 0,
+      "done_24h_total": 0,
+      "failed_24h_total": 0,
+      "archive_total": 1,
       "state": "idle",
       "finished": [],
       "running_count": 0,
@@ -2804,7 +2253,7 @@
         "reason": null
       },
       "queued_total": 0,
-      "done_24h_total": 2,
+      "done_24h_total": 0,
       "failed_24h_total": 0,
       "archive_total": 0,
       "state": "idle",
@@ -2816,7 +2265,7 @@
       "finished_total": 0
     }
   },
-  "note": "Arena Audit Cycle 2 final batch (2026-12-09T22:38:39Z) \u2014 AK -28deg rearward trigger, 4-decal raycast NPC chest wounds+outward blood spray, SVD 3D mag reload, Fort-12 in-frame",
+  "note": "Arena Audit Cycle 2 final batch (2026-12-09T22:38:39Z) — AK -28deg rearward trigger, 4-decal raycast NPC chest wounds+outward blood spray, SVD 3D mag reload, Fort-12 in-frame",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3250,5 +2699,317 @@
     "http_404_reason": "photon-bounce.com/range-uaf-9k4m/project-status.json, photon-bounce.com/business-demos/range-uaf-9k4m/project-status.json, and vahrinka.github.io/business-demos/range-uaf-9k4m/project-status.json all return HTTP 404 (not deployed to web host / GitHub Pages).",
     "ru_npc_8d2f06c_verified": false,
     "ru_npc_8d2f06c_status": "pending_4panel_strip_verification"
+  },
+  "reconciliation_audit": {
+    "reconciled_by": "sub-carbon",
+    "reconciled_for_order": "PB-20261210-165542-a6515a #3",
+    "source_file": "D:\\fleet-scratch\\b005_project_status_snapshot.json",
+    "source_bytes": 132477,
+    "source_sha256": "a8b7c4059a4a31f9fd2c2df9f94e1d5fb7c01b73ed01d58e2f3cd7b017bbafed",
+    "generated_utc_anchor": "2026-12-10T05:50:21Z",
+    "cutoff_24h_utc": "2026-12-09T05:50:21Z",
+    "rule_enforced": "running/queued/done_24h/failed_24h/finished strictly <=24h before generated_utc; all >24h jobs moved cleanly to archive; duplicates stripped; all *_total and *_count fields forced == len(list)",
+    "total_duplicates_removed": 16,
+    "total_stale_jobs_moved_to_archive": 62,
+    "zero_list_total_mismatches": true,
+    "projects": {
+      "range": {
+        "before": {
+          "running": 1,
+          "running_total": 1,
+          "running_count": 1,
+          "queued": 0,
+          "queued_total": 2,
+          "queued_count": 2,
+          "done_24h": 64,
+          "done_24h_total": 63,
+          "failed_24h": 13,
+          "failed_24h_total": 13,
+          "archive": 40,
+          "archive_total": 40,
+          "finished": 63,
+          "finished_total": 63,
+          "finished_count": 63
+        },
+        "after": {
+          "running": 1,
+          "queued": 0,
+          "done_24h": 26,
+          "failed_24h": 0,
+          "archive": 83,
+          "finished": 25
+        },
+        "dups_removed": 16,
+        "moved_to_archive": {
+          "from_done_24h": 30,
+          "from_failed_24h": 13,
+          "from_finished_unique_new": 0
+        }
+      },
+      "taleloom": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 10,
+          "failed_24h": 10,
+          "failed_24h_total": 10,
+          "archive": 18,
+          "archive_total": 18,
+          "finished": 2,
+          "finished_total": 2,
+          "finished_count": 2
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 28,
+          "finished": 2
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 10,
+          "from_finished_unique_new": 0
+        }
+      },
+      "kalshi": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 2,
+          "failed_24h": 2,
+          "failed_24h_total": 2,
+          "archive": 4,
+          "archive_total": 4,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 6,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 2,
+          "from_finished_unique_new": 0
+        }
+      },
+      "kdp": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 14,
+          "failed_24h": 1,
+          "failed_24h_total": 1,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 1,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 1,
+          "from_finished_unique_new": 0
+        }
+      },
+      "fleet": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 10,
+          "failed_24h": 2,
+          "failed_24h_total": 2,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 2,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 2,
+          "from_finished_unique_new": 0
+        }
+      },
+      "wakeborn": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 3,
+          "failed_24h": 2,
+          "failed_24h_total": 2,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 2,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 2,
+          "from_finished_unique_new": 0
+        }
+      },
+      "grisha": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 12,
+          "failed_24h": 1,
+          "failed_24h_total": 1,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 1,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 1,
+          "from_finished_unique_new": 0
+        }
+      },
+      "occupant": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 3,
+          "failed_24h": 1,
+          "failed_24h_total": 1,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 1,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 1,
+          "from_finished_unique_new": 0
+        }
+      },
+      "zona": {
+        "before": {
+          "running": 0,
+          "running_total": 0,
+          "running_count": 0,
+          "queued": 0,
+          "queued_total": 0,
+          "queued_count": 0,
+          "done_24h": 0,
+          "done_24h_total": 2,
+          "failed_24h": 0,
+          "failed_24h_total": 0,
+          "archive": 0,
+          "archive_total": 0,
+          "finished": 0,
+          "finished_total": 0,
+          "finished_count": 0
+        },
+        "after": {
+          "running": 0,
+          "queued": 0,
+          "done_24h": 0,
+          "failed_24h": 0,
+          "archive": 0,
+          "finished": 0
+        },
+        "dups_removed": 0,
+        "moved_to_archive": {
+          "from_done_24h": 0,
+          "from_failed_24h": 0,
+          "from_finished_unique_new": 0
+        }
+      }
+    }
   }
 }
