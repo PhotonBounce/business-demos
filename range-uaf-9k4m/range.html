@@ -1578,12 +1578,16 @@ function placeRange() {
   for (const im of S.impacts) if (im.shown) addHole3D(im);
   // Russian NPC standing flat on the ground slightly IN FRONT of the target, scaled to match target stand height, accepting bullet wounds + blood effects
   if (!window.__ruTargetNpcPromise) {
-    window.__ruTargetNpcPromise = fetchGLB("models/npc-ru-private.glb.gz.b64.txt", "Russian NPC Target").then((gltf) => {
+    window.__ruTargetNpcPromise = fetchGLB("models/owner-ru-soldier-4k-pbr.glb", "Russian NPC Target (Tripo 4K PBR)").then((gltf) => {
       const mNpc = gltf.scene;
-      // Verified GLB raw mesh height is 1.8193m with boots at y = -0.0020m; avoid SkinnedMesh Box3 distortion
-      const normSc = 1.0 / 1.8193;
+      // Normalize Tripo owner-ru-soldier-4k-pbr.glb to exact unit height (1.0m), boots flat at y=0, facing shooter (-X)
+      const box = new THREE.Box3().setFromObject(mNpc);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const ctr = new THREE.Vector3(); box.getCenter(ctr);
+      const rawH = Math.max(sz.y, 0.01);
+      const normSc = 1.0 / rawH;
       mNpc.scale.setScalar(normSc);
-      mNpc.position.set(0, 0.002, 0);
+      mNpc.position.set(-ctr.x * normSc, -box.min.y * normSc, -ctr.z * normSc);
       mNpc.rotation.y = -Math.PI / 2;   // face shooter (-X)
       const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
       const wounds = new THREE.Group(); wounds.name = "ru_target_wounds"; wrap.add(wounds);
