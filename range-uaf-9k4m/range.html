@@ -1592,6 +1592,28 @@ function placeRange() {
       const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
       const wounds = new THREE.Group(); wounds.name = "ru_target_wounds"; wrap.add(wounds);
       wrap.userData.wounds = wounds;
+      // Wire skeletal AnimationMixer for Idle / HitReact / Fall clips (no T-pose!)
+      if (gltf.animations && gltf.animations.length) {
+        const ruMixer = new THREE.AnimationMixer(mNpc);
+        const ruActs = {};
+        for (const c of gltf.animations) ruActs[c.name] = ruMixer.clipAction(c);
+        wrap.userData.mixer = ruMixer;
+        wrap.userData.acts = ruActs;
+        wrap.userData.play = (name, loop = true) => {
+          const a = ruActs[name] || ruActs.Idle;
+          if (!a) return;
+          for (const k of Object.keys(ruActs)) { if (ruActs[k] !== a) ruActs[k].stop(); }
+          a.reset();
+          a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
+          a.clampWhenFinished = !loop;
+          a.play();
+          ruMixer.update(0.016);
+          wrap.userData.activeClip = name;
+          dirty = true;
+        };
+        wrap.userData.play("Idle", true);
+        window.__ruNpcMixer = ruMixer;
+      }
       window.__ruTargetNpc = wrap;
       return wrap;
     }).catch((e) => { console.warn("ru target npc", e); return null; });
@@ -3823,6 +3845,7 @@ window.__playClip = (name, loop) => (activeRig && activeRig.playClip ? activeRig
 (function clipTick(prev) { requestAnimationFrame((t) => { const r = activeRig, dt = prev && !CLOCK.paused ? Math.min(0.1, (t - prev) / 1000) / (S.speed || 1) : 0;   // owner 5 Dec: the Speed control scales model clips too (and Pause holds them)
   if (r && r.mixer && r.clipUntil && (r.clipUntil === Infinity || (r.clipAct && r.clipAct.isRunning()) || r.clipUntil-- > 0)) { r.mixer.update(dt); dirty = true; window.__clipState = { key: r.vehicle, clip: r.clipName, t: +((r.clipAct ? r.clipAct.time : r.mixer.time) || 0).toFixed(2) }; }
   else if (r && r.mixer && r.clipUntil === 0 && r.clipAct && VIEWONLY[r.vehicle] && VIEWONLY[r.vehicle].autoClip) r.playClip(VIEWONLY[r.vehicle].autoClip, true);   // a one-shot (Benz steer) hands back to the loop
+  if (window.__ruNpcMixer && dt > 0) { window.__ruNpcMixer.update(dt); dirty = true; }
   clipTick(t); }); })();
 // 4 Dec (owner QA): view-only guns that ship their own rig (Fort-12 v5.1: "fire", "fire_last", "reload", "reload_empty" clips and a
 // "muzzle_point" empty) play those clips on FIRE / RELOAD (attachClips mixer) and flash from the muzzle node; doubleSide fixes single-sided exports
@@ -5514,21 +5537,33 @@ if (DEBUG) {
   let ruNpcDown = false;
   function updateNpcTelemetry() {
     const el = document.getElementById("eveNpcStat");
-    if (el) el.textContent = ruNpcDown ? `RU RIFLEMAN · HIT (${ruNpcHits} WOUNDS)` : `RU RIFLEMAN · STANDING (${ruNpcHits} HITS)`;
+    if (el) el.textContent = ruNpcDown ? `RU RIFLEMAN · DOWN (${ruNpcHits} WOUNDS)` : (ruNpcHits > 0 ? `RU RIFLEMAN · HIT (${ruNpcHits} WOUNDS)` : `RU RIFLEMAN · STANDING (0 HITS)`);
   }
   window.__ruNpcHit = function () {
     ruNpcHits++;
-    ruNpcDown = true;
+    const npc = window.__ruTargetNpc;
+    if (ruNpcHits >= 4) {
+      if (!ruNpcDown && npc && npc.userData && npc.userData.play) {
+        npc.userData.play("Fall", false);
+      }
+      ruNpcDown = true;
+    } else if (npc && npc.userData && npc.userData.play) {
+      npc.userData.play("HitReact", false);
+      setTimeout(() => {
+        if (!ruNpcDown && npc.userData && npc.userData.activeClip === "HitReact") npc.userData.play("Idle", true);
+      }, 460);
+    }
     updateNpcTelemetry();
     const tgtEl = document.getElementById("group");
-    if (tgtEl) tgtEl.textContent = `RU Rifleman NPC hit (${ruNpcHits} wounds)!`;
+    if (tgtEl) tgtEl.textContent = ruNpcDown ? `RU Rifleman NPC DOWN (${ruNpcHits} wounds)!` : `RU Rifleman NPC hit (${ruNpcHits} wounds)!`;
   };
   window.__ruNpcReset = function () {
     ruNpcHits = 0;
     ruNpcDown = false;
     updateNpcTelemetry();
-    if (window.__ruTargetNpc && window.__ruTargetNpc.userData && window.__ruTargetNpc.userData.wounds) {
-      window.__ruTargetNpc.userData.wounds.clear();
+    if (window.__ruTargetNpc && window.__ruTargetNpc.userData) {
+      if (window.__ruTargetNpc.userData.wounds) window.__ruTargetNpc.userData.wounds.clear();
+      if (window.__ruTargetNpc.userData.play) window.__ruTargetNpc.userData.play("Idle", true);
     }
   };
 
