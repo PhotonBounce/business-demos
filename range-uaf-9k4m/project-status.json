@@ -1,11 +1,11 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-09T23:44:57Z",
+  "generated_utc": "2026-12-10T05:50:21Z",
   "source": {
-    "branch": "micro-hub-live",
-    "commit": "bc4f15c",
-    "commit_time": "2026-12-09T23:11:06Z",
-    "note": "Synced from live Micro Hub production state after bc4f15c (2026-12-09T23:44:57Z)"
+    "branch": "main",
+    "commit": "8d2f06c",
+    "commit_time": "2026-12-10T02:20:00Z",
+    "note": "B-005 local corrected snapshot staged by pc-antigravity (NOT published; RU NPC 8d2f06c strip verification still pending)"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
   "projects": {
@@ -31,7 +31,7 @@
         },
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
-          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
           "runtime": "micro-hub",
           "finished_utc": "2026-12-09T15:17:55Z",
           "lane": "hub",
@@ -39,7 +39,7 @@
         },
         {
           "id": "ok-level-01-hostomel-v3",
-          "title": "OK L01 Hostomel Airport v3 — QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
+          "title": "OK L01 Hostomel Airport v3 \u2014 QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "cpu",
@@ -47,7 +47,7 @@
         },
         {
           "id": "ok-level-02-avdiivka-v2",
-          "title": "OK L02 Avdiivka Coking Plant v2 — FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
+          "title": "OK L02 Avdiivka Coking Plant v2 \u2014 FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:17:31Z",
           "lane": "cpu",
@@ -55,7 +55,7 @@
         },
         {
           "id": "ok-level-03-bakhmut-v2",
-          "title": "OK L03 Bakhmut Ruins v2 — FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
+          "title": "OK L03 Bakhmut Ruins v2 \u2014 FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:38:26Z",
           "lane": "cpu",
@@ -63,7 +63,7 @@
         },
         {
           "id": "ok-level-04-kherson-v2",
-          "title": "OK L04 Kherson Antonivskyi Bridge v2 — FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
+          "title": "OK L04 Kherson Antonivskyi Bridge v2 \u2014 FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
@@ -71,7 +71,7 @@
         },
         {
           "id": "ok-level-05-mariupol-v1",
-          "title": "OK L05 Mariupol Azovstal v1 — QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
+          "title": "OK L05 Mariupol Azovstal v1 \u2014 QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
@@ -79,7 +79,7 @@
         },
         {
           "id": "ok-level-06-chornobyl-v2",
-          "title": "OK L06 Chornobyl Duga-1 Radar v2 — QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
+          "title": "OK L06 Chornobyl Duga-1 Radar v2 \u2014 QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:02:34Z",
           "lane": "cpu",
@@ -87,7 +87,7 @@
         },
         {
           "id": "ok-level-07-odessa-v3",
-          "title": "OK L07 Odessa Port v3 — QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
+          "title": "OK L07 Odessa Port v3 \u2014 QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -95,7 +95,7 @@
         },
         {
           "id": "ok-level-08-zaporizhzhia-v3",
-          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 — QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
+          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -103,7 +103,7 @@
         },
         {
           "id": "ok-level-09-kharkiv-v2",
-          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 — QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
+          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 \u2014 QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -111,7 +111,7 @@
         },
         {
           "id": "ok-level-10-mykolaiv-v2",
-          "title": "OK L10 Mykolaiv Shipyard v2 — QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
+          "title": "OK L10 Mykolaiv Shipyard v2 \u2014 QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:05:19Z",
           "lane": "cpu",
@@ -119,7 +119,7 @@
         },
         {
           "id": "ok-level-11-donetsk-v2",
-          "title": "OK L11 Donetsk Airport v2 — QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
+          "title": "OK L11 Donetsk Airport v2 \u2014 QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:05:19Z",
           "lane": "cpu",
@@ -127,7 +127,7 @@
         },
         {
           "id": "ok-level-12-kerch",
-          "title": "OK L12 Kerch Strait / Crimean Bridge — QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
+          "title": "OK L12 Kerch Strait / Crimean Bridge \u2014 QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:26:07Z",
           "lane": "cpu",
@@ -135,7 +135,7 @@
         },
         {
           "id": "ok-level-13-snake-v2",
-          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) — QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
+          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) \u2014 QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:47:24Z",
           "lane": "cpu",
@@ -143,7 +143,7 @@
         },
         {
           "id": "ok-level-14-donets-v2",
-          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) — QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
+          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) \u2014 QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:47:24Z",
           "lane": "cpu",
@@ -151,7 +151,7 @@
         },
         {
           "id": "ok-level-15-sevastopol-v2",
-          "title": "OK L15 Sevastopol Naval Base v2 — QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
+          "title": "OK L15 Sevastopol Naval Base v2 \u2014 QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:08:16Z",
           "lane": "cpu",
@@ -159,7 +159,7 @@
         },
         {
           "id": "ok-level-16-kyiv-v2",
-          "title": "OK L16 Kyiv Maidan Finale v2 — QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
+          "title": "OK L16 Kyiv Maidan Finale v2 \u2014 QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:08:16Z",
           "lane": "cpu",
@@ -167,7 +167,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -175,7 +175,7 @@
         },
         {
           "id": "laura-shadow-08-pass",
-          "title": "Laura Shadow #8 (percentage/rate) — 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
+          "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
           "runtime": "vm-b-ollama",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -183,7 +183,7 @@
         },
         {
           "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -191,7 +191,7 @@
         },
         {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -215,7 +215,7 @@
         },
         {
           "id": "kdp-audit-proof-35",
-          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED — 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
+          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED \u2014 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
           "runtime": "pc-browser",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "audit",
@@ -223,7 +223,7 @@
         },
         {
           "id": "nod-pilot-script-v6",
-          "title": "Nod Pilot Script v6 — QA PASS & LOCKED (PB-20261209-112101-a0327c)",
+          "title": "Nod Pilot Script v6 \u2014 QA PASS & LOCKED (PB-20261209-112101-a0327c)",
           "runtime": "fleet-qa",
           "finished_utc": "2026-12-09T11:21:01Z",
           "lane": "episodes",
@@ -231,7 +231,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -239,7 +239,7 @@
         },
         {
           "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -247,7 +247,7 @@
         },
         {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -263,7 +263,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -271,7 +271,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -279,7 +279,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -287,7 +287,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1364,7 +1364,7 @@
       ],
       "latest_done": {
         "id": "hub-latest-PB-20261209-151755-a6d896",
-        "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+        "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
         "runtime": "micro-hub",
         "finished_utc": "2026-12-09T15:17:55Z",
         "lane": "hub",
@@ -1378,7 +1378,7 @@
       "finished": [
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
-          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
+          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION \u2014 my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
           "runtime": "micro-hub",
           "finished_utc": "2026-12-09T15:17:55Z",
           "lane": "hub",
@@ -1386,7 +1386,7 @@
         },
         {
           "id": "ok-level-01-hostomel-v3",
-          "title": "OK L01 Hostomel Airport v3 — QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
+          "title": "OK L01 Hostomel Airport v3 \u2014 QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "cpu",
@@ -1394,7 +1394,7 @@
         },
         {
           "id": "ok-level-02-avdiivka-v2",
-          "title": "OK L02 Avdiivka Coking Plant v2 — FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
+          "title": "OK L02 Avdiivka Coking Plant v2 \u2014 FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:17:31Z",
           "lane": "cpu",
@@ -1402,7 +1402,7 @@
         },
         {
           "id": "ok-level-03-bakhmut-v2",
-          "title": "OK L03 Bakhmut Ruins v2 — FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
+          "title": "OK L03 Bakhmut Ruins v2 \u2014 FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:38:26Z",
           "lane": "cpu",
@@ -1410,7 +1410,7 @@
         },
         {
           "id": "ok-level-04-kherson-v2",
-          "title": "OK L04 Kherson Antonivskyi Bridge v2 — FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
+          "title": "OK L04 Kherson Antonivskyi Bridge v2 \u2014 FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
@@ -1418,7 +1418,7 @@
         },
         {
           "id": "ok-level-05-mariupol-v1",
-          "title": "OK L05 Mariupol Azovstal v1 — QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
+          "title": "OK L05 Mariupol Azovstal v1 \u2014 QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T10:59:19Z",
           "lane": "cpu",
@@ -1426,7 +1426,7 @@
         },
         {
           "id": "ok-level-06-chornobyl-v2",
-          "title": "OK L06 Chornobyl Duga-1 Radar v2 — QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
+          "title": "OK L06 Chornobyl Duga-1 Radar v2 \u2014 QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:02:34Z",
           "lane": "cpu",
@@ -1434,7 +1434,7 @@
         },
         {
           "id": "ok-level-07-odessa-v3",
-          "title": "OK L07 Odessa Port v3 — QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
+          "title": "OK L07 Odessa Port v3 \u2014 QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -1442,7 +1442,7 @@
         },
         {
           "id": "ok-level-08-zaporizhzhia-v3",
-          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 — QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
+          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 \u2014 QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -1450,7 +1450,7 @@
         },
         {
           "id": "ok-level-09-kharkiv-v2",
-          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 — QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
+          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 \u2014 QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T12:44:33Z",
           "lane": "cpu",
@@ -1458,7 +1458,7 @@
         },
         {
           "id": "ok-level-10-mykolaiv-v2",
-          "title": "OK L10 Mykolaiv Shipyard v2 — QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
+          "title": "OK L10 Mykolaiv Shipyard v2 \u2014 QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:05:19Z",
           "lane": "cpu",
@@ -1466,7 +1466,7 @@
         },
         {
           "id": "ok-level-11-donetsk-v2",
-          "title": "OK L11 Donetsk Airport v2 — QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
+          "title": "OK L11 Donetsk Airport v2 \u2014 QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:05:19Z",
           "lane": "cpu",
@@ -1474,7 +1474,7 @@
         },
         {
           "id": "ok-level-12-kerch",
-          "title": "OK L12 Kerch Strait / Crimean Bridge — QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
+          "title": "OK L12 Kerch Strait / Crimean Bridge \u2014 QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:26:07Z",
           "lane": "cpu",
@@ -1482,7 +1482,7 @@
         },
         {
           "id": "ok-level-13-snake-v2",
-          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) — QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
+          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) \u2014 QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:47:24Z",
           "lane": "cpu",
@@ -1490,7 +1490,7 @@
         },
         {
           "id": "ok-level-14-donets-v2",
-          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) — QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
+          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) \u2014 QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T13:47:24Z",
           "lane": "cpu",
@@ -1498,7 +1498,7 @@
         },
         {
           "id": "ok-level-15-sevastopol-v2",
-          "title": "OK L15 Sevastopol Naval Base v2 — QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
+          "title": "OK L15 Sevastopol Naval Base v2 \u2014 QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:08:16Z",
           "lane": "cpu",
@@ -1506,7 +1506,7 @@
         },
         {
           "id": "ok-level-16-kyiv-v2",
-          "title": "OK L16 Kyiv Maidan Finale v2 — QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
+          "title": "OK L16 Kyiv Maidan Finale v2 \u2014 QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:08:16Z",
           "lane": "cpu",
@@ -1514,7 +1514,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1522,7 +1522,7 @@
         },
         {
           "id": "laura-shadow-08-pass",
-          "title": "Laura Shadow #8 (percentage/rate) — 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
+          "title": "Laura Shadow #8 (percentage/rate) \u2014 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
           "runtime": "vm-b-ollama",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -1530,7 +1530,7 @@
         },
         {
           "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -1538,7 +1538,7 @@
         },
         {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -1562,7 +1562,7 @@
         },
         {
           "id": "kdp-audit-proof-35",
-          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED — 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
+          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED \u2014 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
           "runtime": "pc-browser",
           "finished_utc": "2026-12-09T11:41:12Z",
           "lane": "audit",
@@ -1570,7 +1570,7 @@
         },
         {
           "id": "nod-pilot-script-v6",
-          "title": "Nod Pilot Script v6 — QA PASS & LOCKED (PB-20261209-112101-a0327c)",
+          "title": "Nod Pilot Script v6 \u2014 QA PASS & LOCKED (PB-20261209-112101-a0327c)",
           "runtime": "fleet-qa",
           "finished_utc": "2026-12-09T11:21:01Z",
           "lane": "episodes",
@@ -1578,7 +1578,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1586,7 +1586,7 @@
         },
         {
           "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
+          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) \u2014 ALL 3/3 QA PASS by claude-duet + Kramer verified",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T14:50:07Z",
           "lane": "cpu",
@@ -1594,7 +1594,7 @@
         },
         {
           "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
+          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet \u2014 DELIVERED FOR QA",
           "runtime": "vm-b-cycles",
           "finished_utc": "2026-12-09T15:04:00Z",
           "lane": "cpu",
@@ -1610,7 +1610,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1618,7 +1618,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1626,7 +1626,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -1634,7 +1634,7 @@
         },
         {
           "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
+          "title": "OK 16-Level GLB Budget Audit \u2014 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T14:12:11Z",
           "lane": "audit",
@@ -2816,7 +2816,7 @@
       "finished_total": 0
     }
   },
-  "note": "Arena Audit Cycle 2 final batch (2026-12-09T22:38:39Z) — AK -28deg rearward trigger, 4-decal raycast NPC chest wounds+outward blood spray, SVD 3D mag reload, Fort-12 in-frame",
+  "note": "Arena Audit Cycle 2 final batch (2026-12-09T22:38:39Z) \u2014 AK -28deg rearward trigger, 4-decal raycast NPC chest wounds+outward blood spray, SVD 3D mag reload, Fort-12 in-frame",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3244,5 +3244,11 @@
     "latest": "Shadow #11: 10/10 PASS (Duet accepted) | Shadow #12: 6/10 (Lesson #008) -> Laura RAG v5.4 deployed (R1/R2/R3 CALC chaining) | Shadow #13 live",
     "updated_utc": "2026-12-09T22:38:39Z",
     "status": "Shadow #16c graded 7/10 (SOS Physio refusal gate CLEARED, v5.7 live on vm-b)"
+  },
+  "b005_diagnosis": {
+    "stale_reason": "Last refresh commit 9fd4077 pinned bc4f15c (2026-12-09T23:44:57Z); later commits a0456e3/c4a3255/8d2f06c did not regenerate project-status.json.",
+    "http_404_reason": "photon-bounce.com/range-uaf-9k4m/project-status.json, photon-bounce.com/business-demos/range-uaf-9k4m/project-status.json, and vahrinka.github.io/business-demos/range-uaf-9k4m/project-status.json all return HTTP 404 (not deployed to web host / GitHub Pages).",
+    "ru_npc_8d2f06c_verified": false,
+    "ru_npc_8d2f06c_status": "pending_4panel_strip_verification"
   }
 }
