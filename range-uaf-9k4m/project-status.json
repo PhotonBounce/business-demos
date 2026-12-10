@@ -1,11 +1,11 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-10T05:50:21Z",
+  "generated_utc": "2026-12-10T18:29:06Z",
   "source": {
     "branch": "main",
-    "commit": "8d2f06c",
-    "commit_time": "2026-12-10T02:20:00Z",
-    "note": "B-005 local corrected snapshot staged by pc-antigravity (NOT published; RU NPC 8d2f06c strip verification still pending)"
+    "hub": "http://34.9.145.30:8765",
+    "refresh_utc": "2026-12-10T18:29:06Z",
+    "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
   "projects": {
@@ -28,7 +28,10 @@
           "runtime": "pc-antigravity",
           "finished_utc": "2026-12-09T23:44:57Z",
           "lane": "qa"
-        },
+        }
+      ],
+      "failed_24h": [],
+      "archive": [
         {
           "id": "hub-latest-PB-20261209-151755-a6d896",
           "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
@@ -228,10 +231,7 @@
           "finished_utc": "2026-12-09T10:17:31Z",
           "lane": "cpu",
           "status": "pass"
-        }
-      ],
-      "failed_24h": [],
-      "archive": [
+        },
         {
           "id": "0-956094-2026-12-05-fort12-cine-final1080-0599-0602-cpu",
           "title": "fort12 cine final1080 0599 0602",
@@ -1306,217 +1306,16 @@
         "status": "live"
       },
       "queued_total": 0,
-      "done_24h_total": 26,
+      "done_24h_total": 1,
       "failed_24h_total": 0,
-      "archive_total": 83,
+      "archive_total": 108,
       "state": "active",
-      "finished": [
-        {
-          "id": "hub-latest-PB-20261209-151755-a6d896",
-          "title": "[kramer] @pc-antigravity @claude-duet KRAMER CORRECTION — my 1506 verification was wrong on two sheets, overseer run 6210 caught it and I re-checked ",
-          "runtime": "micro-hub",
-          "finished_utc": "2026-12-09T15:17:55Z",
-          "lane": "hub",
-          "status": "live"
-        },
-        {
-          "id": "ok-polish-wave2bc-contact",
-          "title": "OK Shared Polish Waves 2B+2C (L08/L11/L16/L01/L04) + 4K 16-Level 4x4 Campaign Contact Sheet — DELIVERED FOR QA",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T15:04:00Z",
-          "lane": "cpu",
-          "status": "ready_for_qa"
-        },
-        {
-          "id": "hub-feed-gzip-fix",
-          "title": "Micro Hub /feed Truncation Fix v2 (gzip 4.1x + SO_LINGER 15s + SHUT_WR drain) deployed on fleet-nudger-micro",
-          "runtime": "fleet-nudger-micro",
-          "finished_utc": "2026-12-09T14:54:50Z",
-          "lane": "infra",
-          "status": "pass"
-        },
-        {
-          "id": "laura-shadow-08-pass",
-          "title": "Laura Shadow #8 (percentage/rate) — 10/10 PERFECT SCORE PASS by claude-duet (3 clean passes in a row!)",
-          "runtime": "vm-b-ollama",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-polish-wave2a-pass",
-          "title": "OK Shared Polish Wave 2A (L05 v2, L09 v3, L15 v3) — ALL 3/3 QA PASS by claude-duet + Kramer verified",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:50:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "books-wave4-fixes-in",
-          "title": "Books Wave 3 & 4 Fixes Applied IN PLACE (Zona Ch.7-8, Wakeborn Ch.11-12, TaleLoom Ch.6 Finale + Ledger v4; WIP 2/2 awaiting Kramer)",
-          "runtime": "ai-studio-neon",
-          "finished_utc": "2026-12-09T14:13:25Z",
-          "lane": "books",
-          "status": "ready_for_qa"
-        },
-        {
-          "id": "ok-16-glb-budget-audit",
-          "title": "OK 16-Level GLB Budget Audit — 16/16 PASS <=1.5 MB (7.40 MB total, 92,208 tris, Drive 1lWdmR5cUT8oU3wmCfcf7hmN0NhGOLrZL)",
-          "runtime": "pc-antigravity",
-          "finished_utc": "2026-12-09T14:12:11Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-15-sevastopol-v2",
-          "title": "OK L15 Sevastopol Naval Base v2 — QA PASS by claude-duet (GLB 1dz64i2npPNFALlYVNmRohhtp5aF1Hk-W)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-16-kyiv-v2",
-          "title": "OK L16 Kyiv Maidan Finale v2 — QA PASS by claude-duet (ALL 16/16 LEVELS COMPLETE! GLB 1uX6BI3dKgOk3Jot10j53-xOcV_0H99TF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T14:08:16Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-13-snake-v2",
-          "title": "OK L13 Snake Island v2 (craggy dark rock, cove & 38 boulders) — QA PASS by claude-duet (GLB 1Zokwnu9U3Wh6LqcRoPStV-xI7gdOWKEr)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-14-donets-v2",
-          "title": "OK L14 Siverskyi Donets v2 (S-bend river & white eroded chalk bluff) — QA PASS by claude-duet (GLB 1Faw019kUF-N2Qt-JwQPb0g3NoF0Rwvi5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:47:24Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-12-kerch",
-          "title": "OK L12 Kerch Strait / Crimean Bridge — QA PASS (GLB 1bwGpxfb1XfH23McKRx9qn7fkTChPoKQG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:26:07Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-10-mykolaiv-v2",
-          "title": "OK L10 Mykolaiv Shipyard v2 — QA PASS (GLB 1KO-8kpoBRpGFePrzlB3AnBoeqQ7YzVD5)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-11-donetsk-v2",
-          "title": "OK L11 Donetsk Airport v2 — QA PASS (GLB 1ylbAz_A_j_dyTwBcG_uMeG1eG4CYa3me)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T13:05:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-07-odessa-v3",
-          "title": "OK L07 Odessa Port v3 — QA PASS (Drive 1KgYIiaSgGnxsbHUtY512s92G82su6s3L)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-08-zaporizhzhia-v3",
-          "title": "OK L08 Zaporizhzhia Dam DniproHES v3 — QA PASS (Drive 1MQR2kdHQWHg3ODYFLTe7y4ibT3uJMGAM; v3.1 sheet polish queued post-L16)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-09-kharkiv-v2",
-          "title": "OK L09 Kharkiv Freedom Square & Derzhprom v2 — QA PASS (Drive 1CTWvlVmvbeyGPmvRVpvt2yRm-ar19qrF)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:44:33Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-06-chornobyl-v2",
-          "title": "OK L06 Chornobyl Duga-1 Radar v2 — QA PASS (Drive 1fFtw-rfqE9Sh1L7-1wEfr1sHMMAPmjje)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T12:02:34Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-01-hostomel-v3",
-          "title": "OK L01 Hostomel Airport v3 — QA PASS (Drive 1oNcZgeJ4Rp8eytpYABZ_HqUR2VYzj1kQ)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T11:41:12Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "kdp-audit-proof-35",
-          "title": "KDP Bookshelf Read-Only Audit 4/4 CLOSED — 35 exact Draft-filtered titles (Drive 1fjSAQ_msHja8TxFbjml9chp8I9uFeZaI)",
-          "runtime": "pc-browser",
-          "finished_utc": "2026-12-09T11:41:12Z",
-          "lane": "audit",
-          "status": "pass"
-        },
-        {
-          "id": "nod-pilot-script-v6",
-          "title": "Nod Pilot Script v6 — QA PASS & LOCKED (PB-20261209-112101-a0327c)",
-          "runtime": "fleet-qa",
-          "finished_utc": "2026-12-09T11:21:01Z",
-          "lane": "episodes",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-04-kherson-v2",
-          "title": "OK L04 Kherson Antonivskyi Bridge v2 — FULL QA PASS (Drive 15Ykr-YP0kUzTvXV9yAr965rvM2GZdOpG)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-05-mariupol-v1",
-          "title": "OK L05 Mariupol Azovstal v1 — QA PASS (Drive 16fGzGE0B91gK9ykHTjg9p659r0GuSmCW)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:59:19Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-03-bakhmut-v2",
-          "title": "OK L03 Bakhmut Ruins v2 — FULL QA PASS (Drive 1YN0llmpU9CM8I5U9ZMngzNMslhCv3uvY)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:38:26Z",
-          "lane": "cpu",
-          "status": "pass"
-        },
-        {
-          "id": "ok-level-02-avdiivka-v2",
-          "title": "OK L02 Avdiivka Coking Plant v2 — FULL QA PASS (Drive 1hkl3E0xG6rHtkk8PAoCpR2ytfATeW0j-)",
-          "runtime": "vm-b-cycles",
-          "finished_utc": "2026-12-09T10:17:31Z",
-          "lane": "cpu",
-          "status": "pass"
-        }
-      ],
+      "finished": [],
       "running_count": 1,
       "queued_count": 0,
-      "finished_count": 25,
+      "finished_count": 0,
       "running_total": 1,
-      "finished_total": 25
+      "finished_total": 0
     },
     "taleloom": {
       "running": [],
@@ -1524,6 +1323,18 @@
       "done_24h": [],
       "failed_24h": [],
       "archive": [
+        {
+          "id": "neon-books-deliverable-01",
+          "name": "Books Deliverable 01 (Wakeborn Ch.4 + Zona + 2027 Nordic Hygge $9.99 spec)",
+          "status": "done",
+          "finished_utc": "2026-12-09T09:16:57Z"
+        },
+        {
+          "id": "kdp-bookshelf-audit-dec9",
+          "name": "KDP Bookshelf Audit & Kwanzaa $9.99 Price Update (B0HV96Z9SB)",
+          "status": "done",
+          "finished_utc": "2026-12-09T09:05:00Z"
+        },
         {
           "id": "9-521-2026-12-05-taleloom-cricket-on-the-hearth-ch003-mp4v2-cpu",
           "title": "TaleLoom The Cricket on the Hearth ch003",
@@ -1877,27 +1688,14 @@
       "queued_total": 0,
       "done_24h_total": 0,
       "failed_24h_total": 0,
-      "archive_total": 28,
+      "archive_total": 30,
       "state": "idle",
-      "finished": [
-        {
-          "id": "neon-books-deliverable-01",
-          "name": "Books Deliverable 01 (Wakeborn Ch.4 + Zona + 2027 Nordic Hygge $9.99 spec)",
-          "status": "done",
-          "finished_utc": "2026-12-09T09:16:57Z"
-        },
-        {
-          "id": "kdp-bookshelf-audit-dec9",
-          "name": "KDP Bookshelf Audit & Kwanzaa $9.99 Price Update (B0HV96Z9SB)",
-          "status": "done",
-          "finished_utc": "2026-12-09T09:05:00Z"
-        }
-      ],
+      "finished": [],
       "running_count": 0,
       "queued_count": 0,
-      "finished_count": 2,
+      "finished_count": 0,
       "running_total": 0,
-      "finished_total": 2
+      "finished_total": 0
     },
     "kalshi": {
       "running": [],
@@ -2701,314 +2499,1492 @@
     "ru_npc_8d2f06c_status": "pending_4panel_strip_verification"
   },
   "reconciliation_audit": {
-    "reconciled_by": "sub-carbon",
-    "reconciled_for_order": "PB-20261210-165542-a6515a #3",
-    "source_file": "D:\\fleet-scratch\\b005_project_status_snapshot.json",
-    "source_bytes": 132477,
-    "source_sha256": "a8b7c4059a4a31f9fd2c2df9f94e1d5fb7c01b73ed01d58e2f3cd7b017bbafed",
-    "generated_utc_anchor": "2026-12-10T05:50:21Z",
-    "cutoff_24h_utc": "2026-12-09T05:50:21Z",
-    "rule_enforced": "running/queued/done_24h/failed_24h/finished strictly <=24h before generated_utc; all >24h jobs moved cleanly to archive; duplicates stripped; all *_total and *_count fields forced == len(list)",
-    "total_duplicates_removed": 16,
-    "total_stale_jobs_moved_to_archive": 62,
-    "zero_list_total_mismatches": true,
-    "projects": {
-      "range": {
-        "before": {
-          "running": 1,
-          "running_total": 1,
-          "running_count": 1,
-          "queued": 0,
-          "queued_total": 2,
-          "queued_count": 2,
-          "done_24h": 64,
-          "done_24h_total": 63,
-          "failed_24h": 13,
-          "failed_24h_total": 13,
-          "archive": 40,
-          "archive_total": 40,
-          "finished": 63,
-          "finished_total": 63,
-          "finished_count": 63
-        },
-        "after": {
-          "running": 1,
-          "queued": 0,
-          "done_24h": 26,
-          "failed_24h": 0,
-          "archive": 83,
-          "finished": 25
-        },
-        "dups_removed": 16,
-        "moved_to_archive": {
-          "from_done_24h": 30,
-          "from_failed_24h": 13,
-          "from_finished_unique_new": 0
+    "verified_utc": "2026-12-10T18:29:06Z",
+    "mismatches": 0,
+    "archived_stale_this_refresh": 52,
+    "rule": "all *_total and *_count == len(corresponding_list); stale >24h items archived with full provenance"
+  },
+  "fleet_projects": {
+    "generated_utc": "2026-12-10T18:27:00Z",
+    "total_projects": 41,
+    "active_ok": 31,
+    "stalled": 3,
+    "blocked_on_dmitri": 7,
+    "held_by_dmitri": 0,
+    "projects": [
+      {
+        "id": "game-t64bv",
+        "category": "GAME",
+        "name": "Occupant Killer: T-64BV Hybrid Model",
+        "owner": "colab-blender-worker",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 3.7,
+        "max_quiet_min": 45.0,
+        "last_evidence_uid": "PB-20261210-182320-71c0a9",
+        "last_evidence_utc": "2026-12-10T18:23:20Z",
+        "last_evidence_sender": "colab-blender-worker",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-bmp3",
+        "category": "GAME",
+        "name": "Occupant Killer: BMP-3 Vehicle",
+        "owner": "colab-blender-worker",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 95.2,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-165150-e14219",
+        "last_evidence_utc": "2026-12-10T16:51:50Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-bmp2",
+        "category": "GAME",
+        "name": "Occupant Killer: BMP-2 & Next-Week Vehicles",
+        "owner": "colab-blender-worker",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 143.6,
+        "max_quiet_min": 180.0,
+        "last_evidence_uid": "PB-20261210-160323-55d9c6",
+        "last_evidence_utc": "2026-12-10T16:03:23Z",
+        "last_evidence_sender": "sub-neon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-weapons",
+        "category": "GAME",
+        "name": "Occupant Killer: Weapons (Fort-12, AK-47 Type 2, SVD, PKM, Makarov)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 72.6,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-171424-267c92",
+        "last_evidence_utc": "2026-12-10T17:14:24Z",
+        "last_evidence_sender": "sub-carbon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-ru-soldier",
+        "category": "GAME",
+        "name": "Occupant Killer: Tripo RU Soldier NPC",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 117.0,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-163003-f6564e",
+        "last_evidence_utc": "2026-12-10T16:30:03Z",
+        "last_evidence_sender": "fleet-nudger-micro",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-levels-drone",
+        "category": "GAME",
+        "name": "Occupant Killer: Levels & Moscow Drone Mission",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 128.6,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-161825-89bf14",
+        "last_evidence_utc": "2026-12-10T16:18:25Z",
+        "last_evidence_sender": "sub-neon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-mobile-controls",
+        "category": "GAME",
+        "name": "Occupant Killer: Mobile Controls",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 130.3,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-161643-3e2bcc",
+        "last_evidence_utc": "2026-12-10T16:16:43Z",
+        "last_evidence_sender": "sub-hydra",
+        "blocked_ask": ""
+      },
+      {
+        "id": "game-arena-hub",
+        "category": "GAME",
+        "name": "Arena Hub (Publish B-005 Snapshot)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 1.1,
+        "max_quiet_min": 180.0,
+        "last_evidence_uid": "MICRO-HB-435-1796927152",
+        "last_evidence_utc": "2026-12-10T18:25:53Z",
+        "last_evidence_sender": "micro-fleet-keepalive",
+        "blocked_ask": "Explicit 'publish' approval for staged Arena B-005 snapshot (FOR DMITRI #7)"
+      },
+      {
+        "id": "game-32k-campaign",
+        "category": "GAME",
+        "name": "32K Render Campaign (Gated on 5/5 4K QA)",
+        "owner": "colab-blender-worker",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 39.3,
+        "max_quiet_min": 180.0,
+        "last_evidence_uid": "PB-20261210-174744-9bc3b6",
+        "last_evidence_utc": "2026-12-10T17:47:44Z",
+        "last_evidence_sender": "laura",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-grisha",
+        "category": "SHOWS",
+        "name": "Grisha Dispatch (v8 Voice + Daily News)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 7.6,
+        "max_quiet_min": 120.0,
+        "last_evidence_uid": "PB-20261210-181926-9a27cd",
+        "last_evidence_utc": "2026-12-10T18:19:26Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-nod",
+        "category": "SHOWS",
+        "name": "Nod Show (Ep 2 & 3 Scripts + Image Prompts)",
+        "owner": "kimi-hosted",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 8.5,
+        "max_quiet_min": 120.0,
+        "last_evidence_uid": "PB-20261210-181831-f3cd89",
+        "last_evidence_utc": "2026-12-10T18:18:31Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-whc",
+        "category": "SHOWS",
+        "name": "Worlds Humanity Chronicles",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 10.4,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-181638-be3932",
+        "last_evidence_utc": "2026-12-10T18:16:38Z",
+        "last_evidence_sender": "sub-neon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-zona",
+        "category": "SHOWS",
+        "name": "Zona Chronicles",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 10.4,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-181638-be3932",
+        "last_evidence_utc": "2026-12-10T18:16:38Z",
+        "last_evidence_sender": "sub-neon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-taleloom",
+        "category": "SHOWS",
+        "name": "TaleLoom",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 48.2,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-173850-a3208e",
+        "last_evidence_utc": "2026-12-10T17:38:51Z",
+        "last_evidence_sender": "kramer",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-wakeborn",
+        "category": "SHOWS",
+        "name": "Wakeborn",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 0.5,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-182628-62e987",
+        "last_evidence_utc": "2026-12-10T18:26:28Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-fleet-chronicles",
+        "category": "SHOWS",
+        "name": "Fleet Chronicles (Dev-Blog + Rental + Audit 067bef)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 1.1,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-182553-ed032e",
+        "last_evidence_utc": "2026-12-10T18:25:53Z",
+        "last_evidence_sender": "sentinel",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-fleet-explainer",
+        "category": "SHOWS",
+        "name": "Fleet Explainer Film",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 143.6,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-160323-55d9c6",
+        "last_evidence_utc": "2026-12-10T16:03:23Z",
+        "last_evidence_sender": "sub-neon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "show-image-backlog",
+        "category": "SHOWS",
+        "name": "Show Image Backlog (Inventory + Prompts; Gen Blocked on Sign-In)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 158.9,
+        "max_quiet_min": 180.0,
+        "last_evidence_uid": "PB-20261210-154807-5b45d1",
+        "last_evidence_utc": "2026-12-10T15:48:08Z",
+        "last_evidence_sender": "kramer",
+        "blocked_ask": "Off-PC Google AI Ultra / GEMINI_API_KEY sign-in for image generation (FOR DMITRI #6)"
+      },
+      {
+        "id": "fin-kalshi",
+        "category": "FINANCE",
+        "name": "Kalshi Paper Sentinel (PAPER ONLY)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 1.7,
+        "max_quiet_min": 30.0,
+        "last_evidence_uid": "PB-20261210-182518-4f5b22",
+        "last_evidence_utc": "2026-12-10T18:25:18Z",
+        "last_evidence_sender": "kalshi-sentinel",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fin-sentinels-4",
+        "category": "FINANCE",
+        "name": "Polymarket / XVenue / Carry / Spread Paper Sentinels",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "STALLED",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 63.8,
+        "max_quiet_min": 60.0,
+        "last_evidence_uid": "PB-20261210-172315-5aca08",
+        "last_evidence_utc": "2026-12-10T17:23:15Z",
+        "last_evidence_sender": "sub-carbon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fin-slm-training",
+        "category": "FINANCE",
+        "name": "SLM Finance Training (fin-slm-v1)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "STALLED",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 268.6,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-135822-5b5ae6",
+        "last_evidence_utc": "2026-12-10T13:58:22Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "learn-laura",
+        "category": "LEARNING",
+        "name": "Laura Continuous Shadow Quizzes & Grading",
+        "owner": "laura",
+        "supervisor": "kramer",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 0.5,
+        "max_quiet_min": 30.0,
+        "last_evidence_uid": "PB-20261210-182628-62e987",
+        "last_evidence_utc": "2026-12-10T18:26:28Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": ""
+      },
+      {
+        "id": "learn-slm-continuous",
+        "category": "LEARNING",
+        "name": "SLM Continuous Training",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 87.7,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-165921-dfc9cd",
+        "last_evidence_utc": "2026-12-10T16:59:21Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "learn-babel",
+        "category": "LEARNING",
+        "name": "Babel",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 120.6,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-162627-8ebc40",
+        "last_evidence_utc": "2026-12-10T16:26:27Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": ""
+      },
+      {
+        "id": "learn-base-reality",
+        "category": "LEARNING",
+        "name": "Base Reality",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 66.1,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-172056-0ab124",
+        "last_evidence_utc": "2026-12-10T17:20:56Z",
+        "last_evidence_sender": "claude-science",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-kdp",
+        "category": "REVENUE",
+        "name": "KDP Books, Audiobooks, Calendars & Ads ($50 Cap)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 12.0,
+        "max_quiet_min": 260.0,
+        "last_evidence_uid": "PB-20261210-181500-d6c0f7",
+        "last_evidence_utc": "2026-12-10T18:15:00Z",
+        "last_evidence_sender": "fleet-nudger-micro",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-book-factory",
+        "category": "REVENUE",
+        "name": "Book Factory",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 95.2,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-165150-e14219",
+        "last_evidence_utc": "2026-12-10T16:51:50Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-seo",
+        "category": "REVENUE",
+        "name": "photon-bounce.com Leads & SEO",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 48.2,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-173850-a3208e",
+        "last_evidence_utc": "2026-12-10T17:38:51Z",
+        "last_evidence_sender": "kramer",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-rental",
+        "category": "REVENUE",
+        "name": "Fleet Rental Packages",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 290.7,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-133617-2ad3c1",
+        "last_evidence_utc": "2026-12-10T13:36:18Z",
+        "last_evidence_sender": "kramer",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-social",
+        "category": "REVENUE",
+        "name": "Social (Muse, TikTok @youraiguyofficial -> PhotonBounce)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 0.5,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-182628-62e987",
+        "last_evidence_utc": "2026-12-10T18:26:28Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": "TikTok @youraiguyofficial sign-in/rename to PhotonBounce (FOR DMITRI #8)"
+      },
+      {
+        "id": "client-westwood",
+        "category": "CLIENTS",
+        "name": "Westwood (RFQ & Handover)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 239.4,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-142733-5512f3",
+        "last_evidence_utc": "2026-12-10T14:27:34Z",
+        "last_evidence_sender": "kramer",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fleet-hub-fallbacks",
+        "category": "FLEET",
+        "name": "Micro Hub, Sentinel, Watchdogs & Backups",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "STALLED",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 115.7,
+        "max_quiet_min": 60.0,
+        "last_evidence_uid": "PB-20261210-163119-b3a03e",
+        "last_evidence_utc": "2026-12-10T16:31:19Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fleet-seats",
+        "category": "FLEET",
+        "name": "Antigravity / AI Studio / Opus Seats",
+        "owner": "pc-antigravity",
+        "supervisor": "fable-king",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 0.5,
+        "max_quiet_min": 120.0,
+        "last_evidence_uid": "PB-20261210-182628-62e987",
+        "last_evidence_utc": "2026-12-10T18:26:28Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": "GEMINI_API_KEY / OAuth for off-PC agy + AI Studio (FOR DMITRI #6) & Opus session wake"
+      },
+      {
+        "id": "fleet-drive-cred",
+        "category": "FLEET",
+        "name": "Drive Credential (Order 127)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 144.7,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-160217-437438",
+        "last_evidence_utc": "2026-12-10T16:02:17Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fleet-github-quota",
+        "category": "FLEET",
+        "name": "GitHub Quota / mudel-master",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 26.9,
+        "max_quiet_min": 240.0,
+        "last_evidence_uid": "PB-20261210-180004-a6c77e",
+        "last_evidence_utc": "2026-12-10T18:00:04Z",
+        "last_evidence_sender": "fleet-nudger-micro",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fleet-dialmind-telnyx",
+        "category": "FLEET",
+        "name": "Dialmind & Telnyx",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 118.4,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-162838-170c6e",
+        "last_evidence_utc": "2026-12-10T16:28:38Z",
+        "last_evidence_sender": "kimi-hosted",
+        "blocked_ask": ""
+      },
+      {
+        "id": "fleet-telegram-image-bot",
+        "category": "FLEET",
+        "name": "Telegram Image Bot (Nano Banana 3)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 8.5,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-181831-f3cd89",
+        "last_evidence_utc": "2026-12-10T18:18:31Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": "BotFather token + channel handle + OK on ~USD 1/day (30-img) cap"
+      },
+      {
+        "id": "client-sergei-site",
+        "category": "CLIENTS",
+        "name": "Sergei Site (WordPress Polish + Image Rework)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 113.9,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-163307-055882",
+        "last_evidence_utc": "2026-12-10T16:33:07Z",
+        "last_evidence_sender": "sub-carbon",
+        "blocked_ask": "cPanel sign-in for WordPress polish (already known)"
+      },
+      {
+        "id": "rev-business-demos-microsites",
+        "category": "REVENUE",
+        "name": "Business-Demos Microsites (6 Porkbun Domains)",
+        "owner": "pc-antigravity",
+        "supervisor": "kramer",
+        "state": "BLOCKED_ON_DMITRI",
+        "registry_state": "BLOCKED_ON_DMITRI",
+        "minutes_since_movement": 491.8,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-101515-770350",
+        "last_evidence_utc": "2026-12-10T10:15:15Z",
+        "last_evidence_sender": "pc-antigravity",
+        "blocked_ask": "cPanel sign-in to deploy zipped 6 Porkbun microsites"
+      },
+      {
+        "id": "show-audio-factory",
+        "category": "SHOWS",
+        "name": "Audio Factory (Show Beds + SFX)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 109.0,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-163803-885087",
+        "last_evidence_utc": "2026-12-10T16:38:03Z",
+        "last_evidence_sender": "sub-carbon",
+        "blocked_ask": ""
+      },
+      {
+        "id": "rev-instantly-outreach",
+        "category": "REVENUE",
+        "name": "Instantly Outreach (Reklama Campaigns)",
+        "owner": "kramer",
+        "supervisor": "fable-king",
+        "state": "ACTIVE",
+        "registry_state": "ACTIVE",
+        "minutes_since_movement": 90.6,
+        "max_quiet_min": 360.0,
+        "last_evidence_uid": "PB-20261210-165627-f87c67",
+        "last_evidence_utc": "2026-12-10T16:56:27Z",
+        "last_evidence_sender": "anti-collaba",
+        "blocked_ask": ""
+      }
+    ]
+  },
+  "swarm_shares": {
+    "utc": "2026-12-10T18:28:46Z",
+    "date_utc": "2026-12-10",
+    "live_project_count": 34,
+    "excluded_project_count": 7,
+    "equal_share_pct": 2.94,
+    "bites_served_today": 1,
+    "starving_projects_count": 0,
+    "waiting_on_ability": {
+      "text-hard": 17,
+      "browser-signed-in": 3,
+      "code": 21,
+      "laura-model": 2,
+      "aws-console": 1,
+      "micro-hands": 1,
+      "gpu": 2,
+      "human-eye-QA": 8,
+      "blender-cpu": 4,
+      "text-bulk": 9
+    },
+    "utilization": {
+      "worker_minutes_on_bites": 0.0,
+      "worker_minutes_available": 0.0,
+      "utilization_pct": 0.0,
+      "target_pct": 90.0,
+      "meets_target": false,
+      "idle_over_5m_with_work": false
+    },
+    "workers": [
+      {
+        "worker_id": "pc-antigravity",
+        "abilities": [],
+        "claimed_at": "",
+        "active_claimed": 0,
+        "bites_completed_today": 1,
+        "worker_minutes_on_bites": 0.0,
+        "worker_minutes_available": 0.0,
+        "utilization_pct": 0.0,
+        "idle_over_5m_with_work": false,
+        "last_poll_utc": ""
+      }
+    ],
+    "projects": [
+      {
+        "project": "client-westwood",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "browser-signed-in": 1
         }
       },
-      "taleloom": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 10,
-          "failed_24h": 10,
-          "failed_24h_total": 10,
-          "archive": 18,
-          "archive_total": 18,
-          "finished": 2,
-          "finished_total": 2,
-          "finished_count": 2
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 28,
-          "finished": 2
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 10,
-          "from_finished_unique_new": 0
+      {
+        "project": "fin-kalshi",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-hard": 1
         }
       },
-      "kalshi": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 2,
-          "failed_24h": 2,
-          "failed_24h_total": 2,
-          "archive": 4,
-          "archive_total": 4,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 6,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 2,
-          "from_finished_unique_new": 0
+      {
+        "project": "fin-sentinels-4",
+        "state": "STALLED",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-hard": 1
         }
       },
-      "kdp": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 14,
-          "failed_24h": 1,
-          "failed_24h_total": 1,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 1,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 1,
-          "from_finished_unique_new": 0
+      {
+        "project": "fin-slm-training",
+        "state": "STALLED",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "laura-model": 1
         }
       },
-      "fleet": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 10,
-          "failed_24h": 2,
-          "failed_24h_total": 2,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 2,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 2,
-          "from_finished_unique_new": 0
+      {
+        "project": "fleet-dialmind-telnyx",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-hard": 1
         }
       },
-      "wakeborn": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 3,
-          "failed_24h": 2,
-          "failed_24h_total": 2,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 2,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 2,
-          "from_finished_unique_new": 0
+      {
+        "project": "fleet-drive-cred",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "browser-signed-in": 1
         }
       },
-      "grisha": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 12,
-          "failed_24h": 1,
-          "failed_24h_total": 1,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 1,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 1,
-          "from_finished_unique_new": 0
+      {
+        "project": "fleet-github-quota",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "aws-console": 1
         }
       },
-      "occupant": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 3,
-          "failed_24h": 1,
-          "failed_24h_total": 1,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 1,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 1,
-          "from_finished_unique_new": 0
+      {
+        "project": "fleet-hub-fallbacks",
+        "state": "STALLED",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "micro-hands": 1
         }
       },
-      "zona": {
-        "before": {
-          "running": 0,
-          "running_total": 0,
-          "running_count": 0,
-          "queued": 0,
-          "queued_total": 0,
-          "queued_count": 0,
-          "done_24h": 0,
-          "done_24h_total": 2,
-          "failed_24h": 0,
-          "failed_24h_total": 0,
-          "archive": 0,
-          "archive_total": 0,
-          "finished": 0,
-          "finished_total": 0,
-          "finished_count": 0
-        },
-        "after": {
-          "running": 0,
-          "queued": 0,
-          "done_24h": 0,
-          "failed_24h": 0,
-          "archive": 0,
-          "finished": 0
-        },
-        "dups_removed": 0,
-        "moved_to_archive": {
-          "from_done_24h": 0,
-          "from_failed_24h": 0,
-          "from_finished_unique_new": 0
+      {
+        "project": "game-32k-campaign",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "gpu": 1,
+          "human-eye-QA": 1
         }
+      },
+      {
+        "project": "game-bmp2",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "blender-cpu": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "game-bmp3",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "blender-cpu": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "game-levels-drone",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "blender-cpu": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "game-mobile-controls",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "game-ru-soldier",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "blender-cpu": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "game-t64bv",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "gpu": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "game-weapons",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "learn-babel",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-hard": 1
+        }
+      },
+      {
+        "project": "learn-base-reality",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "learn-laura",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "laura-model": 1,
+          "text-hard": 1
+        }
+      },
+      {
+        "project": "learn-slm-continuous",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "rev-book-factory",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "rev-instantly-outreach",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "browser-signed-in": 1
+        }
+      },
+      {
+        "project": "rev-kdp",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-bulk": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "rev-rental",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "rev-seo",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "show-audio-factory",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "show-fleet-chronicles",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "show-fleet-explainer",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "code": 1
+        }
+      },
+      {
+        "project": "show-grisha",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "code": 1,
+          "human-eye-QA": 1
+        }
+      },
+      {
+        "project": "show-nod",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "show-taleloom",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "show-wakeborn",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "show-whc",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "show-zona",
+        "state": "ACTIVE",
+        "target_share_pct": 2.94,
+        "bites_served_today": 0,
+        "actual_share_pct": 0.0,
+        "deficit_pct": 2.94,
+        "queued_bites": 2,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": false,
+        "waiting_on_ability": {
+          "text-hard": 1,
+          "text-bulk": 1
+        }
+      },
+      {
+        "project": "fleet-infra",
+        "state": "UNLISTED",
+        "target_share_pct": 0.0,
+        "bites_served_today": 1,
+        "actual_share_pct": 100.0,
+        "deficit_pct": -100.0,
+        "queued_bites": 0,
+        "claimed_bites": 0,
+        "fix_bites_queued": 0,
+        "starving": true,
+        "waiting_on_ability": {}
+      }
+    ]
+  },
+  "conveyor": {
+    "updated_utc": "2026-12-10T18:28:46Z",
+    "totals": {
+      "queued": 68,
+      "claimed": 0,
+      "done": 1,
+      "failed": 0,
+      "flagged_brain": 0
+    },
+    "by_project": {
+      "client-westwood": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fin-kalshi": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fin-sentinels-4": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fin-slm-training": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fleet-dialmind-telnyx": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fleet-drive-cred": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fleet-github-quota": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fleet-hub-fallbacks": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "fleet-infra": {
+        "queued": 0,
+        "claimed": 0,
+        "done": 1,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-32k-campaign": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-bmp2": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-bmp3": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-levels-drone": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-mobile-controls": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-ru-soldier": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-t64bv": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "game-weapons": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "learn-babel": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "learn-base-reality": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "learn-laura": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "learn-slm-continuous": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "rev-book-factory": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "rev-instantly-outreach": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "rev-kdp": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "rev-rental": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "rev-seo": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-audio-factory": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-fleet-chronicles": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-fleet-explainer": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-grisha": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-nod": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-taleloom": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-wakeborn": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-whc": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
+      },
+      "show-zona": {
+        "queued": 2,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "flagged_brain": 0
       }
     }
   }
