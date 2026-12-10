@@ -1580,14 +1580,9 @@ function placeRange() {
   if (!window.__ruTargetNpcPromise) {
     window.__ruTargetNpcPromise = fetchGLB("models/owner-ru-soldier-4k-pbr.glb", "Russian NPC Target (Tripo 4K PBR)").then((gltf) => {
       const mNpc = gltf.scene;
-      // Normalize Tripo owner-ru-soldier-4k-pbr.glb to exact unit height (1.0m), boots flat at y=0, facing shooter (-X)
-      const box = new THREE.Box3().setFromObject(mNpc);
-      const sz = new THREE.Vector3(); box.getSize(sz);
-      const ctr = new THREE.Vector3(); box.getCenter(ctr);
-      const rawH = Math.max(sz.y, 0.01);
-      const normSc = 1.0 / rawH;
-      mNpc.scale.setScalar(normSc);
-      mNpc.position.set(-ctr.x * normSc, -box.min.y * normSc, -ctr.z * normSc);
+      // Rigged owner-ru-soldier-4k-pbr.glb is already normalized in Blender: boots at y=0, head at y=1.0, centered on X/Z
+      mNpc.scale.setScalar(1.0);
+      mNpc.position.set(0, 0, 0);
       mNpc.rotation.y = -Math.PI / 2;   // face shooter (-X)
       const wrap = new THREE.Group(); wrap.name = "ru_target_holder"; wrap.add(mNpc);
       const wounds = new THREE.Group(); wounds.name = "ru_target_wounds"; wrap.add(wounds);
