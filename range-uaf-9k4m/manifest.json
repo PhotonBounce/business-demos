@@ -1,7 +1,7 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
   "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
-  "updated_utc": "2026-12-05T12:47:08Z",
+  "updated_utc": "2026-12-10T18:18:37Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
@@ -10,8 +10,8 @@
     "sound_groups": 3,
     "passed": 4,
     "wip": 42,
-    "superseded_hidden": 101,
-    "models_in_manifest": 147,
+    "superseded_hidden": 95,
+    "models_in_manifest": 141,
     "added_this_order": 21,
     "latest_builds": 23,
     "owner_uploads": 5
@@ -28,34 +28,6 @@
       "project": "Ammo",
       "status": "wip",
       "range_key": "veh:9m22-rocket"
-    },
-    {
-      "id": "ak-claude-cutaway",
-      "label": "AK CLAUDE CUTAWAY",
-      "category": "weapon",
-      "url": "models/ak-claude-cutaway.glb.gz.b64.txt",
-      "format": "glb-gz-b64",
-      "size_bytes": 7110964,
-      "version": "published",
-      "project": "AK-47",
-      "status": "wip",
-      "range_key": "gun:AK",
-      "superseded": true,
-      "superseded_by": "ak47-type2-m5 (4 Dec)"
-    },
-    {
-      "id": "ak-claude",
-      "label": "AK CLAUDE",
-      "category": "weapon",
-      "url": "models/ak-claude.glb.gz.b64.txt",
-      "format": "glb-gz-b64",
-      "size_bytes": 12129844,
-      "version": "published",
-      "project": "AK-47",
-      "status": "passed",
-      "range_key": "gun:AK",
-      "superseded": true,
-      "superseded_by": "ak47-type2-m5 (4 Dec)"
     },
     {
       "id": "alligator-cut",
@@ -1158,34 +1130,6 @@
       "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
     },
     {
-      "id": "svd-1m-hero-cutaway",
-      "label": "SVD 1M HERO CUTAWAY",
-      "category": "weapon",
-      "url": "models/svd-1m-hero-cutaway.glb",
-      "format": "glb",
-      "size_bytes": 30396128,
-      "version": "published",
-      "project": "SVD",
-      "status": "wip",
-      "range_key": "gun:SVD",
-      "superseded": true,
-      "superseded_by": "svd-16k-hd (finalized ok-arena build, 4 Dec owner QA)"
-    },
-    {
-      "id": "svd-1m-hero",
-      "label": "SVD 1M HERO",
-      "category": "weapon",
-      "url": "models/svd-1m-hero.glb",
-      "format": "glb",
-      "size_bytes": 34006408,
-      "version": "published",
-      "project": "SVD",
-      "status": "wip",
-      "range_key": "gun:SVD",
-      "superseded": true,
-      "superseded_by": "svd-16k-hd (finalized ok-arena build, 4 Dec owner QA)"
-    },
-    {
       "id": "svd-4k-rigged",
       "label": "SVD 4K RIGGED",
       "category": "weapon",
@@ -1212,21 +1156,6 @@
       "range_key": "gun:SVD",
       "superseded": true,
       "archived_reason": "Archived 2026-12-04 per Owner release-focus directive (rebuild later)"
-    },
-    {
-      "id": "svd-c147-glass-pso1",
-      "label": "SVD C147 GLASS PSO1",
-      "category": "weapon",
-      "url": "models/svd-c147-glass-pso1.glb.gz.b64.txt",
-      "format": "glb-gz-b64",
-      "size_bytes": 46213144,
-      "version": "published",
-      "project": "SVD",
-      "status": "passed",
-      "range_key": "gun:SVD",
-      "superseded": true,
-      "superseded_by": "svd-16k-hd",
-      "archived_reason": "Superseded by SVD c127 fix1 + PSO-1 r6 (5 Dec)"
     },
     {
       "id": "svd-glass-pso1",
@@ -1907,7 +1836,7 @@
     },
     {
       "id": "npc-ua-rifleman-r2",
-      "label": "UA RIFLEMAN R2 (LOCO/SEAMS/AK FIX \u2014 5 DEC)",
+      "label": "UA RIFLEMAN R2 (LOCO/SEAMS/AK FIX — 5 DEC)",
       "category": "npc",
       "url": "models/npc-ua-rifleman-r2.glb",
       "format": "glb",
@@ -1924,7 +1853,7 @@
     },
     {
       "id": "npc-ru-rifleman-r2",
-      "label": "RU RIFLEMAN R2 (LOCO/SEAMS/AK FIX \u2014 5 DEC)",
+      "label": "RU RIFLEMAN R2 (LOCO/SEAMS/AK FIX — 5 DEC)",
       "category": "npc",
       "url": "models/npc-ru-rifleman-r2.glb",
       "format": "glb",
@@ -1981,7 +1910,7 @@
     },
     {
       "id": "owner-ak-whole-rifle",
-      "label": "OWNER UPLOAD \u00b7 AK ASSAULT RIFLE (WHOLE)",
+      "label": "OWNER UPLOAD · AK ASSAULT RIFLE (WHOLE)",
       "category": "weapon",
       "url": "models/owner-ak-whole-rifle.glb",
       "format": "glb",
@@ -2030,7 +1959,7 @@
     },
     {
       "id": "owner-ua-soldier-rigged",
-      "label": "OWNER UPLOAD \u00b7 UA SOLDIER (RIGGED)",
+      "label": "OWNER UPLOAD · UA SOLDIER (RIGGED)",
       "category": "npc",
       "url": "models/owner-ua-soldier-rigged.glb",
       "format": "glb",
@@ -2048,7 +1977,7 @@
     },
     {
       "id": "owner-ua-soldier-dancing-rigged",
-      "label": "OWNER UPLOAD \u00b7 UA SOLDIER (DANCING RIG)",
+      "label": "OWNER UPLOAD · UA SOLDIER (DANCING RIG)",
       "category": "npc",
       "url": "models/owner-ua-soldier-dancing-rigged.glb",
       "format": "glb",
@@ -2066,7 +1995,7 @@
     },
     {
       "id": "owner-ru-soldier",
-      "label": "OWNER UPLOAD \u00b7 RU SOLDIER",
+      "label": "OWNER UPLOAD · RU SOLDIER",
       "category": "npc",
       "url": "models/owner-ru-soldier.glb",
       "format": "glb",
@@ -2083,37 +2012,21 @@
       "web_build": "WebP textures <=4096 px + meshopt geometry"
     },
     {
-      "id": "ak47-type2-m5",
-      "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M5)",
-      "category": "weapon",
-      "url": "models/ak47-type2-m5.glb",
-      "format": "glb",
-      "size_bytes": 8662392,
-      "version": "published",
-      "project": "AK-47",
-      "status": "passed",
-      "range_key": "veh:ak47-type2-m5",
-      "added_utc": "2026-12-04T10:09:57Z",
-      "source": "photonbounce media-exacto exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m5_factory_baked4k.glb (job 0-2965g, copied unchanged)",
-      "note": "Draco-compressed, 4K baked atlases; the reviewer passed its stills on 4 Dec. Fires in the range (30 rounds, AK sound).",
-      "superseded": true,
-      "superseded_by": "ak47-type2-m7 (4 Dec, re-baked steel albedo)"
-    },
-    {
       "id": "ak47-type2-m7",
-      "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M8R2 \u2014 5 DEC)",
+      "label": "AK-47 TYPE 2 (8K RIGGED V2 — LIVE FIRE)",
       "category": "weapon",
-      "url": "models/ak47-type2-m8r2.glb",
-      "format": "glb",
-      "size_bytes": 12270020,
+      "url": "models/ak47-type2-rigged-v2.glb.gz.b64.txt",
+      "format": "glb-gz-b64",
+      "size_bytes": 20782164,
       "version": "published",
       "project": "AK-47",
       "status": "passed",
-      "range_key": "veh:ak47-type2-m7",
+      "range_key": "gun:AK",
       "added_utc": "2026-12-05T12:22:23Z",
       "pin_first": true,
       "source": "exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m8r2_factory_baked4k.glb",
-      "note": "Re-bake of m5 with a real blued-steel albedo (~0.045/0.050/0.065 linear); Draco, 4K atlases; rendered with its own maps. Fires in the range (30 rounds, AK sound)."
+      "note": "Updated from deleted ak47-type2-m8r2.glb (commit a5cd4af) to canonical AK-47 Type 2 8K Rigged v2 on disk.",
+      "updated_utc": "2026-12-10T18:18:37Z"
     },
     {
       "id": "pkm-hd",
@@ -2341,7 +2254,7 @@
       "note": "Deployed 5.18 MB hostomel_l1_fix1_hangar_r2.glb"
     },
     {
-      "title": "Grisha Ep 3 60s Mic-Clear (12 Angles Lipsync \u2014 5 Dec)",
+      "title": "Grisha Ep 3 60s Mic-Clear (12 Angles Lipsync — 5 Dec)",
       "project": "Grisha",
       "kind": "build",
       "date_utc": "2026-12-05T04:00:00Z",
@@ -2365,7 +2278,7 @@
       "note": "Completed 2-502 manuscript check & 3-501 Ch01 voice"
     },
     {
-      "title": "TaleLoom MP4v2 Chapters (8 Finished \u2014 5 Dec)",
+      "title": "TaleLoom MP4v2 Chapters (8 Finished — 5 Dec)",
       "project": "TaleLoom",
       "kind": "build",
       "date_utc": "2026-12-05T04:00:00Z",
@@ -2373,7 +2286,7 @@
       "note": "Completed The Chimes Ch1-2, Other Wise Man Ch1-5, Visit from St Nicholas Ch1"
     },
     {
-      "title": "AK-47 Type 2 m8r2 (4K Baked \u2014 5 Dec)",
+      "title": "AK-47 Type 2 m8r2 (4K Baked — 5 Dec)",
       "project": "AK-47",
       "kind": "model",
       "date_utc": "2026-12-05T12:25:48Z",
@@ -2548,7 +2461,7 @@
         "hub-media/2026-12-04/grisha_ep2_vpn_approved_voice_full.mp3",
         "hub-media/2026-12-04/grisha_ep4_shadow_fleet_approved_voice_full.mp3"
       ],
-      "note": "Added Ep3 Midterms Rest seg08 (completed 17:31Z today on cpu-a; seg01\u2013seg08 done, seg09 running) alongside full Ep2 VPN and Ep4 Shadow Fleet."
+      "note": "Added Ep3 Midterms Rest seg08 (completed 17:31Z today on cpu-a; seg01–seg08 done, seg09 running) alongside full Ep2 VPN and Ep4 Shadow Fleet."
     },
     {
       "project": "Nod",
@@ -2589,6 +2502,118 @@
       "status": "wip",
       "kind": "text",
       "note": "AI Studio QA passes 1-5 of chapter 1 completed on mudel-master (chapters 2-10 of Storyline 1 v2.1 are now in QA; chapter 1 voicing runs on the CPU lane, see \"now\")."
+    }
+  ],
+  "pruned_removed_glbs": [
+    {
+      "id": "ak-claude-cutaway",
+      "label": "AK CLAUDE CUTAWAY",
+      "category": "weapon",
+      "url": "models/ak-claude-cutaway.glb.gz.b64.txt",
+      "format": "glb-gz-b64",
+      "size_bytes": 7110964,
+      "version": "published",
+      "project": "AK-47",
+      "status": "wip",
+      "range_key": "gun:AK",
+      "superseded": true,
+      "superseded_by": "ak47-type2-m5 (4 Dec)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "ak-claude",
+      "label": "AK CLAUDE",
+      "category": "weapon",
+      "url": "models/ak-claude.glb.gz.b64.txt",
+      "format": "glb-gz-b64",
+      "size_bytes": 12129844,
+      "version": "published",
+      "project": "AK-47",
+      "status": "passed",
+      "range_key": "gun:AK",
+      "superseded": true,
+      "superseded_by": "ak47-type2-m5 (4 Dec)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "svd-1m-hero-cutaway",
+      "label": "SVD 1M HERO CUTAWAY",
+      "category": "weapon",
+      "url": "models/svd-1m-hero-cutaway.glb",
+      "format": "glb",
+      "size_bytes": 30396128,
+      "version": "published",
+      "project": "SVD",
+      "status": "wip",
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "superseded_by": "svd-16k-hd (finalized ok-arena build, 4 Dec owner QA)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "svd-1m-hero",
+      "label": "SVD 1M HERO",
+      "category": "weapon",
+      "url": "models/svd-1m-hero.glb",
+      "format": "glb",
+      "size_bytes": 34006408,
+      "version": "published",
+      "project": "SVD",
+      "status": "wip",
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "superseded_by": "svd-16k-hd (finalized ok-arena build, 4 Dec owner QA)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "svd-c147-glass-pso1",
+      "label": "SVD C147 GLASS PSO1",
+      "category": "weapon",
+      "url": "models/svd-c147-glass-pso1.glb.gz.b64.txt",
+      "format": "glb-gz-b64",
+      "size_bytes": 46213144,
+      "version": "published",
+      "project": "SVD",
+      "status": "passed",
+      "range_key": "gun:SVD",
+      "superseded": true,
+      "superseded_by": "svd-16k-hd",
+      "archived_reason": "Superseded by SVD c127 fix1 + PSO-1 r6 (5 Dec)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "ak47-type2-m5",
+      "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M5)",
+      "category": "weapon",
+      "url": "models/ak47-type2-m5.glb",
+      "format": "glb",
+      "size_bytes": 8662392,
+      "version": "published",
+      "project": "AK-47",
+      "status": "passed",
+      "range_key": "veh:ak47-type2-m5",
+      "added_utc": "2026-12-04T10:09:57Z",
+      "source": "photonbounce media-exacto exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m5_factory_baked4k.glb (job 0-2965g, copied unchanged)",
+      "note": "Draco-compressed, 4K baked atlases; the reviewer passed its stills on 4 Dec. Fires in the range (30 rounds, AK sound).",
+      "superseded": true,
+      "superseded_by": "ak47-type2-m7 (4 Dec, re-baked steel albedo)",
+      "pruned_reason": "File deleted in commits a5cd4af / 26e6900"
+    },
+    {
+      "id": "ak47-type2-m7",
+      "label": "AK-47 TYPE 2 (PHOTO-MEASURED, M8R2 — 5 DEC)",
+      "category": "weapon",
+      "url": "models/ak47-type2-m8r2.glb",
+      "format": "glb",
+      "size_bytes": 12270020,
+      "version": "published",
+      "project": "AK-47",
+      "status": "passed",
+      "range_key": "veh:ak47-type2-m7",
+      "added_utc": "2026-12-05T12:22:23Z",
+      "pin_first": true,
+      "source": "exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m8r2_factory_baked4k.glb",
+      "note": "Re-bake of m5 with a real blued-steel albedo (~0.045/0.050/0.065 linear); Draco, 4K atlases; rendered with its own maps. Fires in the range (30 rounds, AK sound)."
     }
   ]
 }

@@ -385,6 +385,23 @@ button.fire.safe{filter:grayscale(.7)}
 .viewer{grid-row:auto!important}
 .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){aspect-ratio:auto!important;height:72vh;height:72dvh;min-height:380px}
 @media (max-width:860px){ .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:64vh;height:64dvh;min-height:340px} }
+.ok-mobile-deck-slot{width:100%;box-sizing:border-box}
+.pb-arena-footer{width:100%;padding:8px 12px 12px;background:#060a10;border-top:1px solid rgba(56,189,248,0.18);box-sizing:border-box}
+.pb-arena-footer:empty{display:none}
+@media (max-width:640px){
+  body.ok-mobile-mounted .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:clamp(210px,29dvh,250px)!important;min-height:210px!important}
+  body.ok-mobile-mounted .eve-hud-top{padding:6px 8px;gap:4px}
+  body.ok-mobile-mounted .eve-dd-field select{min-height:32px!important;padding:4px 8px!important;font-size:12px!important}
+  body.ok-mobile-mounted .eve-banner-strip{padding:4px 6px;gap:4px;font-size:11px}
+  body.ok-mobile-mounted .eve-hud-bot{padding:6px 8px;gap:4px}
+  body.ok-mobile-mounted .eve-bar{gap:4px;padding:4px 6px}
+  body.ok-mobile-mounted .eve-btn,body.ok-mobile-mounted .eve-pill{min-height:34px!important;padding:4px 7px!important;font-size:11.5px!important}
+  body.ok-mobile-mounted #eveHudBot .eve-sel{width:auto!important;flex:1 1 130px!important;min-width:0!important;min-height:34px!important;padding:4px 6px!important;font-size:12px!important}
+  body.ok-mobile-mounted .pb-arena-footer{padding:4px 8px 8px}
+}
+@media (max-height:440px){
+  body.ok-mobile-mounted .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:150px!important;min-height:150px!important}
+}
 </style>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -515,6 +532,8 @@ button.fire.safe{filter:grayscale(.7)}
         <div id="loading" hidden style="pointer-events:none;">Loading model...</div>
       </div>
 
+      <div id="okMobileDeckSlot" class="ok-mobile-deck-slot" hidden></div>
+
       <div class="eve-hud-bot" id="eveHudBot" role="region" aria-label="Weapon Actions and Tools">
         <div class="eve-bar">
           <button type="button" class="eve-btn eve-fire" id="eveFireBtn">FIRE</button>
@@ -568,6 +587,7 @@ button.fire.safe{filter:grayscale(.7)}
           <span>TARGET <b id="eveNpcStat">RU RIFLEMAN · STANDING</b></span>
         </div>
       </div>
+      <div id="pb-arena-footer" class="pb-arena-footer"></div>
       <p id="agewarn" role="status" hidden style="margin:6px 0 0;font-size:13px;font-weight:700;color:#e0261c"></p>
       <div class="toolbar" id="toolbar" role="toolbar" aria-label="Range controls"></div>
       <div class="vehpanel" id="vehpanel" hidden aria-label="Vehicle controls">
@@ -3773,7 +3793,7 @@ const VIEWONLY = {
   "svd-16k-hd": { file: "models/svd-c127-fix1-scope.glb", label: "SVD Dragunov c127 fix1 + PSO-1 r6 (5 Dec)", fitBox: true, lenM: 2.6, flipX: true, muzzleYFrac: 0.585 },   // its muzzle sits at -X in the file (the catalogue muzzlePoint is mirrored)
   "makarov-hd": { file: "models/makarov-hd.glb", label: "Makarov PM (finalized 4K HD, r6d)", fitBox: true, lenM: 1.6, muzzleLocal: [0, 0, -0.094], cutKey: "makarov-hd-cutaway" },
   "makarov-hd-cutaway": { file: "models/makarov-hd-cutaway.glb", label: "Makarov PM cutaway (r6d, c440: 8 + 1 sectioned rounds)", fitBox: true, lenM: 1.6, doubleSide: true, noFire: true, asmKey: "makarov-hd", viewSide: -1, fitScale: 0.78, prep: (sc) => cutawayReadable(sc) },   // 5 Dec: the accepted r6d, cut faces in red; WebP + meshopt 5.3 MB
-  "ak47-type2-m7": { file: "models/ak47-type2-m8r2.glb", label: "AK-47 TYPE 2 (m8r2 + PSO-1 Hybrid r6 See-Through 4x — 5 Dec)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // 5 Dec: mounted PSO-1 Hybrid r6 (0 floating islands, bidirectional see-through optics)
+  "ak47-type2-m7": { file: "models/ak47-type2-rigged-v2.glb.gz.b64.txt", label: "AK-47 TYPE 2 (8K Rigged v2 — Live Fire)", fitBox: true, lenM: 2.3, flipX: true, autoRpm: 600, muzzleYFrac: 0.8, scope: PSO1_ON_AK },   // 5 Dec: mounted PSO-1 Hybrid r6 (0 floating islands, bidirectional see-through optics)
   "ak47-type2-m5": { file: "models/ak47-type2-m5.glb", label: "AK-47 TYPE 2 (photo-measured, m5)", fitBox: true, lenM: 2.3, flipX: true,
     // its baked steel albedo averages 4/255 sRGB (~0.001 linear) under metallic ~0.55, roughness ~0.22: as F0 that reflects nothing, so
     // the receiver drew black. Page-side only (the GLB is untouched): give the steel a blued-steel reflectance and more reflection.
@@ -5827,5 +5847,6 @@ if (DEBUG) {
 })();
 </script>
 
+  <script src="mobile_touch_controls_v1.js"></script>
   <script src="manifest-loader.js"></script>
 </body></html>

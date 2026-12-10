@@ -36,16 +36,25 @@
   function mountControls(manifest) {
     if (window.self !== window.top) return; // embedded iframe: parent hub already renders single Comment/Report bar
     if (document.getElementById("pb-arena-manifest-bar")) return;
+    const footerSlot = document.getElementById("pb-arena-footer");
     const bar = document.createElement("div");
     bar.id = "pb-arena-manifest-bar";
-    bar.style.cssText = [
-      "position:fixed", "right:12px", "bottom:12px", "z-index:99999",
-      "display:flex", "align-items:center", "gap:8px",
-      "background:rgba(16,19,24,0.88)", "color:#e6edf3",
-      "border:1px solid rgba(255,255,255,0.16)", "border-radius:8px",
-      "padding:6px 10px", "font:12px/1.2 system-ui,-apple-system,sans-serif",
-      "backdrop-filter:blur(6px)", "box-shadow:0 4px 14px rgba(0,0,0,0.35)"
-    ].join(";");
+    bar.style.cssText = footerSlot
+      ? [
+          "position:static", "width:100%", "box-sizing:border-box",
+          "display:flex", "align-items:center", "justify-content:space-between", "flex-wrap:wrap", "gap:8px",
+          "background:rgba(16,19,24,0.92)", "color:#e6edf3",
+          "border:1px solid rgba(255,255,255,0.16)", "border-radius:8px",
+          "padding:6px 10px", "font:12px/1.2 system-ui,-apple-system,sans-serif"
+        ].join(";")
+      : [
+          "position:fixed", "right:12px", "bottom:12px", "z-index:99999",
+          "display:flex", "align-items:center", "gap:8px",
+          "background:rgba(16,19,24,0.88)", "color:#e6edf3",
+          "border:1px solid rgba(255,255,255,0.16)", "border-radius:8px",
+          "padding:6px 10px", "font:12px/1.2 system-ui,-apple-system,sans-serif",
+          "backdrop-filter:blur(6px)", "box-shadow:0 4px 14px rgba(0,0,0,0.35)"
+        ].join(";");
 
     const badge = document.createElement("span");
     const passedN = (manifest.counts && manifest.counts.passed != null) ? manifest.counts.passed : manifest.counts.models;
@@ -71,7 +80,11 @@
 
     bar.appendChild(badge);
     bar.appendChild(btn);
-    document.body.appendChild(bar);
+    if (footerSlot) {
+      footerSlot.appendChild(bar);
+    } else {
+      document.body.appendChild(bar);
+    }
   }
 
   async function loadManifest() {
