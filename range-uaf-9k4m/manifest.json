@@ -1,7 +1,7 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
   "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
-  "updated_utc": "2026-12-11T20:05:01Z",
+  "updated_utc": "2026-12-11T21:05:04Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
