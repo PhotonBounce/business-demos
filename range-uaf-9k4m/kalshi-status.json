@@ -1,155 +1,241 @@
 {
- "updated_utc": "2026-12-05T02:15:00Z",
- "mode": "PAPER_ONLY",
- "live_orders": 0,
- "note": "All figures are paper trades on public market data: no login, no key, no real money. Kalshi trades are 1 contract each at the recorded ask, with the Kalshi fee included.",
- "recorder": {
-  "state": "running",
-  "last_part": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p020",
-  "last_heartbeat_utc": "2026-12-05T02:11:31Z",
-  "part_started_utc": "2026-12-05T02:01:13Z",
-  "part_ends_utc": "2026-12-05T03:55:13Z",
-  "ledger_rows": 597,
-  "gaps": [
-   "2026-12-04T00:47Z-01:35Z",
-   "2026-12-05T01:17Z-02:01Z (cpu-c outage; p020 re-claimed 02:00:46Z)"
-  ]
- },
- "sentinels": [
-  {
-   "name": "polymarket",
-   "state": "running",
-   "last_heartbeat_utc": "2026-12-05T02:13:25Z"
+  "updated_utc": "2026-12-11T17:23:47Z",
+  "mode": "PAPER_ONLY",
+  "live_orders": 0,
+  "note": "All figures are paper trades on public market data: no login, no key, no real money. Kalshi trades are 1 contract each at the recorded ask, with the Kalshi fee included.",
+  "recorder": {
+    "state": "running",
+    "last_part": "0-000-2026-12-03-kalshi-paper-run3-cpu-c-7-p020",
+    "last_heartbeat_utc": "2026-12-05T02:11:31Z",
+    "part_started_utc": "2026-12-05T02:01:13Z",
+    "part_ends_utc": "2026-12-05T03:55:13Z",
+    "ledger_rows": 597,
+    "gaps": [
+      "2026-12-04T00:47Z-01:35Z",
+      "2026-12-05T01:17Z-02:01Z (cpu-c outage; p020 re-claimed 02:00:46Z)"
+    ]
   },
-  {
-   "name": "xvenue",
-   "state": "running",
-   "last_heartbeat_utc": "2026-12-05T02:07:57Z"
+  "sentinels": [
+    {
+      "name": "polymarket",
+      "state": "running",
+      "last_heartbeat_utc": "2026-12-05T02:13:25Z"
+    },
+    {
+      "name": "xvenue",
+      "state": "running",
+      "last_heartbeat_utc": "2026-12-05T02:07:57Z"
+    },
+    {
+      "name": "carry",
+      "state": "running",
+      "last_heartbeat_utc": "2026-12-05T02:12:34Z"
+    },
+    {
+      "name": "spread",
+      "state": "running",
+      "last_heartbeat_utc": "2026-12-05T02:12:02Z"
+    }
+  ],
+  "strategies": [
+    {
+      "name": "D_fair_value",
+      "trades": 458,
+      "paper_pnl": 39.23,
+      "hit_rate": 0.5808,
+      "max_drawdown": 6.36,
+      "open": 3,
+      "window": "2026-12-03T10:38Z to 2026-12-05T02:01Z"
+    },
+    {
+      "name": "A_orderbook_imbalance",
+      "trades": 136,
+      "paper_pnl": 11.56,
+      "hit_rate": 0.8603,
+      "max_drawdown": 2.75,
+      "open": 0,
+      "window": "2026-12-03T11:12Z to 2026-12-05T01:14Z"
+    },
+    {
+      "name": "spread",
+      "trades": 50,
+      "paper_pnl": 694.39,
+      "hit_rate": 0.74,
+      "max_drawdown": 39.84,
+      "window": "2026-12-04T22:48Z to 2026-12-04T23:21Z",
+      "note": "$2,000 notional per trade. One 34-minute event: Kraken traded 3-6% above Bitstamp and Coinbase. All 50 fills fall inside each venue's public 1-minute candles. Assumes inventory on both venues and ignores depth. No trades since."
+    },
+    {
+      "name": "polymarket",
+      "trades": 0,
+      "paper_pnl": null,
+      "hit_rate": null,
+      "window": "2026-12-03T13:04Z to now",
+      "note": "4 open paper positions ($100 each), none resolved yet. Research only: US persons may not trade Polymarket."
+    },
+    {
+      "name": "xvenue",
+      "trades": 0,
+      "paper_pnl": null,
+      "hit_rate": null,
+      "window": "2026-12-03T12:35Z to now",
+      "note": "20 shadow box positions opened, none closed. Only human-approved pairs count."
+    },
+    {
+      "name": "carry",
+      "trades": 0,
+      "paper_pnl": null,
+      "hit_rate": null,
+      "window": "2026-12-04T18:41Z to now",
+      "note": "3 OKX positions (BTC, ETH, SOL) pending, none closed."
+    }
+  ],
+  "backtest_in_sample": {
+    "source": "run3 decision log, 426 markets, 1 trade per market",
+    "window": "2026-12-03 to 2026-12-05T00:48Z",
+    "rules": {
+      "D_m3_replay": {
+        "trades": 426,
+        "paper_pnl": 37.0,
+        "hit_rate": 0.5845,
+        "max_drawdown": 6.36
+      },
+      "D_m8": {
+        "trades": 153,
+        "paper_pnl": 21.88,
+        "hit_rate": 0.6405,
+        "max_drawdown": 4.3
+      },
+      "X2_favourite_m3": {
+        "trades": 235,
+        "paper_pnl": 31.53,
+        "hit_rate": 0.7149,
+        "max_drawdown": 3.16
+      },
+      "X3_early_m3": {
+        "trades": 414,
+        "paper_pnl": 37.5,
+        "hit_rate": 0.5918,
+        "max_drawdown": 5.71
+      }
+    },
+    "walk_forward": {
+      "fit_day": "2026-12-03",
+      "selected": "X3_early_m3",
+      "out_of_sample_trades": 278,
+      "out_of_sample_pnl": 32.65,
+      "out_of_sample_hit_rate": 0.6223,
+      "baseline_D_out_of_sample_pnl": 33.18
+    }
   },
-  {
-   "name": "carry",
-   "state": "running",
-   "last_heartbeat_utc": "2026-12-05T02:12:34Z"
+  "slm": {
+    "dataset_2026_12_05": {
+      "examples": 1710,
+      "independent_markets": 554,
+      "heldout_day": "2026-12-05"
+    },
+    "last_eval_2026_12_04": {
+      "slm_pnl": -11.79,
+      "slm_hit_rate": 0.3867,
+      "D_baseline_pnl": 1.33,
+      "D_baseline_hit_rate": 0.4933,
+      "heldout_markets": 75
+    },
+    "train_2026_12_05": "running on cpu-b-8",
+    "eval_2026_12_05": "queued on cpu-b-8"
   },
-  {
-   "name": "spread",
-   "state": "running",
-   "last_heartbeat_utc": "2026-12-05T02:12:02Z"
+  "next_steps": [
+    "Recorder p020 runs to 03:55Z and queues p021 on cpu-c-7 itself (finance core).",
+    "Backtest job 2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4 queued on idle cpu-c-4: D replay, margin sweep, X1/X2/X3 rule tests, walk-forward.",
+    "SLM: 2-111 train (12-05) running on cpu-b-8, then 2-112 eval vs D_fair_value on the held-out day.",
+    "X2 (favourite side only) has the best hit rate and drawdown in-sample. Next, forward-test it as a shadow rule; that needs a separate shadow logger, because the recorder stays unchanged.",
+    "A late-window rule cannot be backtested: the decision log covers only 365-895 s before close.",
+    "An hourly refresher for this file does not exist yet and is needed."
+  ],
+  "latest_heartbeat": {
+    "ts_utc": "2026-12-11T17:22:49Z",
+    "body": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=3016 | ledger_rows=969 | slm_rows=3016 | errors=0 | last_cycle=2026-12-11T17:22:45Z | gap_honest=2026-12-05T04:43:37Z..2026-12-10T13:53Z(no_backfill) | http://34.9.145.30:8765/artifact/"
+  },
+  "fin_sentinels_digest": {
+    "ts_utc": "2026-12-11T17:20:01Z",
+    "project": "fin-sentinels-4",
+    "host": "fleet-nudger-micro",
+    "paper_only": true,
+    "live_orders": 0,
+    "all_four_alive": true,
+    "sentinels": {
+      "polymarket": {
+        "service": "fin-polymarket.service",
+        "active": "active",
+        "pid": 261170,
+        "heartbeat_mtime_utc": "2026-12-11T17:19:05Z",
+        "heartbeat_sha256": "9f2031717576fba6f055835ebc61ae48aa2b3579443eca59e45c84644dcf46b0",
+        "heartbeat": {
+          "name": "polymarket",
+          "ts_utc": "2026-12-11T17:19:05Z",
+          "paper_only": true,
+          "ticks": 757,
+          "errors": 0,
+          "last_error": null,
+          "ledger_rows": 21,
+          "decisions_rows": 21,
+          "slm_decisions_rows": 573
+        }
+      },
+      "xvenue": {
+        "service": "fin-xvenue.service",
+        "active": "active",
+        "pid": 261172,
+        "heartbeat_mtime_utc": "2026-12-11T17:17:33Z",
+        "heartbeat_sha256": "060b203c2ffee9849a439474e670444b820ae3a1f2d29399b9543727d5e28544",
+        "heartbeat": {
+          "name": "xvenue",
+          "ts_utc": "2026-12-11T17:17:33Z",
+          "paper_only": true,
+          "ticks": 271,
+          "errors": 0,
+          "last_error": null,
+          "ledger_rows": 11,
+          "decisions_rows": 11,
+          "slm_decisions_rows": 43
+        }
+      },
+      "carry": {
+        "service": "fin-carry.service",
+        "active": "active",
+        "pid": 261174,
+        "heartbeat_mtime_utc": "2026-12-11T17:19:57Z",
+        "heartbeat_sha256": "6719a2116b92ff9106e377e1c877bea36d700671d57c654a82a87e310e3e4315",
+        "heartbeat": {
+          "name": "carry",
+          "ts_utc": "2026-12-11T17:19:57Z",
+          "paper_only": true,
+          "ticks": 1529,
+          "errors": 0,
+          "last_error": null,
+          "ledger_rows": 0,
+          "decisions_rows": 0,
+          "slm_decisions_rows": 252
+        }
+      },
+      "spread": {
+        "service": "fin-spread.service",
+        "active": "active",
+        "pid": 261176,
+        "heartbeat_mtime_utc": "2026-12-11T17:20:01Z",
+        "heartbeat_sha256": "7c83a40e6bf6390b33d879b0d74d6337ce012aa4424358efe23c2659ca14a7e4",
+        "heartbeat": {
+          "name": "spread",
+          "ts_utc": "2026-12-11T17:20:01Z",
+          "paper_only": true,
+          "ticks": 3093,
+          "errors": 0,
+          "last_error": null,
+          "ledger_rows": 0,
+          "decisions_rows": 0,
+          "slm_decisions_rows": 489
+        }
+      }
+    }
   }
- ],
- "strategies": [
-  {
-   "name": "D_fair_value",
-   "trades": 458,
-   "paper_pnl": 39.23,
-   "hit_rate": 0.5808,
-   "max_drawdown": 6.36,
-   "open": 3,
-   "window": "2026-12-03T10:38Z to 2026-12-05T02:01Z"
-  },
-  {
-   "name": "A_orderbook_imbalance",
-   "trades": 136,
-   "paper_pnl": 11.56,
-   "hit_rate": 0.8603,
-   "max_drawdown": 2.75,
-   "open": 0,
-   "window": "2026-12-03T11:12Z to 2026-12-05T01:14Z"
-  },
-  {
-   "name": "spread",
-   "trades": 50,
-   "paper_pnl": 694.39,
-   "hit_rate": 0.74,
-   "max_drawdown": 39.84,
-   "window": "2026-12-04T22:48Z to 2026-12-04T23:21Z",
-   "note": "$2,000 notional per trade. One 34-minute event: Kraken traded 3-6% above Bitstamp and Coinbase. All 50 fills fall inside each venue's public 1-minute candles. Assumes inventory on both venues and ignores depth. No trades since."
-  },
-  {
-   "name": "polymarket",
-   "trades": 0,
-   "paper_pnl": null,
-   "hit_rate": null,
-   "window": "2026-12-03T13:04Z to now",
-   "note": "4 open paper positions ($100 each), none resolved yet. Research only: US persons may not trade Polymarket."
-  },
-  {
-   "name": "xvenue",
-   "trades": 0,
-   "paper_pnl": null,
-   "hit_rate": null,
-   "window": "2026-12-03T12:35Z to now",
-   "note": "20 shadow box positions opened, none closed. Only human-approved pairs count."
-  },
-  {
-   "name": "carry",
-   "trades": 0,
-   "paper_pnl": null,
-   "hit_rate": null,
-   "window": "2026-12-04T18:41Z to now",
-   "note": "3 OKX positions (BTC, ETH, SOL) pending, none closed."
-  }
- ],
- "backtest_in_sample": {
-  "source": "run3 decision log, 426 markets, 1 trade per market",
-  "window": "2026-12-03 to 2026-12-05T00:48Z",
-  "rules": {
-   "D_m3_replay": {
-    "trades": 426,
-    "paper_pnl": 37.0,
-    "hit_rate": 0.5845,
-    "max_drawdown": 6.36
-   },
-   "D_m8": {
-    "trades": 153,
-    "paper_pnl": 21.88,
-    "hit_rate": 0.6405,
-    "max_drawdown": 4.3
-   },
-   "X2_favourite_m3": {
-    "trades": 235,
-    "paper_pnl": 31.53,
-    "hit_rate": 0.7149,
-    "max_drawdown": 3.16
-   },
-   "X3_early_m3": {
-    "trades": 414,
-    "paper_pnl": 37.5,
-    "hit_rate": 0.5918,
-    "max_drawdown": 5.71
-   }
-  },
-  "walk_forward": {
-   "fit_day": "2026-12-03",
-   "selected": "X3_early_m3",
-   "out_of_sample_trades": 278,
-   "out_of_sample_pnl": 32.65,
-   "out_of_sample_hit_rate": 0.6223,
-   "baseline_D_out_of_sample_pnl": 33.18
-  }
- },
- "slm": {
-  "dataset_2026_12_05": {
-   "examples": 1710,
-   "independent_markets": 554,
-   "heldout_day": "2026-12-05"
-  },
-  "last_eval_2026_12_04": {
-   "slm_pnl": -11.79,
-   "slm_hit_rate": 0.3867,
-   "D_baseline_pnl": 1.33,
-   "D_baseline_hit_rate": 0.4933,
-   "heldout_markets": 75
-  },
-  "train_2026_12_05": "running on cpu-b-8",
-  "eval_2026_12_05": "queued on cpu-b-8"
- },
- "next_steps": [
-  "Recorder p020 runs to 03:55Z and queues p021 on cpu-c-7 itself (finance core).",
-  "Backtest job 2-131-2026-12-05-kalshi-run3-backtest-cpu-c-4 queued on idle cpu-c-4: D replay, margin sweep, X1/X2/X3 rule tests, walk-forward.",
-  "SLM: 2-111 train (12-05) running on cpu-b-8, then 2-112 eval vs D_fair_value on the held-out day.",
-  "X2 (favourite side only) has the best hit rate and drawdown in-sample. Next, forward-test it as a shadow rule; that needs a separate shadow logger, because the recorder stays unchanged.",
-  "A late-window rule cannot be backtested: the decision log covers only 365-895 s before close.",
-  "An hourly refresher for this file does not exist yet and is needed."
- ]
 }
