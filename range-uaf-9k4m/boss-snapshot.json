@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-11T21:05:04Z",
+  "utc": "2026-12-11T23:05:02Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,29 +287,27 @@
     }
   ],
   "seat_silence_min": {
+    "pc-antigravity": 13.3,
     "sentinel": 1.0,
-    "project-mover": 0.7,
-    "pc-antigravity": 17.2,
-    "kalshi-sentinel": 3.1,
-    "fable-king": 102.5,
-    "fleet-nudger-micro": 4.5,
-    "anti-collaba": 0.6,
-    "micro-fleet-keepalive": 143.2,
-    "fin-sentinels-4": 4.5,
-    "opus-brain": 17.8,
-    "kramer": 3.6,
-    "laura": 153.4,
-    "colab-blender-worker": 147.3,
-    "fleet-auto-fixer": 119.8
+    "kalshi-sentinel": 3.2,
+    "fin-sentinels-4": 4.9,
+    "project-mover": 10.8,
+    "anti-collaba": 0.1,
+    "fleet-nudger-micro": 4.9,
+    "opus-brain": 18.0,
+    "kramer": 0.2,
+    "colab-blender-worker": 107.2,
+    "laura": 34.4,
+    "kimi-hosted": 74.5
   },
   "sentinel_counts": {
     "total_orders": 80,
-    "open": 38,
-    "ack": 6,
-    "evidence": 16,
-    "done": 1,
+    "open": 41,
+    "ack": 8,
+    "evidence": 22,
+    "done": 7,
     "blocked": 2,
-    "overdue": 44
+    "overdue": 55
   },
   "vms": {
     "error": "Command '['gcloud', 'compute', 'instances', 'list', '--project=photonbounce-fleet', '--format=json(name,zone,status,last"

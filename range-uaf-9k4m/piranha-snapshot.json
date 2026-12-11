@@ -1,29 +1,19 @@
 {
   "ok": true,
-  "utc": "2026-12-11T21:05:04Z",
+  "utc": "2026-12-11T23:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 22,
+      "queued": 18,
       "claimed": 0,
-      "done": 333,
+      "done": 337,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-11T21:05:08Z",
+    "updated_utc": "2026-12-11T23:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
-      {
-        "piece_id": "PCV-20261211123023-b2388f",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "gpu"
-        ],
-        "title": "AK-47 Type 2 turntable chunk 5/6 (frames 601-750, 240.0-299.6 deg, 1080p)"
-      },
       {
         "piece_id": "PCV-FIX-20261211183404-ff1f9f",
         "project_id": "game-weapons",
@@ -53,16 +43,6 @@
           "human-eye-QA"
         ],
         "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
-      },
-      {
-        "piece_id": "PCV-20261211123023-fa0d0c",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "colab-cpu"
-        ],
-        "title": "AK-47 Type 2 turntable assemble 30s 1080p MP4 (900 frames @ 30fps)"
       },
       {
         "piece_id": "PCV-20261211123023-e8b935",
