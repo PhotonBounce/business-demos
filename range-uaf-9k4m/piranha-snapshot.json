@@ -1,28 +1,38 @@
 {
   "ok": true,
-  "utc": "2026-12-11T18:05:01Z",
+  "utc": "2026-12-11T19:07:11Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 23,
+      "queued": 22,
       "claimed": 0,
-      "done": 331,
+      "done": 333,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-11T18:05:04Z",
+    "updated_utc": "2026-12-11T19:07:27Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261211123023-555537",
+        "piece_id": "PCV-20261211123023-b2388f",
         "project_id": "game-weapons",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "gpu"
         ],
-        "title": "AK-47 Type 2 turntable chunk 6/6 (frames 751-900, 300.0-359.6 deg, 1080p)"
+        "title": "AK-47 Type 2 turntable chunk 5/6 (frames 601-750, 240.0-299.6 deg, 1080p)"
+      },
+      {
+        "piece_id": "PCV-FIX-20261211183404-ff1f9f",
+        "project_id": "game-weapons",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "FIX stalled piece PCV-20261211123023-555537: AK-47 Type 2 turntable chunk 6/6 (frames 751-"
       },
       {
         "piece_id": "PCV-20261211133002-bfae34",
@@ -45,26 +55,6 @@
         "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
       },
       {
-        "piece_id": "PCV-20261211124501-158359",
-        "project_id": "game-t64bv",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
-      },
-      {
-        "piece_id": "PCV-20261211123023-b2388f",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "gpu"
-        ],
-        "title": "AK-47 Type 2 turntable chunk 5/6 (frames 601-750, 240.0-299.6 deg, 1080p)"
-      },
-      {
         "piece_id": "PCV-20261211123023-fa0d0c",
         "project_id": "game-weapons",
         "status": "queued",
@@ -83,16 +73,6 @@
           "human-eye-QA"
         ],
         "title": "AK-47 Type 2 turntable human-eye QA (9 angles 0..320 deg + frame 900->1 loop)"
-      },
-      {
-        "piece_id": "PCV-20261210182735-535a43",
-        "project_id": "game-32k-campaign",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "gpu"
-        ],
-        "title": "Execute next approved 4K/8K vehicle campaign render batch after 5/5 QA gate"
       }
     ]
   },
