@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-12T11:05:01Z",
+  "utc": "2026-12-12T12:05:02Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,24 +287,24 @@
     }
   ],
   "seat_silence_min": {
-    "pc-antigravity": 4.9,
+    "pc-antigravity": 4.8,
+    "kalshi-sentinel": 0.4,
     "sentinel": 1.0,
-    "kramer": 5.2,
-    "kalshi-sentinel": 5.0,
-    "anti-collaba": 6.4,
-    "fleet-nudger-micro": 4.0,
+    "kramer": 3.1,
+    "fleet-nudger-micro": 4.1,
+    "laura": 3.3,
+    "anti-collaba": 6.2,
     "fin-sentinels-4": 4.2,
-    "project-mover": 7.0,
-    "laura": 3.9
+    "project-mover": 6.8
   },
   "sentinel_counts": {
     "total_orders": 80,
-    "open": 20,
-    "ack": 36,
+    "open": 18,
+    "ack": 37,
     "evidence": 10,
     "done": 7,
-    "blocked": 7,
-    "overdue": 122
+    "blocked": 8,
+    "overdue": 128
   },
   "vms": {
     "fleet-fastlane-dec26": {
@@ -312,7 +312,7 @@
     },
     "fleet-nudger-micro": {
       "status": "RUNNING",
-      "uptime_min": 8340.8
+      "uptime_min": 8400.6
     },
     "hopa-l4-z2": {
       "status": "TERMINATED"
