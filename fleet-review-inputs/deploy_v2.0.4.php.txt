@@ -1,0 +1,121 @@
+<?php
+// Base Reality On-Demand Deploy Webhook v2.0.4 (ZERO cron polling!)
+// Hardened per Consensus Board BITE-HYDRA-03R:
+// - Per-IP file-backed rate limiter with exclusive flock() read-modify-write (5 fails / 300s per IP)
+// - Timing-safe hash_equals() against sha256 stored outside webroot ($HOME/base-reality-private/config.php)
+// - Strict 64-hex X-BR-Expected-Sha256 & X-BR-Version validation passed to pre-staged br_deploy.sh
+// - Exclusive deploy.lock, atomic swap + deploy.php presence gate in br_deploy.sh, opcache_reset()
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+  http_response_code(405);
+  echo json_encode(['ok' => false, 'error' => 'POST required']);
+  exit;
+}
+
+$home = dirname(__DIR__, 3);
+$privDir = $home . '/base-reality-private';
+$cfgFile = $privDir . '/config.php';
+if (!is_readable($cfgFile)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'private config missing']);
+  exit;
+}
+
+// P1 FIX: Locked per-IP rate limiter (5 failed attempts / 300s per REMOTE_ADDR)
+$clientIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$rlFile = $privDir . '/deploy_ratelimit.json';
+$now = time();
+$rlFp = @fopen($rlFile, 'c+');
+if (!$rlFp || !flock($rlFp, LOCK_EX)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'rate limiter unavailable']);
+  exit;
+}
+$rawRl = stream_get_contents($rlFp);
+$rl = ($rawRl !== false && $rawRl !== '') ? json_decode($rawRl, true) : null;
+if (!is_array($rl)) { $rl = []; }
+$ipFails = array_values(array_filter((array)($rl[$clientIp] ?? []), function($t) use ($now) { return ($now - (int)$t) < 300; }));
+$rl[$clientIp] = $ipFails;
+
+if (count($ipFails) >= 5) {
+  flock($rlFp, LOCK_UN);
+  fclose($rlFp);
+  http_response_code(429);
+  echo json_encode(['ok' => false, 'error' => 'rate limited']);
+  exit;
+}
+
+$cfg = include $cfgFile;
+$expectedHash = is_array($cfg) ? trim((string)($cfg['deploy_token_sha256'] ?? '')) : '';
+$got = trim((string)($_SERVER['HTTP_X_BR_DEPLOY_TOKEN'] ?? ''));
+if ($expectedHash === '' || strlen($got) < 24 || !hash_equals($expectedHash, hash('sha256', $got))) {
+  $rl[$clientIp][] = $now;
+  rewind($rlFp);
+  ftruncate($rlFp, 0);
+  fwrite($rlFp, json_encode($rl));
+  fflush($rlFp);
+  flock($rlFp, LOCK_UN);
+  fclose($rlFp);
+  http_response_code(403);
+  echo json_encode(['ok' => false, 'error' => 'unauthorized']);
+  exit;
+}
+flock($rlFp, LOCK_UN);
+fclose($rlFp);
+
+$expectedSha = strtolower(trim((string)($_SERVER['HTTP_X_BR_EXPECTED_SHA256'] ?? '')));
+$version = trim((string)($_SERVER['HTTP_X_BR_VERSION'] ?? ''));
+if (!preg_match('/^[0-9a-f]{64}$/', $expectedSha) || !preg_match('/^[0-9A-Za-z._-]{1,32}$/', $version)) {
+  http_response_code(400);
+  echo json_encode(['ok' => false, 'error' => 'valid X-BR-Expected-Sha256 and X-BR-Version headers required']);
+  exit;
+}
+
+$script = $home . '/br-deploy/br_deploy.sh';
+if (!is_file($script) || is_link($script) || !is_readable($script)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'br_deploy.sh not staged']);
+  exit;
+}
+
+$lockFp = @fopen($privDir . '/deploy.lock', 'c');
+if (!$lockFp || !flock($lockFp, LOCK_EX | LOCK_NB)) {
+  http_response_code(409);
+  echo json_encode(['ok' => false, 'error' => 'deploy already in progress']);
+  exit;
+}
+
+$out = [];
+$rc = 1;
+if (function_exists('exec')) {
+  $cmd = 'HOME=' . escapeshellarg($home)
+       . ' BR_EXPECTED_SHA256=' . escapeshellarg($expectedSha)
+       . ' BR_VERSION=' . escapeshellarg($version)
+       . ' bash ' . escapeshellarg($script) . ' 2>&1';
+  exec($cmd, $out, $rc);
+} else {
+  flock($lockFp, LOCK_UN);
+  fclose($lockFp);
+  http_response_code(500);
+  echo json_encode(['ok' => false, 'error' => 'exec disabled on host']);
+  exit;
+}
+
+if ($rc === 0 && function_exists('opcache_reset')) {
+  @opcache_reset();
+}
+flock($lockFp, LOCK_UN);
+fclose($lockFp);
+
+if ($rc !== 0) {
+  http_response_code(500);
+}
+$st = @file_get_contents(dirname(__DIR__) . '/deploy-status.json');
+echo json_encode([
+  'ok' => ($rc === 0),
+  'rc' => $rc,
+  'status' => $st ? json_decode($st, true) : null,
+  'log_tail' => array_slice($out, -15),
+]);

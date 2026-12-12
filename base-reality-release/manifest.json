@@ -1,5 +1,5 @@
 {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "file": "base-reality-v2.0.1.tar.gz",
   "sha256": "a01d39cb8de7cf5b8547b62edd704d3d7694fb8beb11f67694d59b3c31f152fb",
   "bytes": 9944,
@@ -12,9 +12,9 @@
     "server/setup.sh",
     "site/api/deploy.php"
   ],
-  "tarball": "base-reality-v2.0.3.tar.gz",
-  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.3.tar.gz",
-  "tarball_sha256": "cd8817cceec1cf581094ec5fb5949178cf0f908b8d0220975ca68c5a5d9cd8e4",
-  "updated_utc": "2026-12-12T08:18:02Z",
-  "notes": "v2.0.3 closes ALL Hydra-02 findings: on-demand br_deploy.sh (zero cron), end-to-end client X-BR-Expected-Sha256, pre-extract tar/gzip/size/symlink gate, true atomic mv swap + rollback, specific Python exceptions."
+  "tarball": "base-reality-v2.0.4.tar.gz",
+  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.4.tar.gz",
+  "tarball_sha256": "ed4cfa55914d08358993705c15f49e9027689ecd55b70d3f4175c5da35256501",
+  "updated_utc": "2026-12-12T08:55:12Z",
+  "notes": "v2.0.4 closes Hydra-03R final P0 + 2 P1s: staging requires api/deploy.php, tar gate '^[^-d]', 50MiB decompressed gzip-bomb cap, locked per-IP rate limiter."
 }

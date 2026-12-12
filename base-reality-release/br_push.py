@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-br_push.py v2.0.3 — On-Demand Base Reality SaaS Deployer Client (ZERO cron polling!)
+br_push.py v2.0.4 — On-Demand Base Reality SaaS Deployer Client (ZERO cron polling!)
 Hardened per Consensus Board BITE-HYDRA-02 (P1-P4):
 - P1: Computes SHA-256 of local --tarball (or validates explicit --sha256 64-hex) and sends
       X-BR-Expected-Sha256 + X-BR-Version so the server verifies the artifact digest end-to-end
@@ -43,7 +43,7 @@ def get_secret_from_micro(secret_name: str = "pb-br-deploy-token", project: str 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--token-file", default="")
-    ap.add_argument("--version", default="2.0.3")
+    ap.add_argument("--version", default="2.0.4")
     ap.add_argument("--tarball", default="")
     ap.add_argument("--sha256", default="")
     ap.add_argument("--health-only", action="store_true")
@@ -52,7 +52,7 @@ def main() -> int:
 
     if args.health_only:
         try:
-            r = op.open(urllib.request.Request(HEALTH, headers={"User-Agent": "PB-Fleet/2.0.3"}), timeout=15)
+            r = op.open(urllib.request.Request(HEALTH, headers={"User-Agent": "PB-Fleet/2.0.4"}), timeout=15)
             body = r.read().decode("utf-8", "replace")
             print("HEALTH:", r.status, body)
             return 0 if r.status == 200 else 1
@@ -94,7 +94,7 @@ def main() -> int:
             "X-BR-Expected-Sha256": expected_sha,
             "X-BR-Version": args.version,
             "Content-Type": "application/json",
-            "User-Agent": "PB-Fleet/2.0.3",
+            "User-Agent": "PB-Fleet/2.0.4",
         },
         method="POST",
     )
