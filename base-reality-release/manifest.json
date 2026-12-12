@@ -1,10 +1,10 @@
 {
-  "version": "2.0.5",
-  "tarball": "base-reality-v2.0.5.tar.gz",
-  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.5.tar.gz",
-  "tarball_sha256": "fe9714e64511caa8b72cf5be3a9b80063da29389f5e33399d5fe6197bfb653da",
-  "bytes": 10581,
-  "updated_utc": "2026-12-12T16:28:00Z",
+  "version": "2.0.6",
+  "tarball": "base-reality-v2.0.6.tar.gz",
+  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.6.tar.gz",
+  "tarball_sha256": "478606dabb38560c0d7883419821fc4ca37711977a6777f03ea8be1ba36590f8",
+  "bytes": 10654,
+  "updated_utc": "2026-12-12T16:33:00Z",
   "contents": [
     "site/index.html",
     "site/.htaccess",
@@ -13,5 +13,5 @@
     "server/setup.sh",
     "site/api/deploy.php"
   ],
-  "notes": "v2.0.5 closes all Consensus Board (2cc85a3b + a43c1e68) P1s: file-based tar gates (zero SIGPIPE fail-open), pre-swap deploy-status.json, -s + php -l staging gate, same-FS check, KEEP=3 retention, global rate-limit prune, clean manifest."
+  "notes": "v2.0.6 closes all Consensus Board (2884affb + 2f2bb25c) P1s: compgen -G guard on empty prev/, true global rate-limit bucket prune + 500 cap in deploy.php, br_push.py v2.0.6 defaults/regex alignment."
 }

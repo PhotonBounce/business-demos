@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Base Reality ON-DEMAND Deployer v2.0.5 -- ZERO CRON POLLING!
+# Base Reality ON-DEMAND Deployer v2.0.6 -- ZERO CRON POLLING!
 # Triggered ONLY by authenticated POST to /base-reality/api/deploy.php (never cron).
 # Hardened per Consensus Board (2cc85a3b + a43c1e68 -- ALL P0 & P1s closed):
 # - P1-1 FIXED: Pre-extract tar gates write to staging list files ($TAR_TZ/$TAR_TVZ), eliminating pipefail+grep -q SIGPIPE fail-open
@@ -100,6 +100,8 @@ if ! mv "$STAGING/site" "$LIVE"; then
 fi
 
 # Prune old backups beyond KEEP=3 to protect shared-hosting disk quota
-ls -1dt "$WORK"/prev/* 2>/dev/null | tail -n +4 | xargs -r rm -rf --
+if compgen -G "$WORK/prev/*" >/dev/null; then
+  ls -1dt "$WORK"/prev/* | tail -n +4 | xargs -r rm -rf --
+fi
 
 echo "DEPLOY_ATOMIC_OK version=$TARGET_VER sha256=$ACTUAL_SHA"
