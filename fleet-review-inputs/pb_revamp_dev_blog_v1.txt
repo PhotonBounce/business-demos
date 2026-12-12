@@ -63,6 +63,6 @@ footer { border-top:1px solid var(--border); padding:1.4rem 1rem; text-align:cen
     <p style="color:var(--muted);">All earlier articles under <code>/occupant-killer-devblog/</code> (<code>exacto-sim-ak-rebuild</code>, <code>armory-and-studio-renders</code>, <code>handoff-and-level-art</code>, <code>pause-verify-blueprint</code>, <code>portal-launch-and-mobile</code>) are preserved strictly as <strong>2026-11-18 historical milestones</strong> — not current December renders.</p>
   </article>
 </div>
-<footer>Photon Bounce Dev Blog Sandbox (Zero SOS Physio Client Info · Pending 5+5 Multi-Brain QA)</footer>
+<footer>Photon Bounce Dev Blog Sandbox (Zero Excluded Private Client Info · Pending 5+5 Multi-Brain QA)</footer>
 </body>
 </html>

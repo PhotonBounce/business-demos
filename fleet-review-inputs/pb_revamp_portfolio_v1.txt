@@ -85,6 +85,6 @@ footer { border-top:1px solid var(--border); padding:1.4rem 1rem; text-align:cen
       <a class="btn btn-pri" href="model-bmp3.html">Open Case Study &amp; 3D Arena &rarr;</a>
     </div></div>
 </div>
-<footer>Photon Bounce 3D Portfolio &amp; Store Sandbox (Zero SOS Physio Client Info · Pending 5+5 QA)</footer>
+<footer>Photon Bounce 3D Portfolio &amp; Store Sandbox (Zero Excluded Private Client Info · Pending 5+5 QA)</footer>
 </body>
 </html>

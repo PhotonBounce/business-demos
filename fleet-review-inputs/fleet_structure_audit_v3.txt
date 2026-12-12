@@ -20,7 +20,7 @@ F1.2 Governance & Consensus Rules:
 - Mandatory Consensus Board (order PB-20261212-020323-1b8be2): >=2 independent brain reviews before any architecture/deploy execution.
 - Echo-Verified QA Guardrail (adopted PB-20261212-082952-ee674f): every reviewer MUST echo verbatim Line 1 + exact byte/line count before any verdict counts.
 - Instant Escalation & Fixing Standard (order PB-20261212-071717-ee712b): fix or reassign in the same cycle; never defer to morning report.
-- Strict Exclusions: SOS Physio (sosphysio.com) is 100% excluded from all public sites, blogs, and repos (zero exceptions).
+- Strict Exclusions: excluded private client is 100% excluded from all public sites, blogs, and repos (zero exceptions).
 
 ================================================================================
 SECTION 2 (F2.1, F2.2, F2.3) - WORKLOAD UTILIZATION, GPU PIPELINE & CONVEYOR

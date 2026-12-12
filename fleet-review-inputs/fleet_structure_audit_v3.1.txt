@@ -21,7 +21,7 @@ F1.1 Complete Seat Inventory (9 total seats = 5 ACTIVE + 1 DEGRADED + 2 PAUSED +
 F1.2 Governance & Carried-Over v1 Rules:
 - Echo-Verified QA Guardrail (PB-20261212-082952-ee674f): every reviewer MUST echo verbatim Line 1 + exact byte/line count before any verdict counts.
 - Instant Escalation & Fixing Standard (PB-20261212-071717-ee712b): fix or reassign in the same cycle; never defer to morning report.
-- Strict Exclusion: SOS Physio (sosphysio.com) is 100% excluded from all public sites, blogs, and repos (zero exceptions).
+- Strict Exclusion: excluded private client is 100% excluded from all public sites, blogs, and repos (zero exceptions).
 - Disposition of v1 F1.2 (max-8 project ownership cap & backup owner): CARRIED OVER (active enforcement via project-mover 2nd-owner flags).
 
 ================================================================================
