@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "file": "base-reality-v2.0.0.tar.gz",
+  "sha256": "90c5e14c39534c0fe574f5e67ea8e074b7b83dd40ed05a32e393030fccce2dbe",
+  "bytes": 9284,
+  "built_utc": "2026-12-12T06:43Z",
+  "contents": [
+    "site/index.html",
+    "site/.htaccess",
+    "site/api/health.php",
+    "site/api/submit.php",
+    "server/setup.sh"
+  ]
+}
