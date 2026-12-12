@@ -2496,7 +2496,7 @@
     "graded_count": 16,
     "latest": "Shadow #11: 10/10 PASS (Duet accepted) | Shadow #12: 6/10 (Lesson #008) -> Laura RAG v5.4 deployed (R1/R2/R3 CALC chaining) | Shadow #13 live",
     "updated_utc": "2026-12-09T22:38:39Z",
-    "status": "Shadow #16c graded 7/10 (SOS Physio refusal gate CLEARED, v5.7 live on vm-b)"
+    "status": "Shadow #16c graded 7/10 (excluded-client refusal gate CLEARED, v5.7 live on vm-b)"
   },
   "b005_diagnosis": {
     "stale_reason": "Last refresh commit 9fd4077 pinned bc4f15c (2026-12-09T23:44:57Z); later commits a0456e3/c4a3255/8d2f06c did not regenerate project-status.json.",
