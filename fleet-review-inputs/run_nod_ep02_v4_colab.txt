@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+Render The Nod Show — Episode 2 v4 (HARDENED PER BITE-NEON-01 AUDIT):
+- Voice Engine: F5TTS(device='cuda'), nfe_step=64, cfg_strength=1.8, sway_sampling_coef=-0.8, speed=0.96
+- Clone Ref: http://34.9.145.30:8765/artifact/nod_approved_30s_clean.mp3 (first 12s clean clip)
+- HARD GATE 1: Speech-presence RMS check on nod_ref_12s.wav (rejects silent/corrupt ref clips)
+- HARD GATE 2: Explicit Whisper-verified English ref_text (NEVER ref_text="", >=20 chars, >=5 real English words)
+- HARD GATE 3: English phonetic normalizer (strips em/en-dashes, cleans BOTH letter-hyphen AND digit-hyphen like '30-second', asserts zero residual dashes)
+- HARD GATE 4: Whisper English transcription word-overlap gate >= 0.85 BEFORE delivery
+- Supports --self-test for zero-GPU CI verification
+"""
+import argparse, hashlib, json, math, os, pathlib, re, subprocess, time, urllib.request, wave, struct
+
+WORK = pathlib.Path("/content/nod_ep02_v4")
+
+RAW_LINES = [
+    "Folks, big announcement. Effective five minutes ago, I just placed a one-hundred-forty-five-percent tariff on foreign reality.",
+    "Too many imported facts slipping past our borders without paying rent. By Tuesday morning, every single fact on this table will be proudly manufactured right here in my garage.",
+    "Uh, Boss—the inside seam tag on your red cap and the bottom of your mug both say Imported.",
+    "Fake stitching. Clearly tampered with by the previous guy's sewing machine.",
+    "Besides, that cap was assembled in spirit right here on Oak Street—which legally qualifies as heavy steel manufacturing under my new executive napkin.",
+    "Look at the numbers. Straight up. Historic altitude. Nobody has ever seen red marker travel north this fast.",
+    "Sir, the board is upside down.",
+    "In the Southern Hemisphere, that's a record surplus, sweetheart. Next question.",
+    "Problem solved. Total transparency. Tremendous math. Don't flip the page over—the back side is classified for national vibes.",
+]
+
+
+def normalize_en_for_f5tts(line: str) -> str:
+    """Eliminate em-dashes, smart quotes, letter-hyphen AND digit-hyphen compounds (BITE-NEON-01)."""
+    s = line.replace("—", ", ").replace("–", ", ")
+    s = s.replace("\u2018", "'").replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
+    # Split both letter-letter AND digit-letter / letter-digit hyphens (e.g. 30-second -> 30 second)
+    s = re.sub(r"(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])", " ", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    assert "—" not in s and "–" not in s and "-" not in s, f"POST-NORM DASH GATE FAIL: {s!r}"
+    return s
+
+
+def verify_ref_text(ref_text: str) -> str:
+    cleaned = normalize_en_for_f5tts(ref_text)
+    words = [w for w in re.findall(r"[a-z]+", cleaned.lower()) if w not in {"uh", "um", "ah", "oh", "hmm"}]
+    assert len(cleaned) >= 20 and len(words) >= 5, f"REF_TEXT GATE FAIL: {cleaned!r} (non-filler words={len(words)})"
+    return cleaned
+
+
+def verify_wav_has_speech(wav_path: pathlib.Path, min_rms: float = 0.005) -> float:
+    with wave.open(str(wav_path), "rb") as wf:
+        frames = wf.readframes(wf.getnframes())
+        n = len(frames) // 2
+        if n == 0:
+            raise AssertionError("REF WAV GATE FAIL: 0 samples")
+        samples = struct.unpack(f"<{n}h", frames)
+        rms = math.sqrt(sum((x / 32768.0) ** 2 for x in samples) / n)
+    assert rms >= min_rms, f"REF WAV SPEECH GATE FAIL: rms={rms:.5f} < {min_rms}"
+    return round(rms, 5)
+
+
+def word_overlap_score(expected_text: str, heard_text: str) -> float:
+    norm = lambda s: re.findall(r"[a-z]+", s.lower())
+    exp_words = norm(expected_text)
+    got_words = set(norm(heard_text))
+    if not exp_words:
+        return 1.0
+    return round(sum(1 for w in exp_words if w in got_words) / len(exp_words), 3)
+
+
+def self_test():
+    for l in RAW_LINES:
+        cl = normalize_en_for_f5tts(l)
+        assert "—" not in cl and "-" not in cl
+    assert normalize_en_for_f5tts("A 30-second tariff—tremendous!") == "A 30 second tariff, tremendous!"
+    assert verify_ref_text("Folks, we have a tremendous garage broadcast today.")
+    print("NOD_V4_SELF_TEST_PASS: digit-hyphen cleanup, post-norm dash gate, and ref_text non-filler gate verified.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args()
+    if args.self_test:
+        self_test()
+        return
+
+    import soundfile as sf
+    import torch
+    from f5_tts.api import F5TTS
+
+    WORK.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"[NOD v4] CUDA={torch.cuda.is_available()} | {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}", flush=True)
+
+    ref_mp3 = WORK / "nod_approved_30s_clean.mp3"
+    ref_wav = WORK / "nod_ref_12s.wav"
+    if not ref_mp3.exists():
+        ref_mp3.write_bytes(urllib.request.urlopen("http://34.9.145.30:8765/artifact/nod_approved_30s_clean.mp3", timeout=30).read())
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(ref_mp3), "-t", "12", "-ar", "24000", "-ac", "1", str(ref_wav)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    ref_rms = verify_wav_has_speech(ref_wav)
+    print(f"[NOD v4] Ref WAV speech gate PASS (rms={ref_rms})", flush=True)
+
+    import whisper
+    wmodel = whisper.load_model("small", device=dev)
+    ref_res = wmodel.transcribe(str(ref_wav), language="en")
+    ref_text = verify_ref_text((ref_res.get("text") or "").strip())
+    print(f"[NOD v4] Verified ref_text ({len(ref_text)} chars): {ref_text}", flush=True)
+
+    clean_lines = [normalize_en_for_f5tts(l) for l in RAW_LINES]
+
+    tts = F5TTS(device=dev)
+    wavs = []
+    for i, line in enumerate(clean_lines, 1):
+        raw_wav = WORK / f"line_{i:02d}_raw.wav"
+        pad_wav = WORK / f"line_{i:02d}.wav"
+        wav, sr, _ = tts.infer(
+            ref_file=str(ref_wav),
+            ref_text=ref_text,
+            gen_text=line,
+            nfe_step=64,
+            cfg_strength=1.8,
+            sway_sampling_coef=-0.8,
+            speed=0.96,
+        )
+        sf.write(str(raw_wav), wav, sr)
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(raw_wav),
+            "-af", "apad=pad_dur=0.35",
+            "-ar", "44100", "-ac", "1", str(pad_wav),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        wavs.append(pad_wav)
+        print(f"  [NOD v4] Line {i:02d}/{len(clean_lines)} OK ({pad_wav.stat().st_size // 1024} KB)", flush=True)
+
+    alist = WORK / "concat.txt"
+    alist.write_text("\n".join(f"file '{w}'" for w in wavs), encoding="utf-8")
+    out_mp3 = WORK / "nod_ep02_v4_voiced.mp3"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(alist),
+        "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+        "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    dur = float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp3),
+    ], text=True).strip())
+    sha = hashlib.sha256(out_mp3.read_bytes()).hexdigest()
+
+    wres = wmodel.transcribe(str(out_mp3), language="en")
+    transcript = (wres.get("text") or "").strip()
+    overlap = word_overlap_score(" ".join(clean_lines), transcript)
+
+    meta = {
+        "piece_id": "PCV-20261210222609-3497e8",
+        "version": "v4_neon_audit_hardened",
+        "ref_wav_rms": ref_rms,
+        "verified_ref_text": ref_text,
+        "mp3_path": str(out_mp3),
+        "bytes": out_mp3.stat().st_size,
+        "duration_s": round(dur, 2),
+        "sha256": sha,
+        "elapsed_s": round(time.time() - t0, 1),
+        "whisper_word_overlap": overlap,
+        "pronunciation_gate_pass": overlap >= 0.85,
+        "whisper_transcript": transcript,
+    }
+    print("NOD_EP02_V4_DONE:", json.dumps(meta, ensure_ascii=False), flush=True)
+    assert overlap >= 0.85, f"WHISPER PRONUNCIATION GATE FAILED: overlap={overlap} < 0.85"
+
+
+if __name__ == "__main__":
+    main()

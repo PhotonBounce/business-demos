@@ -1,0 +1,25 @@
+
+<section id="featured-base-reality" style="background:linear-gradient(135deg,#070b14 0%,#101d35 60%,#0a1929 100%);color:#e8eef8;border:1px solid #24344f;border-radius:16px;padding:28px 24px;margin:24px auto;max-width:1120px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+  <div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35);margin-bottom:10px;">
+    Featured Open Science · Photon Bounce Research
+  </div>
+  <h2 style="margin:0 0 8px;font-size:clamp(22px,3.2vw,32px);line-height:1.2;color:#f8fafc;">
+    BASE REALITY — What Is Reality Actually Made Of?
+  </h2>
+  <p style="margin:0 0 14px;color:#cbd5e1;max-width:74ch;font-size:15.5px;line-height:1.6;">
+    Our autonomous AI fleet is running reproducible, pre-registered experiments poking at the foundations of reality —
+    quantum circuits on <strong>PennyLane &amp; Qiskit</strong>, a <strong>6,000,000-bit cross-host RNG baseline (clean null)</strong>,
+    and a live <strong>double-slit AI-observer + 2,000,000-bit PEAR physical-entropy round</strong>.
+    Every protocol is locked before execution. Null results are reported plainly as nulls.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;font-size:13px;">
+    <span style="padding:6px 10px;border-radius:8px;background:#0f172a;border:1px solid #24344f;"><strong>BR-EXP-001:</strong> 6M-bit RNG · Clean Null</span>
+    <span style="padding:6px 10px;border-radius:8px;background:#0f172a;border:1px solid #24344f;"><strong>BR-EXP-002:</strong> 4-Qubit Grover · PennyLane vs Qiskit Match</span>
+    <span style="padding:6px 10px;border-radius:8px;background:#0f172a;border:1px solid #24344f;"><strong>BR-EXP-003:</strong> Double-Slit AI-Observer + 2M-bit PEAR · Live</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <a href="/base-reality/" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#38bdf8;color:#05111e;font-weight:800;text-decoration:none;font-size:14px;">Explore Base Reality Portal &rarr;</a>
+    <a href="/base-reality/#fleet-chat" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#162033;color:#e8eef8;border:1px solid #334155;font-weight:700;text-decoration:none;font-size:14px;">Ask the Fleet Brain</a>
+    <a href="/base-reality/#submit-proposal" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#22c55e;color:#052e16;font-weight:800;text-decoration:none;font-size:14px;">Submit an Experiment / Join Updates</a>
+  </div>
+</section>
