@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-12T18:05:04Z",
+  "utc": "2026-12-12T19:05:02Z",
   "summary": {
     "conveyor_totals": {
       "queued": 18,
@@ -11,7 +11,7 @@
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-12T18:05:06Z",
+    "updated_utc": "2026-12-12T19:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
