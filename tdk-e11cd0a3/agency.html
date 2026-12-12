@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Insurance agency demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --font-head: "IBM Plex Serif", Georgia, serif; }
+  .lines { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .line { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 14px 10px; display: grid; gap: 6px; justify-items: center; cursor: pointer; font: inherit; text-align: center; }
+  .line svg { width: 28px; height: 28px; stroke: var(--accent-text); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .line[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .progress { display: flex; gap: 6px; }
+  .progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+  .progress i.on { background: var(--accent); }
+  .detail { border-left: 3px solid var(--accent); padding-left: 14px; }
+  .check-list { display: grid; gap: 8px; }
+  .renew { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name" data-k="name"></div><div class="brand-sub" data-k="kind"></div></div>
+    </div>
+    <div class="head-call">
+      <a class="phone" data-tel data-k="phone" href="#"></a>
+      <a class="btn small" href="#quote">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<main data-view="customer">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-fill>Independent agency · {city}</div>
+        <h1 data-k="tagline" style="margin-top:10px"></h1>
+        <p class="lead" data-fill>We compare {carriers} carriers for you, so you see the best price without filling in the same form ten times.</p>
+        <div class="ctas">
+          <a class="btn" href="#quote">Start my quote</a>
+          <a class="btn ghost" href="#docs">What to have ready</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Office">
+        <strong data-open></strong>
+        <dl>
+          <dt>Quotes sent today</dt><dd id="q-today"></dd>
+          <dt>Usual reply</dt><dd>Same business day</dd>
+        </dl>
+        <hr class="rule" style="margin-top:12px">
+        <dl data-hours></dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="quote">
+    <div class="wrap">
+      <div class="block-head"><h2>Get a quote in about two minutes</h2><p>An agent checks every carrier and sends you the best two options.</p></div>
+      <form class="card stack" id="q-form" novalidate>
+        <div class="progress" aria-hidden="true"><i class="on"></i><i id="p2"></i><i id="p3"></i></div>
+        <div id="step1" class="stack">
+          <h3>What would you like to cover?</h3>
+          <div class="lines" id="lines" role="group" aria-label="Coverage types"></div>
+        </div>
+        <div id="step2" class="stack" hidden></div>
+        <div id="step3" class="stack" hidden>
+          <h3>Where should we send your options?</h3>
+          <div class="grid g3">
+            <label class="f" for="q-name">Full name<input id="q-name" autocomplete="name"></label>
+            <label class="f" for="q-phone">Mobile number<input id="q-phone" type="tel" autocomplete="tel"></label>
+            <label class="f" for="q-email">Email<input id="q-email" type="email" autocomplete="email"></label>
+            <label class="f" for="q-zip">ZIP code<input id="q-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+            <label class="f" for="q-best">Best way to reach you<select id="q-best"><option>Text</option><option>Email</option><option>Phone call</option></select></label>
+          </div>
+        </div>
+        <div class="row"><button class="btn ghost" type="button" id="q-back" hidden>Back</button><button class="btn" type="submit" id="q-next">Continue</button><span class="small" id="q-err" role="alert" style="color:var(--bad)"></span></div>
+      </form>
+      <div class="card" id="q-done" hidden style="border:2px solid var(--accent)"></div>
+    </div>
+  </section>
+
+  <section class="block" id="docs">
+    <div class="wrap">
+      <div class="block-head"><h2>What to have ready</h2><p>Tick what you have. It's saved on this device so you can come back.</p></div>
+      <div class="grid g2" id="docs-grid"></div>
+    </div>
+  </section>
+</main>
+
+<main data-view="owner" hidden>
+  <section class="block">
+    <div class="wrap stack">
+      <div class="block-head"><div><div class="eyebrow">Agency desk</div><h2>Quotes and renewals</h2></div><p>New web quotes, renewals coming up, and follow-ups written for you.</p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="stack"><h3>Quote requests</h3><div class="list" id="o-quotes"></div></div>
+        <div class="stack"><h3>Renewals in the next 60 days</h3><div class="list" id="o-renew"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span data-fill>© {name} · {city}</span><span>Demo by Photon Bounce · sample data</span></div>
+</footer>
+
+<script>
+window.CONFIG = {
+  template: "agency",
+  titleSuffix: "Free quotes",
+  name: "Prairie State Insurance Group",
+  kind: "Auto · home · business · life",
+  city: "Peoria, IL",
+  phone: "(309) 555-0158",
+  tagline: "Better coverage, compared for you",
+  carriers: "12",
+  accent: "#1e40af",
+  ownerLabel: "Agency desk",
+  hours: [null, [8.5, 17], [8.5, 17], [8.5, 17], [8.5, 17], [8.5, 16], [9, 12]],
+  faq: [
+    { q: "Can you beat my current price?", keys: ["beat", "cheaper", "save", "lower", "price", "cost", "how much", "premium", "expensive"], a: "Often, yes. Because we're independent we check {carriers} carriers at once, and bundling home and auto usually saves the most. Start a quote and we'll show you side by side." },
+    { q: "What do I need for an auto quote?", keys: ["auto", "car", "vehicle", "driver", "license", "vin", "need"], a: "Your driver's licence numbers, each car's VIN or year/make/model, and your current declarations page if you have one. The checklist below the quote form keeps track for you." },
+    { q: "I had an accident, how do I file a claim?", keys: ["claim", "accident", "file", "damage", "crash", "stolen", "storm", "hail"], a: "First make sure everyone is safe. Then call {phone} during office hours, or your carrier's 24-hour claims line on your ID card. We'll help you with the adjuster from start to finish." },
+    { q: "Do you insure small businesses?", keys: ["business", "commercial", "llc", "liability", "workers", "comp", "bop", "contractor"], a: "Yes: general liability, business owner's policies, commercial auto and workers' comp. Choose Business in the quote form and tell us a little about the company." },
+    { q: "Are you open Saturdays?", keys: ["hours", "open", "saturday", "weekend", "close", "evening"], a: "Weekdays from 8:30 AM and Saturday mornings. Quote requests sent after hours are answered first thing the next business day." }
+  ]
+};
+</script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO, C = D.cfg, h = D.h;
+  var $ = function (id) { return document.getElementById(id); };
+  var NS = "http://www.w3.org/2000/svg";
+  function icon(paths) { var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); paths.forEach(function (d) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); s.append(p); }); return s; }
+  var LINES = [
+    { id: "auto", label: "Auto", ic: ["M5 16h14", "M6 16l1.5-5h9L18 16", "M7 16v2", "M17 16v2", "M8 13h.01", "M16 13h.01"] },
+    { id: "home", label: "Home", ic: ["M4 11l8-6 8 6", "M6 10v9h12v-9", "M10 19v-5h4v5"] },
+    { id: "renters", label: "Renters", ic: ["M5 20V8l7-4 7 4v12", "M9 20v-6h6v6", "M9 10h.01", "M15 10h.01"] },
+    { id: "business", label: "Business", ic: ["M4 8h16v11H4z", "M9 8V5h6v3", "M4 13h16"] },
+    { id: "life", label: "Life", ic: ["M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"] }
+  ];
+  var chosen = { auto: true, home: true }, step = 1;
+  LINES.forEach(function (l) {
+    var b = h("button", { type: "button", class: "line", "aria-pressed": String(!!chosen[l.id]), onclick: function () { chosen[l.id] = !chosen[l.id]; b.setAttribute("aria-pressed", String(!!chosen[l.id])); } }, icon(l.ic), h("span", { text: l.label }));
+    $("lines").append(b);
+  });
+
+  function sel(id, label, opts) { var s = h("select", { id: id }); opts.forEach(function (o) { s.append(h("option", { text: o })); }); return h("label", { class: "f", for: id }, label, s); }
+  function inp(id, label, type, ph) { return h("label", { class: "f", for: id }, label, h("input", { id: id, type: type || "text", placeholder: ph || "" })); }
+  function buildStep2() {
+    var s = $("step2"); s.textContent = ""; s.append(h("h3", { text: "A few details" }));
+    if (chosen.auto) s.append(h("div", { class: "detail stack" }, h("b", { text: "Auto" }), h("div", { class: "grid g3" },
+      sel("d-cars", "Vehicles", ["1", "2", "3", "4+"]), sel("d-drivers", "Drivers", ["1", "2", "3", "4+"]), sel("d-carrier", "Current insurer", ["State Farm", "Allstate", "Progressive", "GEICO", "Country Financial", "Other", "Not insured now"]))));
+    if (chosen.home) s.append(h("div", { class: "detail stack" }, h("b", { text: "Home" }), h("div", { class: "grid g3" },
+      sel("d-value", "Home value", ["Under $200k", "$200k–$350k", "$350k–$500k", "$500k–$750k", "Over $750k"]), inp("d-built", "Year built", "number", "1998"), sel("d-roof", "Roof age", ["Under 10 years", "10–20 years", "Over 20 years", "Not sure"]))));
+    if (chosen.renters) s.append(h("div", { class: "detail stack" }, h("b", { text: "Renters" }), h("div", { class: "grid g2" }, sel("d-stuff", "Value of your belongings", ["Under $20k", "$20k–$40k", "Over $40k"]), sel("d-pets", "Pets", ["None", "Cat", "Dog", "Both"]))));
+    if (chosen.business) s.append(h("div", { class: "detail stack" }, h("b", { text: "Business" }), h("div", { class: "grid g3" },
+      inp("d-btype", "What the business does", "text", "Landscaping"), sel("d-emp", "Employees", ["Just me", "2–5", "6–20", "21–50", "50+"]), sel("d-rev", "Yearly revenue", ["Under $250k", "$250k–$1M", "$1M–$5M", "Over $5M"]))));
+    if (chosen.life) s.append(h("div", { class: "detail stack" }, h("b", { text: "Life" }), h("div", { class: "grid g3" }, inp("d-age", "Your age", "number", "42"), sel("d-amt", "Coverage amount", ["$250k", "$500k", "$1M", "Not sure"]), sel("d-term", "For how long", ["10 years", "20 years", "30 years", "Whole life"]))));
+    s.append(inp("d-renew", "When does your current policy renew? (optional)", "date"));
+  }
+  function show() {
+    $("step1").hidden = step !== 1; $("step2").hidden = step !== 2; $("step3").hidden = step !== 3;
+    $("p2").className = step >= 2 ? "on" : ""; $("p3").className = step >= 3 ? "on" : "";
+    $("q-back").hidden = step === 1; $("q-next").textContent = step === 3 ? "Send my quote request" : "Continue";
+  }
+  $("q-back").addEventListener("click", function () { step--; show(); });
+  $("q-form").addEventListener("submit", function (e) {
+    e.preventDefault(); $("q-err").textContent = "";
+    var picked = LINES.filter(function (l) { return chosen[l.id]; });
+    if (step === 1) { if (!picked.length) { $("q-err").textContent = "Pick at least one."; return; } buildStep2(); step = 2; show(); return; }
+    if (step === 2) { step = 3; show(); return; }
+    var name = $("q-name").value.trim(), phone = $("q-phone").value.trim();
+    if (!name || phone.replace(/\D/g, "").length < 10) { $("q-err").textContent = "Add your name and a 10-digit mobile number."; return; }
+    var details = Array.prototype.slice.call(document.querySelectorAll("#step2 select, #step2 input")).filter(function (x) { return x.value && x.id !== "d-renew"; }).map(function (x) { return x.closest("label").firstChild.textContent + ": " + x.value; });
+    var q = { ref: D.ref("Q"), name: name, phone: phone, email: $("q-email").value.trim(), best: $("q-best").value, lines: picked.map(function (l) { return l.label; }), details: details, renew: ($("d-renew") || {}).value || "", created: new Date().toISOString(), status: "New" };
+    var all = D.get("quotes", []); all.unshift(q); D.set("quotes", all);
+    var next = D.openDays(1, !D.isOpenNow())[0];
+    var done = $("q-done"); done.textContent = "";
+    done.append(h("div", { class: "eyebrow", text: "Request " + q.ref + " received" }),
+      h("h3", { style: "margin:6px 0", text: q.lines.join(" + ") + " options on the way" }),
+      h("p", { class: "muted", text: "An agent is comparing carriers now. You'll get your two best options by " + q.best.toLowerCase() + " " + (D.isOpenNow() ? "today" : "on " + D.fmtDay(next)) + "." + (q.lines.length > 1 ? " Bundling usually saves the most, so we'll price that too." : "") }));
+    done.hidden = false; $("q-form").hidden = true; drawDocs();
+    D.toast("Quote request sent. Open the agency desk to see it.");
+  });
+  show();
+
+  var DOCS = {
+    Auto: ["Driver's licence for every driver", "VIN or year, make and model of each car", "Current declarations page"],
+    Home: ["Address and year built", "Roof age or last replacement", "Current home policy declarations page"],
+    Renters: ["Rough value of your belongings", "Lease start date"],
+    Business: ["FEIN or business start date", "Last year's revenue and payroll", "Any claims in the last 5 years"],
+    Life: ["Date of birth and height and weight", "Names of beneficiaries"]
+  };
+  function drawDocs() {
+    var ticked = D.get("docs", {}), g = $("docs-grid"); g.textContent = "";
+    var lines = LINES.filter(function (l) { return chosen[l.id]; }).map(function (l) { return l.label; });
+    if (!lines.length) lines = ["Auto", "Home"];
+    lines.forEach(function (ln) {
+      var card = h("div", { class: "card stack" }, h("h3", { text: ln }));
+      var list = h("div", { class: "check-list" });
+      DOCS[ln].forEach(function (d, i) {
+        var id = "doc-" + ln + i;
+        list.append(h("label", { class: "check", for: id }, h("input", { type: "checkbox", id: id, checked: !!ticked[id], onchange: function () { var t = D.get("docs", {}); t[id] = this.checked; D.set("docs", t); } }), d));
+      });
+      card.append(list); g.append(card);
+    });
+  }
+  drawDocs();
+  $("q-today").textContent = String(3 + (new Date().getDate() % 5));
+
+  // Agency desk
+  function daysFrom(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.toISOString(); }
+  D.seed("quotes", [
+    { ref: "Q-50712", name: "Rachel Morgan", phone: "(309) 555-0117", email: "", best: "Text", lines: ["Auto", "Home"], details: ["Vehicles: 2", "Drivers: 2", "Current insurer: State Farm", "Home value: $200k–$350k"], renew: daysFrom(24).slice(0, 10), created: daysFrom(-3), status: "New", sample: true },
+    { ref: "Q-50715", name: "Hector Ruiz", phone: "(309) 555-0190", email: "", best: "Phone call", lines: ["Business"], details: ["What the business does: Landscaping", "Employees: 6–20", "Yearly revenue: $250k–$1M"], renew: "", created: daysFrom(-1), status: "Quoted", sample: true }
+  ]);
+  D.seed("renewals", [
+    { name: "Dave and Ellen Fischer", policy: "Home + 2 autos", premium: 3420, due: daysFrom(12), change: 14 },
+    { name: "Corner Bakery LLC", policy: "Business owner's policy", premium: 2180, due: daysFrom(27), change: 6 },
+    { name: "Tasha Green", policy: "Auto", premium: 1460, due: daysFrom(41), change: -3 }
+  ]);
+  function age(iso) { return Math.floor((Date.now() - new Date(iso)) / 864e5); }
+  function drawDesk() {
+    var qs = D.get("quotes", []), rn = D.get("renewals", []);
+    var k = $("kpis"); k.textContent = "";
+    var due = qs.filter(function (q) { return q.status === "New" && age(q.created) >= 2; }).length;
+    [[qs.filter(function (q) { return q.status === "New"; }).length, "New quote requests"], [due, "Follow-ups overdue"], [rn.length, "Renewals in 60 days"], [D.money(rn.reduce(function (a, r) { return a + r.premium; }, 0)), "Premium up for renewal"]]
+      .forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+    var ql = $("o-quotes"); ql.textContent = "";
+    qs.forEach(function (q, i) {
+      var old = age(q.created), overdue = q.status === "New" && old >= 2;
+      var draft = h("div", { class: "draft", hidden: true });
+      ql.append(h("div", { class: "item" },
+        h("div", { class: "spread" }, h("b", { text: q.name }), h("span", { class: q.status === "Quoted" ? "pill ok" : overdue ? "pill bad" : "pill warn", text: q.status === "Quoted" ? "Quoted" : overdue ? "Follow up · " + old + " days" : "New" })),
+        h("div", { class: "small", text: q.lines.join(" + ") + " · prefers " + q.best.toLowerCase() + (q.renew ? " · renews " + D.fmtDay(new Date(q.renew + "T12:00")) : "") + (q.sample ? " · sample" : "") }),
+        h("div", { class: "muted small", text: q.details.join(" · ") }),
+        h("div", { class: "row" },
+          h("button", { type: "button", class: "btn small", disabled: q.status === "Quoted", onclick: function () { var all = D.get("quotes", []); all[i].status = "Quoted"; D.set("quotes", all); drawDesk(); D.toast("Marked quoted"); } }, "Mark quoted"),
+          h("button", { type: "button", class: "btn small ghost", onclick: function () {
+            draft.hidden = !draft.hidden;
+            draft.textContent = D.fill("Hi " + q.name.split(" ")[0] + ", it's {name}. I've compared carriers for your " + q.lines.join(" and ").toLowerCase() + (q.lines.length > 1 ? " bundle" : "") + " and found two options that improve on what you have" + (q.renew ? ", in good time before your renewal" : "") + ". Do you have 10 minutes today or tomorrow to go over them? You can reach me at {phone}.");
+          } }, "Draft follow-up")),
+        draft));
+    });
+    var rl = $("o-renew"); rl.textContent = "";
+    rn.forEach(function (r) {
+      var d = Math.round((new Date(r.due) - Date.now()) / 864e5);
+      var draft = h("div", { class: "draft", hidden: true, text: D.fill("Hi " + r.name.split(" ")[0] + ", your " + r.policy.toLowerCase() + " renews on " + D.fmtDay(new Date(r.due)) + (r.change > 0 ? ", and the carrier has raised the premium about " + r.change + "%. I'd like to shop it for you before then." : ". Your rate is holding steady; reply if anything has changed (new car, driver or renovation).") + " Thanks, {name}") });
+      rl.append(h("div", { class: "item" },
+        h("div", { class: "renew" }, h("b", { text: r.name }), h("span", { class: "pill " + (d <= 14 ? "bad" : d <= 30 ? "warn" : ""), text: d + " days" }),
+          h("span", { class: "muted small", text: r.policy + " · " + D.money(r.premium) + "/yr" }), h("span", { class: "small num", style: "color:" + (r.change > 0 ? "var(--bad)" : "var(--ok)"), text: (r.change > 0 ? "+" : "") + r.change + "%" })),
+        h("button", { type: "button", class: "btn small ghost", style: "justify-self:start", onclick: function () { draft.hidden = !draft.hidden; } }, "Draft renewal note"), draft));
+    });
+  }
+  D.onOwner(drawDesk);
+  D.start();
+})();
+</script>
+</body>
+</html>

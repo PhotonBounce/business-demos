@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Auto shop demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; --font-head: "Barlow Condensed", "Barlow", system-ui, sans-serif; }
+  h1, h2 { text-transform: uppercase; letter-spacing: 0.01em; }
+  .svc-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .svc-row:last-child { border-bottom: 0; }
+  .svc-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .est { position: sticky; top: 12px; }
+  .est .big { font: 700 2.2rem/1 var(--font-head); font-variant-numeric: tabular-nums; }
+  .thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  .timeline { display: grid; gap: 0; }
+  .tl { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding-bottom: 14px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 10px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+  .tl:last-child::before { display: none; }
+  .tl i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: block; }
+  .tl.done i { background: var(--accent); border-color: var(--accent); }
+  .tl.now i { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .plate { font: 700 12px/1 var(--font-body); letter-spacing: 0.08em; border: 1.5px solid currentColor; border-radius: 4px; padding: 3px 6px; }
+  .est-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 860px) { .est { position: static; } .est-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name" data-k="name"></div><div class="brand-sub" data-k="kind"></div></div>
+    </div>
+    <div class="head-call">
+      <a class="phone" data-tel data-k="phone" href="#"></a>
+      <a class="btn small" href="#estimate">Get an estimate</a>
+    </div>
+  </div>
+</header>
+
+<main data-view="customer">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-fill>{city} · all makes and models</div>
+        <h1 data-k="tagline" style="margin-top:10px"></h1>
+        <p class="lead">Tell us what's wrong, see a price range before you drive over, and follow your car's repair from your phone.</p>
+        <div class="ctas">
+          <a class="btn" href="#estimate">Build my estimate</a>
+          <a class="btn ghost" href="#status">Check my repair</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Today at the shop">
+        <strong data-open></strong>
+        <dl>
+          <dt>Bays open today</dt><dd id="bays"></dd>
+          <dt>Typical wait</dt><dd>Oil change 45 min</dd>
+        </dl>
+        <hr class="rule" style="margin-top:12px">
+        <dl data-hours></dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="estimate">
+    <div class="wrap">
+      <div class="block-head"><h2>Instant estimate</h2><p>Price ranges include parts and labour at our posted rate. We call before doing anything extra.</p></div>
+      <form id="est-form" class="grid est-grid" novalidate>
+        <div class="stack">
+          <div class="card stack">
+            <h3>Your vehicle</h3>
+            <div class="grid g4">
+              <label class="f" for="v-year">Year<select id="v-year"></select></label>
+              <label class="f" for="v-make">Make<select id="v-make"></select></label>
+              <label class="f" for="v-model">Model<input id="v-model" placeholder="e.g. Camry"></label>
+              <label class="f" for="v-miles">Mileage<input id="v-miles" inputmode="numeric" placeholder="e.g. 84000"></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px">What does it need?</h3>
+            <div id="svc-list"></div>
+            <label class="f" for="v-issue" style="margin-top:12px">Describe the problem in your words<textarea id="v-issue" placeholder="Grinding noise when braking, worse in the morning"></textarea></label>
+            <label class="f" for="v-photos" style="margin-top:12px">Photos of the damage or warning light (optional)<input id="v-photos" type="file" accept="image/*" multiple></label>
+            <div class="thumbs" id="thumbs" style="margin-top:8px"></div>
+          </div>
+          <div class="card stack">
+            <h3>Drop-off and contact</h3>
+            <div class="chips" id="drop-days" role="group" aria-label="Drop-off day"></div>
+            <div class="grid g2">
+              <label class="f" for="c-name">Name<input id="c-name" autocomplete="name"></label>
+              <label class="f" for="c-phone">Mobile number<input id="c-phone" type="tel" autocomplete="tel"></label>
+            </div>
+            <label class="check"><input type="checkbox" id="c-wait"> I'd like to wait at the shop</label>
+          </div>
+        </div>
+        <aside class="card est stack" aria-live="polite">
+          <div class="eyebrow">Your estimate</div>
+          <div class="big" id="est-range">$0</div>
+          <div class="muted small" id="est-hours">Pick a service to see a price range.</div>
+          <div class="list small" id="est-lines"></div>
+          <button class="btn" type="submit">Book this repair</button>
+          <span class="small" id="est-err" role="alert" style="color:var(--bad)"></span>
+        </aside>
+      </form>
+      <div class="card" id="est-done" hidden style="border:2px solid var(--accent)"></div>
+    </div>
+  </section>
+
+  <section class="block" id="status">
+    <div class="wrap">
+      <div class="block-head"><h2>Check my repair</h2><p>Use the repair order number from your text.</p></div>
+      <div class="grid g2" style="align-items:start">
+        <form class="card stack" id="st-form" novalidate>
+          <label class="f" for="st-ro">Repair order number<input id="st-ro" placeholder="RO-24817" autocapitalize="characters"></label>
+          <button class="btn" type="submit">Show status</button>
+          <p class="muted small">Try RO-24817 to see a car in the shop now.</p>
+        </form>
+        <div class="card" id="st-out"><p class="muted">Your car's progress shows here, step by step.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main data-view="owner" hidden>
+  <section class="block">
+    <div class="wrap stack">
+      <div class="block-head"><div><div class="eyebrow">Shop board</div><h2>Cars in the shop</h2></div><p>Move a car along and the customer's status page updates. Text drafts are written for you.</p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="board" id="board" style="--cols:4"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span data-fill>© {name} · {city}</span><span>Demo by Photon Bounce · sample data</span></div>
+</footer>
+
+<script>
+window.CONFIG = {
+  template: "auto",
+  titleSuffix: "Estimates and repair status",
+  name: "Northside Auto Care",
+  kind: "Auto repair & collision",
+  city: "Joliet, IL",
+  phone: "(815) 555-0173",
+  tagline: "Honest repairs with the price up front",
+  accent: "#c2410c",
+  ownerLabel: "Shop board",
+  laborRate: 125,
+  hours: [null, [7.5, 18], [7.5, 18], [7.5, 18], [7.5, 18], [7.5, 18], [8, 13]],
+  services: [
+    { name: "Oil change and inspection", lo: 59, hi: 99, hrs: 0.75 },
+    { name: "Brake pads and rotors (per axle)", lo: 289, hi: 489, hrs: 2 },
+    { name: "Check engine light diagnosis", lo: 99, hi: 149, hrs: 1 },
+    { name: "Tyre rotation and balance", lo: 49, hi: 79, hrs: 0.75 },
+    { name: "AC recharge and leak check", lo: 149, hi: 259, hrs: 1.25 },
+    { name: "Battery test and replacement", lo: 159, hi: 279, hrs: 0.5 },
+    { name: "Bumper or panel dent repair", lo: 350, hi: 1100, hrs: 4 },
+    { name: "Full paint correction (one panel)", lo: 300, hi: 650, hrs: 3 }
+  ],
+  makes: ["Chevrolet", "Ford", "Toyota", "Honda", "Nissan", "Hyundai", "Kia", "Jeep", "Ram", "GMC", "Subaru", "Volkswagen", "BMW", "Mercedes-Benz", "Other"],
+  faq: [
+    { q: "Do you work with my insurance after an accident?", keys: ["insurance", "claim", "accident", "adjuster", "collision", "deductible"], a: "Yes. We work with every major insurer, deal with the adjuster for you, and you only pay your deductible. Upload photos in the estimate form and we'll start the claim paperwork." },
+    { q: "How long will my car take?", keys: ["how long", "time", "take", "today", "same day", "wait", "ready"], a: "Oil changes and tyre work are same day, often while you wait. Brakes are usually done in 3 hours. You'll get a text at every step, and you can check your repair on this page." },
+    { q: "Do you offer a warranty?", keys: ["warranty", "guarantee", "guaranteed"], a: "Every repair carries a 24-month, 24,000-mile parts and labour warranty." },
+    { q: "Can I get a loaner car?", keys: ["loaner", "ride", "shuttle", "rental", "drop me"], a: "We offer a free shuttle within 5 miles, and a loaner for repairs over one day when one is free. Ask when you book." },
+    { q: "What's your labour rate?", keys: ["labor", "labour", "rate", "hourly", "price", "cost", "how much", "expensive"], a: "Our posted labour rate is ${laborRate} an hour. The estimate tool above shows the full range for each job, parts included." }
+  ]
+};
+</script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO, C = D.cfg, h = D.h;
+  var $ = function (id) { return document.getElementById(id); };
+  var STAGES = ["Received", "Diagnosing", "Waiting on approval or parts", "Ready for pickup"];
+
+  var y = new Date().getFullYear() + 1;
+  for (var yr = y; yr >= y - 25; yr--) $("v-year").append(h("option", { text: String(yr) }));
+  $("v-year").value = String(y - 7);
+  C.makes.forEach(function (m) { $("v-make").append(h("option", { text: m })); });
+  $("v-make").value = "Toyota";
+
+  C.services.forEach(function (s, i) {
+    $("svc-list").append(h("label", { class: "svc-row", for: "s" + i },
+      h("input", { type: "checkbox", id: "s" + i, value: String(i), onchange: calc }),
+      h("span", { text: s.name }), h("span", { class: "muted small num", text: D.money(s.lo) + "–" + D.money(s.hi) })));
+  });
+  $("s0").checked = true; $("s1").checked = true;
+
+  function chosen() { return C.services.filter(function (s, i) { return $("s" + i).checked; }); }
+  function ageFactor() { var age = (y - 1) - Number($("v-year").value); return age > 12 ? 1.12 : age > 7 ? 1.05 : 1; }
+  function calc() {
+    var list = chosen(), f = ageFactor();
+    var lo = list.reduce(function (a, s) { return a + s.lo; }, 0) * f, hi = list.reduce(function (a, s) { return a + s.hi; }, 0) * f;
+    var hrs = list.reduce(function (a, s) { return a + s.hrs; }, 0);
+    $("est-range").textContent = list.length ? D.money(lo) + " – " + D.money(hi) : "$0";
+    $("est-hours").textContent = list.length ? "About " + (Math.round(hrs * 4) / 4) + " hours in the bay" + (f > 1 ? ". Older vehicles can need extra parts." : ".") : "Pick a service to see a price range.";
+    var lines = $("est-lines"); lines.textContent = "";
+    list.forEach(function (s) { lines.append(h("div", { class: "spread" }, h("span", { text: s.name }), h("span", { class: "num muted", text: D.money(s.lo * f) + "–" + D.money(s.hi * f) }))); });
+    return { lo: lo, hi: hi, list: list };
+  }
+  $("v-year").addEventListener("change", calc);
+  calc();
+
+  var photos = [];
+  $("v-photos").addEventListener("change", function () {
+    var t = $("thumbs"); t.textContent = ""; photos = [];
+    Array.prototype.slice.call(this.files, 0, 6).forEach(function (file) {
+      var r = new FileReader();
+      r.onload = function () { photos.push(r.result); t.append(h("img", { src: r.result, alt: "Uploaded photo" })); };
+      r.readAsDataURL(file);
+    });
+  });
+
+  var drop = null;
+  var days = D.openDays(6, false);
+  function drawDays() {
+    $("drop-days").textContent = "";
+    days.forEach(function (d, i) {
+      $("drop-days").append(h("button", { type: "button", class: "chip", "aria-pressed": String(drop === i), onclick: function () { drop = i; drawDays(); } }, D.fmtDay(d), h("small", { text: "drop by " + D.fmtHour(D.cfg.hours[d.getDay()][0] + 1.5) })));
+    });
+  }
+  drawDays();
+  var bays = 2 + (new Date().getDate() % 3);
+  $("bays").textContent = D.isOpenNow() ? bays + " of 6" : "Opens next business day";
+
+  // Sample tickets
+  function ago(hours) { return new Date(Date.now() - hours * 36e5).toISOString(); }
+  D.seed("tickets", [
+    { ro: "RO-24817", name: "Dana Kowalski", phone: "(815) 555-0119", car: "2018 Honda CR-V", plate: "DK 4821", jobs: ["Brake pads and rotors (per axle)"], est: "$289–$489", stage: 2, note: "Rear rotors below spec. Customer approved front only, waiting on rear approval.", created: ago(5), sample: true },
+    { ro: "RO-24815", name: "Marcus Bell", phone: "(815) 555-0102", car: "2015 Ford F-150", plate: "MB 1188", jobs: ["Check engine light diagnosis"], est: "$99–$149", stage: 1, note: "P0420 code. Checking catalytic converter and O2 sensors.", created: ago(3), sample: true },
+    { ro: "RO-24812", name: "Alicia Romero", phone: "(815) 555-0156", car: "2021 Toyota Camry", plate: "AR 7730", jobs: ["Oil change and inspection", "Tyre rotation and balance"], est: "$108–$178", stage: 3, note: "Done. Wiper blades worn, offered at pickup.", created: ago(7), sample: true },
+    { ro: "RO-24819", name: "Tom Nguyen", phone: "(815) 555-0140", car: "2019 Jeep Grand Cherokee", plate: "TN 2045", jobs: ["Bumper or panel dent repair"], est: "$350–$1,100", stage: 0, note: "Rear bumper, 4 photos from customer. Insurance: State Farm.", created: ago(1), sample: true }
+  ]);
+
+  $("est-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var c = calc(), name = $("c-name").value.trim(), phone = $("c-phone").value.trim();
+    if (!c.list.length) { $("est-err").textContent = "Pick at least one service."; return; }
+    if (drop == null) { $("est-err").textContent = "Pick a drop-off day."; return; }
+    if (!name || phone.replace(/\D/g, "").length < 10) { $("est-err").textContent = "Add your name and a 10-digit mobile number."; return; }
+    $("est-err").textContent = "";
+    var t = { ro: D.ref("RO"), name: name, phone: phone, car: $("v-year").value + " " + $("v-make").value + " " + ($("v-model").value.trim() || ""), plate: "", jobs: c.list.map(function (s) { return s.name; }), est: D.money(c.lo) + "–" + D.money(c.hi), stage: 0, note: ($("v-issue").value.trim() || "No description") + (photos.length ? " · " + photos.length + " photo(s)" : "") + ($("c-wait").checked ? " · waiting at shop" : ""), drop: days[drop].toISOString(), created: new Date().toISOString() };
+    var all = D.get("tickets", []); all.unshift(t); D.set("tickets", all);
+    var done = $("est-done"); done.textContent = "";
+    done.append(h("div", { class: "eyebrow", text: "Booked · " + t.ro }),
+      h("h3", { style: "margin:6px 0", text: t.car.trim() + ", drop off " + D.fmtDay(days[drop]) }),
+      h("p", { class: "muted", text: "Estimate " + t.est + ". We text " + phone + " at every step, and nothing extra is done without your OK. Track it any time with " + t.ro + "." }));
+    done.hidden = false; $("est-form").hidden = true; $("st-ro").value = t.ro;
+    D.toast("Booked. Switch to the shop board to see it arrive.");
+  });
+
+  function showStatus(ro) {
+    var t = D.get("tickets", []).filter(function (x) { return x.ro.toLowerCase() === ro.trim().toLowerCase(); })[0];
+    var out = $("st-out"); out.textContent = "";
+    if (!t) { out.append(h("p", { text: "We couldn't find " + (ro || "that number") + ". Check the text we sent, or call " + C.phone + "." })); return; }
+    out.append(h("div", { class: "spread" }, h("b", { text: t.car.trim() }), h("span", { class: "pill", text: t.ro })),
+      h("p", { class: "muted small", style: "margin:4px 0 14px", text: t.jobs.join(", ") + " · estimate " + t.est }));
+    var tl = h("div", { class: "timeline" });
+    STAGES.forEach(function (s, i) {
+      tl.append(h("div", { class: "tl" + (i < t.stage ? " done" : i === t.stage ? " now" : "") }, h("i"),
+        h("div", {}, h("b", { text: s }), i === t.stage ? h("div", { class: "muted small", text: t.note }) : null)));
+    });
+    out.append(tl);
+  }
+  $("st-form").addEventListener("submit", function (e) { e.preventDefault(); showStatus($("st-ro").value); });
+
+  function drawBoard() {
+    var all = D.get("tickets", []);
+    var k = $("kpis"); k.textContent = "";
+    var open = all.filter(function (t) { return t.stage < 3; });
+    [[open.length, "Cars in progress"], [all.filter(function (t) { return t.stage === 2; }).length, "Waiting on approval"], [all.filter(function (t) { return t.stage === 3; }).length, "Ready for pickup"], [all.filter(function (t) { return t.stage === 0; }).length, "New today"]]
+      .forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+    var b = $("board"); b.textContent = "";
+    STAGES.forEach(function (s, si) {
+      var col = h("div", { class: "col" }, h("h3", {}, h("span", { text: s }), h("span", { class: "muted", text: String(all.filter(function (t) { return t.stage === si; }).length) })));
+      all.forEach(function (t, ti) {
+        if (t.stage !== si) return;
+        var draft = h("div", { class: "draft", hidden: true });
+        col.append(h("div", { class: "ticket" },
+          h("div", { class: "spread" }, h("b", { text: t.car.trim() }), t.plate ? h("span", { class: "plate", text: t.plate }) : null),
+          h("div", { class: "meta", text: t.ro + " · " + t.name + (t.sample ? " · sample" : "") }),
+          h("div", { class: "small", text: t.jobs.join(", ") }),
+          h("div", { class: "small muted", text: t.note }),
+          h("div", { class: "row" },
+            si < 3 ? h("button", { class: "btn small", type: "button", onclick: function () { move(ti, 1); } }, "Move to " + STAGES[si + 1].split(" ")[0].toLowerCase()) : h("button", { class: "btn small ghost", type: "button", onclick: function () { remove(ti); } }, "Picked up"),
+            h("button", { class: "btn small ghost", type: "button", onclick: function () { draft.hidden = !draft.hidden; draft.textContent = textFor(t); } }, "Text customer")),
+          draft));
+      });
+      b.append(col);
+    });
+  }
+  function textFor(t) {
+    var first = t.name.split(" ")[0], car = t.car.trim();
+    var msgs = [
+      "Hi " + first + ", {name} here. We've got your " + car + " (" + t.ro + "). We'll text you once we've had a look. Track it: this page, " + t.ro + ".",
+      "Hi " + first + ", we're diagnosing your " + car + " now. You'll have a firm quote before we do any work.",
+      "Hi " + first + ", your " + car + " needs your OK on the next step: " + t.note + " Reply YES to approve or call {phone}.",
+      "Hi " + first + ", your " + car + " is ready for pickup at {name}. We're open until " + D.fmtHour(C.hours[new Date().getDay()] ? C.hours[new Date().getDay()][1] : 17) + " today."
+    ];
+    return D.fill(msgs[t.stage]);
+  }
+  function move(i, by) { var all = D.get("tickets", []); all[i].stage = Math.min(3, all[i].stage + by); D.set("tickets", all); drawBoard(); D.toast("Moved. The customer's status page shows it now."); }
+  function remove(i) { var all = D.get("tickets", []); all.splice(i, 1); D.set("tickets", all); drawBoard(); }
+  D.onOwner(drawBoard);
+  D.start();
+})();
+</script>
+</body>
+</html>

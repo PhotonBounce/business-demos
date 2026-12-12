@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trade Demo Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column, a row per template like a price sheet, then the rebrand steps. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #15181e; --muted: #5b6270; --line: #dfe3ea; --accent: #2f5bd3; --chip: #eef2fb;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #191c23; --fg: #e9ecf2; --muted: #9aa3b2; --line: #2b303b; --accent: #8fb0ff; --chip: #1f2737; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #191c23; --fg: #e9ecf2; --muted: #9aa3b2; --line: #2b303b; --accent: #8fb0ff; --chip: #1f2737; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--font); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); }
+.head { display: grid; gap: 10px; }
+.eyebrow { font: 500 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding: 18px 20px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .what { display: grid; gap: 4px; min-width: 0; }
+.row .who { color: var(--muted); font-size: .92rem; }
+.row .count { font: 500 .95rem var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; white-space: nowrap; }
+.row .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+a.btn { display: inline-block; padding: 7px 12px; border-radius: 7px; background: var(--chip); color: var(--accent); font-weight: 600; font-size: .92rem; text-decoration: none; }
+a.btn:hover { text-decoration: underline; }
+a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.total { display: flex; justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.total b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 65ch; }
+code { font: .88em var(--mono); background: var(--chip); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.params { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+.note { color: var(--muted); font-size: .92rem; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } .row .count { text-align: left; } }
+</style>
+</head><body>
+<div class="wrap">
+  <header class="head">
+    <span class="eyebrow">Photon Bounce · free-demo kit</span>
+    <h1>Five working demos, ready to rebrand for a lead</h1>
+    <p class="lede">Each one is a real one-page site with the busywork tool the cold email promises: booking, quotes, orders or follow-ups, plus an owner view. All data is sample data kept in the visitor's browser. Nothing is sent anywhere.</p>
+  </header>
+
+  <section class="sheet" aria-label="Templates by lead group">
+    <div class="row">
+      <div class="what"><h2>Restaurants, cafés &amp; bakeries</h2><span class="who">Online pickup order with tax and ready time, table booking, kitchen board with timers.</span></div>
+      <span class="count">151 leads</span>
+      <div class="links"><a class="btn" href="restaurant.html">Open demo</a><a class="btn" href="restaurant.html#owner">Kitchen view</a></div>
+    </div>
+    <div class="row">
+      <div class="what"><h2>Dental &amp; health clinics</h2><span class="who">Appointment request with open slots, new-patient intake form, front-desk inbox with reminder texts.</span></div>
+      <span class="count">126 leads</span>
+      <div class="links"><a class="btn" href="clinic.html">Open demo</a><a class="btn" href="clinic.html#owner">Front desk view</a></div>
+    </div>
+    <div class="row">
+      <div class="what"><h2>Salons, spas &amp; gyms</h2><span class="who">Salon: service menu and stylist booking, win-back texts. Gym mode: class schedule, reservations, free-week signups.</span></div>
+      <span class="count">113 leads</span>
+      <div class="links"><a class="btn" href="studio.html">Salon demo</a><a class="btn" href="studio.html?m=gym">Gym demo</a></div>
+    </div>
+    <div class="row">
+      <div class="what"><h2>Auto repair &amp; body shops</h2><span class="who">Instant estimate range with photo upload, drop-off booking, repair status lookup, shop board.</span></div>
+      <span class="count">91 leads</span>
+      <div class="links"><a class="btn" href="auto.html">Open demo</a><a class="btn" href="auto.html#owner">Shop board</a></div>
+    </div>
+    <div class="row">
+      <div class="what"><h2>Insurance &amp; professional offices</h2><span class="who">Three-step quote request, what-to-have-ready checklist, overdue follow-ups and renewal notes.</span></div>
+      <span class="count">81 leads</span>
+      <div class="links"><a class="btn" href="agency.html">Open demo</a><a class="btn" href="agency.html#owner">Agency desk</a></div>
+    </div>
+    <div class="total"><span>Covered by these five, of 997 loaded leads</span><b>562</b></div>
+  </section>
+
+  <section class="head">
+    <h2>Rebranding for a lead takes about a minute</h2>
+    <ol>
+      <li>Open the template for the lead's trade and press <b>Rebrand</b> on the dark bar at the top.</li>
+      <li>Type the business name, city, phone and a brand colour. The page repaints as you type.</li>
+      <li>Press <b>Copy lead link</b> and paste it into the reply. The link opens the demo already in their name, without the Rebrand button.</li>
+    </ol>
+    <p class="note">The same link can be typed by hand. Add these to the template's address:</p>
+    <div class="params"><table>
+      <thead><tr><th>Add</th><th>Sets</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>n</code></td><td>Business name, also the logo initials</td><td><code>n=Bright+Smile+Dental</code></td></tr>
+        <tr><td><code>c</code></td><td>City</td><td><code>c=Aurora%2C+IL</code></td></tr>
+        <tr><td><code>p</code></td><td>Phone</td><td><code>p=(630)+555-0100</code></td></tr>
+        <tr><td><code>a</code></td><td>Brand colour, hex without #</td><td><code>a=7c3aed</code></td></tr>
+        <tr><td><code>t</code></td><td>Tagline under the name</td><td><code>t=Gentle+care+since+1998</code></td></tr>
+        <tr><td><code>m</code></td><td>Gym mode, on the salon template only</td><td><code>m=gym</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">For a permanent copy with their logo, services and hours, copy the template file and edit the settings block at the bottom. That takes about five minutes. The full how-to is in README.md beside these files.</p>
+  </section>
+</div>
+</body></html>

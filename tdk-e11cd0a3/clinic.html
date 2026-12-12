@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinic demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .svc { display: grid; gap: 6px; }
+  .svc .spread b { font-size: 1rem; }
+  .steps { display: grid; gap: 22px; }
+  .step-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; margin-right: 8px; }
+  .confirm { border: 2px solid var(--accent); }
+  .tooth { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto 8px; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name" data-k="name"></div><div class="brand-sub" data-k="kind"></div></div>
+    </div>
+    <div class="head-call">
+      <a class="phone" data-tel data-k="phone" href="#"></a>
+      <a class="btn small" href="#book">Request a visit</a>
+    </div>
+  </div>
+</header>
+
+<main data-view="customer">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-fill>{city} · accepting new patients</div>
+        <h1 data-k="tagline" style="margin-top:10px"></h1>
+        <p class="lead" data-fill>Pick a time that suits you, fill in your forms from your phone, and get a reminder the day before. No hold music.</p>
+        <div class="ctas">
+          <a class="btn" href="#book">Request an appointment</a>
+          <a class="btn ghost" href="#intake">New patient forms</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Today at the clinic">
+        <div class="spread"><strong data-open></strong></div>
+        <p class="muted small" style="margin-top:6px">Next opening: <b id="next-slot" class="num"></b></p>
+        <dl data-hours></dl>
+        <p class="muted small" style="margin-top:10px" data-k="address"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head"><h2>Care we provide</h2><p>Typical visit length shown, so you can plan your day.</p></div>
+      <div class="grid g3" id="services"></div>
+    </div>
+  </section>
+
+  <section class="block" id="book">
+    <div class="wrap">
+      <div class="block-head"><h2>Request an appointment</h2><p data-fill>The front desk at {name} confirms by text within the hour.</p></div>
+      <form class="card steps" id="book-form" novalidate>
+        <div class="stack">
+          <h3><span class="step-n">1</span>What do you need?</h3>
+          <label class="f" for="b-service">Visit type<select id="b-service" required></select></label>
+        </div>
+        <div class="stack">
+          <h3><span class="step-n">2</span>Choose a day and time</h3>
+          <div class="chips" id="b-days" role="group" aria-label="Day"></div>
+          <div class="chips" id="b-times" role="group" aria-label="Time"></div>
+          <p class="muted small" id="b-pick">Pick a day to see open times.</p>
+        </div>
+        <div class="stack">
+          <h3><span class="step-n">3</span>Your details</h3>
+          <div class="grid g2">
+            <label class="f" for="b-name">Full name<input id="b-name" autocomplete="name" required></label>
+            <label class="f" for="b-phone">Mobile number<input id="b-phone" type="tel" autocomplete="tel" required></label>
+            <label class="f" for="b-ins">Insurance<select id="b-ins"></select></label>
+            <label class="f" for="b-kind">Have you visited us before?<select id="b-kind"><option value="new">No, I'm a new patient</option><option value="returning">Yes, I'm a returning patient</option></select></label>
+          </div>
+          <label class="f" for="b-note">Anything we should know? (optional)<textarea id="b-note" placeholder="For example: sensitive tooth on the lower left, nervous about needles"></textarea></label>
+        </div>
+        <div class="row"><button class="btn" type="submit">Send request</button><span class="muted small" id="b-err" role="alert"></span></div>
+      </form>
+      <div class="card confirm" id="b-done" hidden></div>
+    </div>
+  </section>
+
+  <section class="block" id="intake">
+    <div class="wrap">
+      <div class="block-head"><h2>New patient forms</h2><p>Five minutes now saves fifteen in the waiting room.</p></div>
+      <form class="card stack" id="intake-form" novalidate>
+        <div class="grid g3">
+          <label class="f" for="i-name">Full name<input id="i-name" autocomplete="name" required></label>
+          <label class="f" for="i-dob">Date of birth<input id="i-dob" type="date" required></label>
+          <label class="f" for="i-phone">Mobile number<input id="i-phone" type="tel" autocomplete="tel" required></label>
+          <label class="f" for="i-email">Email<input id="i-email" type="email" autocomplete="email"></label>
+          <label class="f" for="i-ec">Emergency contact<input id="i-ec" placeholder="Name and phone"></label>
+          <label class="f" for="i-last">Last check-up<select id="i-last"><option>Within a year</option><option>1 to 3 years ago</option><option>More than 3 years ago</option><option>Not sure</option></select></label>
+        </div>
+        <fieldset class="card" style="padding:14px">
+          <legend class="small"><b>Health history</b> (tick any that apply)</legend>
+          <div class="grid g3" id="i-conds"></div>
+        </fieldset>
+        <div class="grid g2">
+          <label class="f" for="i-meds">Medicines you take<textarea id="i-meds"></textarea></label>
+          <label class="f" for="i-allergy">Allergies<textarea id="i-allergy" placeholder="Medicines, latex, foods"></textarea></label>
+        </div>
+        <label class="check"><input type="checkbox" id="i-ok" required> <span data-fill>I confirm this information is correct and agree to {name}'s privacy and cancellation policy.</span></label>
+        <div class="row"><button class="btn" type="submit">Submit my forms</button><span class="muted small" id="i-err" role="alert"></span></div>
+      </form>
+      <div class="card confirm" id="i-done" hidden></div>
+    </div>
+  </section>
+</main>
+
+<main data-view="owner" hidden>
+  <section class="block">
+    <div class="wrap stack">
+      <div class="block-head"><div><div class="eyebrow">Front desk</div><h2>Today's requests</h2></div><p>Requests from the website and the after-hours assistant land here.</p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="stack"><h3>Appointment requests</h3><div class="list" id="o-req"></div></div>
+        <div class="stack">
+          <h3>New patient forms</h3><div class="list" id="o-intake"></div>
+          <h3 style="margin-top:12px">Questions the assistant passed on</h3><div class="list" id="o-q"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span data-fill>© {name} · {city}</span><span>Demo by Photon Bounce · sample data</span></div>
+</footer>
+
+<script>
+window.CONFIG = {
+  template: "clinic",
+  titleSuffix: "Book a visit",
+  name: "Lakeside Family Dental",
+  kind: "Family & cosmetic dentistry",
+  city: "Naperville, IL",
+  phone: "(630) 555-0142",
+  address: "1200 Main St, Suite 2",
+  tagline: "Gentle, modern dental care for the whole family",
+  accent: "#0e7490",
+  ownerLabel: "Front desk view",
+  hours: [null, [8, 17], [8, 17], [9, 19], [8, 17], [8, 14], [9, 13]],
+  services: [
+    { name: "Check-up and cleaning", mins: 60, note: "Exam, X-rays if due, polish." },
+    { name: "Tooth pain or emergency", mins: 30, note: "Same-day slots kept open every morning." },
+    { name: "Fillings and crowns", mins: 60, note: "Tooth-coloured materials." },
+    { name: "Teeth whitening", mins: 75, note: "In-office or take-home kit." },
+    { name: "Clear aligner consult", mins: 45, note: "3D scan and a treatment preview." },
+    { name: "Children's visit", mins: 45, note: "Ages 2 and up, parent stays in the room." }
+  ],
+  insurers: ["Delta Dental", "Cigna", "MetLife", "Aetna", "Guardian", "Blue Cross Blue Shield", "Other plan", "No insurance, paying myself"],
+  conditions: ["Diabetes", "Heart condition", "High blood pressure", "Pregnant", "Blood thinners", "Joint replacement", "Asthma", "Anxiety about dental visits", "None of these"],
+  faq: [
+    { q: "Do you take my insurance?", keys: ["insurance", "delta", "cigna", "metlife", "aetna", "ppo", "plan", "covered", "coverage"], a: "We're in network with Delta Dental, Cigna, MetLife, Aetna, Guardian and Blue Cross Blue Shield, and we'll file claims for most other PPO plans. Pick your plan when you request a visit and we'll check your benefits before you arrive." },
+    { q: "I have tooth pain, can I be seen today?", keys: ["pain", "hurt", "emergency", "today", "swollen", "broke", "broken", "chipped", "toothache"], a: "Yes. We hold emergency slots every morning. Request \"Tooth pain or emergency\" above, or call {phone} and we'll fit you in today. If your face is swelling or you have a fever, go to urgent care now." },
+    { q: "What are your hours?", keys: ["hours", "open", "close", "saturday", "evening", "weekend", "time"], a: "We're open weekdays from 8 AM, until 7 PM on Tuesdays, and Saturday mornings. Today's hours are on the right of the page." },
+    { q: "How much is a cleaning without insurance?", keys: ["cost", "price", "how much", "without insurance", "cash", "afford", "payment", "financing"], a: "A new-patient exam, X-rays and cleaning is usually between $150 and $250 without insurance, and we offer monthly payment plans. The front desk will give you an exact figure before your visit." },
+    { q: "Where do I park?", keys: ["park", "parking", "where", "address", "located", "directions"], a: "We're at {address}, {city}, with free parking right outside the door." },
+    { q: "Do you see children?", keys: ["child", "kid", "son", "daughter", "baby", "toddler"], a: "Yes, from age 2. Choose \"Children's visit\" and a parent is welcome to stay in the room the whole time." }
+  ]
+};
+</script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO, C = D.cfg, h = D.h;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Services
+  C.services.forEach(function (s) {
+    $("services").append(h("div", { class: "card svc" },
+      h("div", { class: "spread" }, h("b", { text: s.name }), h("span", { class: "pill num", text: s.mins + " min" })),
+      h("p", { class: "muted small", text: s.note })));
+    $("b-service").append(h("option", { value: s.name, text: s.name }));
+  });
+  C.insurers.forEach(function (n) { $("b-ins").append(h("option", { text: n })); });
+  C.conditions.forEach(function (n, i) {
+    $("i-conds").append(h("label", { class: "check", for: "c" + i }, h("input", { type: "checkbox", id: "c" + i, value: n }), n));
+  });
+
+  // Day and time picker
+  var pick = { day: null, at: null };
+  var days = D.openDays(8, false);
+  function svcMins() { var s = C.services.filter(function (x) { return x.name === $("b-service").value; })[0]; return s ? s.mins : 30; }
+  function drawDays() {
+    $("b-days").textContent = "";
+    days.forEach(function (d, i) {
+      var free = D.slots(d, 30, 0.55, "clinic").filter(function (s) { return !s.busy; }).length;
+      $("b-days").append(h("button", { type: "button", class: "chip", "aria-pressed": String(pick.day === i), disabled: free === 0, onclick: function () { pick.day = i; pick.at = null; drawDays(); drawTimes(); } },
+        D.fmtDay(d), h("small", { text: free ? free + " open" : "Full" })));
+    });
+  }
+  function drawTimes() {
+    $("b-times").textContent = "";
+    if (pick.day == null) return;
+    var list = D.slots(days[pick.day], 30, 0.55, "clinic");
+    list.forEach(function (s) {
+      $("b-times").append(h("button", { type: "button", class: "chip", disabled: s.busy, "aria-pressed": String(pick.at === s.at.toISOString()), onclick: function () { pick.at = s.at.toISOString(); drawTimes(); } }, s.label));
+    });
+    $("b-pick").textContent = pick.at ? "Selected: " + D.fmtWhen(pick.at) + " · about " + svcMins() + " minutes" : "Pick a time. Crossed-out times are taken.";
+  }
+  drawDays();
+  var first = null;
+  days.some(function (d) { var s = D.slots(d, 30, 0.55, "clinic").filter(function (x) { return !x.busy; })[0]; if (s) { first = s.at; return true; } return false; });
+  $("next-slot").textContent = first ? D.fmtWhen(first.toISOString()) : "Call us";
+
+  $("b-service").addEventListener("change", drawTimes);
+  $("book-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("b-name").value.trim(), phone = $("b-phone").value.trim();
+    if (!pick.at) { $("b-err").textContent = "Choose a day and a time first."; return; }
+    if (!name || phone.replace(/\D/g, "").length < 10) { $("b-err").textContent = "Add your name and a 10-digit mobile number so we can confirm."; return; }
+    $("b-err").textContent = "";
+    var req = { ref: D.ref("A"), service: $("b-service").value, at: pick.at, name: name, phone: phone, insurance: $("b-ins").value, kind: $("b-kind").value, note: $("b-note").value.trim(), status: "New", created: new Date().toISOString() };
+    var all = D.get("requests", []); all.unshift(req); D.set("requests", all);
+    var done = $("b-done"); done.textContent = "";
+    done.append(h("div", { class: "eyebrow", text: "Request sent · " + req.ref }),
+      h("h3", { style: "margin:6px 0 8px", text: req.service + ", " + D.fmtWhen(req.at) }),
+      h("p", { class: "muted", text: "We'll text " + phone + " to confirm within the hour. You'll get a reminder the day before." }),
+      req.kind === "new" ? h("p", { style: "margin-top:12px" }, h("a", { class: "btn small", href: "#intake" }, "Fill in your new-patient forms now")) : null);
+    done.hidden = false; $("book-form").hidden = true;
+    $("i-name").value = name; $("i-phone").value = phone;
+    D.toast("Request sent. Open the front desk view to see it arrive.");
+  });
+
+  $("intake-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!$("i-name").value.trim() || !$("i-dob").value || !$("i-ok").checked) { $("i-err").textContent = "Add your name and date of birth, and tick the confirmation box."; return; }
+    $("i-err").textContent = "";
+    var conds = Array.prototype.slice.call(document.querySelectorAll("#i-conds input:checked")).map(function (x) { return x.value; });
+    var form = { name: $("i-name").value.trim(), phone: $("i-phone").value.trim(), conds: conds, allergy: $("i-allergy").value.trim(), meds: $("i-meds").value.trim(), last: $("i-last").value, created: new Date().toISOString() };
+    var all = D.get("intake", []); all.unshift(form); D.set("intake", all);
+    var done = $("i-done"); done.textContent = "";
+    done.append(h("h3", { text: "Thank you, " + form.name.split(" ")[0] + ". Your forms are in." }),
+      h("p", { class: "muted", style: "margin-top:6px", text: "Your dentist will read them before your visit, so there's nothing to fill in at the front desk." }));
+    done.hidden = false; $("intake-form").hidden = true;
+  });
+
+  // Front desk view
+  var now = new Date();
+  function at(dayOffset, hr, mn) { var d = D.openDays(3, true)[dayOffset] || new Date(); d.setHours(hr, mn || 0, 0, 0); return d.toISOString(); }
+  D.seed("requests", [
+    { ref: "A-10482", service: "Check-up and cleaning", at: at(0, 9, 30), name: "Maria Delgado", phone: "(630) 555-0188", insurance: "Delta Dental", kind: "new", note: "", status: "New", sample: true, created: new Date(now - 36e5 * 9).toISOString() },
+    { ref: "A-10479", service: "Tooth pain or emergency", at: at(0, 8, 0), name: "James Whitaker", phone: "(630) 555-0114", insurance: "No insurance, paying myself", kind: "returning", note: "Cracked a molar on a popcorn kernel last night.", status: "New", sample: true, created: new Date(now - 36e5 * 11).toISOString() },
+    { ref: "A-10471", service: "Children's visit", at: at(1, 15, 30), name: "Priya Shah", phone: "(630) 555-0167", insurance: "Cigna", kind: "new", note: "For my son, age 6. He's a little nervous.", status: "Confirmed", sample: true, created: new Date(now - 36e5 * 26).toISOString() }
+  ]);
+  D.seed("intake", [{ name: "Maria Delgado", phone: "(630) 555-0188", conds: ["Anxiety about dental visits"], allergy: "Penicillin", meds: "", last: "More than 3 years ago", sample: true, created: new Date(now - 36e5 * 8).toISOString() }]);
+  D.seed("questions", [{ q: "Can I bring my mom to her appointment and sit with her?", at: new Date(now - 36e5 * 13).toISOString(), sample: true }]);
+
+  function pillFor(s) { return s === "Confirmed" ? "pill ok" : s === "New" ? "pill warn" : "pill"; }
+  function drawOwner() {
+    var req = D.get("requests", []), intake = D.get("intake", []), qs = D.get("questions", []);
+    var k = $("kpis"); k.textContent = "";
+    [[req.filter(function (r) { return r.status === "New"; }).length, "Waiting to confirm"],
+     [req.length, "Requests this week"],
+     [req.filter(function (r) { return r.kind === "new"; }).length, "New patients"],
+     [qs.length, "Questions to answer"]].forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+
+    var list = $("o-req"); list.textContent = "";
+    if (!req.length) list.append(h("div", { class: "empty", text: "No requests yet." }));
+    req.forEach(function (r, i) {
+      var draft = h("div", { class: "draft", hidden: true });
+      var item = h("div", { class: "item" },
+        h("div", { class: "spread" }, h("b", { text: r.name }), h("span", { class: pillFor(r.status), text: r.status })),
+        h("div", { class: "small", text: r.service + " · " + D.fmtWhen(r.at) }),
+        h("div", { class: "muted small", text: (r.kind === "new" ? "New patient" : "Returning") + " · " + r.insurance + " · " + r.phone + (r.sample ? " · sample" : "") }),
+        r.note ? h("div", { class: "small", text: "“" + r.note + "”" }) : null,
+        h("div", { class: "row" },
+          h("button", { class: "btn small", type: "button", disabled: r.status === "Confirmed", onclick: function () { setStatus(i, "Confirmed"); } }, "Confirm"),
+          h("button", { class: "btn small ghost", type: "button", onclick: function () {
+            draft.hidden = !draft.hidden;
+            draft.textContent = D.fill("Hi " + r.name.split(" ")[0] + ", this is {name}. You're booked for " + r.service.toLowerCase() + " on " + D.fmtWhen(r.at) + ". Reply C to confirm or R to reschedule. Questions? Call {phone}.");
+          } }, "Reminder text")),
+        draft);
+      list.append(item);
+    });
+    var il = $("o-intake"); il.textContent = "";
+    if (!intake.length) il.append(h("div", { class: "empty", text: "No forms yet." }));
+    intake.forEach(function (f) {
+      var flags = f.conds.filter(function (c) { return c !== "None of these"; });
+      il.append(h("div", { class: "item" },
+        h("div", { class: "spread" }, h("b", { text: f.name }), h("span", { class: "muted small", text: D.fmtWhen(f.created) })),
+        h("div", { class: "small", text: "Last check-up: " + f.last }),
+        flags.length || f.allergy ? h("div", { class: "row" }, flags.map(function (c) { return h("span", { class: "pill warn", text: c }); }), f.allergy ? h("span", { class: "pill bad", text: "Allergy: " + f.allergy }) : null) : null));
+    });
+    var ql = $("o-q"); ql.textContent = "";
+    if (!qs.length) ql.append(h("div", { class: "empty", text: "Nothing waiting. The assistant answered everything." }));
+    qs.forEach(function (q) { ql.append(h("div", { class: "item" }, h("div", { text: "“" + q.q + "”" }), h("div", { class: "muted small", text: "Asked " + D.fmtWhen(q.at) + " · after hours" }))); });
+  }
+  function setStatus(i, s) { var req = D.get("requests", []); req[i].status = s; D.set("requests", req); drawOwner(); D.toast("Confirmed. The patient gets a text."); }
+  D.onOwner(drawOwner);
+  D.start();
+})();
+</script>
+</body>
+</html>

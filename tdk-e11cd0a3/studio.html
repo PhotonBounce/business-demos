@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Salon and fitness demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --font-body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .menu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+  .menu-row:last-child { border-bottom: 0; }
+  .menu-row[aria-pressed="true"] b { color: var(--accent-text); }
+  .menu-row[aria-pressed="true"] { border-bottom-style: solid; border-bottom-color: var(--accent); }
+  .menu-row .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pro { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; font: inherit; color: var(--fg); }
+  .pro[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; color: var(--accent-text); }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .day-col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+  .cls { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 4px; margin-bottom: 8px; font-size: 14px; }
+  .bar { height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .agenda .slot { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name" data-k="name"></div><div class="brand-sub" data-k="kind"></div></div>
+    </div>
+    <div class="head-call">
+      <a class="phone" data-tel data-k="phone" href="#"></a>
+      <a class="btn small" href="#book" id="head-cta">Book now</a>
+    </div>
+  </div>
+</header>
+
+<main data-view="customer">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-fill>{city}</div>
+        <h1 data-k="tagline" style="margin-top:10px"></h1>
+        <p class="lead" id="hero-lead"></p>
+        <div class="ctas">
+          <a class="btn" href="#book" id="hero-cta">Book online</a>
+          <a class="btn ghost" href="#menu" id="hero-cta2">See prices</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Today">
+        <strong data-open></strong>
+        <p class="muted small" style="margin-top:6px" id="today-line"></p>
+        <dl data-hours></dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Salon mode -->
+  <div data-mode="salon">
+    <section class="block" id="menu">
+      <div class="wrap">
+        <div class="block-head"><h2>Services and prices</h2><p>Tap a service to book it.</p></div>
+        <div class="grid g2" id="menu-cols"></div>
+      </div>
+    </section>
+    <section class="block" id="book">
+      <div class="wrap">
+        <div class="block-head"><h2>Book an appointment</h2><p id="book-sum">Pick a service above, or here.</p></div>
+        <form class="card stack" id="book-form" novalidate>
+          <label class="f" for="bk-svc">Service<select id="bk-svc"></select></label>
+          <div><div class="small" style="font-weight:600;margin-bottom:8px">With</div><div class="grid g4" id="pros"></div></div>
+          <div class="chips" id="bk-days" role="group" aria-label="Day"></div>
+          <div class="chips" id="bk-times" role="group" aria-label="Time"></div>
+          <div class="grid g2">
+            <label class="f" for="bk-name">Name<input id="bk-name" autocomplete="name"></label>
+            <label class="f" for="bk-phone">Mobile number<input id="bk-phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <div class="row"><button class="btn" type="submit">Book it</button><span class="small" id="bk-err" role="alert" style="color:var(--bad)"></span></div>
+        </form>
+        <div class="card" id="bk-done" hidden style="border:2px solid var(--accent)"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Gym mode -->
+  <div data-mode="gym">
+    <section class="block" id="schedule">
+      <div class="wrap">
+        <div class="block-head"><h2>This week's classes</h2><p>Reserve a spot in two taps. Spots left update live.</p></div>
+        <div class="week" id="week"></div>
+      </div>
+    </section>
+    <section class="block" id="trial">
+      <div class="wrap">
+        <div class="grid g2" style="align-items:start">
+          <div class="stack">
+            <h2>Membership</h2>
+            <div class="list" id="plans"></div>
+          </div>
+          <form class="card stack" id="trial-form" novalidate>
+            <h3>Claim a free week</h3>
+            <p class="muted small">Try any class for seven days. No card needed.</p>
+            <label class="f" for="tr-name">Name<input id="tr-name" autocomplete="name"></label>
+            <label class="f" for="tr-phone">Mobile number<input id="tr-phone" type="tel" autocomplete="tel"></label>
+            <label class="f" for="tr-goal">Main goal<select id="tr-goal"><option>Get stronger</option><option>Lose weight</option><option>Train for an event</option><option>Feel better day to day</option></select></label>
+            <button class="btn" type="submit">Send my free pass</button>
+            <span class="small" id="tr-err" role="alert" style="color:var(--bad)"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main data-view="owner" hidden>
+  <section class="block">
+    <div class="wrap stack">
+      <div class="block-head"><div><div class="eyebrow">Front desk</div><h2 id="o-title">Today's book</h2></div><p id="o-sub">Bookings from the website, with reminder texts ready to send.</p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="card agenda"><h3 id="o-list-title" style="margin-bottom:6px">Upcoming</h3><div id="o-list"></div></div>
+        <div class="stack"><h3 id="o-side-title">Win-back texts</h3><div class="list" id="o-side"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span data-fill>© {name} · {city}</span><span>Demo by Photon Bounce · sample data</span></div>
+</footer>
+
+<script>
+(function () {
+  var mode = new URLSearchParams(location.search).get("m") === "gym" ? "gym" : "salon";
+  var shared = { template: "studio-" + mode, city: "Evanston, IL", phone: "(847) 555-0131", mode: mode };
+  var salon = {
+    titleSuffix: "Book online", name: "Willow & Ash Salon", kind: "Hair · colour · nails", tagline: "Book your chair in 30 seconds", accent: "#9d174d",
+    hours: [null, null, [10, 19], [10, 19], [10, 20], [9, 18], [9, 16]],
+    lead: "See every price, pick your stylist and a free time, and get a reminder the day before.",
+    staff: ["Any stylist", "Jordan", "Renee", "Mia", "Carlos"],
+    menu: [
+      { group: "Hair", items: [["Women's cut and style", 65, 60], ["Men's cut", 35, 30], ["Blowout", 45, 45], ["Kids' cut (under 12)", 25, 30]] },
+      { group: "Colour", items: [["Single-process colour", 95, 90], ["Partial highlights", 135, 120], ["Balayage", 210, 180], ["Gloss or toner", 50, 30]] },
+      { group: "Nails", items: [["Classic manicure", 30, 30], ["Gel manicure", 45, 45], ["Spa pedicure", 55, 60]] },
+      { group: "Treatments", items: [["Keratin smoothing", 250, 150], ["Deep conditioning", 35, 20]] }
+    ],
+    faq: [
+      { q: "How much is balayage?", keys: ["balayage", "highlight", "colour", "color", "price", "how much", "cost"], a: "Balayage starts at $210 and takes about three hours. Partial highlights start at $135. Every price is on the menu above, and long or thick hair can add a little." },
+      { q: "What's your cancellation policy?", keys: ["cancel", "reschedule", "late", "policy", "no show", "change"], a: "Cancel or move your booking free up to 24 hours before. Inside 24 hours we charge half the service. Reply to your reminder text to move it." },
+      { q: "Do you take walk-ins?", keys: ["walk", "today", "now", "same day"], a: "We take walk-ins when a chair is free, but booking online is the only way to be sure. Today's open times are in the booking form." },
+      { q: "Where do I park?", keys: ["park", "parking", "where", "address", "located"], a: "There's metered street parking out front and a free lot one block west." }
+    ]
+  };
+  var gym = {
+    titleSuffix: "Classes and memberships", name: "Ironline Fitness", kind: "Strength · HIIT · yoga", tagline: "Classes that fit around your day", accent: "#1d4ed8",
+    hours: [[8, 14], [5, 21], [5, 21], [5, 21], [5, 21], [5, 20], [7, 15]],
+    lead: "See every class this week, reserve your spot from your phone, and try your first week free.",
+    classes: [
+      [1, 6, "Strength Foundations", "Kayla", 14], [1, 12, "Lunch HIIT", "Dre", 18], [1, 18, "Power Yoga", "Sam", 20],
+      [2, 6, "Bootcamp", "Dre", 16], [2, 17.5, "Spin", "Kayla", 22], [2, 19, "Mobility", "Sam", 15],
+      [3, 6, "Strength Foundations", "Kayla", 14], [3, 12, "Lunch HIIT", "Dre", 18], [3, 18, "Kettlebells", "Marco", 12],
+      [4, 6, "Bootcamp", "Dre", 16], [4, 17.5, "Spin", "Kayla", 22], [4, 19, "Power Yoga", "Sam", 20],
+      [5, 6, "Strength Foundations", "Kayla", 14], [5, 17, "Friday Burner", "Marco", 18],
+      [6, 8, "Saturday Bootcamp", "Dre", 24], [6, 10, "Yoga Flow", "Sam", 20], [0, 9, "Recovery Stretch", "Sam", 15]
+    ],
+    plans: [["Unlimited classes", 129, "per month"], ["8 classes a month", 89, "per month"], ["Drop-in", 22, "per class"]],
+    faq: [
+      { q: "Do I need experience?", keys: ["beginner", "experience", "new", "first", "never", "out of shape"], a: "Not at all. Strength Foundations is made for beginners, and every coach shows an easier and a harder version of each move. Claim the free week and start there." },
+      { q: "How much is a membership?", keys: ["price", "cost", "how much", "membership", "month", "fee", "contract"], a: "Unlimited classes are $129 a month with no contract, 8 classes are $89, and a drop-in is $22. Your first week is free." },
+      { q: "Can I cancel any time?", keys: ["cancel", "contract", "freeze", "pause"], a: "Yes. No contract, cancel or freeze with 30 days' notice." },
+      { q: "Is there parking?", keys: ["park", "parking", "where", "address"], a: "Free parking in the lot behind the building, and a bike rack by the door." }
+    ]
+  };
+  window.CONFIG = Object.assign({ ownerLabel: "Front desk view" }, shared, mode === "gym" ? gym : salon);
+})();
+</script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO, C = D.cfg, h = D.h;
+  var $ = function (id) { return document.getElementById(id); };
+  document.querySelectorAll("[data-mode]").forEach(function (el) { el.hidden = el.getAttribute("data-mode") !== C.mode; });
+  $("hero-lead").textContent = C.lead;
+  function ago(hours) { return new Date(Date.now() - hours * 36e5).toISOString(); }
+  function first(n) { return String(n).split(" ")[0]; }
+
+  if (C.mode === "salon") {
+    var all = [];
+    C.menu.forEach(function (g) { g.items.forEach(function (it) { all.push({ group: g.group, name: it[0], price: it[1], mins: it[2] }); }); });
+    var pick = { svc: 0, pro: 0, day: null, at: null };
+    C.menu.forEach(function (g) {
+      var card = h("div", { class: "card" }, h("h3", { style: "margin-bottom:4px", text: g.group }));
+      g.items.forEach(function (it) {
+        var idx = all.findIndex(function (s) { return s.name === it[0]; });
+        card.append(h("div", { class: "menu-row", role: "button", tabindex: "0", "data-i": String(idx), onclick: function () { choose(idx); }, onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(idx); } } },
+          h("b", { text: it[0] }), h("span", { class: "price", text: "$" + it[1] + "+" }), h("span", { class: "muted small", text: it[2] + " min" })));
+      });
+      $("menu-cols").append(card);
+    });
+    all.forEach(function (s, i) { $("bk-svc").append(h("option", { value: String(i), text: s.name + " · $" + s.price })); });
+    function choose(i) { pick.svc = i; $("bk-svc").value = String(i); drawPick(); document.getElementById("book").scrollIntoView({ behavior: "smooth" }); }
+    $("bk-svc").addEventListener("change", function () { pick.svc = Number(this.value); pick.at = null; drawPick(); });
+    C.staff.forEach(function (p, i) {
+      $("pros").append(h("button", { type: "button", class: "pro", "data-p": String(i), onclick: function () { pick.pro = i; pick.at = null; drawPick(); } },
+        h("span", { class: "avatar", text: i === 0 ? "★" : p[0] }), h("span", { class: "small", text: p })));
+    });
+    var days = D.openDays(7, false);
+    function drawPick() {
+      document.querySelectorAll(".menu-row").forEach(function (r) { r.setAttribute("aria-pressed", String(Number(r.dataset.i) === pick.svc)); });
+      document.querySelectorAll(".pro").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.p) === pick.pro)); });
+      var key = "pro" + pick.pro, busy = pick.pro === 0 ? 0.35 : 0.6;
+      $("bk-days").textContent = "";
+      days.forEach(function (d, i) {
+        var free = D.slots(d, 30, busy, key).filter(function (s) { return !s.busy; }).length;
+        $("bk-days").append(h("button", { type: "button", class: "chip", disabled: !free, "aria-pressed": String(pick.day === i), onclick: function () { pick.day = i; pick.at = null; drawPick(); } }, D.fmtDay(d), h("small", { text: free ? free + " open" : "Full" })));
+      });
+      $("bk-times").textContent = "";
+      if (pick.day != null) D.slots(days[pick.day], 30, busy, key).forEach(function (s) {
+        $("bk-times").append(h("button", { type: "button", class: "chip", disabled: s.busy, "aria-pressed": String(pick.at === s.at.toISOString()), onclick: function () { pick.at = s.at.toISOString(); drawPick(); } }, s.label));
+      });
+      var s = all[pick.svc];
+      $("book-sum").textContent = s.name + " · $" + s.price + "+ · " + s.mins + " min · " + C.staff[pick.pro] + (pick.at ? " · " + D.fmtWhen(pick.at) : "");
+    }
+    drawPick();
+    var openToday = D.slots(new Date(), 30, 0.35, "pro0").filter(function (s) { return !s.busy; }).length;
+    $("today-line").textContent = openToday ? openToday + " open times left today" : "Today is fully booked. Tomorrow has room.";
+
+    $("book-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("bk-name").value.trim(), phone = $("bk-phone").value.trim();
+      if (!pick.at) { $("bk-err").textContent = "Pick a day and a time."; return; }
+      if (!name || phone.replace(/\D/g, "").length < 10) { $("bk-err").textContent = "Add your name and a 10-digit mobile number."; return; }
+      $("bk-err").textContent = "";
+      var s = all[pick.svc], pro = pick.pro === 0 ? C.staff[1 + (Date.now() % (C.staff.length - 1))] : C.staff[pick.pro];
+      var b = { ref: D.ref("B"), name: name, phone: phone, svc: s.name, price: s.price, pro: pro, at: pick.at, created: new Date().toISOString() };
+      var list = D.get("bookings", []); list.push(b); D.set("bookings", list);
+      var done = $("bk-done"); done.textContent = "";
+      done.append(h("div", { class: "eyebrow", text: "You're booked · " + b.ref }), h("h3", { style: "margin:6px 0", text: s.name + " with " + pro }),
+        h("p", { class: "muted", text: D.fmtWhen(b.at) + ". We'll text " + phone + " the day before. Reply to that text to move it." }));
+      done.hidden = false; $("book-form").hidden = true;
+      D.toast("Booked. Open the front desk view to see it.");
+    });
+
+    function at(dayIdx, hr) { var d = new Date(D.openDays(3, false)[dayIdx] || new Date()); d.setHours(Math.floor(hr), (hr % 1) * 60, 0, 0); return d.toISOString(); }
+    D.seed("bookings", [
+      { ref: "B-31207", name: "Hannah Lee", phone: "(847) 555-0121", svc: "Balayage", price: 210, pro: "Renee", at: at(0, 10), sample: true },
+      { ref: "B-31211", name: "Olivia Grant", phone: "(847) 555-0177", svc: "Gel manicure", price: 45, pro: "Mia", at: at(0, 13.5), sample: true },
+      { ref: "B-31214", name: "Ben Ortiz", phone: "(847) 555-0109", svc: "Men's cut", price: 35, pro: "Carlos", at: at(1, 17), sample: true }
+    ]);
+    D.seed("lapsed", [
+      { name: "Grace Kim", last: "Partial highlights", weeks: 11 },
+      { name: "Nadia Petrova", last: "Women's cut and style", weeks: 9 }
+    ]);
+    D.onOwner(function () {
+      var list = D.get("bookings", []).slice().sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+      var k = $("kpis"); k.textContent = "";
+      var rev = list.reduce(function (a, b) { return a + b.price; }, 0);
+      [[list.length, "Upcoming bookings"], ["$" + rev, "Booked revenue"], [D.get("lapsed", []).length, "Clients due back"], [list.filter(function (b) { return !b.sample; }).length, "Booked online today"]]
+        .forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+      var ol = $("o-list"); ol.textContent = "";
+      list.forEach(function (b) {
+        var draft = h("div", { class: "draft", hidden: true, text: D.fill("Hi " + first(b.name) + "! Reminder from {name}: " + b.svc.toLowerCase() + " with " + b.pro + " on " + D.fmtWhen(b.at) + ". Reply C to confirm or R to reschedule.") });
+        ol.append(h("div", { class: "slot" }, h("b", { class: "num", text: new Date(b.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) }),
+          h("div", { class: "stack", style: "gap:4px" }, h("div", {}, h("b", { text: b.name }), " · " + b.svc), h("div", { class: "muted small", text: D.fmtDay(new Date(b.at)) + " · " + b.pro + " · $" + b.price + (b.sample ? " · sample" : "") }),
+            h("button", { type: "button", class: "btn small ghost", style: "justify-self:start", onclick: function () { draft.hidden = !draft.hidden; } }, "Reminder text"), draft)));
+      });
+      var side = $("o-side"); side.textContent = "";
+      D.get("lapsed", []).forEach(function (c) {
+        side.append(h("div", { class: "item" }, h("div", { class: "spread" }, h("b", { text: c.name }), h("span", { class: "pill warn", text: c.weeks + " weeks since last visit" })),
+          h("div", { class: "draft", text: D.fill("Hi " + first(c.name) + ", it's been " + c.weeks + " weeks since your " + c.last.toLowerCase() + " at {name}. Want your usual time? Book here and get 10% off this month.") })));
+      });
+    });
+  } else {
+    $("head-cta").textContent = "Free week"; $("head-cta").href = "#trial";
+    $("hero-cta").textContent = "Reserve a class"; $("hero-cta").href = "#schedule";
+    $("hero-cta2").textContent = "Claim a free week"; $("hero-cta2").href = "#trial";
+    $("o-title").textContent = "Class rosters"; $("o-sub").textContent = "Reservations from the website, with follow-up texts for trial members.";
+    $("o-list-title").textContent = "Next classes"; $("o-side-title").textContent = "Free-week sign-ups to follow up";
+    var mine = D.get("reserved", []);
+    function spotsFor(c, d) { var key = c[2] + d.toDateString(); var x = 0; for (var i = 0; i < key.length; i++) x = (x * 31 + key.charCodeAt(i)) >>> 0; return Math.max(1, c[4] - 4 - (x % (c[4] - 3))); }
+    function weekDays() { var out = [], d = new Date(); d.setHours(0, 0, 0, 0); for (var i = 0; i < 7; i++) { out.push(new Date(d)); d.setDate(d.getDate() + 1); } return out; }
+    function drawWeek() {
+      var w = $("week"); w.textContent = ""; mine = D.get("reserved", []);
+      weekDays().forEach(function (d) {
+        var col = h("div", { class: "day-col" }, h("h3", { text: D.fmtDay(d) }));
+        C.classes.filter(function (c) { return c[0] === d.getDay(); }).sort(function (a, b) { return a[1] - b[1]; }).forEach(function (c) {
+          var id = c[2] + "|" + d.toDateString() + "|" + c[1];
+          var taken = mine.indexOf(id) !== -1, start = new Date(d); start.setHours(Math.floor(c[1]), (c[1] % 1) * 60);
+          var booked = c[4] - spotsFor(c, d) + (taken ? 1 : 0), left = c[4] - booked, past = start < new Date();
+          col.append(h("div", { class: "cls" }, h("b", { text: c[2] }), h("span", { class: "muted small", text: D.fmtHour(c[1]) + " · " + c[3] }),
+            h("div", { class: "bar", "aria-hidden": "true" }, h("i", { style: "width:" + Math.round(booked / c[4] * 100) + "%" })),
+            h("span", { class: "small", text: past ? "Finished" : left + " of " + c[4] + " spots left" }),
+            past ? null : h("button", { type: "button", class: "btn small" + (taken ? " ghost" : ""), onclick: function () { toggle(id, c, start); } }, taken ? "Reserved ✓" : "Reserve")));
+        });
+        w.append(col);
+      });
+    }
+    function toggle(id, c, start) {
+      var list = D.get("reserved", []), i = list.indexOf(id);
+      if (i === -1) { list.push(id); D.toast("Spot reserved for " + c[2] + ", " + D.fmtWhen(start.toISOString())); } else { list.splice(i, 1); D.toast("Reservation cancelled"); }
+      D.set("reserved", list); drawWeek();
+    }
+    drawWeek();
+    C.plans.forEach(function (p) { $("plans").append(h("div", { class: "item spread" }, h("b", { text: p[0] }), h("span", { class: "num", text: "$" + p[1] + " " + p[2] }))); });
+    var today = C.classes.filter(function (c) { return c[0] === new Date().getDay() && c[1] > new Date().getHours(); });
+    $("today-line").textContent = today.length ? "Next class today: " + today[0][2] + " at " + D.fmtHour(today[0][1]) : "No more classes today. See tomorrow's below.";
+    $("trial-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("tr-name").value.trim(), phone = $("tr-phone").value.trim();
+      if (!name || phone.replace(/\D/g, "").length < 10) { $("tr-err").textContent = "Add your name and a 10-digit mobile number."; return; }
+      $("tr-err").textContent = "";
+      var list = D.get("trials", []); list.unshift({ name: name, phone: phone, goal: $("tr-goal").value, created: new Date().toISOString() }); D.set("trials", list);
+      this.textContent = ""; this.append(h("h3", { text: "Your free week is on its way" }), h("p", { class: "muted", text: "We've texted " + phone + " your pass. Reserve your first class above." }));
+    });
+    D.seed("trials", [{ name: "Chris Alvarez", phone: "(847) 555-0164", goal: "Get stronger", created: new Date(Date.now() - 2 * 864e5).toISOString(), sample: true },
+      { name: "Jess Moreno", phone: "(847) 555-0193", goal: "Lose weight", created: new Date(Date.now() - 5 * 864e5).toISOString(), sample: true }]);
+    D.onOwner(function () {
+      var trials = D.get("trials", []);
+      var next = [];
+      weekDays().slice(0, 2).forEach(function (d) { C.classes.filter(function (c) { return c[0] === d.getDay(); }).forEach(function (c) { var s = new Date(d); s.setHours(Math.floor(c[1]), (c[1] % 1) * 60); if (s > new Date()) next.push({ c: c, d: d, s: s }); }); });
+      next.sort(function (a, b) { return a.s - b.s; });
+      var k = $("kpis"); k.textContent = "";
+      var res = D.get("reserved", []).length;
+      [[next.length, "Classes next 48 hours"], [trials.length, "Free-week sign-ups"], [res, "Reserved on this device"], [next.reduce(function (a, x) { return a + (x.c[4] - spotsFor(x.c, x.d)); }, 0), "Spots booked"]]
+        .forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+      var ol = $("o-list"); ol.textContent = "";
+      next.slice(0, 6).forEach(function (x) {
+        var booked = x.c[4] - spotsFor(x.c, x.d);
+        ol.append(h("div", { class: "slot" }, h("b", { class: "num", text: D.fmtHour(x.c[1]) }),
+          h("div", {}, h("b", { text: x.c[2] }), h("div", { class: "muted small", text: D.fmtDay(x.d) + " · " + x.c[3] + " · " + booked + "/" + x.c[4] + " booked" }))));
+      });
+      var side = $("o-side"); side.textContent = "";
+      trials.forEach(function (t) {
+        var days = Math.max(0, Math.round((Date.now() - new Date(t.created)) / 864e5));
+        side.append(h("div", { class: "item" }, h("div", { class: "spread" }, h("b", { text: t.name }), h("span", { class: "pill " + (days >= 4 ? "warn" : "ok"), text: "Day " + (days + 1) + " of 7" })),
+          h("div", { class: "draft", text: D.fill(days >= 4 ? "Hi " + first(t.name) + ", your free week at {name} ends in " + (7 - days) + " days. Want to keep going? Members who start this week get their first month at $99." : "Hi " + first(t.name) + "! Welcome to {name}. For \"" + t.goal.toLowerCase() + "\" we'd start with Strength Foundations. Want me to save you a spot?") })));
+      });
+    });
+  }
+  D.start();
+})();
+</script>
+</body>
+</html>

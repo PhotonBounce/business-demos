@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Restaurant demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --font-head: "Bricolage Grotesque", "Inter", system-ui, sans-serif; }
+  .order-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .order-grid { grid-template-columns: 1fr; } }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .dish:last-child { border-bottom: 0; }
+  .dish .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-text); margin-left: 6px; }
+  .cart { position: sticky; top: 12px; }
+  .qty { display: inline-flex; align-items: center; gap: 8px; }
+  .qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; font: 600 16px/1 var(--font-body); }
+  .totals div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .totals .grand { font-weight: 700; font-size: 1.1rem; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 600; }
+  @media (max-width: 860px) { .cart { position: static; } }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div><div class="brand-name" data-k="name"></div><div class="brand-sub" data-k="kind"></div></div>
+    </div>
+    <div class="head-call">
+      <a class="phone" data-tel data-k="phone" href="#"></a>
+      <a class="btn small" href="#order">Order pickup</a>
+    </div>
+  </div>
+</header>
+
+<main data-view="customer">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-fill>{city} · pickup and reservations</div>
+        <h1 data-k="tagline" style="margin-top:10px"></h1>
+        <p class="lead">Order ahead and skip the line, or save a table for tonight. No app to download and no delivery-app fees.</p>
+        <div class="ctas">
+          <a class="btn" href="#order">Order for pickup</a>
+          <a class="btn ghost" href="#reserve">Reserve a table</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="Today">
+        <strong data-open></strong>
+        <dl>
+          <dt>Pickup ready in</dt><dd id="ready-in"></dd>
+          <dt>Tables tonight</dt><dd id="tables-left"></dd>
+        </dl>
+        <hr class="rule" style="margin-top:12px">
+        <dl data-hours></dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="order">
+    <div class="wrap">
+      <div class="block-head"><h2>Order for pickup</h2><p>Prices include everything except tax.</p></div>
+      <div class="order-grid">
+        <div class="card"><div class="tabs" id="tabs" role="tablist"></div><div id="dishes"></div></div>
+        <form class="card cart stack" id="cart" novalidate>
+          <h3>Your order</h3>
+          <div class="list small" id="cart-lines"></div>
+          <div class="totals small" id="totals"></div>
+          <div class="chips" id="pickup" role="group" aria-label="Pickup time"></div>
+          <label class="f" for="o-name">Name for the order<input id="o-name" autocomplete="name"></label>
+          <label class="f" for="o-phone">Mobile number<input id="o-phone" type="tel" autocomplete="tel"></label>
+          <label class="f" for="o-note">Notes for the kitchen<input id="o-note" placeholder="No onions on the burger"></label>
+          <button class="btn" type="submit">Place order · pay at pickup</button>
+          <span class="small" id="o-err" role="alert" style="color:var(--bad)"></span>
+        </form>
+      </div>
+      <div class="card" id="o-done" hidden style="border:2px solid var(--accent)"></div>
+    </div>
+  </section>
+
+  <section class="block" id="reserve">
+    <div class="wrap">
+      <div class="block-head"><h2>Reserve a table</h2><p>Parties of 9 or more, call us so we can set up the room.</p></div>
+      <form class="card stack" id="res-form" novalidate>
+        <div class="grid g3">
+          <label class="f" for="r-size">Party size<select id="r-size"></select></label>
+          <label class="f" for="r-name">Name<input id="r-name" autocomplete="name"></label>
+          <label class="f" for="r-phone">Mobile number<input id="r-phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="chips" id="r-days" role="group" aria-label="Day"></div>
+        <div class="chips" id="r-times" role="group" aria-label="Time"></div>
+        <label class="f" for="r-occ">Celebrating something? (optional)<select id="r-occ"><option value="">No</option><option>Birthday</option><option>Anniversary</option><option>Date night</option><option>Business dinner</option></select></label>
+        <div class="row"><button class="btn" type="submit">Reserve</button><span class="small" id="r-err" role="alert" style="color:var(--bad)"></span></div>
+      </form>
+      <div class="card" id="r-done" hidden style="border:2px solid var(--accent)"></div>
+    </div>
+  </section>
+</main>
+
+<main data-view="owner" hidden>
+  <section class="block">
+    <div class="wrap stack">
+      <div class="block-head"><div><div class="eyebrow">Kitchen and host stand</div><h2>Orders and tables</h2></div><p>Website orders print here as tickets. Tap to move them along; the customer gets a text when it's ready.</p></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="board" id="board" style="--cols:3"></div>
+      <h3>Reservations</h3>
+      <div class="list" id="res-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span data-fill>© {name} · {city}</span><span>Demo by Photon Bounce · sample data</span></div>
+</footer>
+
+<script>
+window.CONFIG = {
+  template: "restaurant",
+  titleSuffix: "Order and reserve",
+  name: "Rosa's Kitchen",
+  kind: "Italian-American kitchen & bar",
+  city: "Oak Park, IL",
+  phone: "(708) 555-0136",
+  tagline: "Fresh pasta, wood-fired pizza, made to order",
+  accent: "#b91c1c",
+  ownerLabel: "Kitchen view",
+  taxRate: 0.1025,
+  prepMins: 20,
+  hours: [[12, 21], null, [16, 22], [16, 22], [16, 22], [11.5, 23], [11.5, 23]],
+  menu: [
+    { cat: "Starters", items: [["Garlic knots", 8, "Six knots, marinara for dipping", "Veg"], ["Fried calamari", 15, "Lemon aioli, cherry peppers"], ["Burrata", 14, "Tomatoes, basil, grilled sourdough", "Veg"]] },
+    { cat: "Pizza", items: [["Margherita", 16, "San Marzano, fior di latte, basil", "Veg"], ["Pepperoni and hot honey", 19, "Cup-and-char pepperoni, chilli honey"], ["Funghi", 18, "Roasted mushrooms, fontina, thyme", "Veg"]] },
+    { cat: "Pasta", items: [["Rigatoni alla vodka", 19, "Pink sauce, parmigiano", "Veg"], ["Spaghetti and meatballs", 21, "Nonna's recipe, three meatballs"], ["Lasagna", 22, "Seven layers, baked to order"]] },
+    { cat: "Desserts", items: [["Tiramisu", 9, "Made in-house daily"], ["Cannoli", 7, "Two shells, filled to order", "Veg"]] }
+  ],
+  faq: [
+    { q: "Do you have gluten-free options?", keys: ["gluten", "celiac", "vegan", "vegetarian", "dairy", "allerg", "nut"], a: "Yes. Any pizza comes on a gluten-free crust for $3, and pasta dishes can be made with gluten-free penne. Items marked Veg are vegetarian. Tell us about allergies in the kitchen notes and we'll take care." },
+    { q: "Can I book for a big group?", keys: ["group", "party", "large", "private", "event", "birthday", "catering", "people"], a: "Up to 8 people, book right here. For 9 or more, or the private room, call {phone} and we'll plan it with you." },
+    { q: "Do you deliver?", keys: ["deliver", "delivery", "doordash", "uber", "grubhub"], a: "Order pickup here and save the delivery-app markup. We're also on the delivery apps if you'd rather, at their prices." },
+    { q: "What time do you close?", keys: ["hours", "open", "close", "late", "tonight", "sunday", "monday", "lunch"], a: "We're open for dinner Tuesday to Sunday and for lunch Friday to Sunday. Today's hours are at the top of the page. The kitchen takes last orders 30 minutes before close." },
+    { q: "Is there parking?", keys: ["park", "parking", "where", "address"], a: "Free street parking after 6 PM, and a public lot half a block north." }
+  ]
+};
+</script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO, C = D.cfg, h = D.h;
+  var $ = function (id) { return document.getElementById(id); };
+  var cart = {}, tab = 0, pickupAt = null;
+  var items = [];
+  C.menu.forEach(function (c, ci) { c.items.forEach(function (it) { items.push({ cat: ci, name: it[0], price: it[1], desc: it[2], tag: it[3] }); }); });
+
+  function drawTabs() {
+    $("tabs").textContent = "";
+    C.menu.forEach(function (c, i) { $("tabs").append(h("button", { type: "button", class: "chip", role: "tab", "aria-pressed": String(i === tab), onclick: function () { tab = i; drawTabs(); drawDishes(); } }, c.cat)); });
+  }
+  function drawDishes() {
+    $("dishes").textContent = "";
+    items.forEach(function (it, i) {
+      if (it.cat !== tab) return;
+      $("dishes").append(h("div", { class: "dish" },
+        h("div", {}, h("b", { text: it.name }), it.tag ? h("span", { class: "tag", text: it.tag }) : null),
+        h("span", { class: "price", text: "$" + it.price }),
+        h("span", { class: "muted small", text: it.desc }),
+        h("button", { type: "button", class: "btn small ghost", onclick: function () { cart[i] = (cart[i] || 0) + 1; drawCart(); D.toast(it.name + " added"); } }, "Add")));
+    });
+  }
+  function totals() { var sub = 0; Object.keys(cart).forEach(function (i) { sub += items[i].price * cart[i]; }); var tax = sub * C.taxRate; return { sub: sub, tax: tax, total: sub + tax }; }
+  function drawCart() {
+    var lines = $("cart-lines"); lines.textContent = "";
+    var keys = Object.keys(cart).filter(function (i) { return cart[i] > 0; });
+    if (!keys.length) lines.append(h("div", { class: "empty", text: "Add something from the menu." }));
+    keys.forEach(function (i) {
+      lines.append(h("div", { class: "spread" }, h("span", { text: items[i].name }),
+        h("span", { class: "qty" }, h("button", { type: "button", "aria-label": "One less " + items[i].name, onclick: function () { cart[i]--; drawCart(); } }, "−"),
+          h("span", { class: "num", text: String(cart[i]) }), h("button", { type: "button", "aria-label": "One more " + items[i].name, onclick: function () { cart[i]++; drawCart(); } }, "+"))));
+    });
+    var t = totals(), tot = $("totals"); tot.textContent = "";
+    tot.append(h("div", {}, h("span", { text: "Subtotal" }), h("span", { text: "$" + t.sub.toFixed(2) })),
+      h("div", {}, h("span", { text: "Tax" }), h("span", { text: "$" + t.tax.toFixed(2) })),
+      h("div", { class: "grand" }, h("span", { text: "Total" }), h("span", { text: "$" + t.total.toFixed(2) })));
+  }
+  function pickupTimes() {
+    var out = [], now = new Date(), start = new Date(now.getTime() + C.prepMins * 6e4);
+    start.setMinutes(Math.ceil(start.getMinutes() / 15) * 15, 0, 0);
+    var hh = C.hours[now.getDay()];
+    if (hh) { for (var t = new Date(start); out.length < 8; t = new Date(t.getTime() + 15 * 6e4)) { var x = t.getHours() + t.getMinutes() / 60; if (x >= hh[1] - 0.5) break; if (x >= hh[0]) out.push(t); } }
+    if (!out.length) { var d = D.openDays(1, true)[0], h0 = C.hours[d.getDay()]; for (var k = 0; k < 6; k++) { var s = new Date(d); s.setHours(Math.floor(h0[0]), Math.round((h0[0] % 1) * 60) + 15 + k * 15, 0, 0); out.push(s); } }
+    return out;
+  }
+  function drawPickup() {
+    $("pickup").textContent = "";
+    var list = pickupTimes(), today = new Date().toDateString();
+    list.forEach(function (t) {
+      $("pickup").append(h("button", { type: "button", class: "chip", "aria-pressed": String(pickupAt === t.toISOString()), onclick: function () { pickupAt = t.toISOString(); drawPickup(); } },
+        (t.toDateString() === today ? "" : D.fmtDay(t) + " ") + t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })));
+    });
+    $("ready-in").textContent = D.isOpenNow() ? C.prepMins + " minutes" : "Order ahead for " + D.fmtWhen(list[0].toISOString());
+  }
+  drawTabs(); drawDishes(); cart[3] = 1; cart[0] = 1; drawCart(); drawPickup();
+
+  $("cart").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = totals(), name = $("o-name").value.trim(), phone = $("o-phone").value.trim();
+    if (!t.sub) { $("o-err").textContent = "Your order is empty."; return; }
+    if (!pickupAt) { $("o-err").textContent = "Pick a pickup time."; return; }
+    if (!name || phone.replace(/\D/g, "").length < 10) { $("o-err").textContent = "Add a name and a 10-digit mobile number."; return; }
+    $("o-err").textContent = "";
+    var o = { no: D.ref("#").replace("#-", "#"), name: name, phone: phone, lines: Object.keys(cart).filter(function (i) { return cart[i] > 0; }).map(function (i) { return cart[i] + "× " + items[i].name; }), total: t.total, pickup: pickupAt, note: $("o-note").value.trim(), stage: 0, placed: new Date().toISOString() };
+    var all = D.get("orders", []); all.unshift(o); D.set("orders", all);
+    var done = $("o-done"); done.textContent = "";
+    done.append(h("div", { class: "eyebrow", text: "Order " + o.no + " received" }), h("h3", { style: "margin:6px 0", text: "Ready at " + D.fmtWhen(pickupAt) }),
+      h("p", { class: "muted", text: o.lines.join(", ") + " · $" + t.total.toFixed(2) + ", pay when you pick up. We'll text " + phone + " when it's ready." }));
+    done.hidden = false; cart = {}; drawCart();
+    D.toast("Order placed. Open the kitchen view to see the ticket.");
+  });
+
+  // Reservations
+  for (var n = 1; n <= 8; n++) $("r-size").append(h("option", { value: String(n), text: n + (n === 1 ? " person" : " people") }));
+  $("r-size").value = "2";
+  var rDays = D.openDays(7, false), rPick = { day: 0, at: null };
+  function dinnerSlots(d) {
+    var hh = C.hours[d.getDay()]; if (!hh) return [];
+    return D.slots(d, 30, 0.45, "tables").filter(function (s) { var x = s.at.getHours() + s.at.getMinutes() / 60; return x >= Math.max(hh[0], 17) && x <= hh[1] - 1.5; });
+  }
+  function drawRes() {
+    $("r-days").textContent = "";
+    rDays.forEach(function (d, i) { $("r-days").append(h("button", { type: "button", class: "chip", "aria-pressed": String(rPick.day === i), onclick: function () { rPick.day = i; rPick.at = null; drawRes(); } }, i === 0 && d.toDateString() === new Date().toDateString() ? "Tonight" : D.fmtDay(d))); });
+    $("r-times").textContent = "";
+    var sl = dinnerSlots(rDays[rPick.day]);
+    if (!sl.some(function (s) { return !s.busy; })) $("r-times").append(h("span", { class: "muted small", text: "Fully booked. Try another night or join the walk-in list." }));
+    sl.forEach(function (s) { $("r-times").append(h("button", { type: "button", class: "chip", disabled: s.busy, "aria-pressed": String(rPick.at === s.at.toISOString()), onclick: function () { rPick.at = s.at.toISOString(); drawRes(); } }, s.label)); });
+  }
+  drawRes();
+  var tonight = rDays[0] && rDays[0].toDateString() === new Date().toDateString() ? dinnerSlots(rDays[0]).filter(function (s) { return !s.busy; }).length : 0;
+  $("tables-left").textContent = tonight ? tonight + " times still open" : "Booked up, walk-ins welcome";
+  $("res-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("r-name").value.trim(), phone = $("r-phone").value.trim();
+    if (!rPick.at) { $("r-err").textContent = "Pick a time."; return; }
+    if (!name || phone.replace(/\D/g, "").length < 10) { $("r-err").textContent = "Add a name and a 10-digit mobile number."; return; }
+    $("r-err").textContent = "";
+    var r = { name: name, phone: phone, size: Number($("r-size").value), at: rPick.at, occ: $("r-occ").value };
+    var all = D.get("res", []); all.push(r); D.set("res", all);
+    var done = $("r-done"); done.textContent = "";
+    done.append(h("h3", { text: "Table for " + r.size + ", " + D.fmtWhen(r.at) }), h("p", { class: "muted", style: "margin-top:6px", text: "See you then, " + name.split(" ")[0] + ". We'll text a reminder that afternoon." + (r.occ ? " We've noted the " + r.occ.toLowerCase() + "." : "") }));
+    done.hidden = false; $("res-form").hidden = true;
+  });
+
+  // Kitchen view
+  function ago(m) { return new Date(Date.now() - m * 6e4).toISOString(); }
+  function ahead(m) { return new Date(Date.now() + m * 6e4).toISOString(); }
+  D.seed("orders", [
+    { no: "#10418", name: "Kevin Park", phone: "(708) 555-0151", lines: ["1× Pepperoni and hot honey", "1× Garlic knots"], total: 29.76, pickup: ahead(15), note: "", stage: 1, placed: ago(9), sample: true },
+    { no: "#10419", name: "Laura Simmons", phone: "(708) 555-0103", lines: ["2× Rigatoni alla vodka", "1× Tiramisu"], total: 51.83, pickup: ahead(25), note: "Extra parmigiano on the side", stage: 0, placed: ago(3), sample: true },
+    { no: "#10415", name: "Andre Wallace", phone: "(708) 555-0185", lines: ["1× Lasagna", "2× Cannoli"], total: 39.68, pickup: ago(2), note: "", stage: 2, placed: ago(28), sample: true }
+  ]);
+  function tAt(hr, mn, dOff) { var d = rDays[dOff || 0] ? new Date(rDays[dOff || 0]) : new Date(); d.setHours(hr, mn, 0, 0); return d.toISOString(); }
+  D.seed("res", [
+    { name: "The Novak party", phone: "(708) 555-0122", size: 6, at: tAt(18, 30), occ: "Birthday", sample: true },
+    { name: "Sara Kim", phone: "(708) 555-0148", size: 2, at: tAt(19, 0), occ: "Anniversary", sample: true },
+    { name: "Mike Russo", phone: "(708) 555-0170", size: 4, at: tAt(19, 30, 1), occ: "", sample: true }
+  ]);
+  var COLS = ["New", "Cooking", "Ready for pickup"];
+  function mins(iso) { return Math.round((Date.now() - new Date(iso)) / 6e4); }
+  function drawKitchen() {
+    var all = D.get("orders", []);
+    var k = $("kpis"); k.textContent = "";
+    var sales = all.reduce(function (a, o) { return a + o.total; }, 0);
+    [[all.length, "Orders today"], ["$" + Math.round(sales), "Pickup sales"], [all.length ? "$" + Math.round(sales / all.length) : "$0", "Average ticket"], [D.get("res", []).reduce(function (a, r) { return a + r.size; }, 0), "Covers reserved"]]
+      .forEach(function (x) { k.append(h("div", { class: "kpi" }, h("b", { text: String(x[0]) }), h("span", { text: x[1] }))); });
+    var b = $("board"); b.textContent = "";
+    COLS.forEach(function (c, ci) {
+      var col = h("div", { class: "col" }, h("h3", {}, h("span", { text: c }), h("span", { class: "muted", text: String(all.filter(function (o) { return o.stage === ci; }).length) })));
+      all.forEach(function (o, oi) {
+        if (o.stage !== ci) return;
+        var late = new Date(o.pickup) < new Date() && ci < 2;
+        col.append(h("div", { class: "ticket" },
+          h("div", { class: "spread" }, h("b", { text: o.no + " · " + o.name.split(" ")[0] }), h("span", { class: "timer " + (late ? "pill bad" : "pill"), text: mins(o.placed) + " min" })),
+          h("div", { class: "small", text: o.lines.join(" · ") }),
+          o.note ? h("div", { class: "small", style: "font-weight:600", text: "Note: " + o.note }) : null,
+          h("div", { class: "meta", text: "Pickup " + new Date(o.pickup).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + " · $" + o.total.toFixed(2) + (o.sample ? " · sample" : "") }),
+          h("button", { type: "button", class: "btn small" + (ci === 2 ? " ghost" : ""), onclick: function () { advance(oi); } }, ci === 0 ? "Start cooking" : ci === 1 ? "Mark ready and text" : "Picked up")));
+      });
+      b.append(col);
+    });
+    var rl = $("res-list"); rl.textContent = "";
+    D.get("res", []).slice().sort(function (a, b2) { return a.at < b2.at ? -1 : 1; }).forEach(function (r) {
+      rl.append(h("div", { class: "item spread" }, h("div", {}, h("b", { text: r.name }), h("div", { class: "muted small", text: D.fmtWhen(r.at) + " · " + r.phone + (r.sample ? " · sample" : "") })),
+        h("div", { class: "row" }, h("span", { class: "pill", text: r.size + " guests" }), r.occ ? h("span", { class: "pill warn", text: r.occ }) : null)));
+    });
+  }
+  function advance(i) {
+    var all = D.get("orders", []);
+    if (all[i].stage >= 2) { all.splice(i, 1); D.set("orders", all); drawKitchen(); return; }
+    all[i].stage++; D.set("orders", all); drawKitchen();
+    if (all[i].stage === 2) D.toast(D.fill("Texted " + all[i].name.split(" ")[0] + ": \"Your order from {name} is ready at the counter.\""));
+  }
+  D.onOwner(drawKitchen);
+  D.start();
+})();
+</script>
+</body>
+</html>
