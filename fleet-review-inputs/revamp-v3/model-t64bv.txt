@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>T-64BV Main Battle Tank (Hybrid 16K/32K) — 3D Portfolio Case Study | Photon Bounce</title>
+<style>
+:root { --bg:#070b12; --panel:#0f1623; --panel2:#162033; --border:#24344f; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --text:#e8eef8; --muted:#94a3b8; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; max-width:100vw; overflow-x:hidden; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; }
+a { color:var(--accent); text-decoration:none; }
+header { border-bottom:1px solid var(--border); background:rgba(7,11,18,.95); position:sticky; top:0; z-index:20; padding:0.8rem 1.1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.7rem; }
+.brand { font-weight:800; letter-spacing:.06em; color:var(--accent); font-size:1rem; }
+nav { display:flex; flex-wrap:wrap; gap:0.6rem; font-size:0.88rem; }
+nav a { padding:0.35rem 0.6rem; border-radius:6px; border:1px solid transparent; }
+nav a:hover { border-color:var(--border); background:var(--panel); }
+.wrap { max-width:1140px; margin:0 auto; padding:1.4rem 1.1rem 3.5rem; }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.1rem; margin:1.2rem 0; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1.2rem 0; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:1.25rem; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0.6rem 1.1rem; border-radius:9px; font-weight:700; font-size:0.9rem; cursor:pointer; border:1px solid var(--border); background:var(--panel2); color:var(--text); }
+.btn-pri { background:var(--accent); color:#05111e; border-color:var(--accent); }
+.btn-ok { background:var(--ok); color:#052e16; border-color:var(--ok); }
+.badge { display:inline-block; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+.b-ok { background:rgba(34,197,94,.16); color:#86efac; border:1px solid rgba(34,197,94,.38); }
+.b-wip { background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.38); }
+.b-info { background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.38); }
+.arena-frame { width:100%; height:520px; border:1px solid var(--border); border-radius:12px; background:#05080f; }
+footer { border-top:1px solid var(--border); padding:1.4rem 1rem; text-align:center; color:var(--muted); font-size:0.82rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">PHOTON BOUNCE</div>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">3D Portfolio &amp; Store</a>
+    <a href="dev-blog.html">Dev Blog</a>
+    <a href="/base-reality/">Base Reality</a>
+  </nav>
+</header>
+<div class="wrap">
+  <p><a href="portfolio.html">&larr; Back to All 6 3D Models &amp; Store</a></p>
+  <span class="badge b-wip">IN-PROGRESS WIP</span>
+  <span class="badge b-info" style="margin-left:6px;">Armored Vehicles</span>
+  <h1 style="margin:0.5rem 0 0.4rem;">T-64BV Main Battle Tank (Hybrid 16K/32K)</h1>
+  <p style="color:var(--muted);margin-top:0;">Latest Build Date: <strong>2026-12-12 (Honest WIP — Single-Track 16K Studio Stills Queued on L4 GPU)</strong></p>
+  <div class="card" style="margin-bottom:1.2rem;">
+    <h2 style="margin-top:0;">Case Study &amp; Honest Build Status</h2>
+    <p>IN-PROGRESS WORK: Ukrainian T-64BV MBT with Kontakt-1 ERA bricks, 125mm APFSDS/HEAT/HE-Frag rounds, and 32K cutaway variant. Earlier double-track render retired; updated single-track 6-view 16K puddle studio renders queued for dedicated GPU.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+      <a class="btn btn-pri" href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/range.html?model=t64bv" target="_blank" rel="noopener">Open Fullscreen in 3D Arena &rarr;</a>
+      <a class="btn" href="index.html#contact">Request Custom 3D Asset / License</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;">Interactive 3D Arena Shooting Range (T-64BV Main Battle Tank (Hybrid 16K/32K))</h2>
+    <p style="font-size:0.86rem;color:var(--muted);margin-top:0;">Rotate, zoom, inspect skins &amp; cutaway live directly inside the Photon Bounce Arena app:</p>
+    <iframe class="arena-frame" src="https://photonbounce.github.io/business-demos/range-uaf-9k4m/range.html?model=t64bv" title="T-64BV Main Battle Tank (Hybrid 16K/32K) Interactive 3D Arena" loading="lazy"></iframe>
+  </div>
+</div>
+<footer>&copy; 2026 Photon Bounce Studio &middot; 3D Asset Production &amp; AI Automation &middot; <a href="mailto:hello@photon-bounce.com">hello@photon-bounce.com</a></footer>
+</body>
+</html>

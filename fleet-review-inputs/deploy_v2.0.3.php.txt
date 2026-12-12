@@ -1,0 +1,103 @@
+<?php
+// Base Reality On-Demand Deploy Webhook v2.0.3 (ZERO cron polling!)
+// Hardened per Consensus Board BITE-HYDRA-02 (P0-3, P1, P5, P6, P7):
+// - P5: hash_equals() against sha256 outside webroot + file-backed rate limit (5 fails/300s)
+// - P1: Requires client-supplied X-BR-Expected-Sha256 (64-hex) & X-BR-Version headers
+// - P6: Strictly invokes pre-staged $HOME/br-deploy/br_deploy.sh (never downloads unverified shell)
+// - P7: Exclusive flock(), atomic swap in br_deploy.sh, opcache_reset() right after swap, unified deploy-status.json
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+  http_response_code(405);
+  echo json_encode(['ok' => false, 'error' => 'POST required']);
+  exit;
+}
+
+$home = dirname(__DIR__, 3);
+$privDir = $home . '/base-reality-private';
+$cfgFile = $privDir . '/config.php';
+if (!is_readable($cfgFile)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'private config missing']);
+  exit;
+}
+
+// File-backed auth rate limit (5 failed attempts / 300s)
+$rlFile = $privDir . '/deploy_ratelimit.json';
+$now = time();
+$rl = is_readable($rlFile) ? json_decode((string)@file_get_contents($rlFile), true) : null;
+if (!is_array($rl)) { $rl = ['fails' => []]; }
+$rl['fails'] = array_values(array_filter($rl['fails'] ?? [], function($t) use ($now) { return ($now - (int)$t) < 300; }));
+if (count($rl['fails']) >= 5) {
+  http_response_code(429);
+  echo json_encode(['ok' => false, 'error' => 'rate limited']);
+  exit;
+}
+
+$cfg = include $cfgFile;
+$expectedHash = is_array($cfg) ? trim((string)($cfg['deploy_token_sha256'] ?? '')) : '';
+$got = trim((string)($_SERVER['HTTP_X_BR_DEPLOY_TOKEN'] ?? ''));
+if ($expectedHash === '' || strlen($got) < 24 || !hash_equals($expectedHash, hash('sha256', $got))) {
+  $rl['fails'][] = $now;
+  @file_put_contents($rlFile, json_encode($rl), LOCK_EX);
+  http_response_code(403);
+  echo json_encode(['ok' => false, 'error' => 'unauthorized']);
+  exit;
+}
+
+// P1: Require strict 64-hex SHA-256 and version from authenticated client
+$expectedSha = strtolower(trim((string)($_SERVER['HTTP_X_BR_EXPECTED_SHA256'] ?? '')));
+$version = trim((string)($_SERVER['HTTP_X_BR_VERSION'] ?? ''));
+if (!preg_match('/^[0-9a-f]{64}$/', $expectedSha) || !preg_match('/^[0-9A-Za-z._-]{1,32}$/', $version)) {
+  http_response_code(400);
+  echo json_encode(['ok' => false, 'error' => 'valid X-BR-Expected-Sha256 and X-BR-Version headers required']);
+  exit;
+}
+
+$script = $home . '/br-deploy/br_deploy.sh';
+if (!is_file($script) || is_link($script) || !is_readable($script)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'br_deploy.sh not staged']);
+  exit;
+}
+
+$lockFp = @fopen($privDir . '/deploy.lock', 'c');
+if (!$lockFp || !flock($lockFp, LOCK_EX | LOCK_NB)) {
+  http_response_code(409);
+  echo json_encode(['ok' => false, 'error' => 'deploy already in progress']);
+  exit;
+}
+
+$out = [];
+$rc = 1;
+if (function_exists('exec')) {
+  $cmd = 'HOME=' . escapeshellarg($home)
+       . ' BR_EXPECTED_SHA256=' . escapeshellarg($expectedSha)
+       . ' BR_VERSION=' . escapeshellarg($version)
+       . ' bash ' . escapeshellarg($script) . ' 2>&1';
+  exec($cmd, $out, $rc);
+} else {
+  flock($lockFp, LOCK_UN);
+  fclose($lockFp);
+  http_response_code(500);
+  echo json_encode(['ok' => false, 'error' => 'exec disabled on host']);
+  exit;
+}
+
+if ($rc === 0 && function_exists('opcache_reset')) {
+  @opcache_reset();
+}
+flock($lockFp, LOCK_UN);
+fclose($lockFp);
+
+if ($rc !== 0) {
+  http_response_code(500);
+}
+$st = @file_get_contents(dirname(__DIR__) . '/deploy-status.json');
+echo json_encode([
+  'ok' => ($rc === 0),
+  'rc' => $rc,
+  'status' => $st ? json_decode($st, true) : null,
+  'log_tail' => array_slice($out, -15),
+]);

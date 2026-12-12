@@ -1,5 +1,5 @@
 {
-  "version": "2.0.2",
+  "version": "2.0.3",
   "file": "base-reality-v2.0.1.tar.gz",
   "sha256": "a01d39cb8de7cf5b8547b62edd704d3d7694fb8beb11f67694d59b3c31f152fb",
   "bytes": 9944,
@@ -12,9 +12,9 @@
     "server/setup.sh",
     "site/api/deploy.php"
   ],
-  "tarball": "base-reality-v2.0.2.tar.gz",
-  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.2.tar.gz",
-  "tarball_sha256": "b3b4fa8569349b4313fdf204c0a9d03edcd6454a7b2d87647f0fbf754017ca09",
-  "updated_utc": "2026-12-12T07:48:25Z",
-  "notes": "Hardened per Consensus Board BITE-HYDRA-01 (P2-P7): rate-limit, flock, no auto-download of unverified shell script, opcache_reset, strict ok==True client check."
+  "tarball": "base-reality-v2.0.3.tar.gz",
+  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.3.tar.gz",
+  "tarball_sha256": "cd8817cceec1cf581094ec5fb5949178cf0f908b8d0220975ca68c5a5d9cd8e4",
+  "updated_utc": "2026-12-12T08:18:02Z",
+  "notes": "v2.0.3 closes ALL Hydra-02 findings: on-demand br_deploy.sh (zero cron), end-to-end client X-BR-Expected-Sha256, pre-extract tar/gzip/size/symlink gate, true atomic mv swap + rollback, specific Python exceptions."
 }

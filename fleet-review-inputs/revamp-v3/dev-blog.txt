@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Photon Bounce Dev Blog — Honest Build Diary | Photon Bounce</title>
+<style>
+:root { --bg:#070b12; --panel:#0f1623; --panel2:#162033; --border:#24344f; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --text:#e8eef8; --muted:#94a3b8; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; max-width:100vw; overflow-x:hidden; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; }
+a { color:var(--accent); text-decoration:none; }
+header { border-bottom:1px solid var(--border); background:rgba(7,11,18,.95); position:sticky; top:0; z-index:20; padding:0.8rem 1.1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.7rem; }
+.brand { font-weight:800; letter-spacing:.06em; color:var(--accent); font-size:1rem; }
+nav { display:flex; flex-wrap:wrap; gap:0.6rem; font-size:0.88rem; }
+nav a { padding:0.35rem 0.6rem; border-radius:6px; border:1px solid transparent; }
+nav a:hover { border-color:var(--border); background:var(--panel); }
+.wrap { max-width:1140px; margin:0 auto; padding:1.4rem 1.1rem 3.5rem; }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.1rem; margin:1.2rem 0; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin:1.2rem 0; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:1.25rem; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0.6rem 1.1rem; border-radius:9px; font-weight:700; font-size:0.9rem; cursor:pointer; border:1px solid var(--border); background:var(--panel2); color:var(--text); }
+.btn-pri { background:var(--accent); color:#05111e; border-color:var(--accent); }
+.btn-ok { background:var(--ok); color:#052e16; border-color:var(--ok); }
+.badge { display:inline-block; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+.b-ok { background:rgba(34,197,94,.16); color:#86efac; border:1px solid rgba(34,197,94,.38); }
+.b-wip { background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.38); }
+.b-info { background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.38); }
+.arena-frame { width:100%; height:520px; border:1px solid var(--border); border-radius:12px; background:#05080f; }
+footer { border-top:1px solid var(--border); padding:1.4rem 1rem; text-align:center; color:var(--muted); font-size:0.82rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">PHOTON BOUNCE</div>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">3D Portfolio &amp; Store</a>
+    <a href="dev-blog.html">Dev Blog</a>
+    <a href="/base-reality/">Base Reality</a>
+  </nav>
+</header>
+<div class="wrap">
+  <span class="badge b-ok">Honest Build Diary · Real Dates Only · Bad/Old Renders Explicitly Labeled</span>
+  <h1>Photon Bounce Dev Blog</h1>
+  <p style="color:#cbd5e1;max-width:74ch;">Daily engineering logs, turntables, and honest post-mortems (including ugly/broken renders — ALWAYS labeled with their true date, never passed off as today's work).</p>
+
+  <article class="card" style="margin-bottom:1.1rem;">
+    <span class="badge b-ok">2026-12-12 UTC · CURRENT BUILD</span>
+    <h2 style="margin:0.5rem 0;">AK-47 Type 2 Rigged 8K PBR Turntable &amp; Why We Retired the Legacy Nov 18 Renders</h2>
+    <p>Earlier our legacy WordPress theme (<code>/occupant-killer-devblog/exacto-sim-ak-rebuild/</code>, published <strong>2026-11-18 UTC</strong>) was still displaying old November AK renders (<code>a1-ak-side.webp</code>, <code>a1-ak-first-cycles.webp</code>) without clear legacy date banners. Today's current build is the bone-driven <strong>AK-47 Type 2 Rigged v2</strong> with 14 skins, 8K WebP PBR maps, and a 30-second 1080p turntable.</p>
+    <p><a class="btn btn-pri" href="model-ak47.html">Inspect Current AK-47 Case Study &amp; 3D Arena &rarr;</a></p>
+  </article>
+
+  <article class="card" style="margin-bottom:1.1rem;">
+    <span class="badge b-wip">2026-12-12 UTC · HONEST POST-MORTEM</span>
+    <h2 style="margin:0.5rem 0;">T-64BV Double-Tracks Defect Caught &amp; Retired Before 16K Studio Renders</h2>
+    <p>During review, our owner spotted a double-tracks geometry defect on an older left-profile render (<code>t64bv_phase0a_v2_left.jpg</code>). We retired that render immediately and locked a 6-view 16K puddle-studio render manifest on the cleaned single-track model with a mandatory 1080p pre-flight check before 16K Cycles runs.</p>
+    <p><a class="btn" href="model-t64bv.html">View T-64BV WIP Case Study &rarr;</a></p>
+  </article>
+
+  <article class="card">
+    <span class="badge b-info">2026-11-18 UTC · LEGACY ARCHIVE NOTE</span>
+    <h2 style="margin:0.5rem 0;">Legacy Nov 18 Dev-Blog Archive (Explicitly Dated)</h2>
+    <p style="color:var(--muted);">All earlier articles under <code>/occupant-killer-devblog/</code> (<code>exacto-sim-ak-rebuild</code>, <code>armory-and-studio-renders</code>, <code>handoff-and-level-art</code>, <code>pause-verify-blueprint</code>, <code>portal-launch-and-mobile</code>) are preserved strictly as <strong>2026-11-18 UTC historical milestones</strong> — not current December renders.</p>
+  </article>
+</div>
+<footer>&copy; 2026 Photon Bounce Studio &middot; 3D Asset Production &amp; AI Automation &middot; <a href="mailto:hello@photon-bounce.com">hello@photon-bounce.com</a></footer>
+</body>
+</html>

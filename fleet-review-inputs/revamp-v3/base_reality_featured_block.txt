@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Base Reality — Open Quantum &amp; Simulation Lab | Photon Bounce</title>
+<style>
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; max-width:100vw; overflow-x:hidden; background:#070b12; color:#e8eef8; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55; }
+.br-card { background:linear-gradient(135deg,#070b14 0%,#101d35 60%,#0a1929 100%); color:#e8eef8; border:1px solid #24344f; border-radius:16px; padding:28px 24px; margin:24px auto; max-width:1120px; }
+.br-pill { display:inline-block; padding:6px 10px; border-radius:8px; background:#0f172a; border:1px solid #24344f; font-size:13px; }
+.br-btn { display:inline-flex; align-items:center; min-height:44px; padding:10px 18px; border-radius:10px; font-weight:800; text-decoration:none; font-size:14px; }
+</style>
+</head>
+<body>
+<section id="featured-base-reality" class="br-card">
+  <div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35);margin-bottom:10px;">
+    Featured Open Science &middot; Photon Bounce Research
+  </div>
+  <h1 style="margin:0 0 8px;font-size:clamp(22px,3.2vw,32px);line-height:1.2;color:#f8fafc;">
+    BASE REALITY &mdash; What Is Reality Actually Made Of?
+  </h1>
+  <p style="margin:0 0 14px;color:#cbd5e1;max-width:74ch;font-size:15.5px;line-height:1.6;">
+    Reproducible, pre-registered quantum experiments on <strong>PennyLane &amp; Qiskit Aer</strong> alongside hardware-entropy baselines. Every protocol is locked before execution and null results are reported plainly as nulls.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+    <span class="br-pill"><strong>BR-EXP-001:</strong> 6M-bit RNG &middot; Clean Null</span>
+    <span class="br-pill"><strong>BR-EXP-002:</strong> 4-Qubit Grover &middot; Dual-Sim Match</span>
+    <span class="br-pill"><strong>BR-EXP-004:</strong> Bell-CHSH &middot; S = 2.823 (800k shots)</span>
+    <span class="br-pill"><strong>BR-EXP-005:</strong> Double-Slit Quantum Eraser &middot; 3M shots</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <a class="br-btn" href="/base-reality/" style="background:#38bdf8;color:#05111e;">Explore Base Reality Portal &rarr;</a>
+    <a class="br-btn" href="/base-reality/#fleet-chat" style="background:#162033;color:#e8eef8;border:1px solid #334155;">Ask the Fleet Brain</a>
+    <a class="br-btn" href="/base-reality/#submit-proposal" style="background:#22c55e;color:#052e16;">Submit an Experiment / Join Updates</a>
+  </div>
+</section>
+</body>
+</html>
