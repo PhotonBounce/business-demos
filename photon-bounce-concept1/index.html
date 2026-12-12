@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photon Bounce | 3D Model Store &amp; AI / Web / 3D Studio</title>
+<meta name="description" content="Photon Bounce — Choose your lane: buy production-ready PBR 3D models (AK-47, Fort-12, T-64BV & tactical assets) or hire our AI, Web App & 3D/AR Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b12;--panel:#0e1523;--card:#131d2f;--ink:#f4f7fb;--mute:#94a3b8;--line:#1f2e47;--cyan:#38bdf8;--amber:#f59e0b;--ok:#22c55e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
+header{position:sticky;top:0;z-index:40;background:rgba(7,11,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.brand{font:700 20px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--amber))}
+nav{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.cart-btn{background:var(--ink);color:#070b12;border:0;border-radius:99px;padding:8px 15px;font:700 12px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.cart-btn:hover{background:var(--cyan)}
+.badge{background:#ef4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px}
+.hero{padding:clamp(36px,6vw,68px) 0 34px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:5px 13px;border-radius:99px;margin-bottom:16px}
+.hero h1{font:700 clamp(32px,5vw,58px)/1.06 "Space Grotesk",sans-serif;margin:0 0 12px;letter-spacing:-.03em}
+.hero p{color:var(--mute);max-width:680px;margin:0 auto;font-size:16px}
+/* DUAL-DOOR SPLIT GATEWAY */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 48px}
+.door{background:linear-gradient(180deg,var(--card),var(--panel));border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-4px)}
+.door.shop:hover{border-color:var(--cyan)}
+.door.studio:hover{border-color:var(--amber)}
+.door small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.door.shop small{color:var(--cyan)}
+.door.studio small{color:var(--amber)}
+.door h2{font:700 clamp(24px,3vw,34px)/1.12 "Space Grotesk",sans-serif;margin:0}
+.door p{margin:0;color:var(--mute);font-size:14px}
+.door ul{margin:4px 0 10px;padding-left:18px;color:#cbd5e1;font-size:14px;display:grid;gap:5px}
+.door-cta{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btn-c{background:var(--cyan);color:#06121f;border:0;border-radius:99px;padding:11px 20px;font:700 13px Inter;cursor:pointer;display:inline-flex;align-items:center}
+.btn-a{background:var(--amber);color:#140d02;border:0;border-radius:99px;padding:11px 20px;font:700 13px Inter;cursor:pointer;display:inline-flex;align-items:center}
+.btn-g{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:11px 18px;font:600 13px Inter;cursor:pointer;display:inline-flex;align-items:center}
+.btn-g:hover{border-color:var(--mute)}
+section{padding:clamp(44px,6vw,78px) 0;border-top:1px solid var(--line)}
+.sec-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+.sec-hd small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.sec-hd.studio small{color:var(--amber)}
+.sec-hd h2{font:700 clamp(26px,3.6vw,40px)/1.1 "Space Grotesk",sans-serif;margin:0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;background:radial-gradient(circle at 30% 25%,#1e3a5f,#0a1220);display:grid;place-items:center;padding:16px;text-align:center;border-bottom:1px solid var(--line);position:relative}
+.thumb .tag{position:absolute;top:10px;left:10px;background:rgba(7,11,18,.82);color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid rgba(56,189,248,.3)}
+.thumb .spec{font:700 22px/1.15 "Space Grotesk",sans-serif;color:#e2e8f0}
+.thumb .subspec{font-size:12px;color:var(--mute);margin-top:6px}
+.cbody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cbody h3{margin:0;font:700 18px "Space Grotesk",sans-serif}
+.cbody p{margin:0;font-size:13px;color:var(--mute)}
+.cfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font:700 18px Inter;color:var(--ink)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc h3{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif;color:var(--amber)}
+.svc p{margin:0;font-size:13px;color:var(--mute)}
+/* LITE CLICK-TO-PLAY VIDEO FACADE (0 KB YouTube JS until clicked!) */
+.reel-box{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:center}
+.facade{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.facade img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.facade .play-btn{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(245,158,11,.94);color:#111;border:0;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.contact-bar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:26px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:12px;text-align:center}
+/* Cart Drawer */
+.dbg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none}.dbg.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease}.drawer.open{transform:translateX(0)}
+.dhd{padding:18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.dhd h3{margin:0;font:700 19px "Space Grotesk",sans-serif}
+.dbd{padding:14px 18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.citem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.dft{padding:16px 18px;border-top:1px solid var(--line);background:var(--bg)}
+.chk-in{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 11px;border-radius:7px;font:13px Inter;margin-top:8px}
+.ok-box{background:rgba(34,197,94,.12);border:1px solid var(--ok);color:#dcfce7;padding:12px;border-radius:8px;font-size:13px}
+@media(max-width:860px){.doors,.reel-box{grid-template-columns:1fr}nav a:not(.keep){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><span class="dot"></span>Photon Bounce</a>
+  <nav>
+    <a class="keep" href="#shop-3d">3D Model Store</a>
+    <a class="keep" href="#services">Services Studio</a>
+    <a href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/" target="_blank" rel="noopener">3D Arena</a>
+    <a href="https://photon-bounce.com/base-reality/" target="_blank" rel="noopener">Base Reality</a>
+    <button class="cart-btn" id="openCart" type="button">3D Cart <span class="badge" id="cartCount">0</span></button>
+  </nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="pill">Concept 1 — Dual-Door Split &bull; Ultra-Fast (&lt;25 KB HTML &bull; 0 Eager Video Embeds)</div>
+    <h1>Two Lanes. Zero Bloat.<br>Pick What You Need.</h1>
+    <p>Photon Bounce is now split cleanly into two focused destinations: our <b>3D Model Store &amp; Arena</b> for instant game-ready PBR assets, and our <b>AI, Web &amp; 3D Services Studio</b> for custom builds.</p>
+  </div>
+
+  <div class="doors">
+    <div class="door shop">
+      <small>Lane 1 &bull; Digital Storefront</small>
+      <h2>3D Model Store &amp; Arena</h2>
+      <p>Game-ready, PBR-textured weapons, armored vehicles, and environments built in-house for Unreal, Unity, and Three.js.</p>
+      <ul>
+        <li>AK-47, Fort-12 Pistol, T-64BV Main Battle Tank &amp; Tactical Props</li>
+        <li>Clean topology, 4K/8K PBR maps, GLB / FBX / OBJ / Blender files</li>
+        <li>Instant cart checkout + live interactive inspection in 3D Arena</li>
+      </ul>
+      <div class="door-cta">
+        <a class="btn-c" href="#shop-3d">Browse 3D Models &rarr;</a>
+        <a class="btn-g" href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/" target="_blank" rel="noopener">Open 3D Arena</a>
+      </div>
+    </div>
+
+    <div class="door studio">
+      <small>Lane 2 &bull; Custom Engineering Studio</small>
+      <h2>AI, Web &amp; 3D Services Studio</h2>
+      <p>Rapidly shipped custom web apps, autonomous AI agents, voice/chat receptionists, and interactive 3D/AR experiences for founders.</p>
+      <ul>
+        <li>Autonomous AI Workflows, Voice Receptionists &amp; Custom SaaS</li>
+        <li>High-Speed Web Apps, E-Commerce &amp; Local Business Modernization</li>
+        <li>Real-Time WebGL / Three.js Product Configurators &amp; AI Video</li>
+      </ul>
+      <div class="door-cta">
+        <a class="btn-a" href="#services">Explore Services &rarr;</a>
+        <a class="btn-g" href="#contact">Start a Project</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="shop-3d"><div class="wrap">
+  <div class="sec-hd">
+    <div><small>Lane 1 &bull; Production-Ready PBR Assets</small><h2>3D Model Store &amp; Portfolio</h2></div>
+    <a class="btn-g" href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/" target="_blank" rel="noopener">Inspect Live in 3D Arena &rarr;</a>
+  </div>
+  <div class="grid-3" id="modelGrid"></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-hd studio">
+    <div><small>Lane 2 &bull; Custom Engineering &amp; Creative Tech</small><h2>AI, Web &amp; 3D Services Studio</h2></div>
+    <a class="btn-a" href="#contact">Book Discovery Call &rarr;</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc"><h3>AI Agents &amp; Voice Automation</h3><p>24/7 inbound AI receptionists, lead qualification pipelines, custom RAG knowledge assistants, and multi-agent operational fleets.</p></div>
+    <div class="svc"><h3>High-Speed Web Apps &amp; E-Commerce</h3><p>Ultra-fast conversion-focused websites, WooCommerce/Stripe storefronts, interactive AI estimators, and modern SaaS dashboards.</p></div>
+    <div class="svc"><h3>3D / WebGL / AR Experiences</h3><p>Interactive 3D product viewers, game-ready PBR asset production, Unreal/Three.js scenes, and custom virtual showrooms.</p></div>
+    <div class="svc"><h3>AI Media &amp; Show Production</h3><p>Automated voiceover pipelines, consistent character visual direction, vertical Shorts factories, and branded video campaigns.</p></div>
+  </div>
+
+  <div class="reel-box">
+    <div>
+      <small style="color:var(--amber);font-weight:700;letter-spacing:.12em;text-transform:uppercase">Consolidated Studio Reel (On-Demand)</small>
+      <h3 style="margin:6px 0 8px;font:700 22px 'Space Grotesk',sans-serif">Zero Eager YouTube Bloat</h3>
+      <p style="margin:0;color:var(--mute);font-size:14px">Instead of loading 15 heavy YouTube players at once (12–18 MB of JS), the studio reel loads <b>0 KB</b> of YouTube scripts until you click Play.</p>
+    </div>
+    <div class="facade" id="reelFacade" role="button" tabindex="0" aria-label="Play Photon Bounce Studio Reel">
+      <img src="https://i.ytimg.com/vi/R8pYSE1T3yw/hqdefault.jpg" alt="Studio Showreel Preview" loading="lazy">
+      <button class="play-btn" type="button" aria-label="Play video">&#9654;</button>
+    </div>
+  </div>
+
+  <div class="contact-bar" id="contact">
+    <div>
+      <h3 style="margin:0 0 4px;font:700 22px 'Space Grotesk',sans-serif">Ready to build or license custom 3D assets?</h3>
+      <p style="margin:0;color:var(--mute);font-size:14px">Direct founder engineering — fast turnaround, transparent pricing.</p>
+    </div>
+    <a class="btn-a" href="mailto:hello@photon-bounce.com?subject=Photon%20Bounce%20Project%20Inquiry">hello@photon-bounce.com &rarr;</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">&copy; <span id="yr"></span> Photon Bounce Studio &bull; 3D Model Store &amp; AI/Web/3D Engineering.</div></footer>
+
+<div class="dbg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-label="3D Store Cart">
+  <div class="dhd"><h3>3D Store Cart</h3><button class="btn-g" style="padding:5px 11px" id="closeCart" type="button">&times;</button></div>
+  <div class="dbd" id="cartBody"></div>
+  <div class="dft" id="cartFoot"></div>
+</aside>
+
+<script>
+const MODELS = [
+  {id:"ak47-pbr", name:"AK-47 Tactical Rifle (PBR)", tag:"Hero Weapon", spec:"24K Tris • 4K PBR", sub:"GLB / FBX / OBJ + Working Internals", desc:"Game-ready AK-47 with stamped steel receiver, wood furniture, removable magazine, and clean UV layout.", price:49},
+  {id:"fort12-pbr", name:"Fort-12 Service Pistol (PBR)", tag:"Sidearm", spec:"32K Tris • 4K PBR", sub:"GLB / FBX / OBJ + Bump & Roughness", desc:"Ukrainian Fort-12 pistol with crisp slide serrations, engraved markings, and calibrated metallic/roughness PBR maps.", price:35},
+  {id:"t64bv-pbr", name:"T-64BV Main Battle Tank", tag:"Armored Vehicle", spec:"HD Skin • UDIM PBR", sub:"GLB / FBX + ERA Reactive Armor", desc:"Full T-64BV tank with Kontakt-1 ERA bricks, turret details, tracks, and high-res weathered battlefield materials.", price:89},
+  {id:"hostomel-pack", name:"Hostomel Hangar & Runway Kit", tag:"Environment", spec:"Modular PBR Pack", sub:"GLB / FBX • Unreal & Three.js Ready", desc:"Modular Eastern European airfield hangar, tarmac, barriers, and lighting props built for tactical shooters.", price:65},
+  {id:"fpv-drone-pbr", name:"FPV Fiber-Optic Drone Kit", tag:"Tactical Prop", spec:"14K Tris • 4K PBR", sub:"GLB / FBX + Animated Rotors", desc:"Compact quadcopter FPV drone with carbon-fiber arms, camera gimbal, and separated rotor meshes.", price:29},
+  {id:"ok-bundle", name:"Occupant Killer Complete Pack", tag:"Bundle • Save 30%", spec:"All 5 Hero Assets", sub:"Commercial Indie License Included", desc:"Complete bundle: AK-47, Fort-12, T-64BV, Hostomel Kit, and FPV Drone with lifetime updates.", price:185}
+];
+
+let cart = JSON.parse(localStorage.getItem('pb_3d_cart_v1') || '[]');
+const grid = document.getElementById('modelGrid');
+MODELS.forEach(m => {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `<div class="thumb"><span class="tag">${m.tag}</span><div><div class="spec">${m.spec}</div><div class="subspec">${m.sub}</div></div></div>`
+    + `<div class="cbody"><h3>${m.name}</h3><p>${m.desc}</p><div class="cfoot"><span class="price">$${m.price}</span><button class="btn-c" type="button" data-id="${m.id}">+ Add to Cart</button></div></div>`;
+  grid.appendChild(el);
+});
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const m = MODELS.find(x => x.id === b.dataset.id);
+  const ex = cart.find(x => x.id === m.id);
+  if (ex) ex.qty++; else cart.push({id:m.id, name:m.name, price:m.price, qty:1});
+  saveCart(); openDrawer();
+});
+
+const drawer = document.getElementById('drawer'), dbg = document.getElementById('dbg');
+function openDrawer(){drawer.classList.add('open');dbg.classList.add('open');renderCart();}
+function closeDrawer(){drawer.classList.remove('open');dbg.classList.remove('open');}
+document.getElementById('openCart').onclick = openDrawer;
+document.getElementById('closeCart').onclick = closeDrawer;
+dbg.onclick = closeDrawer;
+function saveCart(){localStorage.setItem('pb_3d_cart_v1', JSON.stringify(cart)); renderCart();}
+function renderCart(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,x)=>s+x.qty, 0);
+  const cb = document.getElementById('cartBody'), cf = document.getElementById('cartFoot');
+  if (!cart.length){cb.innerHTML='<p style="color:var(--mute);text-align:center;margin-top:32px">Your 3D cart is empty. Add any PBR model or bundle to test checkout.</p>'; cf.innerHTML=''; return;}
+  cb.innerHTML = cart.map((x,i)=>`<div class="citem"><div><b style="font-size:13px">${x.name}</b><div style="font-size:12px;color:var(--mute)">Qty ${x.qty} &bull; Instant Digital Download</div></div><div style="text-align:right"><b>$${x.price*x.qty}</b><br><button class="btn-g" style="padding:2px 8px;font-size:11px;margin-top:4px" data-rm="${i}">Remove</button></div></div>`).join('');
+  cb.querySelectorAll('button[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);saveCart();});
+  const tot = cart.reduce((s,x)=>s+x.price*x.qty, 0);
+  cf.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:8px"><span>Total</span><span>$${tot}</span></div>`
+    + `<form id="pbChk"><input class="chk-in" required name="email" type="email" placeholder="Email for Instant GLB/FBX Download Link"><button class="btn-c" style="width:100%;justify-content:center;margin-top:10px" type="submit">Complete Test Checkout ($${tot})</button></form>`;
+  document.getElementById('pbChk').onsubmit = e => {
+    e.preventDefault();
+    const oid = 'PB3D-' + Math.floor(100000 + Math.random()*900000);
+    cart = []; localStorage.setItem('pb_3d_cart_v1','[]'); document.getElementById('cartCount').textContent = '0';
+    cb.innerHTML = `<div class="ok-box"><b>Test Order ${oid} Confirmed!</b><br>Instant GLB/FBX license link ready. Wire directly to Stripe Checkout on live deploy.</div>`;
+    cf.innerHTML = `<button class="btn-g" style="width:100%;justify-content:center" onclick="closeDrawer()">Done</button>`;
+  };
+}
+renderCart();
+
+// On-demand click-to-play facade (loads 0 KB YouTube JS until user clicks)
+document.getElementById('reelFacade').onclick = function(){
+  this.innerHTML = '<iframe style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/R8pYSE1T3yw?autoplay=1&rel=0"></iframe>';
+};
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
