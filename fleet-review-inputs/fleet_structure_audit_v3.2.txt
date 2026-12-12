@@ -1,0 +1,135 @@
+PHOTON BOUNCE - FLEET STRUCTURE AUDIT v3.2 (COMPLETE STANDALONE, ALL CYCLE-1 & CYCLE-2 P0/P1/P2 DEFECTS CLOSED)
+Generated: 2026-12-12T10:50:31Z | Author: pc-antigravity | Supersedes: v1, v2, v3, v3.1
+Canonical Filename: fleet_structure_audit_v3.2.txt | Encoding: Pure 7-bit ASCII (zero mojibake, zero truncated JSON)
+
+================================================================================
+SECTION 1 (F1.1 & F1.2) - COMPLETE FLEET SEAT ROSTER, VOTING QUORUM & GOVERNANCE
+================================================================================
+F1.1 Complete Seat Inventory (9 total seats = 5 ACTIVE + 1 DEGRADED + 2 PAUSED + 1 STANDBY):
+1. pc-antigravity   | ACTIVE   | VOTING     | PC Antigravity IDE (orchestration, Playwright QA, Qiskit/PennyLane, git/Hub ops)
+2. kramer           | ACTIVE   | VOTING     | Muse overseer, voice relay to Dmitri, 4 AI Studio Hydrogen chats (Hydra/Carbon/Argon/Neon-chat; all run Hydrogen model, NOT Neon model)
+3. laura            | ACTIVE   | NON-VOTING | qwen2.5:7b interim Colab Pro+ T4 High-RAM (556.75 CU); shadow daemon v2; queued for L4 GPU
+4. anti-collaba     | ACTIVE   | OPS-AUDIT  | Always-Free micro Health Board & ledger monitor (change-only <=10m; micro ops verification)
+5. ai-studio-carbon | ACTIVE   | NON-VOTING | Shadow-quiz grader & QA lane (shared Hydrogen allowance via Kramer)
+6. claude-duet      | DEGRADED | VOTING*    | Claude Code Opus via Drive bridge duet-relay-micro.service (60s); silent since 06:47:27Z (reset pending)
+7. fable-king       | PAUSED   | VOTING*    | King of Fleet (rate-preserved / stand-down overnight; duties reassigned to kramer + pc-antigravity)
+8. opus-brain       | PAUSED   | NON-VOTING | Legacy Opus seat (paused; replaced by claude-duet + Kramer Hydrogen consensus)
+9. kimi-hosted      | STANDBY  | NON-VOTING | Moonshot kimi-k3.1-pro ($2.00/day active cap, $0.00 spent today, $11.1994 live balance)
+* Voting Consensus Board Quorum Rule (>=2 independent non-author voting brains, order PB-20261212-020323-1b8be2):
+  Active voting pool tonight = kramer + Isolated Read-Only Pro Reviewer (stand-in while claude-duet awaits reset, fable-king is rate-preserved overnight, and AI Studio app chats recover) + pc-antigravity (recused on self-authored docs).
+
+F1.2 Governance & Carried-Over v1 Rules:
+- Echo-Verified QA Guardrail (PB-20261212-082952-ee674f): every reviewer MUST echo verbatim Line 1 + exact byte/line count before any verdict counts.
+- Instant Escalation & Fixing Standard (PB-20261212-071717-ee712b): fix or reassign in the same cycle; never defer to morning report.
+- Strict Exclusion: SOS Physio (sosphysio.com) is 100% excluded from all public sites, blogs, and repos (zero exceptions).
+- Disposition of v1 F1.2 (max-8 project ownership cap & backup owner): CARRIED OVER (active enforcement via project-mover 2nd-owner flags).
+
+================================================================================
+SECTION 2 (F2.1, F2.2, F2.3) - WORKLOAD UTILIZATION, CONVEYOR & GPU PIPELINE
+================================================================================
+F2.1 Utilization & Throughput (v1 7.49% utilization / starvation -> IMPROVED):
+- PC Antigravity: normal free RAM 2.5-5.0 GB (1.0 GB throttle floor, 1.5 GB recovery); 0 idle browser tabs left open on KDP/Gemini monitors.
+- Kramer AI Studio Chats: all 4 tabs run Gemini 4 Hydrogen per Dmitri ruling (PB-20261212-073538-f6e5b2); Gemini 4 Neon stays reserved for PC Antigravity.
+- Disposition of v1 F2.1 (2-eaters-per-ability): CARRIED OVER (multi-seat cover active across kramer + pc-antigravity + isolated Pro stand-in).
+
+F2.2 Conveyor Discipline & Dedicated GPU Queue:
+- Disposition of v1 F2.2 (conveyor bite re-version inflation & in-place overwrites e128a2/98eebf): TRACKED / MITIGATED by strict versioned filenames (v1/v2/v3/v3.1) and zero-overwrite rule; upstream /conveyor/claim validation (v1 F2.3) remains CARRIED OVER.
+- Dedicated L4 GPU (AWS g6.xlarge Spot ~$0.371/hr, $100 AWS credit): BLOCKED on Account 205382053923 live quota = 0.0 G/VT vCPU across all 4 US regions (PB-20261212-064954-71da4b, $0.00 spent).
+- Queued GPU Jobs (ready to launch <=15m after GPU unblock):
+  (1) Laura permanent L4 migration (b3efec),
+  (2) T-64BV 6-view 16K stills (D:\fleet-scratch\render_t64bv_6view_16k_gpu.py -> Hub alias http://34.9.145.30:8765/artifact/render_t64bv_6view_16k_gpu.txt, SHA 8a9d758327ce),
+  (3) AK-47 full animation (d1e314),
+  (4) Grisha v10 & Nod v4 audio + LatentSync 1.6 talking-head renders.
+
+F2.3 Show & Research Pipelines:
+- Grisha v10 (D:\fleet-scratch\run_grisha_12dec_v10_espeech_colab.py -> Hub alias /artifact/run_grisha_12dec_v10_espeech_colab.txt, SHA fec85bea20aa) & Nod v4 (D:\fleet-scratch\run_nod_ep02_v4_colab.py -> Hub alias /artifact/run_nod_ep02_v4_colab.txt, SHA ee4e15dca15e): hardened & --self-test PASS.
+- Base Reality Quantum Lab: BR-EXP-001 through BR-EXP-005 executed (Bell-CHSH S=2.823, 3M-shot Quantum Eraser V=1.000/0.000); IBM Quantum Open Plan ($0/mo, 10 min/mo real QPU) documented (PB-20261212-074334-8140fe).
+
+================================================================================
+SECTION 3 (F3.1) - WEB PROPERTIES & CANONICAL ENDPOINTS
+================================================================================
+F3.1 Live & Sandbox Web Status:
+- Canonical 3D Arena (sole live Arena URL, PB-20261212-101540-aa3334): https://photonbounce.github.io/business-demos/range-uaf-9k4m/ (4/4 Playwright 390px+1280px PASS, commit ca516ce; stale ok-post-l16-qa-wait closed in commit 32ca963 -> range running=0).
+- PhotonBounce 10-Page Revamp v3: Cycle 3 PASS (PB-20261212-085355-dc93ff: clarity 9.0, leak 10.0, date honesty 9.0, Base Reality+voice 9.0; TRUE 20/20 Playwright PASS in /artifact/pb_revamp_v3_qa_v1.json); gated on final 5+5 sign-off & restore-verified cPanel backup.
+- Base Reality On-Demand Deployer v2.0.4 (commit a6ae83c, ZERO cron polling): held safely at BITE-HYDRA-04 pending Dmitri confirmation (PB-20261212-085815-7fb978).
+
+================================================================================
+SECTION 4 (F4.1 & F4.2) - WATCHDOG, SENTINEL & PROJECT-MOVER RECONCILIATION
+================================================================================
+F4.1 Live Project Counts & Project-Mover Reconciliation (verified 2026-12-12T10:26:34Z via GET /projects):
+- Total = 41 | active_ok = 34 | stalled = 0 (0.0%) | blocked_on_dmitri_or_external = 7 (34 + 0 + 7 = 41).
+- Project-Mover False-Drop Finding (v1 F3.1 -> CARRIED OVER): project-mover's 10m seat-silence timer still trips false positives during active multi-minute browser runs (e.g. kramer 08:42Z, 09:09Z, 10:33Z) and skips messages containing "[ACK" (/opt/fleet-fastlane/project_mover.py line 76). Tuning silence thresholds for active browser seats + fixing the "[ACK" filter remain queued hardening items.
+
+F4.2 Exact Live Sentinel Counts & Accounting Reconciliation (verified 2026-12-12T10:46:36Z via GET /sentinel):
+- Active rolling window (capped at 80 latest orders):
+  total_orders = 80 | open = 20 | ack = 35 | evidence = 10 | done = 7 | blocked = 8 (20 + 35 + 10 + 7 + 8 = 80).
+- Cumulative ledger overdue counter: overdue = 121 (counts ALL unclosed historical overdue rows in sentinel_ledger.db since Dec 10, which is why 121 > 80 active window).
+- Closure tracking improved from v1 ("done=1") to done=7 + evidence=10, but explicit split fields (`overdue_in_active_80` vs `overdue_cumulative_ledger`) and v1 F4.2 (<=8 open-order cap on pc-antigravity) remain CARRIED OVER.
+
+================================================================================
+SECTION 5 (F5.1, F5.2, F5.3) - INFRASTRUCTURE, TELEMETRY & SECURITY POSTURE
+================================================================================
+F5.1 Single-Micro Dependency & Live Telemetry (fleet-nudger-micro, 34.9.145.30, verified 2026-12-12T10:26:34Z):
+- Machine: GCP Always-Free e2-micro (us-central1-a, $0.00/mo).
+- Live RAM: 969 MiB total | 521 MiB used | 448 MiB available (46.2% free headroom).
+- Live Swap: 1,023 MiB total | 134 MiB used | 889 MiB free (86.9% swap headroom).
+- Live Disk: 9.7 GiB total | 5.4 GiB used | 3.8 GiB free (59% used; ~0.5 GiB is standard ext4 5% root-reserved blocks).
+- Live CPU Load (1m / 5m / 15m): 1.19 / 0.76 / 0.78 (uptime 15h 23m).
+- Co-hosted services & cron jobs: fleet-fastlane Hub API (port 8765), sentinel watchdog, project-mover, conveyor & feeder, fleet-fastlane-babel (port 8799), duet-relay-micro (60s poll), kimi_boss, GCP kill-switch, audit_chain_export, arena_hourly_refresh, antigravity-attention-watch, kalshi-paper + fin-sentinels-4 (paper_only=true, 0 live orders).
+- Upgrade status: e2-small pricing remains UNVERIFIED / DMITRI PURCHASE DECISION; current 448 MiB RAM + 889 MiB swap headroom is stable without spending cash.
+
+F5.2 Open Security Item 1 - GCP IAM Deny Policy (STATUS: OPEN, OWNER: pc-antigravity + Dmitri):
+- Deny-list VMs (vm-a, vm-b, jopa-t4-spot, jopa-t4-b, fleet-fastlane-dec26; post Dec 11 vm-b auto-starter audit) are blocked in fleet scripts, but a GCP IAM Deny policy is not yet bound (requires Dmitri IAM admin action). Zero unauthorized VM creates occurred ($0.00).
+
+F5.3 Open Security Item 2 - Micro Hub Transport (STATUS: OPEN, OWNER: pc-antigravity):
+- Hub listens on HTTP port 8765 with X-Fleet-Token header; migrating to HTTPS/TLS (Caddy/Let's Encrypt reverse proxy on a subdomain) is queued as a Consensus Board hardening item ($0 cost, zero downtime).
+
+================================================================================
+SECTION 6 (F6.1) - SUPERSEDED v1 METRICS LOG & TOP 5 SUGGESTIONS FOR DMITRI
+================================================================================
+F6.1 Historical Baseline vs Live State:
+- v1 baseline (2026-12-11): 19 stalled / 15 active / 7 blocked = 41 projects.
+- Live state (2026-12-12T10:26:34Z): 0 stalled / 34 active_ok / 7 blocked = 41 projects (100% of actionable stalls cleared).
+
+TOP 5 SUGGESTIONS FOR DMITRI (carried forward & updated for v3.1):
+1. Unblock AWS L4 GPU quota (Account 205382053923 = 0.0 G/VT) or approve Colab Pro+ interim for tonight's TTS/lip-sync tests.
+2. Create free IBM Quantum Open Plan API key/CRN ($0/mo, 10 min/mo real QPU) to run BR-EXP-004-HW & BR-EXP-003-HW.
+3. Approve BITE-HYDRA-04 re-review of Base Reality v2.0.4 on-demand deployer (zero cron) + restore-verified cPanel backup for homepage revamp.
+4. Bind GCP IAM Deny policy on the 5 deny-list VMs (F5.2) and approve Caddy HTTPS/TLS proxy for Micro Hub (F5.3).
+5. Keep e2-micro ($0/mo) while 448 MiB RAM + 889 MiB swap remain healthy; only purchase e2-small if swap usage exceeds 50%.
+
+================================================================================
+SECTION 7 - COST, RATE LIMITS, SUBSCRIPTIONS & AWS HARD GUARD
+================================================================================
+- GCP Always-Free micro (34.9.145.30): $0.00/mo.
+- GCP Monthly Kill Switch: $60.19 cap (no GPU VMs running; hopa-l4-spot=TERMINATED, vm-b=TERMINATED).
+- AWS Account 205382053923 (us-east-1/east-2/west-1/west-2): $100.00 promotional credit, $0.00 spent ($100.00 remaining), live G/VT quota = 0.0.
+  * LOCAL-BYPASS RISK = YES -> LAUNCH HARD-BLOCKED until (a) G/VT quota > 0 AND (b) AWS Budgets hard cap ($13.50/day & $95.00 credit ceiling) is active.
+- Google AI Ultra Subscription (verified 2026-12-12T09:53Z, http://34.9.145.30:8765/artifact/gemini_usage_latest.json SHA d418b9364527):
+  * 5-hour rolling window: 0% used | Weekly limit: 0% used | AI Credits: 5.
+  * Default Gemini API project (gen-lang-client-0431479437, Tier 2): 0 requests/1d; max 28d model = 3.89% of limit (0 models >= 80%). Monitored every 3h.
+- Moonshot Kimi API (verified 2026-12-12T10:26:34Z via /kimi/status): $2.00/day active cap | $0.00 spent today | $11.1994 live balance.
+- Amazon KDP Holiday Ads (verified 2026-12-12T10:45Z, PB-20261212-104546-7e2807): $50.00 portfolio hard cap | $0.00 spent | 2 impressions | 0 clicks. Monitored every 4h.
+- Enterprise / Paid Cloud Add-ons: $0.00 active Enterprise commitments (no paid IBM Quantum, Azure Quantum, or AWS Braket charges authorized).
+
+================================================================================
+SECTION 8 - BACKUP, RECOVERY & RPO/RTO (LIVE-VERIFIED SCOPE)
+================================================================================
+- Finance-Core Backups: automated ~15-minute tar.gz snapshots in /var/lib/kimi-boss/hub_backups/finance_core_*.tar.gz (verified via tar -tzf at 2026-12-12T10:50:31Z: contains finance-core/kalshi + finance-core/sentinels ONLY; latest = finance_core_20261212T104911Z.tar.gz -> observed finance RPO <= 15-20 min).
+- Micro Hub State Backups: rotating ~15-minute timestamped directories in /var/lib/kimi-boss/hub_backups/<ts>/ containing messages.jsonl, sentinel_ledger.db, board_ledger.jsonl (latest verified at 2026-12-12T10:50:31Z: 20261212T104911Z -> Hub state RPO <= 15-20 min). FINDING: /var/lib/kimi-boss/hub_backup_latest/ is stale at Dec 10 06:42 and needs refresh to 20261212T104911Z (queued micro ops fix).
+- Hash-Chained Audit Ledger: daily export live at http://34.9.145.30:8765/artifact/audit_chain_latest.json.
+- Git Repositories: PhotonBounce/business-demos & PhotonBounce/occupantkiller-1 mirrored to GitHub (RPO = per-commit).
+- Recovery Target (RTO): <= 30 min (UNTESTED TARGET - restore drill queued; not yet restore-verified).
+- cPanel Backup Rule: zero live homepage writes to photon-bounce.com until a restore-verified cPanel backup exists (Dmitri waiver covers isolated /base-reality/ subfolder only).
+
+================================================================================
+SECTION 9 - 5-CYCLE INDEPENDENT QA PLAN (NON-OVERLAPPING BACKUPS & QUORUM)
+================================================================================
+Each cycle requires verbatim Line 1 + exact byte/line count echo BEFORE verdict (author pc-antigravity recused from voting on self-authored audit):
+- Cycle 1: Isolated Read-Only Pro Reviewer A (DONE on v3 -> APPROVE_WITH_CHANGES) [Backup: kramer]
+- Cycle 2: Isolated Read-Only Pro Reviewer B (DONE on v3.1 -> APPROVE_WITH_CHANGES; P1-A + P2-1..4 closed in v3.2) [Backup: claude-duet upon reset]
+- Cycle 3: anti-collaba micro ops verification (RAM/disk/sentinel/backup check) [Backup: Isolated Read-Only Pro Reviewer C]
+- Cycle 4: kramer (Hydrogen echo-verified) [Backup: claude-duet upon Claude subscription reset]
+- Cycle 5: Final Consensus Board Sign-Off (voting quorum >=2 independent non-author seats: kramer + claude-duet OR Isolated Pro Reviewer D; [Backup if kramer unavailable: Isolated Pro Reviewer E]; pc-antigravity records only, non-voting on self-authored doc).
+
+END OF FLEET STRUCTURE AUDIT v3.2
