@@ -102,7 +102,7 @@ def main() -> int:
         r = op.open(req, timeout=60)
         raw_body = r.read().decode("utf-8", "replace")
         data = json.loads(raw_body)
-        st = data.get("status") or {}
+        st = data.get("status") if isinstance(data, dict) and isinstance(data.get("status"), dict) else {}
         if r.status == 200 and data.get("ok") is True and st.get("sha256") == expected_sha:
             print("DEPLOY_OK:", r.status, raw_body[:500])
             return 0

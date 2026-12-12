@@ -1,9 +1,10 @@
 {
-  "version": "2.0.4",
-  "file": "base-reality-v2.0.1.tar.gz",
-  "sha256": "a01d39cb8de7cf5b8547b62edd704d3d7694fb8beb11f67694d59b3c31f152fb",
-  "bytes": 9944,
-  "built_utc": "2026-12-12T07:17Z",
+  "version": "2.0.5",
+  "tarball": "base-reality-v2.0.5.tar.gz",
+  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.5.tar.gz",
+  "tarball_sha256": "fe9714e64511caa8b72cf5be3a9b80063da29389f5e33399d5fe6197bfb653da",
+  "bytes": 10581,
+  "updated_utc": "2026-12-12T16:28:00Z",
   "contents": [
     "site/index.html",
     "site/.htaccess",
@@ -12,9 +13,5 @@
     "server/setup.sh",
     "site/api/deploy.php"
   ],
-  "tarball": "base-reality-v2.0.4.tar.gz",
-  "tarball_url": "https://raw.githubusercontent.com/PhotonBounce/business-demos/main/base-reality-release/base-reality-v2.0.4.tar.gz",
-  "tarball_sha256": "ed4cfa55914d08358993705c15f49e9027689ecd55b70d3f4175c5da35256501",
-  "updated_utc": "2026-12-12T08:55:12Z",
-  "notes": "v2.0.4 closes Hydra-03R final P0 + 2 P1s: staging requires api/deploy.php, tar gate '^[^-d]', 50MiB decompressed gzip-bomb cap, locked per-IP rate limiter."
+  "notes": "v2.0.5 closes all Consensus Board (2cc85a3b + a43c1e68) P1s: file-based tar gates (zero SIGPIPE fail-open), pre-swap deploy-status.json, -s + php -l staging gate, same-FS check, KEEP=3 retention, global rate-limit prune, clean manifest."
 }
