@@ -1,0 +1,90 @@
+<?php
+// Base Reality On-Demand Deploy Webhook v2.0.2 (ZERO cron polling!)
+// Hardened per Consensus Board BITE-HYDRA-01 (P5-P7):
+// - Timing-safe hash_equals() against sha256 stored outside webroot ($HOME/base-reality-private/config.php)
+// - File-backed auth rate limiter (max 5 failed attempts per 300s)
+// - Exclusive flock() deploy lock (prevents concurrent extract races)
+// - NEVER downloads unverified remote scripts (requires pre-installed $HOME/br-deploy/br_deploy.sh)
+// - Returns HTTP 500 on non-zero exit + calls opcache_reset() on success
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+  http_response_code(405);
+  echo json_encode(['ok' => false, 'error' => 'POST required']);
+  exit;
+}
+
+$home = dirname(__DIR__, 3);
+$privDir = $home . '/base-reality-private';
+$cfgFile = $privDir . '/config.php';
+if (!is_readable($cfgFile)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'private config missing']);
+  exit;
+}
+
+$rlFile = $privDir . '/deploy_ratelimit.json';
+$now = time();
+$rl = is_readable($rlFile) ? json_decode((string)@file_get_contents($rlFile), true) : null;
+if (!is_array($rl)) { $rl = ['fails' => []]; }
+$rl['fails'] = array_values(array_filter($rl['fails'] ?? [], function($t) use ($now) { return ($now - (int)$t) < 300; }));
+if (count($rl['fails']) >= 5) {
+  http_response_code(429);
+  echo json_encode(['ok' => false, 'error' => 'rate limited']);
+  exit;
+}
+
+$cfg = include $cfgFile;
+$expectedHash = is_array($cfg) ? trim((string)($cfg['deploy_token_sha256'] ?? '')) : '';
+$got = trim((string)($_SERVER['HTTP_X_BR_DEPLOY_TOKEN'] ?? ''));
+if ($expectedHash === '' || strlen($got) < 24 || !hash_equals($expectedHash, hash('sha256', $got))) {
+  $rl['fails'][] = $now;
+  @file_put_contents($rlFile, json_encode($rl), LOCK_EX);
+  http_response_code(403);
+  echo json_encode(['ok' => false, 'error' => 'unauthorized']);
+  exit;
+}
+
+$script = $home . '/br-deploy/br_deploy.sh';
+if (!is_file($script) || is_link($script) || !is_readable($script)) {
+  http_response_code(503);
+  echo json_encode(['ok' => false, 'error' => 'br_deploy.sh not staged']);
+  exit;
+}
+
+$lockFp = @fopen($privDir . '/deploy.lock', 'c');
+if (!$lockFp || !flock($lockFp, LOCK_EX | LOCK_NB)) {
+  http_response_code(409);
+  echo json_encode(['ok' => false, 'error' => 'deploy already in progress']);
+  exit;
+}
+
+$out = [];
+$rc = 1;
+if (function_exists('exec')) {
+  exec('HOME=' . escapeshellarg($home) . ' bash ' . escapeshellarg($script) . ' 2>&1', $out, $rc);
+} else {
+  flock($lockFp, LOCK_UN);
+  fclose($lockFp);
+  http_response_code(500);
+  echo json_encode(['ok' => false, 'error' => 'exec disabled on host']);
+  exit;
+}
+
+flock($lockFp, LOCK_UN);
+fclose($lockFp);
+
+if ($rc === 0 && function_exists('opcache_reset')) {
+  @opcache_reset();
+}
+if ($rc !== 0) {
+  http_response_code(500);
+}
+$st = @file_get_contents(dirname(__DIR__) . '/deploy-status.json');
+echo json_encode([
+  'ok' => ($rc === 0),
+  'rc' => $rc,
+  'status' => $st ? json_decode($st, true) : null,
+  'log_tail' => array_slice($out, -15),
+]);

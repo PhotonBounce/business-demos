@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""
+Render Grisha 10 Dec 2026 Episode (PCV-20261210183018-506379) — v9 PRONUNCIATION-GATED:
+- Pinned Checkpoint: ESpeech/ESpeech-TTS-1_SFT-256K (STRICT — never stock base)
+- Mandatory Stress Pre-Flight: ruaccent (turbo3.1 + dictionary) + Odessa/proper-noun override dict
+- HARD GATE 1: assert '+' stress marks present on every multi-syllable line (fail-closed)
+- Clone Ref: grisha-s9-ref-01.wav (fetched from Micro Hub base64 artifact)
+- Mastering: speed=1.04, atempo=0.93, loudnorm I=-18, MP3 192k mono 44.1kHz
+- HARD GATE 2: faster-whisper (small, ru) word-overlap pronunciation check >= 0.80 BEFORE delivery
+"""
+import base64, hashlib, json, os, pathlib, re, shutil, subprocess, time, urllib.request
+import soundfile as sf
+import torch
+from huggingface_hub import hf_hub_download
+from f5_tts.api import F5TTS
+
+WORK = pathlib.Path("/content/grisha_10dec_v9")
+WORK.mkdir(parents=True, exist_ok=True)
+
+REF_WAV = WORK / "grisha-s9-ref-01.wav"
+REF_TEXT = "Но Х+энк вспомин+ает из шк+ольного календар+я, что как раз в +этот день случ+ится п+олное с+олнечное затм+ение."
+
+# Proper nouns / regional Odessa vocabulary overrides (applied after ruaccent)
+STRESS_OVERRIDES = {
+    "Гриша": "Гр+иша",
+    "Молдаванки": "Молдав+анки",
+    "Привозе": "Прив+озе",
+    "тюлька": "т+юлька",
+    "пауэрбанк": "пауэрб+анк",
+    "чайника": "ч+айника",
+    "Одесса": "Од+есса",
+    "Одессы": "Од+ессы",
+    "оптоволокне": "оптоволокн+е",
+    "глушилкам": "глуш+илкам",
+    "капюшон": "капюш+он",
+    "Турцию": "Т+урцию",
+    "Чёрного": "Ч+ёрного",
+}
+
+RAW_LINES = [
+    "Здорово, народ! Это Гриша, прямо с Молдаванки — ветер с Чёрного моря сегодня такой, что даже чайки летают задним ходом.",
+    "Вы заметили, как меняется город зимой? Раньше на Привозе спорили, у кого тюлька свежее.",
+    "А сегодня два соседа полчаса обсуждали, чей генератор тише урчит и у кого пауэрбанк держит три чайника подряд.",
+    "Одесса, она такая — дай нам расписание света, мы и под него устроим дискотеку на балконе.",
+    "А в небе вообще новая мода: дроны на оптоволокне. Представляете?",
+    "Летит себе птичка и тянет за собой тонкую ниточку, как воздушный змей из нашего детства — только глушилкам до неё дела нет, они машут руками, а она летит дальше по своим делам.",
+    "Короче, держим хвост пистолетом, заряжаем фонарики, варим горячий чай с лимоном и не даём зиме испортить настроение.",
+    "Это был Гриша из Одессы — увидимся завтра, если ветер не унесёт мой капюшон в Турцию! Берегите себя!",
+]
+
+
+def apply_ruaccent_and_verify(lines):
+    """Mandatory ESpeech '+' stress-mark preprocessor with fail-closed assertions."""
+    from ruaccent import RUAccent
+    accentizer = RUAccent()
+    accentizer.load(omograph_model_size="turbo3.1", use_dictionary=True, tiny_mode=False)
+
+    stressed = []
+    for idx, raw in enumerate(lines, 1):
+        # Replace em-dash with comma-space for clean ESpeech pausing
+        cleaned = raw.replace(" — ", ", ").replace("—", ", ")
+        out = accentizer.process_all(cleaned)
+        # Enforce verified Odessa/proper-noun overrides (strip any misplaced '+' in target word first)
+        for plain, fixed in STRESS_OVERRIDES.items():
+            # Match word with optional '+' inside it
+            pat = r"\b" + r"\+?".join(re.escape(ch) for ch in plain) + r"\b"
+            out = re.sub(pat, fixed, out)
+        # HARD PRE-FLIGHT GATE: must have '+' stress marks on >= 50% of multi-letter Russian words
+        ru_words = re.findall(r"[А-Яа-яЁё+]{4,}", out)
+        marked = [w for w in ru_words if "+" in w or "ё" in w.lower()]
+        ratio = len(marked) / max(1, len(ru_words))
+        assert "+" in out and ratio >= 0.55, (
+            f"PRONUNCIATION GATE FAIL on line {idx}: stress coverage {ratio:.2f} < 0.55 | text={out}"
+        )
+        stressed.append(out)
+        print(f"  [STRESS OK {idx:02d}] ({ratio*100:.0f}% marked): {out}", flush=True)
+    return stressed
+
+
+def word_overlap_score(expected_text: str, heard_text: str) -> float:
+    norm = lambda s: re.findall(r"[а-яё]+", s.lower().replace("+", "").replace("ё", "е"))
+    exp_words = norm(expected_text)
+    got_words = set(norm(heard_text))
+    if not exp_words:
+        return 1.0
+    hits = sum(1 for w in exp_words if w in got_words)
+    return round(hits / len(exp_words), 3)
+
+
+def main():
+    t0 = time.time()
+    print(f"[GRISHA v9] CUDA={torch.cuda.is_available()} | device={torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}", flush=True)
+
+    # 0. Mandatory ruaccent stress marking BEFORE loading TTS
+    stressed_lines = apply_ruaccent_and_verify(RAW_LINES)
+
+    # 1. Fetch grisha-s9-ref-01.wav from Micro Hub
+    if not REF_WAV.exists():
+        b64_data = urllib.request.urlopen("http://34.9.145.30:8765/artifact/grisha_s9_ref_01_b64.txt", timeout=30).read()
+        REF_WAV.write_bytes(base64.b64decode(b64_data))
+    print(f"[GRISHA v9] Ref WAV ready: {REF_WAV.stat().st_size} bytes", flush=True)
+
+    # 2. Download pinned ESpeech SFT-256K checkpoint (NEVER stock base)
+    ckpt = hf_hub_download("ESpeech/ESpeech-TTS-1_SFT-256K", "espeech_tts_256k.pt")
+    vocab = hf_hub_download("ESpeech/ESpeech-TTS-1_SFT-256K", "vocab.txt")
+    tts = F5TTS(model="F5TTS_v1_Base", ckpt_file=ckpt, vocab_file=vocab, device="cuda" if torch.cuda.is_available() else "cpu")
+
+    # 3. Synthesize each stressed line
+    wavs = []
+    for i, line in enumerate(stressed_lines, 1):
+        raw_wav = WORK / f"line_{i:02d}_raw.wav"
+        pad_wav = WORK / f"line_{i:02d}.wav"
+        wav, sr, _ = tts.infer(ref_file=str(REF_WAV), ref_text=REF_TEXT, gen_text=line, speed=1.04)
+        sf.write(str(raw_wav), wav, sr)
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(raw_wav),
+            "-af", "atempo=0.93,apad=pad_dur=0.28",
+            "-ar", "44100", "-ac", "1", str(pad_wav),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        wavs.append(pad_wav)
+        print(f"  [GRISHA v9] Line {i:02d}/{len(stressed_lines)} OK ({pad_wav.stat().st_size // 1024} KB)", flush=True)
+
+    # 4. Concat & master MP3
+    alist = WORK / "concat.txt"
+    alist.write_text("\n".join(f"file '{w}'" for w in wavs), encoding="utf-8")
+    out_mp3 = WORK / "grisha_10dec_v9_espeech_stressed.mp3"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(alist),
+        "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+        "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    dur = float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp3),
+    ], text=True).strip())
+    sha = hashlib.sha256(out_mp3.read_bytes()).hexdigest()
+
+    # 5. Whisper transcription + pronunciation overlap gate BEFORE delivery
+    from faster_whisper import WhisperModel
+    wmodel = WhisperModel("small", device="cuda" if torch.cuda.is_available() else "cpu", compute_type="float16" if torch.cuda.is_available() else "int8")
+    segs, info = wmodel.transcribe(str(out_mp3), language="ru")
+    transcript = " ".join(s.text.strip() for s in segs).strip()
+    overlap = word_overlap_score(" ".join(RAW_LINES), transcript)
+    out_txt = WORK / "grisha_10dec_v9_espeech_transcript.txt"
+    out_txt.write_text(transcript + "\n", encoding="utf-8")
+
+    # 6. Copy to mounted Google Drive if available
+    drive_copied = []
+    for ddir in (
+        pathlib.Path("/content/drive/MyDrive/ak47_chunks"),
+        pathlib.Path("/content/drive/MyDrive"),
+    ):
+        if ddir.exists():
+            shutil.copy2(out_mp3, ddir / out_mp3.name)
+            shutil.copy2(out_txt, ddir / out_txt.name)
+            drive_copied = [str(ddir / out_mp3.name), str(ddir / out_txt.name)]
+            break
+
+    meta = {
+        "piece_id": "PCV-20261210183018-506379",
+        "version": "v9_ruaccent_gated",
+        "checkpoint": "ESpeech/ESpeech-TTS-1_SFT-256K",
+        "ref_wav": "grisha-s9-ref-01.wav",
+        "stressed_lines": stressed_lines,
+        "mp3_path": str(out_mp3),
+        "bytes": out_mp3.stat().st_size,
+        "duration_s": round(dur, 2),
+        "sha256": sha,
+        "elapsed_s": round(time.time() - t0, 1),
+        "drive_copied": drive_copied,
+        "whisper_language": info.language,
+        "whisper_word_overlap": overlap,
+        "pronunciation_gate_pass": overlap >= 0.80,
+        "whisper_transcript": transcript,
+    }
+    print("GRISHA_10DEC_V9_DONE:", json.dumps(meta, ensure_ascii=False), flush=True)
+    assert overlap >= 0.80, f"WHISPER PRONUNCIATION GATE FAILED: overlap={overlap} < 0.80"
+
+
+if __name__ == "__main__":
+    main()

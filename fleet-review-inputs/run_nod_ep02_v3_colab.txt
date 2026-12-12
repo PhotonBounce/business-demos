@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""
+Render The Nod Show — Episode 2 v3 (PCV-20261210222609-3497e8) — PRONUNCIATION-GATED:
+- Voice Engine: F5TTS(device='cuda'), nfe_step=64, cfg_strength=1.8, sway_sampling_coef=-0.8, speed=0.96
+- Clone Ref: http://34.9.145.30:8765/artifact/nod_approved_30s_clean.mp3 (first 12s clean clip)
+- HARD GATE 1: Explicit Whisper-verified ref_text (NEVER ref_text="") + assert len(ref_text) >= 20
+- HARD GATE 2: English phonetic text normalization (no em-dashes, no hyphenated numbers)
+- HARD GATE 3: Whisper English transcription word-overlap gate >= 0.85 BEFORE delivery
+"""
+import hashlib, json, os, pathlib, re, subprocess, time, urllib.request
+import soundfile as sf
+import torch
+from f5_tts.api import F5TTS
+
+WORK = pathlib.Path("/content/nod_ep02_v3")
+WORK.mkdir(parents=True, exist_ok=True)
+
+RAW_LINES = [
+    "Folks, big announcement. Effective five minutes ago, I just placed a one-hundred-forty-five-percent tariff on foreign reality.",
+    "Too many imported facts slipping past our borders without paying rent. By Tuesday morning, every single fact on this table will be proudly manufactured right here in my garage.",
+    "Uh, Boss—the inside seam tag on your red cap and the bottom of your mug both say Imported.",
+    "Fake stitching. Clearly tampered with by the previous guy's sewing machine.",
+    "Besides, that cap was assembled in spirit right here on Oak Street—which legally qualifies as heavy steel manufacturing under my new executive napkin.",
+    "Look at the numbers. Straight up. Historic altitude. Nobody has ever seen red marker travel north this fast.",
+    "Sir, the board is upside down.",
+    "In the Southern Hemisphere, that's a record surplus, sweetheart. Next question.",
+    "Problem solved. Total transparency. Tremendous math. Don't flip the page over—the back side is classified for national vibes.",
+]
+
+
+def normalize_en_for_f5tts(line: str) -> str:
+    """Eliminate em-dashes, smart quotes, and hyphenated number chains that trip F5-TTS prosody."""
+    s = line.replace("—", ", ").replace("–", ", ")
+    s = s.replace("\u2018", "'").replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
+    # Split multi-hyphen compounds (e.g. one-hundred-forty-five-percent -> one hundred forty five percent)
+    s = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
+def word_overlap_score(expected_text: str, heard_text: str) -> float:
+    norm = lambda s: re.findall(r"[a-z]+", s.lower())
+    exp_words = norm(expected_text)
+    got_words = set(norm(heard_text))
+    if not exp_words:
+        return 1.0
+    hits = sum(1 for w in exp_words if w in got_words)
+    return round(hits / len(exp_words), 3)
+
+
+def main():
+    t0 = time.time()
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"[NOD v3] CUDA={torch.cuda.is_available()} | {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}", flush=True)
+
+    # 1. Fetch nod_approved_30s_clean.mp3 and trim clean 12s WAV ref
+    ref_mp3 = WORK / "nod_approved_30s_clean.mp3"
+    ref_wav = WORK / "nod_ref_12s.wav"
+    if not ref_mp3.exists():
+        ref_mp3.write_bytes(urllib.request.urlopen("http://34.9.145.30:8765/artifact/nod_approved_30s_clean.mp3", timeout=30).read())
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(ref_mp3), "-t", "12", "-ar", "24000", "-ac", "1", str(ref_wav)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # 2. HARD GATE 1: Transcribe ref_wav with Whisper small so ref_text is NEVER empty
+    import whisper
+    wmodel = whisper.load_model("small", device=dev)
+    ref_res = wmodel.transcribe(str(ref_wav), language="en")
+    ref_text = normalize_en_for_f5tts((ref_res.get("text") or "").strip())
+    assert len(ref_text) >= 20, f"REF_TEXT GATE FAIL: transcribed ref_text too short ({ref_text!r})"
+    print(f"[NOD v3] Verified ref_text ({len(ref_text)} chars): {ref_text}", flush=True)
+
+    # 3. HARD GATE 2: Normalize all script lines for clean F5-TTS prosody
+    clean_lines = [normalize_en_for_f5tts(l) for l in RAW_LINES]
+
+    # 4. Synthesize each line with approved Nod F5-TTS settings + explicit ref_text
+    tts = F5TTS(device=dev)
+    wavs = []
+    for i, line in enumerate(clean_lines, 1):
+        raw_wav = WORK / f"line_{i:02d}_raw.wav"
+        pad_wav = WORK / f"line_{i:02d}.wav"
+        wav, sr, _ = tts.infer(
+            ref_file=str(ref_wav),
+            ref_text=ref_text,
+            gen_text=line,
+            nfe_step=64,
+            cfg_strength=1.8,
+            sway_sampling_coef=-0.8,
+            speed=0.96,
+        )
+        sf.write(str(raw_wav), wav, sr)
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(raw_wav),
+            "-af", "apad=pad_dur=0.35",
+            "-ar", "44100", "-ac", "1", str(pad_wav),
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        wavs.append(pad_wav)
+        print(f"  [NOD v3] Line {i:02d}/{len(clean_lines)} OK ({pad_wav.stat().st_size // 1024} KB)", flush=True)
+
+    # 5. Concat & master MP3
+    alist = WORK / "concat.txt"
+    alist.write_text("\n".join(f"file '{w}'" for w in wavs), encoding="utf-8")
+    out_mp3 = WORK / "nod_ep02_v3_voiced.mp3"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(alist),
+        "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+        "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    dur = float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(out_mp3),
+    ], text=True).strip())
+    sha = hashlib.sha256(out_mp3.read_bytes()).hexdigest()
+
+    # 6. HARD GATE 3: Whisper English transcription + word-overlap pronunciation gate
+    wres = wmodel.transcribe(str(out_mp3), language="en")
+    transcript = (wres.get("text") or "").strip()
+    overlap = word_overlap_score(" ".join(clean_lines), transcript)
+
+    meta = {
+        "piece_id": "PCV-20261210222609-3497e8",
+        "version": "v3_reftext_phonetic_gated",
+        "engine": "F5TTS (nfe=64, cfg=1.8, sway=-0.8, speed=0.96) + nod_approved_30s_clean.mp3",
+        "verified_ref_text": ref_text,
+        "mp3_path": str(out_mp3),
+        "bytes": out_mp3.stat().st_size,
+        "duration_s": round(dur, 2),
+        "sha256": sha,
+        "elapsed_s": round(time.time() - t0, 1),
+        "whisper_word_overlap": overlap,
+        "pronunciation_gate_pass": overlap >= 0.85,
+        "whisper_transcript": transcript,
+    }
+    print("NOD_EP02_V3_DONE:", json.dumps(meta, ensure_ascii=False), flush=True)
+    assert overlap >= 0.85, f"WHISPER PRONUNCIATION GATE FAILED: overlap={overlap} < 0.85"
+
+
+if __name__ == "__main__":
+    main()

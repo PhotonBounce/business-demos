@@ -1,0 +1,339 @@
+{
+  "ts_utc": "2026-12-12T07:20:58Z",
+  "pages": [
+    {
+      "page": "base_reality_featured_block.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/",
+        "/base-reality/#fleet-chat",
+        "/base-reality/#submit-proposal"
+      ]
+    },
+    {
+      "page": "dev-blog.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "Photon Bounce Dev Blog",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "index.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "AI Fleets, Web Apps & Business Automation",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/",
+        "/base-reality/",
+        "/base-reality/#submit-proposal"
+      ]
+    },
+    {
+      "page": "model-ak47.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "AK-47 Type 2 (Rigged 8K PBR)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-bmp2.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "BMP-2 Infantry Fighting Vehicle",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-bmp3.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "BMP-3 Infantry Fighting Vehicle",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-fort12.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "Fort-12 Service Pistol (Rigged + Cutaway)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-svd.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "SVD Dragunov Sniper Rifle (16K HD + PSO-1)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-t64bv.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "T-64BV Main Battle Tank (Hybrid 16K/32K)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "portfolio.html",
+      "viewport": "mobile_390",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 390,
+      "h1": "Photon Bounce 3D Model Portfolio & Store",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "base_reality_featured_block.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/",
+        "/base-reality/#fleet-chat",
+        "/base-reality/#submit-proposal"
+      ]
+    },
+    {
+      "page": "dev-blog.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "Photon Bounce Dev Blog",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "index.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "AI Fleets, Web Apps & Business Automation",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/",
+        "/base-reality/",
+        "/base-reality/#submit-proposal"
+      ]
+    },
+    {
+      "page": "model-ak47.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "AK-47 Type 2 (Rigged 8K PBR)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-bmp2.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "BMP-2 Infantry Fighting Vehicle",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-bmp3.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "BMP-3 Infantry Fighting Vehicle",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-fort12.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "Fort-12 Service Pistol (Rigged + Cutaway)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-svd.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "SVD Dragunov Sniper Rifle (16K HD + PSO-1)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "model-t64bv.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "T-64BV Main Battle Tank (Hybrid 16K/32K)",
+      "iframes": 1,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    },
+    {
+      "page": "portfolio.html",
+      "viewport": "desktop_1280",
+      "ok": true,
+      "overflowX": 0,
+      "scrollWidth": 1280,
+      "h1": "Photon Bounce 3D Model Portfolio & Store",
+      "iframes": 0,
+      "missingLocalLinks": [],
+      "brokenImgs": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "rootRelativeCrossSectionLinks": [
+        "/base-reality/"
+      ]
+    }
+  ],
+  "summary": {
+    "total_checks": 20,
+    "passed": 20,
+    "failed": 0,
+    "all_overflowX_zero": true
+  }
+}
