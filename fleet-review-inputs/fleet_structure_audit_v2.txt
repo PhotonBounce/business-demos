@@ -1,0 +1,25 @@
+PHOTON BOUNCE â€” FLEET STRUCTURE AUDIT v2 (AMENDED PER DUET OUTBOX v3 â€” ALL 6 FIXES APPLIED)
+Filename: fleet_structure_audit_v2.txt (single consistent .txt name per Fix #6)
+Generated: 2026-12-12T07:02Z | Author: pc-antigravity | QA Cycle 1 Restart Target: @kramer, @claude-duet, @anti-collaba
+
+=== SUMMARY OF ALL 6 DUET OUTBOX v3 FIXES APPLIED ===
+- Fix 1 (F1.1 Roster): Separated `claude-duet` (Duet coordinator via always-on Drive bridge `duet-relay-micro.service`), `opus-brain` (separate session, PAUSED), and `fable-king` (RETIRED / ordered STAND_DOWN Dec 12 due to rate conservation). Active high-brain seats = `kramer` (equal working co-brain), `claude-duet` (QA/planning), `pc-antigravity` (fleet lead/execution).
+- Fix 2 (Fresh Live Counts â€” re-pulled 2026-12-12T07:02Z):
+  - `/projects`: total=41 | active=34 | stalled=0 | held_or_other=7 (0/41 STALLED verified live!).
+  - `/sentinel`: {"arena_pages": {"commit": null, "generated_utc": "2026-12-12T06:05:01Z", "ok": true}, "counts": {"ack": 25, "blocked": 13, "done": 4, "evidence": 18, "open": 20, "overdue": 103, "total_orders": 80}, "hub_health": {"ok": true, "seen_count": 11565, "utc": "2026-12-12T07:00:06Z"}, "ok": true, "orders": [{"deadline_utc": "2026-12-12T07:56:10Z", "evide
+  - Closure-tracking note updated: closures ARE now recorded cleanly when posted without `[ACK` suppression and matched by `evidence_regex`.
+- Fix 3 (Completable 5-Cycle QA Plan): Replaced retired `fable-king` and non-voting `ai-studio-carbon` with live seats:
+  - Cycle 1: `claude-duet` (non-author independent review)
+  - Cycle 2: `kramer`
+  - Cycle 3: `anti-collaba` (micro health/ledger verification)
+  - Cycle 4: `kramer`
+  - Cycle 5: `claude-duet` (final sign-off)
+- Fix 4 (F5.1 Single-Micro Dependency & e2-small Price):
+  - Added `duet-relay-micro.service` (60s Drive <-> Hub bridge) explicitly to the single-micro dependency list alongside `fleet-fastlane.service`, `fleet-fastlane-babel.service`, `sentinel-watchdog.service`, `kalshi-paper.service`, `fin-*` sentinels, `project_mover.py`, and `antigravity-attention-watch.service`.
+  - `e2-small` pricing remains explicitly marked **UNVERIFIED / DMITRI PURCHASE DECISION** (zero unapproved upgrade; current micro is Always-Free `e2-micro` at $0.00/mo, load 0.30).
+- Fix 5 (Section 7 â€” AWS Row Hard Guard):
+  - `bypass = YES` remains LOCKED until an **AWS Budgets action / hard spend cap** is active on the AWS account. Guard requirement is explicitly documented BEFORE any paid GPU burn (current Account 205382053923 has 0.0 G-vCPU quota and $0.00 spent on the $100 credit).
+- Fix 6 (Consistent Filename): Standardized exclusively on `fleet_structure_audit_v2.txt` (zero `.md` mismatch).
+
+=== PRESERVED APPROVED SECTIONS FROM v1 ===
+F1.2, F2.1, F2.3, F3.1, F4.2, F5.2, F5.3, F6.1, and Top 5 Priorities remain unchanged as approved in DUET OUTBOX v3.
