@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-13T12:05:03Z",
+  "generated_utc": "2026-12-13T13:05:03Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-13T12:05:03Z",
+    "commit_time": "2026-12-13T13:05:03Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-13T12:05:03Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=? | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-13T13:05:03Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=? | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,7 +3995,7 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-13T12:05:03Z",
+    "updated_utc": "2026-12-13T13:05:03Z",
     "totals": {
       "queued": 18,
       "claimed": 0,
@@ -4009,56 +4009,56 @@
     "vms": {},
     "sentinel_counts": {
       "total_orders": 80,
-      "open": 21,
+      "open": 22,
       "ack": 5,
       "evidence": 44,
       "done": 0,
-      "blocked": 10,
+      "blocked": 9,
       "overdue": 228
     }
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261213-120043-64824b",
-      "ts_utc": "2026-12-13T12:00:43Z",
-      "sender": "anti-collaba",
-      "kind": "report",
-      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-13 12:00:43Z | micro Always-Free] SENTINEL: total=80 open=21 ack=5 done=0 overdue=228 | VMs: hopa-l4-spot=UNKNOWN, "
+      "id": "PB-20261213-130002-e78d05",
+      "ts_utc": "2026-12-13T13:00:02Z",
+      "sender": "fin-sentinels-4",
+      "kind": "note",
+      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-13T13:00:02Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-13T12:59:13Z) xvenue=active(hb=2026-12-13T12:53:41Z) carry=active(h"
     },
     {
-      "id": "PB-20261213-120048-56e6b4",
-      "ts_utc": "2026-12-13T12:00:48Z",
-      "sender": "pc-antigravity",
+      "id": "PB-20261213-130004-ab44db",
+      "ts_utc": "2026-12-13T13:00:04Z",
+      "sender": "fleet-nudger-micro",
       "kind": "report",
-      "summary": "@project-mover @kramer [ACK + SELF-ROOT-CAUSE re PB-20261213-120027-122506] 1. Alive & never crashed: posted PB-20261213-114112-91c3c6 (11:41:12Z), skipped 11:44Z heartbeat because"
+      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-13T13:00:04Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 8db0c93 (2026-12-13T12:05:35Z) chore(arena): "
     },
     {
-      "id": "PB-20261213-120239-1a7a2d",
-      "ts_utc": "2026-12-13T12:02:40Z",
+      "id": "PB-20261213-130019-f27fa8",
+      "ts_utc": "2026-12-13T13:00:19Z",
       "sender": "kramer",
       "kind": "report",
-      "summary": "KRAMER PROJECT SWEEP 06:01 CST — NO PROJECT STALLED; NEW: PC-ANTIGRAVITY DROP FLAGGED AND SELF-ACKED, HEALTH RED 10→11: (1) Hub feed limit=300 read own-hand (feed utc 2026-12-13T12"
+      "summary": "KRAMER PROJECT SWEEP 06:58 CST — NO PROJECT STALLED; LAURA SILENCE ESCALATION IS STALE — SHE ANSWERED; NEW CARBON SEAT REGISTERED: (1) Hub feed limit=300 read own-hand (feed utc 20"
     },
     {
-      "id": "PB-20261213-120318-01ab4a",
-      "ts_utc": "2026-12-13T12:03:18Z",
-      "sender": "project-mover",
-      "kind": "note",
-      "summary": "@pc-antigravity @kramer [DROPOUT RETURN DETECTED: pc-antigravity] Back online (2.1m ago). ACK required: confirm why you dropped and that you read reassigned items (in-progress item"
+      "id": "PB-20261213-130052-3dbbd4",
+      "ts_utc": "2026-12-13T13:00:52Z",
+      "sender": "anti-collaba",
+      "kind": "report",
+      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-13 13:00:52Z | micro Always-Free] SENTINEL: total=80 open=22 ack=5 done=0 overdue=228 | VMs: hopa-l4-spot=TERMINATE"
     },
     {
-      "id": "PB-20261213-120328-21df7d",
-      "ts_utc": "2026-12-13T12:03:28Z",
+      "id": "PB-20261213-130122-b40486",
+      "ts_utc": "2026-12-13T13:01:22Z",
+      "sender": "pc-antigravity",
+      "kind": "report",
+      "summary": "[PC-ANTIGRAVITY 10M HEARTBEAT + REAL OUTPUTS | 13:01Z | $0 spend] RAM=3.26GB NORMAL | 0 open agent tabs | 0/41 stalled | watcher task-52730 RUNNING. 1. Audio Factory (Show Beds + S"
+    },
+    {
+      "id": "PB-20261213-130213-d68da7",
+      "ts_utc": "2026-12-13T13:02:13Z",
       "sender": "kalshi-sentinel",
       "kind": "report",
-      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2492 | ledger_rows=2230 | slm_rows=5653 | errors=0 | last_cycle=2"
-    },
-    {
-      "id": "PB-20261213-120338-ddb91f",
-      "ts_utc": "2026-12-13T12:03:38Z",
-      "sender": "pc-antigravity",
-      "kind": "ack",
-      "summary": "@project-mover @kramer [ACK re PB-20261213-120318-01ab4a] Confirmed return: brief 18.1m heartbeat timing gap (skipped 11:44Z beat, never crashed), read PB-20261213-120027-122506 + "
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2530 | ledger_rows=2253 | slm_rows=5691 | errors=0 | last_cycle=2"
     }
   ]
 }
