@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 10px 16px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: #070e18;
   border-top: 1px solid rgba(56, 189, 248, 0.25);
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
@@ -149,35 +149,39 @@
 
 @media (max-width: 390px) {
   #${ROOT_ID}.ok-docked {
-    padding: 8px 16px;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
     gap: 16px;
   }
   #${ROOT_ID}.ok-docked .ok-actions-cluster {
-    gap: 20px;
+    gap: 18px;
   }
   .ok-joy-base {
-    width: 112px;
-    height: 112px;
+    width: 108px;
+    height: 108px;
   }
   .ok-joy-puck {
-    width: 50px;
-    height: 50px;
-    margin-left: -25px;
-    margin-top: -25px;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
   }
   .ok-btn-fire {
-    width: 68px;
-    height: 68px;
+    width: 66px;
+    height: 66px;
   }
   .ok-btn-reload {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
   }
 }
 
-@media (max-height: 440px) {
+@media (max-width: 340px) {
   #${ROOT_ID}.ok-docked {
-    padding: 6px 20px;
+    padding: 8px max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+    gap: 12px;
+  }
+  #${ROOT_ID}.ok-docked .ok-actions-cluster {
+    gap: 16px;
   }
   .ok-joy-base {
     width: 96px;
@@ -190,8 +194,35 @@
     margin-top: -22px;
   }
   .ok-btn-fire {
-    width: 62px;
-    height: 62px;
+    width: 60px;
+    height: 60px;
+  }
+  .ok-btn-reload {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-height: 440px) {
+  #${ROOT_ID}.ok-docked {
+    padding: 4px max(16px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+  #${ROOT_ID}.ok-docked .ok-actions-cluster {
+    gap: 18px;
+  }
+  .ok-joy-base {
+    width: 84px;
+    height: 84px;
+  }
+  .ok-joy-puck {
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+  }
+  .ok-btn-fire {
+    width: 58px;
+    height: 58px;
   }
   .ok-btn-reload {
     width: 48px;
@@ -492,16 +523,36 @@
     function getLayoutMetrics() {
       if (!state.mounted) return null;
       const rectObj = (el) => {
+        if (!el) return null;
         const r = el.getBoundingClientRect();
         return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
       };
-      return {
-        mode: state.mode,
-        viewport: { w: global.innerWidth, h: global.innerHeight },
+      const vw = global.innerWidth;
+      const vh = global.innerHeight;
+      const controls = {
         move: rectObj(joyBase),
         aim: rectObj(aimZone),
         fire: rectObj(fireBtn),
         reload: rectObj(reloadBtn),
+      };
+      const clippedControls = Object.entries(controls)
+        .filter(([, b]) => b && (b.x < 0 || b.y < 0 || (b.x + b.w) > vw || (b.y + b.h) > vh))
+        .map(([name, b]) => ({ name, box: b }));
+      const hudTopEl = document.getElementById('eveHudTop');
+      const hudBotEl = document.getElementById('eveHudBot');
+      const vwrapEl = document.getElementById('vwrap');
+      return {
+        mode: state.mode,
+        viewport: { w: vw, h: vh },
+        move: controls.move,
+        aim: controls.aim,
+        fire: controls.fire,
+        reload: controls.reload,
+        hudTop: rectObj(hudTopEl),
+        vwrap: rectObj(vwrapEl),
+        hudBot: rectObj(hudBotEl),
+        clippedControls,
+        allInViewport: clippedControls.length === 0,
       };
     }
 

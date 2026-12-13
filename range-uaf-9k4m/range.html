@@ -388,7 +388,7 @@ button.fire.safe{filter:grayscale(.7)}
 .ok-mobile-deck-slot{width:100%;box-sizing:border-box}
 .pb-arena-footer{width:100%;padding:8px 12px 12px;background:#060a10;border-top:1px solid rgba(56,189,248,0.18);box-sizing:border-box}
 .pb-arena-footer:empty{display:none}
-@media (max-width:640px){
+@media (max-width:640px), (max-height:440px){
   body.ok-mobile-mounted .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:clamp(210px,29dvh,250px)!important;min-height:210px!important}
   body.ok-mobile-mounted .eve-hud-top{padding:6px 8px;gap:4px}
   body.ok-mobile-mounted .eve-dd-field select{min-height:32px!important;padding:4px 8px!important;font-size:12px!important}
@@ -400,7 +400,11 @@ button.fire.safe{filter:grayscale(.7)}
   body.ok-mobile-mounted .pb-arena-footer{padding:4px 8px 8px}
 }
 @media (max-height:440px){
-  body.ok-mobile-mounted .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:150px!important;min-height:150px!important}
+  body.ok-mobile-mounted .eve-hud-top{padding:3px 8px;gap:3px}
+  body.ok-mobile-mounted .eve-dropdown-row{grid-template-columns:minmax(0,0.85fr) minmax(0,1.35fr) minmax(0,1.15fr);gap:4px}
+  body.ok-mobile-mounted .eve-dd-field select{min-height:30px!important;padding:2px 6px!important;font-size:11.5px!important}
+  body.ok-mobile-mounted .eve-banner-strip{display:none!important}
+  body.ok-mobile-mounted .vwrap:not(.maxi):not(.pseudo-fs):not(:fullscreen){height:clamp(140px,46dvh,200px)!important;min-height:140px!important}
 }
 </style>
 
