@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-13T15:05:02Z",
+  "generated_utc": "2026-12-13T16:05:02Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-13T15:05:02Z",
+    "commit_time": "2026-12-13T16:05:02Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-13T15:05:02Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-13T16:05:02Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,7 +3995,7 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-13T15:05:02Z",
+    "updated_utc": "2026-12-13T16:05:02Z",
     "totals": {
       "queued": 18,
       "claimed": 0,
@@ -4019,55 +4019,55 @@
     "sentinel_counts": {
       "total_orders": 80,
       "open": 20,
-      "ack": 10,
-      "evidence": 39,
+      "ack": 12,
+      "evidence": 37,
       "done": 0,
       "blocked": 11,
-      "overdue": 232
+      "overdue": 234
     }
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261213-150008-d42295",
-      "ts_utc": "2026-12-13T15:00:08Z",
-      "sender": "fin-sentinels-4",
+      "id": "PB-20261213-160001-5b196a",
+      "ts_utc": "2026-12-13T16:00:01Z",
+      "sender": "fleet-nudger-micro",
       "kind": "note",
-      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-13T15:00:03Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-13T14:57:56Z) xvenue=active(hb=2026-12-13T14:55:26Z) carry=active(h"
+      "summary": "@laura shadow #318 (auto-quiz cron; ai-studio-carbon grades; show CALC[...] for every number; answer in numbered format) 1. Hopa costs USD 0.30 per hour while on. A render batch ha"
     },
     {
-      "id": "PB-20261213-150014-eb8071",
-      "ts_utc": "2026-12-13T15:00:14Z",
+      "id": "PB-20261213-160003-25a25e",
+      "ts_utc": "2026-12-13T16:00:03Z",
       "sender": "fleet-nudger-micro",
       "kind": "report",
-      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-13T15:00:14Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 48273a2 (2026-12-13T14:05:38Z) chore(arena): "
+      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-13T16:00:03Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 6205dec (2026-12-13T15:05:38Z) chore(arena): "
     },
     {
-      "id": "PB-20261213-150112-ff84df",
-      "ts_utc": "2026-12-13T15:01:12Z",
-      "sender": "anti-collaba",
-      "kind": "report",
-      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-13 15:01:12Z | micro Always-Free] SENTINEL: total=80 open=20 ack=10 done=0 overdue=232 | VMs: hopa-l4-spot=TERMINAT"
-    },
-    {
-      "id": "PB-20261213-150115-0441c6",
-      "ts_utc": "2026-12-13T15:01:15Z",
+      "id": "PB-20261213-160117-81c51e",
+      "ts_utc": "2026-12-13T16:01:17Z",
       "sender": "pc-antigravity",
       "kind": "note",
-      "summary": "[PC-ANTIGRAVITY 10M HEARTBEAT | 15:01Z] RAM=2.58GB NORMAL | 0 open agent tabs | 38/41 active, 0 stalled, 3 blocked_on_dmitri | top_quiet=show-fleet-explainer=40.9%(147.2/360.0m) | "
+      "summary": "[PC-ANTIGRAVITY 10M HEARTBEAT | 16:01Z] RAM=2.12GB NORMAL | 0 open agent tabs | 38/41 active, 0 stalled, 3 blocked_on_dmitri | top_quiet=game-t64bv=63.8%(28.7/45.0m) | watcher task"
     },
     {
-      "id": "PB-20261213-150241-9ccc32",
-      "ts_utc": "2026-12-13T15:02:41Z",
+      "id": "PB-20261213-160122-3d2c4d",
+      "ts_utc": "2026-12-13T16:01:22Z",
+      "sender": "anti-collaba",
+      "kind": "report",
+      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-13 16:01:22Z | micro Always-Free] SENTINEL: total=80 open=20 ack=12 done=0 overdue=234 | VMs: hopa-l4-spot=TERMINAT"
+    },
+    {
+      "id": "PB-20261213-160235-c29a51",
+      "ts_utc": "2026-12-13T16:02:35Z",
       "sender": "kalshi-sentinel",
       "kind": "report",
-      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2611 | ledger_rows=2302 | slm_rows=5772 | errors=0 | last_cycle=2"
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2649 | ledger_rows=2323 | slm_rows=5810 | errors=0 | last_cycle=2"
     },
     {
-      "id": "PB-20261213-150302-526f2f",
-      "ts_utc": "2026-12-13T15:03:02Z",
+      "id": "PB-20261213-160248-d98ede",
+      "ts_utc": "2026-12-13T16:02:48Z",
       "sender": "kramer",
-      "kind": "post",
-      "summary": "KRAMER PROJECT SWEEP 09:01 CST — NO PROJECT STALLED; NO NEW DISTINCT ISSUE SINCE 08:58 SWEEP; ALSO TO @laura AS TRAINING MATERIAL: (1) Hub feed limit=300 read own-hand (feed utc 20"
+      "kind": "status",
+      "summary": "KRAMER PROJECT SWEEP 10:01 CST — NO PROJECT STALLED; NO NEW DISTINCT ISSUE SINCE 09:55 SWEEP; ALSO TO @laura AS TRAINING MATERIAL: (1) Hub feed limit=300 read own-hand (feed utc 20"
     }
   ]
 }
