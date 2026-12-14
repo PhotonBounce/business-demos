@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RB — Dynamic 3D Robot Band (v7.3 Articulating Singer Jaw + 5-Bar Mouth EQ + Vocal Rear EQ)</title>
+  <link rel="icon" href="data:," />
+  <title>RB v8.0 — Optimus Robot Band · Rishad 12-Piece Kit · Backing Divas · 5 Procedural Worlds</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -18,84 +19,101 @@
     #rb-err {
       display: none; position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
       z-index: 99; background: rgba(160, 20, 40, 0.92); color: #fff;
-      padding: 8px 14px; border-radius: 8px; font-size: 12px; max-width: 92vw;
+      padding: 6px 12px; border-radius: 8px; font-size: 11px; max-width: 92vw;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    /* Top HUD — ultra-slim floating pills */
     #hud-top {
-      position: fixed; top: 10px; left: 12px; z-index: 20;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      position: fixed; top: 8px; left: 10px; right: 10px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
       pointer-events: none;
     }
     .pill {
-      background: rgba(8, 13, 28, 0.62); backdrop-filter: blur(8px);
-      border: 1px solid rgba(115, 205, 255, 0.28);
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; letter-spacing: 0.04em; color: #d7ecff;
+      background: rgba(6, 11, 24, 0.52); backdrop-filter: blur(8px);
+      border: 1px solid rgba(115, 205, 255, 0.24);
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 10.5px; letter-spacing: 0.04em; color: #d7ecff;
       text-shadow: 0 1px 4px rgba(0,0,0,0.85);
     }
     .pill b { color: #5ce8ff; font-weight: 700; }
-    .pill.relay-on { border-color: #ff4fd8; color: #ffd4f6; }
-    .pill.relay-on b { color: #ff5fe0; }
 
+    /* Bite 7: Ultra-slim floating bottom text + tiny icons matching top HUD */
     #dock {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      z-index: 25; max-width: 97vw;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 25; max-width: 98vw;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
     body.stream-kiosk #dock { display: none; }
-    #status-line {
-      font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: #ffffff;
-      text-shadow: 0 0 10px rgba(70, 200, 255, 0.85), 0 1px 3px rgba(0,0,0,0.95);
-      background: rgba(6, 10, 22, 0.62); padding: 3px 12px; border-radius: 999px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 94vw;
+
+    /* Optional compact popover drawer for EQ / Stage / Cameras */
+    #drawer {
+      display: none; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+      background: rgba(6, 11, 24, 0.78); backdrop-filter: blur(12px);
+      border: 1px solid rgba(115, 205, 255, 0.28);
+      padding: 7px 12px; border-radius: 12px; max-width: 96vw;
+      font-size: 10.5px; color: #cfe8ff;
     }
-    .bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
-      background: rgba(7, 12, 24, 0.70); backdrop-filter: blur(10px);
-      border: 1px solid rgba(120, 195, 255, 0.24);
-      padding: 6px 8px; border-radius: 14px;
+    #drawer.open { display: flex; }
+    .drw-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .drw-label { color: #5ce8ff; font-weight: 700; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .eq-slider {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #b8dcff;
     }
-    .btn {
-      appearance: none; border: 1px solid rgba(130, 200, 255, 0.28);
-      background: rgba(18, 30, 56, 0.76); color: #e8f4ff;
-      font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 9px;
-      cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+    .eq-slider input[type="range"] {
+      width: 56px; height: 3px; accent-color: #38bdf8; cursor: pointer;
     }
-    .btn:hover { background: rgba(42, 76, 136, 0.88); border-color: rgba(120, 225, 255, 0.72); }
-    .btn.active {
-      background: linear-gradient(135deg, #00b4ff, #6b4dff);
-      border-color: #9be8ff; color: #fff;
-      box-shadow: 0 0 12px rgba(0, 190, 255, 0.45);
+    .chip {
+      appearance: none; background: transparent; color: #cfe8ff;
+      border: 1px solid rgba(120, 200, 255, 0.24); border-radius: 999px;
+      padding: 2px 7px; font-size: 10px; cursor: pointer; transition: all 0.12s ease;
     }
-    .btn.load-btn {
-      border-color: rgba(0, 235, 175, 0.58);
-      background: rgba(12, 62, 54, 0.82); color: #d8fff5;
+    .chip:hover { border-color: #7dd3fc; color: #fff; }
+    .chip.active { background: rgba(0, 180, 255, 0.28); border-color: #5ce8ff; color: #fff; }
+
+    /* Razor-thin scrubber line */
+    #scrub-row {
+      display: flex; align-items: center; gap: 7px;
+      width: min(520px, 92vw); padding: 0 6px;
+      font-size: 10px; color: rgba(215, 236, 255, 0.85);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.95);
     }
-    .btn.load-btn:hover { background: rgba(18, 96, 82, 0.92); }
-    .btn.night-btn {
-      border-color: rgba(255, 168, 70, 0.55);
-      background: rgba(68, 34, 14, 0.82); color: #ffe7c8;
+    #scrub {
+      flex: 1; height: 3px; accent-color: #38bdf8; cursor: pointer;
+      background: rgba(140, 205, 255, 0.25); border-radius: 999px;
     }
-    .btn.night-btn.active {
-      background: linear-gradient(135deg, #ff881a, #b833ff);
-      border-color: #ffd08a; color: #fff;
+    #track-name {
+      max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      color: #7ee8ff; font-weight: 600;
     }
-    .btn.relay-btn {
-      display: none;
-      border-color: rgba(255, 95, 224, 0.55);
-      background: rgba(70, 18, 66, 0.78); color: #ffe0fa;
+
+    /* Ultra-slim floating text+icon command strip */
+    .slim-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px;
+      background: rgba(6, 11, 24, 0.52); backdrop-filter: blur(8px);
+      border: 1px solid rgba(115, 205, 255, 0.24);
+      padding: 3px 8px; border-radius: 999px;
     }
-    body.show-relay .btn.relay-btn { display: inline-block; }
-    .btn.relay-btn.active {
-      background: linear-gradient(135deg, #ff2eb8, #7b2cff);
-      border-color: #ffb0f0; box-shadow: 0 0 14px rgba(255, 60, 200, 0.55);
+    .tbtn {
+      appearance: none; background: transparent; border: 1px solid transparent;
+      color: #d7ecff; font-size: 11px; font-weight: 600;
+      padding: 3px 7px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 3px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      transition: all 0.12s ease; white-space: nowrap;
     }
-    .sep { width: 1px; background: rgba(130, 200, 255, 0.22); margin: 2px 2px; }
+    .tbtn:hover { color: #ffffff; background: rgba(92, 232, 255, 0.14); }
+    .tbtn.active { color: #ffffff; background: rgba(0, 180, 255, 0.28); border-color: rgba(92, 232, 255, 0.55); }
+    .tbtn.accent { color: #7dffda; }
+    .tbtn.relay-btn { display: none; color: #ff8de8; }
+    body.show-relay .tbtn.relay-btn { display: inline-flex; }
+    .tsep { width: 1px; height: 12px; background: rgba(130, 200, 255, 0.22); margin: 0 3px; }
     input[type="file"] { display: none; }
+
     @media (max-width: 640px) {
-      .btn { font-size: 10px; padding: 5px 8px; }
-      #status-line { font-size: 11px; }
+      .pill { font-size: 9.5px; padding: 2px 7px; }
+      .tbtn { font-size: 10px; padding: 3px 5px; }
+      #track-name { max-width: 110px; }
     }
   </style>
 </head>
@@ -104,37 +122,80 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE</b></div>
-    <div class="pill">BAND: <b id="hud-band">4-PIECE</b></div>
-    <div class="pill" id="hud-stem">SPLIT: <b>6-STEM AUTO (LOCAL)</b></div>
+    <div class="pill">RB <b>v8.0</b></div>
+    <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
+    <div class="pill">WORLD: <b id="hud-world">CYBER ARENA</b></div>
+    <div class="pill">BAND: <b id="hud-band">7-PIECE + RISHAD 12PC</b></div>
+    <div class="pill">VOX ISO: <b id="hud-vox">0%</b></div>
   </div>
 
   <div id="dock">
-    <div id="status-line">RB v7.2 · Load ANY single track (local browser decode) — whole band auto-splits & plays it!</div>
-    <div class="bar">
-      <button class="btn load-btn" id="btn-load-track">↑ Load Track</button>
-      <button class="btn night-btn" id="btn-night1">🌙 Track #1: Blues</button>
-      <button class="btn" id="btn-band">▶ Guitar Track</button>
-      <button class="btn" id="btn-intro">🎤 Singer Intro</button>
-      <button class="btn relay-btn" id="btn-relay">🎙 Relay</button>
-      <button class="btn" id="btn-stop">■ Stop</button>
-      <div class="sep"></div>
-      <button class="btn active" data-cam="auto">Auto Cam</button>
-      <button class="btn" data-cam="wide">Wide</button>
-      <button class="btn" data-cam="guitar">Lead Gtr</button>
-      <button class="btn" data-cam="bass">Bass</button>
-      <button class="btn" data-cam="drums">Drums</button>
-      <button class="btn" data-cam="singer">Singer</button>
-      <div class="sep"></div>
-      <button class="btn active" id="btn-adaptive">Adaptive: AUTO</button>
+    <div id="drawer">
+      <div class="drw-group">
+        <span class="drw-label">EQ</span>
+        <label class="eq-slider">Low <input type="range" id="eq-low" min="-12" max="12" value="0" step="1" /></label>
+        <label class="eq-slider">Mid <input type="range" id="eq-mid" min="-12" max="12" value="0" step="1" /></label>
+        <label class="eq-slider">High <input type="range" id="eq-high" min="-12" max="12" value="0" step="1" /></label>
+        <label class="eq-slider">Vox <input type="range" id="eq-vox" min="0.5" max="2.2" value="1.1" step="0.1" /></label>
+      </div>
+      <div class="tsep"></div>
+      <div class="drw-group" id="theme-chips">
+        <span class="drw-label">Stage</span>
+        <button class="chip active" data-theme="auto">Auto</button>
+        <button class="chip" data-theme="cyber">Cyber</button>
+        <button class="chip" data-theme="blues">Blues</button>
+        <button class="chip" data-theme="space">Space</button>
+        <button class="chip" data-theme="sunset">Sunset</button>
+        <button class="chip" data-theme="forge">Forge</button>
+      </div>
+      <div class="tsep"></div>
+      <div class="drw-group" id="cam-chips">
+        <span class="drw-label">Cam</span>
+        <button class="chip active" data-cam="auto">Auto</button>
+        <button class="chip" data-cam="wide">Wide</button>
+        <button class="chip" data-cam="singer">Singer</button>
+        <button class="chip" data-cam="divas">Divas</button>
+        <button class="chip" data-cam="guitar">Guitar</button>
+        <button class="chip" data-cam="bass">Bass</button>
+        <button class="chip" data-cam="drums_orbit">Rishad 360</button>
+        <button class="chip" data-cam="drums_pedal">Pedals</button>
+        <button class="chip" data-cam="drums_sticks">Sticks</button>
+        <button class="chip" data-cam="crowd_sweep">Crane</button>
+      </div>
+    </div>
+
+    <div id="scrub-row">
+      <span id="track-name">1/4 · Midnight Silicon Blues</span>
+      <input type="range" id="scrub" min="0" max="1000" value="0" />
+      <span id="time-disp">0:00 / 0:00</span>
+    </div>
+
+    <div class="slim-bar">
+      <button class="tbtn" id="btn-prev" title="Previous Track">⏮</button>
+      <button class="tbtn active" id="btn-play" title="Play / Pause">▶ Play</button>
+      <button class="tbtn" id="btn-stop" title="Stop">■</button>
+      <button class="tbtn" id="btn-next" title="Next Track">⏭</button>
+      <div class="tsep"></div>
+      <button class="tbtn accent" id="btn-load" title="Load Local MP3/WAV Playlist">↑ Load</button>
+      <button class="tbtn relay-btn" id="btn-relay" title="Live Mic Relay">🎙 Relay</button>
+      <div class="tsep"></div>
+      <button class="tbtn" id="btn-cam-cycle" title="Cycle Camera">🎥 Cam</button>
+      <button class="tbtn" id="btn-theme-cycle" title="Switch Stage World">✦ World</button>
+      <button class="tbtn" id="btn-drawer" title="EQ, Stage Worlds & 11 Cameras">🎛 Mix</button>
     </div>
   </div>
 
-  <input type="file" id="file-track" accept="audio/*" />
+  <input type="file" id="file-track" accept="audio/*" multiple />
 
   <script type="module">
     import * as THREE from './vendor/three.module.min.js';
     import { OrbitControls } from './vendor/OrbitControls.js';
+    import {
+      makeGlowMat, createPaletteMaterials, setHandCurl, solveIKArm,
+      createOptimusMech, createDetailedGuitar, createRishadDrumKit
+    } from './modules/rb_robots_v8.js';
+    import { STAGE_THEMES, inferThemeFromSong, buildProceduralStage } from './modules/rb_stage_themes_v8.js';
+    import { CONCERT_CAMS, createConcertDirector, computeVocalIsolation } from './modules/rb_audio_cam_v8.js';
 
     const errBox = document.getElementById('rb-err');
     function showErr(msg) {
@@ -144,26 +205,29 @@
     window.addEventListener('error', (e) => showErr('JS Error: ' + (e.message || e.error)));
     window.addEventListener('unhandledrejection', (e) => showErr('Promise Error: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)));
 
-    // Declare isMobile FIRST (avoid TDZ)
     const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '') || window.innerWidth < 768;
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('stream') === '1') document.body.classList.add('stream-kiosk');
     if (urlParams.get('relay') === '1') document.body.classList.add('show-relay');
 
-    const statusLine = document.getElementById('status-line');
     const hudCam = document.getElementById('hud-cam');
+    const hudWorld = document.getElementById('hud-world');
     const hudBand = document.getElementById('hud-band');
-    const hudStem = document.getElementById('hud-stem');
-    function setStatus(txt) { statusLine.textContent = txt; }
+    const hudVox = document.getElementById('hud-vox');
+    const trackNameEl = document.getElementById('track-name');
+    const timeDispEl = document.getElementById('time-disp');
+    const scrubEl = document.getElementById('scrub');
+    const btnPlay = document.getElementById('btn-play');
+    const drawer = document.getElementById('drawer');
 
-    // ================= SCENE / RENDERER / PROCEDURAL ARENA ENV MAP =================
+    // ================= SCENE / RENDERER / LIGHTING =================
     const container = document.getElementById('stage-wrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070c18);
-    scene.fog = new THREE.FogExp2(0x080f1f, 0.022);
+    scene.background = new THREE.Color(0x060b1a);
+    scene.fog = new THREE.FogExp2(0x070e22, 0.020);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 140);
-    camera.position.set(0, 4.1, 12.2);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.copy(CONCERT_CAMS.wide.pos);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isMobile,
@@ -173,587 +237,167 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.38;
+    renderer.toneMappingExposure = 1.42;
     renderer.shadowMap.enabled = !isMobile;
     if (!isMobile) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    function buildArenaEnvMap() {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x162238);
-      const panels = [
-        { pos: [0, 8, 6],   size: [14, 2, 0.5], col: 0xd8eeff },
-        { pos: [-9, 5, 4],  size: [0.5, 6, 10], col: 0x00d8ff },
-        { pos: [9, 5, 4],   size: [0.5, 6, 10], col: 0xff44cc },
-        { pos: [0, 6, -9],  size: [14, 4, 0.5], col: 0xffa640 },
-        { pos: [0, -4, 4],  size: [16, 0.5, 10], col: 0x2a4570 }
-      ];
-      panels.forEach((p) => {
-        const m = new THREE.Mesh(
-          new THREE.BoxGeometry(p.size[0], p.size[1], p.size[2]),
-          new THREE.MeshBasicMaterial({ color: p.col })
-        );
-        m.position.set(p.pos[0], p.pos[1], p.pos[2]);
-        envScene.add(m);
-      });
-      const rt = pmrem.fromScene(envScene, 0.04);
-      pmrem.dispose();
-      return rt.texture;
-    }
-    scene.environment = buildArenaEnvMap();
-
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+    controls.dampingFactor = 0.07;
     controls.maxPolarAngle = Math.PI * 0.49;
-    controls.minDistance = 4.0;
-    controls.maxDistance = 24;
-    controls.target.set(0, 1.9, -0.4);
+    controls.minDistance = 2.0;
+    controls.maxDistance = 24.0;
+    controls.target.copy(CONCERT_CAMS.wide.look);
 
     let userOrbitUntil = 0;
-    controls.addEventListener('start', () => { userOrbitUntil = performance.now() + 4500; });
+    controls.addEventListener('start', () => { userOrbitUntil = performance.now() + 9000; });
 
-    // ================= CONCERT ARENA LIGHTING =================
-    scene.add(new THREE.AmbientLight(0x526fa0, 1.05));
-    scene.add(new THREE.HemisphereLight(0xaad8ff, 0x261d40, 1.15));
-
-    const keyLight = new THREE.DirectionalLight(0xf6fbff, 2.2);
-    keyLight.position.set(5, 11, 10);
+    // Arena Lights
+    scene.add(new THREE.HemisphereLight(0xbbe6ff, 0x1a1430, 1.05));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(5, 11, 9);
     if (!isMobile) {
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(1024, 1024);
-      keyLight.shadow.camera.near = 1;
-      keyLight.shadow.camera.far = 35;
-      keyLight.shadow.camera.left = -10;
-      keyLight.shadow.camera.right = 10;
-      keyLight.shadow.camera.top = 10;
-      keyLight.shadow.camera.bottom = -10;
     }
     scene.add(keyLight);
 
-    const footLeft = new THREE.PointLight(0x66ddff, 3.2, 16);
-    footLeft.position.set(-4.2, 1.2, 5.2);
-    scene.add(footLeft);
-    const footCenter = new THREE.PointLight(0xffe8f8, 3.4, 16);
-    footCenter.position.set(0, 1.6, 5.8);
-    scene.add(footCenter);
-    const footRight = new THREE.PointLight(0xc888ff, 3.2, 16);
-    footRight.position.set(4.2, 1.2, 5.2);
-    scene.add(footRight);
-
-    const spotCyan = new THREE.SpotLight(0x00d8ff, 5.2, 30, Math.PI * 0.30, 0.45, 1.0);
+    const spotCyan = new THREE.SpotLight(0x00e5ff, 3.8, 32, Math.PI * 0.34, 0.45);
     spotCyan.position.set(-7.5, 9.5, 5.5);
     scene.add(spotCyan);
-    scene.add(spotCyan.target);
 
-    const spotMagenta = new THREE.SpotLight(0xff38cc, 5.0, 30, Math.PI * 0.30, 0.45, 1.0);
+    const spotMagenta = new THREE.SpotLight(0xff2ec4, 3.6, 32, Math.PI * 0.34, 0.45);
     spotMagenta.position.set(7.5, 9.5, 5.5);
     scene.add(spotMagenta);
-    scene.add(spotMagenta.target);
 
-    const rimAmber = new THREE.PointLight(0xffa438, 4.2, 24);
-    rimAmber.position.set(0, 6.2, -5.5);
+    const rimAmber = new THREE.PointLight(0xffaa33, 2.6, 22);
+    rimAmber.position.set(0, 4.6, -4.6);
     scene.add(rimAmber);
 
-    const stageMat = new THREE.MeshStandardMaterial({ color: 0x162036, metalness: 0.68, roughness: 0.32 });
-    const stageDeck = new THREE.Mesh(new THREE.BoxGeometry(17.8, 0.6, 10.6), stageMat);
-    stageDeck.position.set(0, -0.3, -0.8);
-    stageDeck.receiveShadow = true;
-    scene.add(stageDeck);
+    const lights = { spotCyan, spotMagenta, rimAmber };
 
-    const neonTrimMat = new THREE.MeshStandardMaterial({
-      color: 0x142844, emissive: 0x00c8ff, emissiveIntensity: 1.8, roughness: 0.2
+    // ================= MATERIALS + PROCEDURAL STAGE (BITE 6) =================
+    const mats = createPaletteMaterials();
+    const stage = buildProceduralStage(scene, mats);
+
+    // ================= INSTANTIATE OPTIMUS ROBOT BAND (BITES 1, 2, 3, 4) =================
+    // 1. Lead Guitarist (Stage Left Front) — Upright 100x Detailed Electric Guitar
+    const leadGuitarist = createOptimusMech(scene, mats, {
+      name: 'LEAD-01', pos: [-2.55, 0.0, 1.15], rotY: 0.24, accentHex: 0x00e5ff, scale: 1.02
     });
-    const frontTrim = new THREE.Mesh(new THREE.BoxGeometry(17.85, 0.10, 0.14), neonTrimMat);
-    frontTrim.position.set(0, 0.02, 4.48);
-    scene.add(frontTrim);
-
-    const gridHelper = new THREE.GridHelper(34, 34, 0x244a7a, 0x112038);
-    gridHelper.position.set(0, -0.59, 0);
-    scene.add(gridHelper);
-
-    const trussMat = new THREE.MeshStandardMaterial({ color: 0x3b4a64, metalness: 0.82, roughness: 0.30 });
-    [-8.0, 8.0].forEach((tx) => {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.40, 7.8, 0.40), trussMat);
-      col.position.set(tx, 3.9, -4.6);
-      scene.add(col);
-    });
-    const topTruss = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.38, 0.38), trussMat);
-    topTruss.position.set(0, 7.6, -4.6);
-    scene.add(topTruss);
-
-    [-5.5, -2.8, 0, 2.8, 5.5].forEach((lx, idx) => {
-      const colHex = [0x00e1ff, 0x6b7cff, 0xff4fd8, 0x6b7cff, 0xffb830][idx];
-      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.36, 12), trussMat);
-      can.position.set(lx, 7.25, -4.45);
-      can.rotation.x = 0.42;
-      scene.add(can);
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.20, 14), new THREE.MeshBasicMaterial({ color: colHex }));
-      lens.position.set(lx, 7.08, -4.32);
-      lens.rotation.x = 0.42;
-      scene.add(lens);
+    const leadGuitar = createDetailedGuitar(leadGuitarist.torso, mats, {
+      isBass: false, bodyHex: 0x0b3a66, trimHex: 0x00e5ff
     });
 
-    const eqBars = [];
-    const eqCount = 20;
-    for (let i = 0; i < eqCount; i++) {
-      const hue = 0.54 + (i / eqCount) * 0.34;
-      const col = new THREE.Color().setHSL(hue, 0.95, 0.58);
-      const barMat = new THREE.MeshStandardMaterial({
-        color: col, emissive: col, emissiveIntensity: 1.35, roughness: 0.25, metalness: 0.3
-      });
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.54, 1.0, 0.18), barMat);
-      bar.position.set((i - (eqCount - 1) / 2) * 0.68, 0.55, -5.2);
-      scene.add(bar);
-      eqBars.push(bar);
-    }
-
-    const ampMat = new THREE.MeshStandardMaterial({ color: 0x222a3a, metalness: 0.55, roughness: 0.45 });
-    const grillMat = new THREE.MeshStandardMaterial({ color: 0x323d52, metalness: 0.35, roughness: 0.7 });
-    [-5.5, 5.5].forEach((ax) => {
-      const cab = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.25, 0.92), ampMat);
-      cab.position.set(ax, 1.125, -3.55);
-      scene.add(cab);
-      const grill = new THREE.Mesh(new THREE.BoxGeometry(1.52, 1.92, 0.08), grillMat);
-      grill.position.set(ax, 1.125, -3.08);
-      scene.add(grill);
-      const head = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.54, 0.80), ampMat);
-      head.position.set(ax, 2.52, -3.55);
-      scene.add(head);
+    // 2. Bass Guitarist (Stage Right Front) — Upright 4-String Bass Guitar
+    const bassGuitarist = createOptimusMech(scene, mats, {
+      name: 'BASS-02', pos: [2.60, 0.0, 1.05], rotY: -0.26, accentHex: 0x9b5cff, scale: 1.04
+    });
+    const bassGuitar = createDetailedGuitar(bassGuitarist.torso, mats, {
+      isBass: true, bodyHex: 0x2b124d, trimHex: 0xb76eff
     });
 
-    // ================= SCULPTED TITANIUM MECH MATERIALS & 2-BONE IK =================
-    const titaniumArmor = new THREE.MeshStandardMaterial({ color: 0x485a76, metalness: 0.72, roughness: 0.28 });
-    const slatePlate    = new THREE.MeshStandardMaterial({ color: 0x2a364c, metalness: 0.78, roughness: 0.34 });
-    const brightChrome  = new THREE.MeshStandardMaterial({ color: 0xdde8f8, metalness: 0.94, roughness: 0.14 });
-    const darkJoint     = new THREE.MeshStandardMaterial({ color: 0x1b2334, metalness: 0.80, roughness: 0.40 });
-
-    function makeGlowMat(hex, intensity = 1.8) {
-      return new THREE.MeshStandardMaterial({
-        color: hex, emissive: hex, emissiveIntensity: intensity, metalness: 0.2, roughness: 0.2
-      });
-    }
-
-    function createIKArm(parentGroup, shoulderLocalPos, accentHex, L1 = 0.62, L2 = 0.58, thickness = 1.0) {
-      const accentMat = makeGlowMat(accentHex, 1.55);
-      const shoulderPivot = new THREE.Group();
-      shoulderPivot.position.copy(shoulderLocalPos);
-      parentGroup.add(shoulderPivot);
-
-      const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.15 * thickness, 16, 12), brightChrome);
-      shoulderPivot.add(shoulderBall);
-      const pauldron = new THREE.Mesh(new THREE.BoxGeometry(0.32 * thickness, 0.24 * thickness, 0.34 * thickness), titaniumArmor);
-      pauldron.position.set(0, 0.09 * thickness, 0);
-      pauldron.rotation.z = shoulderLocalPos.x < 0 ? 0.18 : -0.18;
-      shoulderPivot.add(pauldron);
-      const pauldronCap = new THREE.Mesh(new THREE.BoxGeometry(0.34 * thickness, 0.055 * thickness, 0.36 * thickness), accentMat);
-      pauldronCap.position.set(0, 0.20 * thickness, 0);
-      pauldronCap.rotation.z = pauldron.rotation.z;
-      shoulderPivot.add(pauldronCap);
-
-      const upperMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.115 * thickness, 0.098 * thickness, L1 * 0.86, 14), slatePlate);
-      upperMesh.position.set(0, L1 * 0.5, 0);
-      shoulderPivot.add(upperMesh);
-      [-0.075, 0.075].forEach((pz) => {
-        const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.028 * thickness, 0.028 * thickness, L1 * 0.78, 8), brightChrome);
-        piston.position.set(0, L1 * 0.5, pz * thickness);
-        shoulderPivot.add(piston);
-      });
-
-      const elbowPivot = new THREE.Group();
-      elbowPivot.position.set(0, L1, 0);
-      shoulderPivot.add(elbowPivot);
-
-      const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.115 * thickness, 14, 12), brightChrome);
-      elbowPivot.add(elbowJoint);
-      const elbowRing = new THREE.Mesh(new THREE.TorusGeometry(0.112 * thickness, 0.024 * thickness, 8, 18), accentMat);
-      elbowRing.rotation.y = Math.PI * 0.5;
-      elbowPivot.add(elbowRing);
-
-      const foreMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.105 * thickness, 0.125 * thickness, L2 * 0.86, 8), titaniumArmor);
-      foreMesh.position.set(0, L2 * 0.48, 0);
-      elbowPivot.add(foreMesh);
-      const foreGlow = new THREE.Mesh(new THREE.BoxGeometry(0.048 * thickness, L2 * 0.68, 0.215 * thickness), accentMat);
-      foreGlow.position.set(0, L2 * 0.48, 0);
-      elbowPivot.add(foreGlow);
-
-      const handPivot = new THREE.Group();
-      handPivot.position.set(0, L2, 0);
-      elbowPivot.add(handPivot);
-
-      const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.075 * thickness, 0.085 * thickness, 0.09 * thickness, 10), brightChrome);
-      handPivot.add(wrist);
-      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.15 * thickness, 0.14 * thickness, 0.11 * thickness), slatePlate);
-      palm.position.set(0, 0.08 * thickness, 0);
-      handPivot.add(palm);
-
-      return { parentGroup, shoulderPivot, elbowPivot, handPivot, L1, L2 };
-    }
-
-    const _ikS = new THREE.Vector3();
-    const _ikT = new THREE.Vector3();
-    const _ikDir = new THREE.Vector3();
-    const _ikPole = new THREE.Vector3();
-    const _ikBend = new THREE.Vector3();
-    const _ikElbow = new THREE.Vector3();
-    const _ikUp = new THREE.Vector3(0, 1, 0);
-    const _ikQuatParentInv = new THREE.Quaternion();
-    const _ikLocalDir = new THREE.Vector3();
-    const _ikQ1 = new THREE.Quaternion();
-    const _ikQ2 = new THREE.Quaternion();
-
-    function solveIKArm(arm, worldTarget, worldPoleDir) {
-      arm.parentGroup.updateMatrixWorld(true);
-      arm.shoulderPivot.getWorldPosition(_ikS);
-      _ikT.copy(worldTarget);
-      _ikDir.subVectors(_ikT, _ikS);
-      let d = _ikDir.length();
-      const maxReach = (arm.L1 + arm.L2) * 0.992;
-      const minReach = Math.abs(arm.L1 - arm.L2) + 0.05;
-      if (d < 0.0001) { _ikDir.set(0, -1, 0); d = minReach; }
-      _ikDir.divideScalar(d);
-      d = THREE.MathUtils.clamp(d, minReach, maxReach);
-
-      const cosAlpha = THREE.MathUtils.clamp(
-        (arm.L1 * arm.L1 + d * d - arm.L2 * arm.L2) / (2 * arm.L1 * d), -1, 1
+    // 3. Rishad Shafi Drummer (Center Rear Riser) + 12+ Piece Guinness World Record Kit!
+    const drumBase = new THREE.Vector3(0, 0.45, -1.75);
+    const rishadKit = createRishadDrumKit(scene, mats, drumBase);
+    const drummer = createOptimusMech(scene, mats, {
+      name: 'RISHAD-03', pos: [0, 0.26, -2.52], rotY: 0, accentHex: 0xffb830,
+      scale: 1.05, isRishad: true, isSinger: false
+    });
+    // Attach twin glowing drumsticks to Rishad's articulated 5-finger hands!
+    function attachStick(handPivot, colorHex) {
+      const stick = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.011, 0.014, 0.48, 8),
+        new THREE.MeshStandardMaterial({ color: 0xf4d29b, emissive: colorHex, emissiveIntensity: 0.35, roughness: 0.35 })
       );
-      const sinAlpha = Math.sqrt(Math.max(0, 1 - cosAlpha * cosAlpha));
-
-      _ikPole.copy(worldPoleDir).normalize();
-      _ikBend.copy(_ikPole).addScaledVector(_ikDir, -_ikPole.dot(_ikDir));
-      if (_ikBend.lengthSq() < 1e-5) _ikBend.set(0, 0, -1);
-      else _ikBend.normalize();
-
-      _ikElbow.copy(_ikS)
-        .addScaledVector(_ikDir, arm.L1 * cosAlpha)
-        .addScaledVector(_ikBend, arm.L1 * sinAlpha);
-
-      arm.parentGroup.getWorldQuaternion(_ikQuatParentInv).invert();
-      _ikLocalDir.subVectors(_ikElbow, _ikS).normalize().applyQuaternion(_ikQuatParentInv);
-      _ikQ1.setFromUnitVectors(_ikUp, _ikLocalDir);
-      arm.shoulderPivot.quaternion.copy(_ikQ1);
-
-      arm.shoulderPivot.updateMatrixWorld(true);
-      arm.shoulderPivot.getWorldQuaternion(_ikQuatParentInv).invert();
-      _ikLocalDir.subVectors(_ikT, _ikElbow).normalize().applyQuaternion(_ikQuatParentInv);
-      _ikQ2.setFromUnitVectors(_ikUp, _ikLocalDir);
-      arm.elbowPivot.quaternion.copy(_ikQ2);
+      stick.rotation.x = Math.PI * 0.5;
+      stick.position.set(0, -0.02, 0.22);
+      handPivot.add(stick);
+      return stick;
     }
+    attachStick(drummer.leftArm.handPivot, 0xffaa22);
+    attachStick(drummer.rightArm.handPivot, 0xffaa22);
 
-    function createHeavyMech({ name, pos, rotY = 0, accentHex, scale = 1.0, seated = false }) {
-      const root = new THREE.Group();
-      root.position.set(pos[0], pos[1], pos[2]);
-      root.rotation.y = rotY;
-      root.scale.setScalar(scale);
-      scene.add(root);
+    // 4. Lead Singer (Center Front) + Mic Stand — ONLY Lead Singer & Divas have active singing mouths!
+    const singer = createOptimusMech(scene, mats, {
+      name: 'VOX-04', pos: [0, 0.0, 2.05], rotY: 0, accentHex: 0x00ffd5,
+      scale: 1.02, isSinger: true
+    });
+    const micGroup = new THREE.Group();
+    micGroup.position.set(0, 0, 2.55);
+    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 1.62, 10), mats.brightChrome);
+    micPole.position.y = 0.81; micGroup.add(micPole);
+    const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.04, 16), mats.darkAlloy);
+    micBase.position.y = 0.02; micGroup.add(micBase);
+    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), makeGlowMat(0x00ffd5, 1.4));
+    micHead.position.set(0, 1.64, -0.08); micGroup.add(micHead);
+    scene.add(micGroup);
 
-      const accentMat = makeGlowMat(accentHex, 1.9);
-      const legH = seated ? 0.56 : 1.06;
-      const leftLeg = new THREE.Group();
-      const rightLeg = new THREE.Group();
-      leftLeg.position.set(-0.29, legH, 0);
-      rightLeg.position.set(0.29, legH, 0);
-      root.add(leftLeg, rightLeg);
-
-      [leftLeg, rightLeg].forEach((leg) => {
-        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.125, legH * 0.54, 8), titaniumArmor);
-        thigh.position.set(0, -legH * 0.25, seated ? 0.22 : 0);
-        if (seated) thigh.rotation.x = Math.PI * 0.42;
-        leg.add(thigh);
-        const knee = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), brightChrome);
-        knee.position.set(0, -legH * 0.52, seated ? 0.44 : 0.05);
-        leg.add(knee);
-        const kneeGuard = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.16, 0.09), slatePlate);
-        kneeGuard.position.set(0, -legH * 0.52, seated ? 0.54 : 0.15);
-        leg.add(kneeGuard);
-        const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, legH * 0.54, 8), slatePlate);
-        shin.position.set(0, -legH * 0.78, seated ? 0.44 : 0);
-        leg.add(shin);
-        const shinStripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, legH * 0.36, 0.05), accentMat);
-        shinStripe.position.set(0, -legH * 0.76, seated ? 0.56 : 0.13);
-        leg.add(shinStripe);
-        const boot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.17, 0.46), titaniumArmor);
-        boot.position.set(0, -legH + 0.085, seated ? 0.52 : 0.08);
-        leg.add(boot);
-        const bootGlow = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.045, 0.47), accentMat);
-        bootGlow.position.set(0, -legH + 0.03, seated ? 0.52 : 0.08);
-        leg.add(bootGlow);
+    // 5. Bite 4: Three Female Background Singer-Dancer Robots (DIVA-1..3) on sleek riser!
+    const divaRiser = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 1.35), mats.slatePlate);
+    divaRiser.position.set(-4.35, 0.11, 0.55);
+    scene.add(divaRiser);
+    const divaSpecs = [
+      { name: 'DIVA-1', pos: [-5.15, 0.22, 0.45], hex: 0xff4fd8, phase: 0.0 },
+      { name: 'DIVA-2', pos: [-4.35, 0.22, 0.72], hex: 0x38bdf8, phase: 0.7 },
+      { name: 'DIVA-3', pos: [-3.55, 0.22, 0.45], hex: 0xf472b6, phase: 1.4 }
+    ];
+    const divas = divaSpecs.map((ds) => {
+      const d = createOptimusMech(scene, mats, {
+        name: ds.name, pos: ds.pos, rotY: 0.36, accentHex: ds.hex,
+        scale: 0.90, isSinger: true, feminine: true
       });
+      d.dancePhase = ds.phase;
+      // Sleek handheld vocal mic in right hand
+      const dMic = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.16, 8), mats.brightChrome);
+      dMic.position.set(0, -0.05, 0.06); dMic.rotation.x = 0.5;
+      d.rightArm.handPivot.add(dMic);
+      return d;
+    });
 
-      const hipY = legH + 0.14;
-      const pelvis = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.26, 0.46), slatePlate);
-      pelvis.position.set(0, hipY, 0);
-      root.add(pelvis);
+    // 6. Adaptive Synth & Horn (summon automatically on high-energy/horn tracks)
+    const synthBot = createOptimusMech(scene, mats, {
+      name: 'SYNTH-05', pos: [-5.6, 0.0, -0.8], rotY: 0.52, accentHex: 0x22d3ee, scale: 0.96
+    });
+    const hornBot = createOptimusMech(scene, mats, {
+      name: 'HORN-06', pos: [5.6, 0.0, -0.8], rotY: -0.52, accentHex: 0xf59e0b, scale: 0.96
+    });
+    synthBot.root.visible = false;
+    hornBot.root.visible = false;
 
-      const torso = new THREE.Group();
-      torso.position.set(0, hipY + 0.14, 0);
-      root.add(torso);
-
-      const abCore = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.28, 0.34, 10), darkJoint);
-      abCore.position.set(0, 0.16, 0);
-      torso.add(abCore);
-      [-0.24, 0.24].forEach((px) => {
-        const wPiston = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 8), brightChrome);
-        wPiston.position.set(px, 0.18, 0.14);
-        torso.add(wPiston);
-      });
-
-      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.66, 0.56), titaniumArmor);
-      chest.position.set(0, 0.62, 0);
-      chest.castShadow = !isMobile;
-      torso.add(chest);
-
-      [-0.27, 0.27].forEach((cx) => {
-        const pec = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.14), slatePlate);
-        pec.position.set(cx, 0.66, 0.26);
-        pec.rotation.y = cx < 0 ? 0.14 : -0.14;
-        torso.add(pec);
-      });
-
-      const yoke = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.22, 0.62), slatePlate);
-      yoke.position.set(0, 0.96, 0);
-      torso.add(yoke);
-
-      const coreFrame = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.34, 0.08), brightChrome);
-      coreFrame.position.set(0, 0.62, 0.31);
-      torso.add(coreFrame);
-      const chestCore = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.26, 0.10), accentMat);
-      chestCore.position.set(0, 0.62, 0.32);
-      torso.add(chestCore);
-
-      [-0.28, 0.28].forEach((bx) => {
-        const pack = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.72, 10), slatePlate);
-        pack.position.set(bx, 0.60, -0.34);
-        torso.add(pack);
-        const vent = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.05, 10), accentMat);
-        vent.position.set(bx, 0.96, -0.34);
-        torso.add(vent);
-      });
-
-      const head = new THREE.Group();
-      head.position.set(0, 1.12, 0);
-      torso.add(head);
-
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 0.24, 12), brightChrome);
-      neck.position.set(0, 0.05, 0);
-      head.add(neck);
-      const cranium = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.48), titaniumArmor);
-      cranium.position.set(0, 0.34, -0.01);
-      head.add(cranium);
-      const brow = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.10, 0.22), slatePlate);
-      brow.position.set(0, 0.44, 0.18);
-      brow.rotation.x = 0.22;
-      head.add(brow);
-      const jawPivot = new THREE.Group();
-      jawPivot.position.set(0, 0.21, 0.08);
-      head.add(jawPivot);
-
-      const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.14, 0.36), slatePlate);
-      jaw.position.set(0, -0.07, 0.04);
-      jawPivot.add(jaw);
-      const chinAccent = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.035, 0.06), accentMat);
-      chinAccent.position.set(0, -0.11, 0.21);
-      jawPivot.add(chinAccent);
-
-      const crest = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.44), accentMat);
-      crest.position.set(0, 0.54, -0.02);
-      head.add(crest);
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.12, 0.09), accentMat);
-      visor.position.set(0, 0.35, 0.23);
-      head.add(visor);
-
-      // 5-Bar Bright Glowing LED Vocalizer Mouth Grille (clearly visible when singing!)
-      const mouthBars = [];
-      for (let mi = 0; mi < 5; mi++) {
-        const mCol = mi === 2 ? 0xffffff : (mi % 2 === 0 ? accentHex : 0x5ce8ff);
-        const mBar = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.08, 0.08), makeGlowMat(mCol, 0.35));
-        mBar.position.set((mi - 2) * 0.072, 0.21, 0.255);
-        head.add(mBar);
-        mouthBars.push(mBar);
+    // Guarantee Bite 1: Non-singing robots' mouths stay permanently dim/static
+    [leadGuitarist, bassGuitarist, drummer, synthBot, hornBot].forEach((bot) => {
+      if (bot.mouthBars) {
+        bot.mouthBars.forEach((mb) => {
+          mb.scale.y = 0.2;
+          mb.material.emissiveIntensity = 0.08;
+        });
       }
-      const mouthBar = mouthBars[2];
-
-      [-0.27, 0.27].forEach((ex) => {
-        const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), brightChrome);
-        ear.rotation.z = Math.PI * 0.5;
-        ear.position.set(ex, 0.32, 0);
-        head.add(ear);
-        const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.025, 0.24, 6), slatePlate);
-        ant.position.set(ex * 1.08, 0.44, -0.04);
-        head.add(ant);
-      });
-
-      const leftArm = createIKArm(torso, new THREE.Vector3(-0.70, 0.88, 0.02), accentHex, 0.62, 0.58, 1.14);
-      const rightArm = createIKArm(torso, new THREE.Vector3(0.70, 0.88, 0.02), accentHex, 0.62, 0.58, 1.14);
-
-      return {
-        name, root, torso, head, jawPivot, mouthBars, chestCore, visor, mouthBar, accentMat,
-        leftLeg, rightLeg, leftArm, rightArm, baseY: pos[1], torsoBaseY: hipY + 0.14
-      };
-    }
-
-    // ================= 1. LEAD GUITARIST (Zero-G) + FLYING-V =================
-    const guitarist = createHeavyMech({
-      name: 'LEAD GUITAR', pos: [-2.65, 0, 1.05], rotY: 0.28, accentHex: 0x00e5ff, scale: 1.05
+      if (bot.jawPivot) bot.jawPivot.rotation.x = 0;
     });
-    const guitarGroup = new THREE.Group();
-    guitarGroup.position.set(0.06, 0.34, 0.44);
-    guitarGroup.rotation.set(0.18, 0.14, 0.34);
-    guitarist.torso.add(guitarGroup);
 
-    const vBodyMat = new THREE.MeshStandardMaterial({ color: 0xf02255, metalness: 0.62, roughness: 0.20 });
-    const vWing1 = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.23, 0.08), vBodyMat);
-    vWing1.position.set(0.14, -0.14, 0); vWing1.rotation.z = -0.34; guitarGroup.add(vWing1);
-    const vWing2 = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.23, 0.08), vBodyMat);
-    vWing2.position.set(0.14, 0.14, 0); vWing2.rotation.z = 0.34; guitarGroup.add(vWing2);
+    // ================= MULTI-TRACK PLAYLIST + AUDIO ENGINE + BAND EQ =================
+    const playlist = [
+      { title: 'Midnight Silicon Blues', type: 'url', url: './rb_night_01_midnight_silicon_blues_v1.mp3', theme: 'blues' },
+      { title: 'Cyber Arena Guitar Shred', type: 'synth', mode: 'guitar', theme: 'cyber', duration: 48 },
+      { title: 'Space Odyssey Vocal & Diva Anthem', type: 'synth', mode: 'vocal', theme: 'space', duration: 48 },
+      { title: 'Industrial Forge — Rishad 12pc Drum Solo', type: 'synth', mode: 'drums', theme: 'forge', duration: 48 }
+    ];
+    let trackIdx = 0;
+    let manualTheme = 'auto';
+    let vocalGainBoost = 1.1;
 
-    const gNeck = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.10, 0.06), new THREE.MeshStandardMaterial({ color: 0x262c38, metalness: 0.4, roughness: 0.45 }));
-    gNeck.position.set(-0.62, 0, 0.01); guitarGroup.add(gNeck);
-    const gHeadstock = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.15, 0.06), vBodyMat);
-    gHeadstock.position.set(-1.26, 0.02, 0.01); guitarGroup.add(gHeadstock);
-    const gBridge = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.04), brightChrome);
-    gBridge.position.set(0.18, 0, 0.05); guitarGroup.add(gBridge);
-
-    const fretGlow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.09), makeGlowMat(0x00f4ff, 2.4));
-    fretGlow.position.set(-0.72, 0, 0.02); guitarGroup.add(fretGlow);
-
-    const gFretAnchor = new THREE.Object3D();
-    gFretAnchor.position.set(-0.72, -0.02, 0.08); guitarGroup.add(gFretAnchor);
-    const gStrumAnchor = new THREE.Object3D();
-    gStrumAnchor.position.set(0.16, 0.02, 0.11); guitarGroup.add(gStrumAnchor);
-
-    // ================= 2. BASSIST + 4-STRING LONG-SCALE BASS =================
-    const bassist = createHeavyMech({
-      name: 'BASS GUITAR', pos: [2.75, 0, 0.95], rotY: -0.32, accentHex: 0xb05cff, scale: 1.08
-    });
-    const bassGroup = new THREE.Group();
-    bassGroup.position.set(0.08, 0.32, 0.46);
-    bassGroup.rotation.set(0.16, -0.10, 0.30);
-    bassist.torso.add(bassGroup);
-
-    const bBodyMat = new THREE.MeshStandardMaterial({ color: 0x5b28b8, metalness: 0.68, roughness: 0.22 });
-    const bBody = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.37, 0.09), bBodyMat);
-    bBody.position.set(0.18, 0, 0); bassGroup.add(bBody);
-    const bNeck = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.11, 0.06), new THREE.MeshStandardMaterial({ color: 0x2b223a, metalness: 0.4, roughness: 0.42 }));
-    bNeck.position.set(-0.68, 0, 0.01); bassGroup.add(bNeck);
-    const bBridge = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.04), brightChrome);
-    bBridge.position.set(0.22, 0, 0.06); bassGroup.add(bBridge);
-
-    const bFretGlow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.13, 0.09), makeGlowMat(0xc878ff, 2.3));
-    bFretGlow.position.set(-0.80, 0, 0.02); bassGroup.add(bFretGlow);
-
-    const bFretAnchor = new THREE.Object3D();
-    bFretAnchor.position.set(-0.80, -0.02, 0.09); bassGroup.add(bFretAnchor);
-    const bPluckAnchor = new THREE.Object3D();
-    bPluckAnchor.position.set(0.16, 0.02, 0.12); bassGroup.add(bPluckAnchor);
-
-    // ================= 3. DRUMMER + FULL HEAVY DRUM KIT =================
-    const drumRiser = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.45, 2.7), new THREE.MeshStandardMaterial({ color: 0x1d273d, metalness: 0.68, roughness: 0.32 }));
-    drumRiser.position.set(0, 0.225, -2.15);
-    scene.add(drumRiser);
-
-    const drummer = createHeavyMech({
-      name: 'DRUMS', pos: [0, 0.45, -2.55], rotY: 0, accentHex: 0xff9422, scale: 1.06, seated: true
-    });
-    const stickMat = new THREE.MeshStandardMaterial({ color: 0xfff0cc, emissive: 0xff8800, emissiveIntensity: 0.6 });
-    const leftStick = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.024, 0.64, 8), stickMat);
-    leftStick.position.set(0, 0.26, 0.18); leftStick.rotation.x = Math.PI * 0.36;
-    drummer.leftArm.handPivot.add(leftStick);
-
-    const rightStick = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.024, 0.64, 8), stickMat);
-    rightStick.position.set(0, 0.26, 0.18); rightStick.rotation.x = Math.PI * 0.36;
-    drummer.rightArm.handPivot.add(rightStick);
-
-    const drumKit = new THREE.Group();
-    drumKit.position.set(0, 0.45, -1.65);
-    scene.add(drumKit);
-
-    const shellMat = new THREE.MeshStandardMaterial({ color: 0xe85914, metalness: 0.66, roughness: 0.22 });
-    const headMat = new THREE.MeshStandardMaterial({ color: 0xf0f4fc, roughness: 0.45 });
-    const cymbalMat = new THREE.MeshStandardMaterial({ color: 0xffd654, metalness: 0.92, roughness: 0.16 });
-
-    const kickDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.64, 24), shellMat);
-    kickDrum.rotation.x = Math.PI * 0.5; kickDrum.position.set(0, 0.58, 0.16); drumKit.add(kickDrum);
-    const kickRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.042, 10, 24), makeGlowMat(0xff9422, 1.8));
-    kickRing.position.set(0, 0.58, 0.49); drumKit.add(kickRing);
-    const snareDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.18, 18), headMat);
-    snareDrum.position.set(-0.48, 0.88, -0.22); drumKit.add(snareDrum);
-    const hiHat = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.025, 18), cymbalMat);
-    hiHat.position.set(-0.92, 1.24, -0.14); drumKit.add(hiHat);
-    const crashCymbal = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.025, 20), cymbalMat);
-    crashCymbal.position.set(0.92, 1.48, -0.02); crashCymbal.rotation.z = -0.16; drumKit.add(crashCymbal);
-    const floorTom = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.46, 18), shellMat);
-    floorTom.position.set(0.68, 0.82, -0.22); drumKit.add(floorTom);
-
-    const snarePos = new THREE.Vector3(-0.48, 1.42, -1.87);
-    const hatPos = new THREE.Vector3(-0.90, 1.78, -1.78);
-    const crashPos = new THREE.Vector3(0.88, 1.98, -1.66);
-    const tomPos = new THREE.Vector3(0.66, 1.44, -1.86);
-
-    // ================= 4. SINGER / POET + MIC STAND =================
-    const singer = createHeavyMech({
-      name: 'SINGER', pos: [0, 0, 2.05], rotY: 0, accentHex: 0xff3ad0, scale: 1.04
-    });
-    const micStand = new THREE.Group();
-    micStand.position.set(0.0, 0, 2.68);
-    scene.add(micStand);
-    const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.30, 0.06, 16), slatePlate);
-    micBase.position.set(0, 0.03, 0); micStand.add(micBase);
-    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 1.90, 10), brightChrome);
-    micPole.position.set(0, 0.96, 0); micStand.add(micPole);
-    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), makeGlowMat(0xff52dc, 0.75));
-    micHead.position.set(0, 1.94, -0.08); micStand.add(micHead);
-
-    // ================= 5 & 6. ADAPTIVE BONUS ROBOTS =================
-    const synthPlatform = new THREE.Group();
-    synthPlatform.position.set(-5.35, -3.4, -0.2);
-    scene.add(synthPlatform);
-    const synthLiftBase = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.25, 22), slatePlate);
-    synthLiftBase.position.set(0, 0.12, 0); synthPlatform.add(synthLiftBase);
-    const synthLiftRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.042, 8, 26), makeGlowMat(0x00ffaa, 1.9));
-    synthLiftRing.rotation.x = Math.PI * 0.5; synthLiftRing.position.set(0, 0.25, 0); synthPlatform.add(synthLiftRing);
-
-    const synthBot = createHeavyMech({
-      name: 'SYNTH-05', pos: [0, 0.25, 0], rotY: 0.52, accentHex: 0x00ffaa, scale: 0.98
-    });
-    synthPlatform.add(synthBot.root);
-    const keyStand = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.14, 0.48), titaniumArmor);
-    keyStand.position.set(0, 1.38, 0.62); synthBot.root.add(keyStand);
-    const keyGlow = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.05, 0.30), makeGlowMat(0x00ffaa, 1.65));
-    keyGlow.position.set(0, 1.46, 0.62); synthBot.root.add(keyGlow);
-    const synthKeyL = new THREE.Object3D(); synthKeyL.position.set(-0.38, 1.54, 0.62); synthBot.root.add(synthKeyL);
-    const synthKeyR = new THREE.Object3D(); synthKeyR.position.set(0.38, 1.54, 0.62); synthBot.root.add(synthKeyR);
-
-    const hornPlatform = new THREE.Group();
-    hornPlatform.position.set(5.35, -3.4, -0.2);
-    scene.add(hornPlatform);
-    const hornLiftBase = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.25, 22), slatePlate);
-    hornLiftBase.position.set(0, 0.12, 0); hornPlatform.add(hornLiftBase);
-    const hornLiftRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.042, 8, 26), makeGlowMat(0xffe033, 1.9));
-    hornLiftRing.rotation.x = Math.PI * 0.5; hornLiftRing.position.set(0, 0.25, 0); hornPlatform.add(hornLiftRing);
-
-    const hornBot = createHeavyMech({
-      name: 'HORN-06', pos: [0, 0.25, 0], rotY: -0.52, accentHex: 0xffe033, scale: 0.98
-    });
-    hornPlatform.add(hornBot.root);
-    const hornInst = new THREE.Group(); hornInst.position.set(0, 0.62, 0.45); hornBot.torso.add(hornInst);
-    const hornTube = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.84, 12), cymbalMat);
-    hornTube.rotation.x = 0.28; hornInst.add(hornTube);
-    const hornBell = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.36, 16, 1, true), makeGlowMat(0xffe033, 1.6));
-    hornBell.position.set(0, -0.34, 0.24); hornBell.rotation.x = -Math.PI * 0.65; hornInst.add(hornBell);
-    const hornHandL = new THREE.Object3D(); hornHandL.position.set(-0.08, 0.12, 0.06); hornInst.add(hornHandL);
-    const hornHandR = new THREE.Object3D(); hornHandR.position.set(0.08, -0.14, 0.12); hornInst.add(hornHandR);
-
-    // ================= AUDIO ENGINE: SINGLE-TRACK 6-BAND SPLIT + MID-SIDE VOCAL DETECTOR =================
-    let audioCtx = null, bandGain = null, vocalGain = null;
-    let anKick = null, anSnare = null, anBass = null, anGuitar = null, anHigh = null, anFull = null;
-    let anVocal = null, anMidVoc = null, anSideVoc = null;
-    let bufKick, bufSnare, bufBass, bufGuitar, bufHigh, bufFull, bufVocal, bufVocalFreq, bufMidVoc, bufSideVoc;
-
-    let activeBandEl = null, activeVocalEl = null;
-    let isVocalPlaying = false, isBandPlaying = false;
-    let autoVocalExtractEnabled = false; // TRUE on loaded full songs / Track #1; FALSE on pure guitar instrumental!
+    let audioCtx = null;
+    let eqLow = null, eqMid = null, eqHigh = null;
+    let masterGain = null;
+    let anMain = null, anMidVoc = null, anSideVoc = null;
+    let htmlAudio = null, mediaSrc = null;
+    let synthTimer = null, synthStartCtx = 0, synthElapsed = 0, synthPaused = false;
+    let isPlaying = false;
+    let isPureVocalTrack = false;
+    let autoVocalExtract = true;
+    let relayStream = null, relaySrc = null;
 
     function ensureAudio() {
       if (audioCtx) {
@@ -762,285 +406,302 @@
       }
       const AC = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.92;
 
-      bandGain = audioCtx.createGain();
-      bandGain.gain.value = 1.0;
-      bandGain.connect(audioCtx.destination);
+      // 3-Band EQ (Bite 7)
+      eqLow = audioCtx.createBiquadFilter(); eqLow.type = 'lowshelf'; eqLow.frequency.value = 140;
+      eqMid = audioCtx.createBiquadFilter(); eqMid.type = 'peaking'; eqMid.frequency.value = 1100; eqMid.Q.value = 1.0;
+      eqHigh = audioCtx.createBiquadFilter(); eqHigh.type = 'highshelf'; eqHigh.frequency.value = 4800;
 
-      // 1. Kick LP < 105 Hz
-      const fKick = audioCtx.createBiquadFilter();
-      fKick.type = 'lowpass'; fKick.frequency.value = 105; fKick.Q.value = 1.2;
-      anKick = audioCtx.createAnalyser(); anKick.fftSize = 256; anKick.smoothingTimeConstant = 0.32;
-      bandGain.connect(fKick); fKick.connect(anKick);
+      anMain = audioCtx.createAnalyser(); anMain.fftSize = 1024; anMain.smoothingTimeConstant = 0.72;
 
-      // 2. Snare / Hi-Hat BP 2.2 - 7 kHz
-      const fSnare = audioCtx.createBiquadFilter();
-      fSnare.type = 'bandpass'; fSnare.frequency.value = 4100; fSnare.Q.value = 0.85;
-      anSnare = audioCtx.createAnalyser(); anSnare.fftSize = 256; anSnare.smoothingTimeConstant = 0.22;
-      bandGain.connect(fSnare); fSnare.connect(anSnare);
-
-      // 3. Bass Guitar BP 60 - 190 Hz
-      const fBass = audioCtx.createBiquadFilter();
-      fBass.type = 'bandpass'; fBass.frequency.value = 125; fBass.Q.value = 1.1;
-      anBass = audioCtx.createAnalyser(); anBass.fftSize = 256; anBass.smoothingTimeConstant = 0.42;
-      bandGain.connect(fBass); fBass.connect(anBass);
-
-      // 4. Lead / Rhythm Guitar BP 300 - 3400 Hz
-      const fGuitar = audioCtx.createBiquadFilter();
-      fGuitar.type = 'bandpass'; fGuitar.frequency.value = 1250; fGuitar.Q.value = 0.72;
-      anGuitar = audioCtx.createAnalyser(); anGuitar.fftSize = 256; anGuitar.smoothingTimeConstant = 0.40;
-      bandGain.connect(fGuitar); fGuitar.connect(anGuitar);
-
-      // 5. High Synth / Brass / Violin Complexity Band (1800 - 6000 Hz)
-      const fHigh = audioCtx.createBiquadFilter();
-      fHigh.type = 'bandpass'; fHigh.frequency.value = 3200; fHigh.Q.value = 1.1;
-      anHigh = audioCtx.createAnalyser(); anHigh.fftSize = 256; anHigh.smoothingTimeConstant = 0.52;
-      bandGain.connect(fHigh); fHigh.connect(anHigh);
-
-      // 6. Stereo Mid-Side Center-Channel Vocal Formant Detector (for single uploaded full tracks!)
+      // Mid-Side Vocal Formant Isolator (Bite 1)
       const splitter = audioCtx.createChannelSplitter(2);
-      bandGain.connect(splitter);
       const midSum = audioCtx.createGain(); midSum.gain.value = 0.5;
-      splitter.connect(midSum, 0); splitter.connect(midSum, 1);
-      const fMid = audioCtx.createBiquadFilter();
-      fMid.type = 'bandpass'; fMid.frequency.value = 1100; fMid.Q.value = 1.15;
-      anMidVoc = audioCtx.createAnalyser(); anMidVoc.fftSize = 256; anMidVoc.smoothingTimeConstant = 0.38;
-      midSum.connect(fMid); fMid.connect(anMidVoc);
-
       const sideSum = audioCtx.createGain(); sideSum.gain.value = 0.5;
       const invR = audioCtx.createGain(); invR.gain.value = -1.0;
-      splitter.connect(sideSum, 0);
-      splitter.connect(invR, 1); invR.connect(sideSum);
-      const fSide = audioCtx.createBiquadFilter();
-      fSide.type = 'bandpass'; fSide.frequency.value = 1100; fSide.Q.value = 1.15;
-      anSideVoc = audioCtx.createAnalyser(); anSideVoc.fftSize = 256; anSideVoc.smoothingTimeConstant = 0.38;
-      sideSum.connect(fSide); fSide.connect(anSideVoc);
 
-      anFull = audioCtx.createAnalyser(); anFull.fftSize = 128; anFull.smoothingTimeConstant = 0.70;
-      bandGain.connect(anFull);
+      const midBP = audioCtx.createBiquadFilter(); midBP.type = 'bandpass'; midBP.frequency.value = 1250; midBP.Q.value = 1.35;
+      const sideBP = audioCtx.createBiquadFilter(); sideBP.type = 'bandpass'; sideBP.frequency.value = 1250; sideBP.Q.value = 1.35;
 
-      // Isolated Vocal Stream (for Singer Intro / dedicated vocal stem)
-      vocalGain = audioCtx.createGain();
-      vocalGain.gain.value = 1.0;
-      anVocal = audioCtx.createAnalyser(); anVocal.fftSize = 256; anVocal.smoothingTimeConstant = 0.38;
-      vocalGain.connect(anVocal);
-      vocalGain.connect(audioCtx.destination);
+      anMidVoc = audioCtx.createAnalyser(); anMidVoc.fftSize = 512;
+      anSideVoc = audioCtx.createAnalyser(); anSideVoc.fftSize = 512;
 
-      bufKick = new Uint8Array(anKick.frequencyBinCount);
-      bufSnare = new Uint8Array(anSnare.frequencyBinCount);
-      bufBass = new Uint8Array(anBass.frequencyBinCount);
-      bufGuitar = new Uint8Array(anGuitar.frequencyBinCount);
-      bufHigh = new Uint8Array(anHigh.frequencyBinCount);
-      bufFull = new Uint8Array(anFull.frequencyBinCount);
-      bufVocal = new Uint8Array(anVocal.frequencyBinCount);
-      bufVocalFreq = new Uint8Array(anVocal.frequencyBinCount);
-      bufMidVoc = new Uint8Array(anMidVoc.frequencyBinCount);
-      bufSideVoc = new Uint8Array(anSideVoc.frequencyBinCount);
+      masterGain.connect(eqLow);
+      eqLow.connect(eqMid);
+      eqMid.connect(eqHigh);
+      eqHigh.connect(anMain);
+      anMain.connect(audioCtx.destination);
+
+      eqHigh.connect(splitter);
+      splitter.connect(midSum, 0); splitter.connect(midSum, 1);
+      splitter.connect(sideSum, 0); splitter.connect(invR, 1); invR.connect(sideSum);
+      midSum.connect(midBP); midBP.connect(anMidVoc);
+      sideSum.connect(sideBP); sideBP.connect(anSideVoc);
     }
 
-    function rmsFromTime(analyser, buf) {
-      if (!analyser) return 0;
-      analyser.getByteTimeDomainData(buf);
-      let sum = 0;
-      for (let i = 0; i < buf.length; i++) {
-        const v = (buf[i] - 128) / 128;
-        sum += v * v;
+    function applySongTheme(track) {
+      const themeId = manualTheme === 'auto' ? (track.theme || inferThemeFromSong(track.title)) : manualTheme;
+      const th = stage.applyTheme(themeId, { sceneRef: scene, matsRef: mats, lights });
+      hudWorld.textContent = (th.label || th.name || th.id || 'CYBER').toUpperCase();
+    }
+
+    function stopCurrentAudio() {
+      isPlaying = false;
+      isPureVocalTrack = false;
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      if (htmlAudio) { htmlAudio.pause(); htmlAudio.currentTime = 0; }
+      if (relaySrc) { try { relaySrc.disconnect(); } catch (_) {} relaySrc = null; }
+      if (relayStream) { relayStream.getTracks().forEach(t => t.stop()); relayStream = null; }
+      btnPlay.textContent = '▶ Play';
+      btnPlay.classList.remove('active');
+    }
+
+    // Procedural WebAudio Synth Showcase (Zero network needed for tracks 2/3/4!)
+    function startSynthTrack(mode) {
+      ensureAudio();
+      isPlaying = true;
+      synthPaused = false;
+      synthStartCtx = audioCtx.currentTime;
+      isPureVocalTrack = (mode === 'vocal');
+      autoVocalExtract = (mode !== 'guitar' && mode !== 'drums');
+      let step = 0;
+      const scale = [220, 261.63, 293.66, 329.63, 392.0, 440, 523.25];
+
+      function triggerStep() {
+        if (!isPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        // Kick
+        if (mode === 'drums' || step % 4 === 0 || (mode === 'guitar' && step % 8 === 6)) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+          g.gain.setValueAtTime(mode === 'drums' ? 0.65 : 0.42, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.19);
+        }
+        // Snare / Toms
+        if ((mode === 'drums' && step % 2 === 1) || step % 8 === 4) {
+          const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.12, audioCtx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.35));
+          const src = audioCtx.createBufferSource(); src.buffer = buf;
+          const g = audioCtx.createGain(); g.gain.value = mode === 'drums' ? 0.48 : 0.25;
+          src.connect(g); g.connect(masterGain); src.start(now);
+        }
+        // Guitar / Bass riff (panned L/R so Mid-Side Vocal Isolation stays 0% on guitar track!)
+        if (mode === 'guitar' || mode === 'vocal') {
+          const osc = audioCtx.createOscillator();
+          const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+          const g = audioCtx.createGain();
+          osc.type = mode === 'guitar' ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(scale[(step * 2) % scale.length] * (mode === 'guitar' ? 1.5 : 0.5), now);
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(g);
+          if (pan) { pan.pan.value = (step % 2 === 0 ? -0.75 : 0.75); g.connect(pan); pan.connect(masterGain); }
+          else { g.connect(masterGain); }
+          osc.start(now); osc.stop(now + 0.23);
+        }
+        // Center-channel formant vocal melody ONLY on vocal track!
+        if (mode === 'vocal' && step % 2 === 0) {
+          const osc = audioCtx.createOscillator();
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 1150 + Math.sin(step) * 320; bp.Q.value = 2.0;
+          const g = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(scale[step % scale.length] * 1.25, now);
+          g.gain.setValueAtTime(0.32, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.connect(bp); bp.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.34);
+        }
+        step++;
+        synthElapsed = now - synthStartCtx;
+        if (synthElapsed >= 48) playTrack((trackIdx + 1) % playlist.length);
       }
-      return Math.sqrt(sum / buf.length);
+      triggerStep();
+      synthTimer = setInterval(triggerStep, mode === 'drums' ? 175 : 220);
+      btnPlay.textContent = '⏸ Pause';
+      btnPlay.classList.add('active');
     }
 
-    function clearActivePlayBtns() {
-      ['btn-band', 'btn-night1', 'btn-intro', 'btn-load-track'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('active');
+    function playTrack(idx) {
+      stopCurrentAudio();
+      trackIdx = (idx + playlist.length) % playlist.length;
+      const tr = playlist[trackIdx];
+      trackNameEl.textContent = `${trackIdx + 1}/${playlist.length} · ${tr.title}`;
+      applySongTheme(tr);
+
+      if (tr.type === 'synth') {
+        startSynthTrack(tr.mode);
+        return;
+      }
+
+      ensureAudio();
+      autoVocalExtract = true;
+      isPureVocalTrack = false;
+      if (!htmlAudio) {
+        htmlAudio = new Audio();
+        htmlAudio.crossOrigin = 'anonymous';
+        htmlAudio.addEventListener('ended', () => playTrack((trackIdx + 1) % playlist.length));
+        mediaSrc = audioCtx.createMediaElementSource(htmlAudio);
+        mediaSrc.connect(masterGain);
+      }
+      htmlAudio.src = tr.url;
+      htmlAudio.play().then(() => {
+        isPlaying = true;
+        btnPlay.textContent = '⏸ Pause';
+        btnPlay.classList.add('active');
+      }).catch((e) => {
+        showErr('Audio playback blocked until click: ' + e.message);
       });
     }
 
-    function stopAllAudio() {
-      stopRelayPlayback();
-      if (activeBandEl) { activeBandEl.pause(); activeBandEl.currentTime = 0; }
-      if (activeVocalEl) { activeVocalEl.pause(); activeVocalEl.currentTime = 0; }
-      isBandPlaying = false;
-      isVocalPlaying = false;
-      autoVocalExtractEnabled = false;
-      clearActivePlayBtns();
-      setStatus('Stopped · Tap Load Track, Track #1 Blues, Guitar Track, or Singer Intro');
-    }
+    // ================= UI WIRING (BITE 7) =================
+    btnPlay.addEventListener('click', () => {
+      if (!isPlaying && !synthPaused && (!htmlAudio || htmlAudio.currentTime === 0)) {
+        playTrack(trackIdx);
+        return;
+      }
+      const tr = playlist[trackIdx];
+      if (tr.type === 'synth') {
+        if (isPlaying) {
+          isPlaying = false; synthPaused = true;
+          if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+          btnPlay.textContent = '▶ Play'; btnPlay.classList.remove('active');
+        } else {
+          startSynthTrack(tr.mode);
+        }
+      } else if (htmlAudio) {
+        if (htmlAudio.paused) {
+          ensureAudio(); htmlAudio.play(); isPlaying = true;
+          btnPlay.textContent = '⏸ Pause'; btnPlay.classList.add('active');
+        } else {
+          htmlAudio.pause(); isPlaying = false;
+          btnPlay.textContent = '▶ Play'; btnPlay.classList.remove('active');
+        }
+      }
+    });
 
-    function playSingleTrackUrl(url, label, { enableAutoVocal = true, activeBtnId = 'btn-load-track' } = {}) {
-      ensureAudio();
-      stopRelayPlayback();
-      if (activeBandEl) { activeBandEl.pause(); activeBandEl.remove(); }
-      if (activeVocalEl) { activeVocalEl.pause(); activeVocalEl.remove(); isVocalPlaying = false; }
-      clearActivePlayBtns();
+    document.getElementById('btn-stop').addEventListener('click', stopCurrentAudio);
+    document.getElementById('btn-prev').addEventListener('click', () => playTrack(trackIdx - 1));
+    document.getElementById('btn-next').addEventListener('click', () => playTrack(trackIdx + 1));
 
-      const el = new Audio(url);
-      el.crossOrigin = 'anonymous';
-      el.loop = true;
-      const src = audioCtx.createMediaElementSource(el);
-      src.connect(bandGain);
-      activeBandEl = el;
-      autoVocalExtractEnabled = enableAutoVocal;
-
-      el.play().then(() => {
-        isBandPlaying = true;
-        const b = document.getElementById(activeBtnId);
-        if (b) b.classList.add('active');
-        hudStem.innerHTML = enableAutoVocal
-          ? 'SPLIT: <b>6-STEM AUTO + VOCAL DETECT</b>'
-          : 'SPLIT: <b>4-BAND INSTRUMENTAL (0% VOCAL BLEED)</b>';
-        setStatus('Playing ' + label + (enableAutoVocal ? ' · Full Band Auto-Split Active (Local Browser Decode)' : ' · Instrumental Split (Singer Idle)'));
-      }).catch((err) => setStatus('Tap button again to allow audio playback: ' + err.message));
-    }
-
-    function playVocalUrl(url, label) {
-      ensureAudio();
-      if (activeVocalEl) { activeVocalEl.pause(); activeVocalEl.remove(); }
-      const el = new Audio(url);
-      el.crossOrigin = 'anonymous';
-      el.loop = false;
-      const src = audioCtx.createMediaElementSource(el);
-      src.connect(vocalGain);
-      activeVocalEl = el;
-      el.onended = () => {
-        isVocalPlaying = false;
-        document.getElementById('btn-intro').classList.remove('active');
-        setStatus('Vocal intro ended · Singer idle');
-      };
-      el.play().then(() => {
-        isVocalPlaying = true;
-        document.getElementById('btn-intro').classList.add('active');
-        setStatus('Isolated Vocal Active: ' + label);
-      }).catch((err) => setStatus('Tap again to start vocal audio: ' + err.message));
-    }
-
-    // ================= LEGACY RELAY ENGINE (preserved behind ?relay=1 flag, zero deletions) =================
-    let relayState = 'idle';
-    let relayLoopTimer = null;
-    function stopRelayPlayback() {
-      if (relayLoopTimer) { clearInterval(relayLoopTimer); relayLoopTimer = null; }
-      relayState = 'idle';
-      const rb = document.getElementById('btn-relay');
-      if (rb) { rb.classList.remove('active'); rb.textContent = '🎙 Relay'; }
-      hudStem.classList.remove('relay-on');
-    }
-    function synthKick(t) {
-      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-      osc.frequency.setValueAtTime(125, t); osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
-      g.gain.setValueAtTime(0.95, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-      osc.connect(g); g.connect(bandGain); osc.start(t); osc.stop(t + 0.24);
-    }
-    function synthSnare(t) {
-      const len = Math.floor(audioCtx.sampleRate * 0.16);
-      const nb = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const data = nb.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
-      const src = audioCtx.createBufferSource(); src.buffer = nb;
-      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3400; bp.Q.value = 0.8;
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.65, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-      src.connect(bp); bp.connect(g); g.connect(bandGain); src.start(t);
-    }
-    function synthGuitarLead(t, midi, dur) {
-      const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
-      osc1.type = 'sawtooth'; osc2.type = 'square';
-      const hz = 440 * Math.pow(2, (midi - 69) / 12);
-      osc1.frequency.setValueAtTime(hz, t); osc2.frequency.setValueAtTime(hz * 1.498, t);
-      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1450; bp.Q.value = 0.9;
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc1.connect(bp); osc2.connect(bp); bp.connect(g); g.connect(bandGain);
-      osc1.start(t); osc2.start(t); osc1.stop(t + dur + 0.02); osc2.stop(t + dur + 0.02);
-    }
-    function toggleRelayDemo() {
-      ensureAudio();
-      if (relayState !== 'idle') { stopRelayPlayback(); isBandPlaying = false; setStatus('Relay stopped'); return; }
-      if (activeBandEl) activeBandEl.pause();
-      relayState = 'playing'; isBandPlaying = true; autoVocalExtractEnabled = false;
-      const rb = document.getElementById('btn-relay');
-      rb.classList.add('active'); rb.textContent = '■ Stop Relay';
-      hudStem.classList.add('relay-on');
-      setStatus('Relay Demo Riff Active (legacy ?relay=1 mode)');
-      const notes = [57, 60, 62, 64, 62, 60, 57, 55];
-      let idx = 0;
-      const stepSec = 0.26;
-      const tick = () => {
-        if (relayState !== 'playing') return;
-        const now = audioCtx.currentTime + 0.03;
-        if (idx % 2 === 0) synthKick(now);
-        if (idx % 4 === 2) synthSnare(now);
-        synthGuitarLead(now, notes[idx % notes.length], stepSec * 1.4);
-        idx++;
-      };
-      tick();
-      relayLoopTimer = setInterval(tick, stepSec * 1000);
-    }
-
-    // ================= CAMERA DIRECTOR =================
-    let camMode = 'auto';
-    let autoCamTargetKey = 'wide';
-    let lastAutoSwitchMs = 0;
-
-    const camPresets = {
-      wide:   { pos: new THREE.Vector3(0, 4.1, 12.2),   look: new THREE.Vector3(0, 1.9, -0.4),   label: 'WIDE STAGE' },
-      guitar: { pos: new THREE.Vector3(-4.5, 2.7, 5.1), look: new THREE.Vector3(-2.5, 1.85, 1.0), label: 'LEAD GUITAR' },
-      bass:   { pos: new THREE.Vector3(4.6, 2.6, 5.0),  look: new THREE.Vector3(2.6, 1.85, 0.95), label: 'BASS GUITAR' },
-      drums:  { pos: new THREE.Vector3(0.4, 3.5, 2.3),  look: new THREE.Vector3(0, 1.8, -2.2),    label: 'DRUMMER' },
-      singer: { pos: new THREE.Vector3(0.0, 2.6, 5.5),  look: new THREE.Vector3(0, 2.05, 2.0),    label: 'SINGER' },
-      synth:  { pos: new THREE.Vector3(-7.4, 2.8, 4.2), look: new THREE.Vector3(-5.2, 1.7, -0.2), label: 'SYNTH-05' },
-      horn:   { pos: new THREE.Vector3(7.4, 2.8, 4.2),  look: new THREE.Vector3(5.2, 1.7, -0.2),  label: 'HORN-06' }
-    };
-
-    const camDesiredPos = camPresets.wide.pos.clone();
-    const camDesiredLook = camPresets.wide.look.clone();
-
-    document.querySelectorAll('[data-cam]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        camMode = btn.getAttribute('data-cam');
-        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        userOrbitUntil = 0;
-        if (camMode !== 'auto') hudCam.textContent = camPresets[camMode].label;
+    const fileInput = document.getElementById('file-track');
+    document.getElementById('btn-load').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (ev) => {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      const startAt = playlist.length;
+      files.forEach((f) => {
+        const cleanTitle = f.name.replace(/\.[^/.]+$/, '');
+        playlist.push({ title: cleanTitle, type: 'url', url: URL.createObjectURL(f), theme: inferThemeFromSong(cleanTitle) });
       });
+      playTrack(startAt);
+      fileInput.value = '';
     });
 
-    let adaptiveMode = 'auto';
-    let synthSummoned = false, hornSummoned = false, complexitySmooth = 0;
-    const btnAdaptive = document.getElementById('btn-adaptive');
-    btnAdaptive.addEventListener('click', () => {
-      if (adaptiveMode === 'auto') { adaptiveMode = 'full6'; btnAdaptive.textContent = 'Adaptive: FULL 6'; }
-      else if (adaptiveMode === 'full6') { adaptiveMode = 'core4'; btnAdaptive.textContent = 'Adaptive: CORE 4'; btnAdaptive.classList.remove('active'); }
-      else { adaptiveMode = 'auto'; btnAdaptive.textContent = 'Adaptive: AUTO'; btnAdaptive.classList.add('active'); }
+    document.getElementById('btn-relay').addEventListener('click', async () => {
+      try {
+        stopCurrentAudio();
+        ensureAudio();
+        relayStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        relaySrc = audioCtx.createMediaStreamSource(relayStream);
+        relaySrc.connect(masterGain);
+        isPlaying = true; isPureVocalTrack = true;
+        trackNameEl.textContent = '🎙 Live Mic Relay';
+        btnPlay.textContent = '⏸ Live'; btnPlay.classList.add('active');
+      } catch (e) { showErr('Mic Relay error: ' + e.message); }
     });
 
-    // Wire single Load Track + Track #1 Blues + Guitar + Intro + Stop
-    document.getElementById('btn-load-track').addEventListener('click', () => document.getElementById('file-track').click());
-    document.getElementById('file-track').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      playSingleTrackUrl(URL.createObjectURL(f), f.name, { enableAutoVocal: true, activeBtnId: 'btn-load-track' });
-      e.target.value = '';
+    document.getElementById('btn-drawer').addEventListener('click', () => {
+      drawer.classList.toggle('open');
+      document.getElementById('btn-drawer').classList.toggle('active', drawer.classList.contains('open'));
     });
-    document.getElementById('btn-night1').addEventListener('click', () => {
-      playSingleTrackUrl('./rb_night_01_midnight_silicon_blues_v1.mp3', 'Track #1: Midnight Silicon Blues', { enableAutoVocal: true, activeBtnId: 'btn-night1' });
-    });
-    document.getElementById('btn-band').addEventListener('click', () => {
-      playSingleTrackUrl('./rb_guitar_audio_dmitri_20261213.mp3', 'Dmitri Guitar Track', { enableAutoVocal: false, activeBtnId: 'btn-band' });
-    });
-    document.getElementById('btn-intro').addEventListener('click', () => playVocalUrl('./singer_intro.mp3', 'RB Studio Singer Intro'));
-    document.getElementById('btn-relay').addEventListener('click', toggleRelayDemo);
-    document.getElementById('btn-stop').addEventListener('click', stopAllAudio);
 
-    // ================= DETERMINISTIC TRANSIENT & SHARPER IK ANIMATION LOOP =================
-    let prevKick = 0, prevSnare = 0, prevBass = 0, prevGuitar = 0;
-    let kickImpulse = 0, snareImpulse = 0, crashImpulse = 0, bassImpulse = 0, guitarImpulse = 0;
-    let drumAlternator = 0;
-    let domDrums = 0, domGuitar = 0, domBass = 0, domVocal = 0, domSynth = 0, domHorn = 0;
+    // EQ sliders
+    document.getElementById('eq-low').addEventListener('input', (e) => { ensureAudio(); eqLow.gain.value = Number(e.target.value); });
+    document.getElementById('eq-mid').addEventListener('input', (e) => { ensureAudio(); eqMid.gain.value = Number(e.target.value); });
+    document.getElementById('eq-high').addEventListener('input', (e) => { ensureAudio(); eqHigh.gain.value = Number(e.target.value); });
+    document.getElementById('eq-vox').addEventListener('input', (e) => { vocalGainBoost = Number(e.target.value); });
+
+    // Theme chips & cycle button
+    const themeIds = Object.keys(STAGE_THEMES);
+    let themeCycleIdx = 0;
+    function selectTheme(id) {
+      manualTheme = id;
+      document.querySelectorAll('#theme-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.theme === id));
+      applySongTheme(playlist[trackIdx]);
+    }
+    document.querySelectorAll('#theme-chips .chip').forEach(c => c.addEventListener('click', () => selectTheme(c.dataset.theme)));
+    document.getElementById('btn-theme-cycle').addEventListener('click', () => {
+      themeCycleIdx = (themeCycleIdx + 1) % themeIds.length;
+      selectTheme(themeIds[themeCycleIdx]);
+    });
+
+    // Camera Director (Bite 5)
+    const director = createConcertDirector();
+    const camCycleList = ['auto', 'wide', 'singer', 'divas', 'guitar', 'bass', 'drums_orbit', 'drums_pedal', 'drums_sticks', 'crowd_sweep'];
+    let camCycleIdx = 0;
+    function selectCam(mode) {
+      director.setMode(mode);
+      userOrbitUntil = 0;
+      document.querySelectorAll('#cam-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.cam === mode));
+      hudCam.textContent = mode === 'auto' ? 'AUTO · DIRECTOR' : (CONCERT_CAMS[mode]?.label || mode.toUpperCase());
+    }
+    document.querySelectorAll('#cam-chips .chip').forEach(c => c.addEventListener('click', () => selectCam(c.dataset.cam)));
+    document.getElementById('btn-cam-cycle').addEventListener('click', () => {
+      camCycleIdx = (camCycleIdx + 1) % camCycleList.length;
+      selectCam(camCycleList[camCycleIdx]);
+    });
+
+    scrubEl.addEventListener('input', () => {
+      if (htmlAudio && htmlAudio.duration) {
+        htmlAudio.currentTime = (Number(scrubEl.value) / 1000) * htmlAudio.duration;
+      }
+    });
+
+    // Apply initial theme
+    applySongTheme(playlist[0]);
+
+    // ================= ANIMATION LOOP =================
+    const freqBuf = new Uint8Array(512);
+    const midBuf = new Uint8Array(256);
+    const sideBuf = new Uint8Array(256);
+    const eqValues = new Array(stage.eqCount).fill(0);
+    const clock = new THREE.Clock();
 
     const tmpTarget = new THREE.Vector3();
-    const poleBackOutL = new THREE.Vector3(-0.6, -0.35, -0.75);
-    const poleBackOutR = new THREE.Vector3(0.6, -0.35, -0.75);
-    const poleOutL = new THREE.Vector3(-0.9, 0.15, -0.35);
-    const poleOutR = new THREE.Vector3(0.9, 0.15, -0.35);
-    const clock = new THREE.Clock();
+    const poleDown = new THREE.Vector3(0, -1, 0.25);
+    const poleBack = new THREE.Vector3(0, 0.2, -1);
+
+    let lastEnergies = { eKick: 0, eSnare: 0, eBass: 0, eGuitar: 0, eHigh: 0, eLeadVocal: 0, eDivaVocal: 0 };
+
+    function bandAvg(buf, a, b) {
+      let s = 0;
+      for (let i = a; i <= b && i < buf.length; i++) s += buf[i];
+      return s / Math.max(1, (b - a + 1) * 255);
+    }
+    function rmsTime(analyser, buf) {
+      if (!analyser) return 0;
+      analyser.getByteTimeDomainData(buf);
+      let s = 0;
+      for (let i = 0; i < buf.length; i++) {
+        const v = (buf[i] - 128) / 128;
+        s += v * v;
+      }
+      return Math.sqrt(s / buf.length);
+    }
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
 
     function animate() {
       requestAnimationFrame(animate);
@@ -1048,255 +709,171 @@
       const t = clock.elapsedTime;
       const nowMs = performance.now();
 
-      let eKick = 0, eSnare = 0, eBass = 0, eGuitar = 0, eHigh = 0, eVocal = 0;
-      if (audioCtx && isBandPlaying) {
-        eKick   = Math.min(1, rmsFromTime(anKick, bufKick) * 3.5);
-        eSnare  = Math.min(1, rmsFromTime(anSnare, bufSnare) * 4.7);
-        eBass   = Math.min(1, rmsFromTime(anBass, bufBass) * 3.7);
-        eGuitar = Math.min(1, rmsFromTime(anGuitar, bufGuitar) * 3.9);
-        eHigh   = Math.min(1, rmsFromTime(anHigh, bufHigh) * 4.2);
+      let eKick = 0, eSnare = 0, eBass = 0, eGuitar = 0, eHigh = 0;
+      let rmsMidVoc = 0, rmsSideVoc = 0, rmsVocal = 0;
 
-        if (autoVocalExtractEnabled) {
-          const midR = rmsFromTime(anMidVoc, bufMidVoc);
-          const sideR = rmsFromTime(anSideVoc, bufSideVoc);
-          // Center-channel vocal formant presence heuristic (isolated center voice > side instruments)
-          if (midR > 0.020 && midR > sideR * 1.03) {
-            eVocal = Math.min(1, (midR - sideR * 0.45) * 6.5);
-          }
-        }
-      }
-      if (audioCtx && isVocalPlaying) {
-        eVocal = Math.max(eVocal, Math.min(1, rmsFromTime(anVocal, bufVocal) * 4.4));
-      }
+      if (isPlaying && anMain) {
+        anMain.getByteFrequencyData(freqBuf);
+        eKick   = bandAvg(freqBuf, 1, 5);
+        eBass   = bandAvg(freqBuf, 5, 14);
+        eSnare  = bandAvg(freqBuf, 14, 34);
+        eGuitar = bandAvg(freqBuf, 24, 95);
+        eHigh   = bandAvg(freqBuf, 100, 260);
+        rmsMidVoc  = rmsTime(anMidVoc, midBuf);
+        rmsSideVoc = rmsTime(anSideVoc, sideBuf);
+        rmsVocal   = rmsMidVoc;
 
-      const dKick = Math.max(0, eKick - prevKick);
-      const dSnare = Math.max(0, eSnare - prevSnare);
-      const dBass = Math.max(0, eBass - prevBass);
-      const dGuitar = Math.max(0, eGuitar - prevGuitar);
-
-      if (dKick > 0.08 && eKick > 0.20) kickImpulse = Math.min(1, kickImpulse + 0.90);
-      if (dSnare > 0.085 && eSnare > 0.17) {
-        drumAlternator++;
-        if (eSnare > 0.50 && drumAlternator % 3 === 0) crashImpulse = 1.0;
-        else snareImpulse = 1.0;
-      }
-      if (dBass > 0.065 && eBass > 0.16) bassImpulse = Math.min(1, bassImpulse + 0.82);
-      if (dGuitar > 0.065 && eGuitar > 0.16) guitarImpulse = Math.min(1, guitarImpulse + 0.85);
-
-      prevKick = THREE.MathUtils.lerp(prevKick, eKick, 0.35);
-      prevSnare = THREE.MathUtils.lerp(prevSnare, eSnare, 0.35);
-      prevBass = THREE.MathUtils.lerp(prevBass, eBass, 0.35);
-      prevGuitar = THREE.MathUtils.lerp(prevGuitar, eGuitar, 0.35);
-
-      kickImpulse *= Math.exp(-dt * 11.5);
-      snareImpulse *= Math.exp(-dt * 13.5);
-      crashImpulse *= Math.exp(-dt * 8.5);
-      bassImpulse *= Math.exp(-dt * 9.5);
-      guitarImpulse *= Math.exp(-dt * 10.5);
-
-      const activeBandCount =
-        (eKick > 0.15 ? 1 : 0) + (eSnare > 0.13 ? 1 : 0) + (eBass > 0.15 ? 1 : 0) +
-        (eGuitar > 0.15 ? 1 : 0) + (eHigh > 0.14 ? 1 : 0);
-      const targetComplexity = isBandPlaying ? (activeBandCount / 5) * 0.65 + eHigh * 0.35 : 0;
-      complexitySmooth = THREE.MathUtils.lerp(complexitySmooth, targetComplexity, dt * 1.4);
-
-      if (adaptiveMode === 'full6') { synthSummoned = true; hornSummoned = true; }
-      else if (adaptiveMode === 'core4') { synthSummoned = false; hornSummoned = false; }
-      else {
-        if (complexitySmooth > 0.34) synthSummoned = true; else if (complexitySmooth < 0.14) synthSummoned = false;
-        if (complexitySmooth > 0.54) hornSummoned = true; else if (complexitySmooth < 0.26) hornSummoned = false;
-      }
-
-      synthPlatform.position.y = THREE.MathUtils.lerp(synthPlatform.position.y, synthSummoned ? 0 : -3.4, dt * 3.2);
-      hornPlatform.position.y  = THREE.MathUtils.lerp(hornPlatform.position.y,  hornSummoned  ? 0 : -3.4, dt * 3.2);
-      const bandCount = 4 + (synthSummoned ? 1 : 0) + (hornSummoned ? 1 : 0);
-      hudBand.textContent = bandCount === 4 ? '4-PIECE' : (bandCount === 5 ? '5-PIECE (+SYNTH)' : '6-PIECE FULL ARENA');
-
-      const idleBreath = Math.sin(t * 1.8) * 0.02;
-
-      // 1. Lead Guitarist (wider strum arc + fret chord slide + knee groove bounce)
-      const gEnergy = eGuitar * 0.8 + guitarImpulse * 0.45;
-      guitarist.torso.position.y = guitarist.torsoBaseY - kickImpulse * 0.045;
-      guitarist.torso.rotation.x = THREE.MathUtils.clamp(0.06 + idleBreath + gEnergy * 0.20, -0.1, 0.32);
-      guitarist.torso.rotation.z = Math.sin(t * 2.4) * 0.05 * (0.35 + gEnergy);
-      guitarist.head.rotation.x = THREE.MathUtils.clamp(gEnergy * 0.32 + idleBreath, -0.15, 0.42);
-      guitarist.chestCore.material.emissiveIntensity = 1.3 + gEnergy * 2.5;
-
-      const fretX = THREE.MathUtils.clamp(-0.42 - (eGuitar * 0.65 + Math.sin(t * 3.6) * 0.09 * (eGuitar > 0.06 ? 1 : 0)), -1.08, -0.38);
-      fretGlow.position.x = fretX;
-      gFretAnchor.position.x = fretX;
-      gStrumAnchor.position.y = -0.09 + guitarImpulse * 0.24;
-
-      guitarist.root.updateMatrixWorld(true);
-      gFretAnchor.getWorldPosition(tmpTarget);
-      solveIKArm(guitarist.leftArm, tmpTarget, poleBackOutL);
-      gStrumAnchor.getWorldPosition(tmpTarget);
-      solveIKArm(guitarist.rightArm, tmpTarget, poleBackOutR);
-      guitarist.rightArm.handPivot.rotation.x = guitarImpulse * 0.45;
-
-      // 2. Bassist (groove bounce + thumb-slap recoil)
-      const bEnergy = eBass * 0.85 + bassImpulse * 0.40;
-      bassist.torso.position.y = bassist.torsoBaseY - bassImpulse * 0.065;
-      bassist.torso.rotation.x = THREE.MathUtils.clamp(0.05 - idleBreath + bEnergy * 0.18, -0.1, 0.30);
-      bassist.head.rotation.x = THREE.MathUtils.clamp(bassImpulse * 0.30, -0.1, 0.38);
-      bassist.chestCore.material.emissiveIntensity = 1.2 + bEnergy * 2.4;
-
-      const bFretX = THREE.MathUtils.clamp(-0.48 - eBass * 0.68, -1.16, -0.44);
-      bFretGlow.position.x = bFretX;
-      bFretAnchor.position.x = bFretX;
-      bPluckAnchor.position.y = -0.05 + bassImpulse * 0.18;
-
-      bassist.root.updateMatrixWorld(true);
-      bFretAnchor.getWorldPosition(tmpTarget);
-      solveIKArm(bassist.leftArm, tmpTarget, poleBackOutL);
-      bPluckAnchor.getWorldPosition(tmpTarget);
-      solveIKArm(bassist.rightArm, tmpTarget, poleBackOutR);
-      bassist.rightArm.handPivot.rotation.x = bassImpulse * 0.42;
-
-      // 3. Drummer (100% transient-synced + sharp wrist-whip snap on strikes!)
-      const dEnergy = eKick * 0.6 + eSnare * 0.6;
-      drummer.torso.rotation.x = THREE.MathUtils.clamp(0.10 + kickImpulse * 0.15 + snareImpulse * 0.10, 0.05, 0.34);
-      drummer.head.rotation.x = THREE.MathUtils.clamp(kickImpulse * 0.28, 0, 0.35);
-      drummer.chestCore.material.emissiveIntensity = 1.2 + dEnergy * 2.5;
-      drummer.rightLeg.rotation.x = -kickImpulse * 0.30;
-      kickDrum.scale.setScalar(1 + kickImpulse * 0.08);
-      kickRing.material.emissiveIntensity = 1.4 + kickImpulse * 3.5;
-
-      const leftHitTarget = (drumAlternator % 2 === 0 ? snarePos : hatPos).clone();
-      leftHitTarget.y += (1 - snareImpulse) * 0.42;
-      solveIKArm(drummer.leftArm, leftHitTarget, poleOutL);
-      drummer.leftArm.handPivot.rotation.x = (snareImpulse - 0.5) * 0.75;
-
-      const rightHitTarget = (crashImpulse > 0.15 ? crashPos : tomPos).clone();
-      const rStrike = Math.max(crashImpulse, snareImpulse * 0.55);
-      rightHitTarget.y += (1 - rStrike) * 0.45;
-      solveIKArm(drummer.rightArm, rightHitTarget, poleOutR);
-      drummer.rightArm.handPivot.rotation.x = (rStrike - 0.5) * 0.78;
-
-      crashCymbal.rotation.x = crashImpulse * 0.30 * Math.sin(t * 28);
-      hiHat.position.y = 1.24 - snareImpulse * 0.035;
-
-      // 4. Singer / Poet — HINGED 3D ARTICULATING JAW + 5-BAR GLOWING MOUTH LED EQ!
-      const vActive = eVocal > 0.028;
-      if (anVocal && isVocalPlaying) anVocal.getByteFrequencyData(bufVocalFreq);
-      else if (anMidVoc && autoVocalExtractEnabled && isBandPlaying) anMidVoc.getByteFrequencyData(bufVocalFreq);
-      else if (bufVocalFreq) bufVocalFreq.fill(0);
-
-      // Articulating lower jaw physically opens/closes to syllables!
-      const targetJawRot = vActive ? THREE.MathUtils.clamp(0.10 + eVocal * 0.44, 0, 0.52) : 0.0;
-      singer.jawPivot.rotation.x = THREE.MathUtils.lerp(singer.jawPivot.rotation.x, targetJawRot, 0.42);
-
-      // 5-bar glowing LED mouth equalizer driven by real vocal FFT formant bins!
-      const formantBins = [3, 7, 13, 21, 31];
-      for (let mi = 0; mi < singer.mouthBars.length; mi++) {
-        const mb = singer.mouthBars[mi];
-        let binE = 0;
-        if (vActive && bufVocalFreq) {
-          binE = Math.max(eVocal * 0.65, bufVocalFreq[Math.min(bufVocalFreq.length - 1, formantBins[mi])] / 255);
-        }
-        const targetSy = vActive ? (0.45 + binE * 2.5) : 0.22;
-        mb.scale.y = THREE.MathUtils.lerp(mb.scale.y, targetSy, 0.45);
-        mb.material.emissiveIntensity = vActive ? (1.8 + binE * 3.4) : 0.20;
-      }
-
-      micHead.material.emissiveIntensity = vActive ? (1.9 + eVocal * 2.8) : 0.45;
-      singer.torso.rotation.x = vActive ? THREE.MathUtils.clamp(0.06 + eVocal * 0.16, 0, 0.28) : idleBreath;
-      singer.head.rotation.y = vActive ? Math.sin(t * 2.4) * 0.14 : Math.sin(t * 0.8) * 0.06;
-      singer.chestCore.material.emissiveIntensity = vActive ? (1.7 + eVocal * 2.8) : 0.75;
-
-      if (vActive) {
-        tmpTarget.set(-0.08, 1.88, 2.54);
-        solveIKArm(singer.leftArm, tmpTarget, poleBackOutL);
-        tmpTarget.set(0.54, 1.72 + eVocal * 0.38, 2.38);
-        solveIKArm(singer.rightArm, tmpTarget, poleBackOutR);
-      } else {
-        tmpTarget.set(-0.68, 1.06, 2.15);
-        solveIKArm(singer.leftArm, tmpTarget, poleBackOutL);
-        tmpTarget.set(0.68, 1.06, 2.15);
-        solveIKArm(singer.rightArm, tmpTarget, poleBackOutR);
-      }
-
-      // 5 & 6. Bonus Robots
-      if (synthPlatform.position.y > -2.5) {
-        synthBot.torso.rotation.x = 0.08 + idleBreath + eHigh * 0.18;
-        synthBot.chestCore.material.emissiveIntensity = 1.3 + eHigh * 2.4;
-        synthKeyL.position.x = -0.36 + Math.sin(t * 4.5) * 0.20 * (0.2 + eHigh);
-        synthKeyR.position.x =  0.36 + Math.cos(t * 5.2) * 0.20 * (0.2 + eHigh);
-        synthPlatform.updateMatrixWorld(true);
-        synthKeyL.getWorldPosition(tmpTarget); solveIKArm(synthBot.leftArm, tmpTarget, poleBackOutL);
-        synthKeyR.getWorldPosition(tmpTarget); solveIKArm(synthBot.rightArm, tmpTarget, poleBackOutR);
-      }
-      if (hornPlatform.position.y > -2.5) {
-        hornBot.torso.rotation.x = -0.04 - idleBreath - eHigh * 0.16;
-        hornBot.chestCore.material.emissiveIntensity = 1.3 + eHigh * 2.4;
-        hornPlatform.updateMatrixWorld(true);
-        hornHandL.getWorldPosition(tmpTarget); solveIKArm(hornBot.leftArm, tmpTarget, poleBackOutL);
-        hornHandR.getWorldPosition(tmpTarget); solveIKArm(hornBot.rightArm, tmpTarget, poleBackOutR);
-      }
-
-      // Rear LED EQ Wall — sums BOTH band bus (anFull) AND isolated vocal bus (anVocal) so singing ALWAYS drives the EQ!
-      if ((anFull && isBandPlaying) || (anVocal && isVocalPlaying)) {
-        if (anFull && isBandPlaying) anFull.getByteFrequencyData(bufFull);
-        else if (bufFull) bufFull.fill(0);
-        for (let i = 0; i < eqCount; i++) {
-          const bVal = isBandPlaying ? (bufFull[Math.min(bufFull.length - 1, i * 2 + 1)] / 255) : 0;
-          const vVal = (isVocalPlaying && bufVocalFreq) ? (bufVocalFreq[Math.min(bufVocalFreq.length - 1, i * 2 + 2)] / 255) : 0;
-          const val = Math.max(bVal, vVal * 1.15);
-          const h = 0.25 + val * 4.9;
-          eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, h, 0.38);
-          eqBars[i].position.y = eqBars[i].scale.y * 0.5 + 0.05;
+        for (let i = 0; i < stage.eqCount; i++) {
+          const bin = Math.floor(2 + (i / stage.eqCount) * 180);
+          eqValues[i] = freqBuf[bin] / 255;
         }
       } else {
-        for (let i = 0; i < eqCount; i++) {
-          const idleH = 0.50 + 0.32 * Math.sin(t * 2.0 + i * 0.42);
-          eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, idleH, 0.1);
-          eqBars[i].position.y = eqBars[i].scale.y * 0.5 + 0.05;
+        // Subtle idle stage breathing when paused
+        for (let i = 0; i < stage.eqCount; i++) {
+          eqValues[i] = 0.08 + 0.06 * Math.sin(t * 1.8 + i * 0.45);
         }
       }
 
-      spotCyan.intensity = 4.6 + eGuitar * 3.4;
-      spotMagenta.intensity = 4.4 + (eVocal > 0.04 ? eVocal * 4.0 : eBass * 2.6);
-      rimAmber.intensity = 3.6 + kickImpulse * 3.6;
+      // Bite 1: Precision Soloist + Diva Vocal Isolation
+      const { eLeadVocal, eDivaVocal } = computeVocalIsolation({
+        isVocalPlaying: isPureVocalTrack,
+        isBandPlaying: isPlaying,
+        autoVocalExtractEnabled: autoVocalExtract,
+        rmsVocal, rmsMidVoc, rmsSideVoc, eKick, eSnare, vocalGainBoost
+      });
+      lastEnergies = { eKick, eSnare, eBass, eGuitar, eHigh, eLeadVocal, eDivaVocal };
+      hudVox.textContent = Math.round(eLeadVocal * 100) + '%';
 
-      // Auto Camera Director
-      domDrums  = THREE.MathUtils.lerp(domDrums,  eKick * 0.7 + eSnare * 0.9, dt * 2.2);
-      domGuitar = THREE.MathUtils.lerp(domGuitar, eGuitar * 1.05, dt * 2.2);
-      domBass   = THREE.MathUtils.lerp(domBass,   eBass * 1.05, dt * 2.2);
-      domVocal  = THREE.MathUtils.lerp(domVocal,  eVocal * 1.55, dt * 3.0);
-      domSynth  = THREE.MathUtils.lerp(domSynth,  synthSummoned ? eHigh * 0.95 : 0, dt * 2.0);
-      domHorn   = THREE.MathUtils.lerp(domHorn,   hornSummoned ? eHigh * 0.85 : 0, dt * 2.0);
+      // Adaptive Synth/Horn summon
+      const synthSummoned = isPlaying && eHigh > 0.34;
+      const hornSummoned = isPlaying && eGuitar > 0.38 && eHigh > 0.28;
+      synthBot.root.visible = synthSummoned;
+      hornBot.root.visible = hornSummoned;
+      hudBand.textContent = (synthSummoned || hornSummoned) ? '9-PIECE EXPANDED + RISHAD 12PC' : '7-PIECE + RISHAD 12PC';
 
-      if (camMode === 'auto') {
-        if (nowMs - lastAutoSwitchMs > 3000) {
-          let bestKey = 'wide';
-          if (domVocal > 0.16) bestKey = 'singer';
-          else if (isBandPlaying) {
-            const scores = [
-              ['guitar', domGuitar], ['bass', domBass], ['drums', domDrums],
-              ['synth', domSynth], ['horn', domHorn]
-            ].sort((a, b) => b[1] - a[1]);
-            if (scores[0][1] > 0.18 && (scores[0][1] - scores[1][1] > 0.035 || autoCamTargetKey === 'wide')) {
-              bestKey = scores[0][0];
-            }
-          }
-          if (bestKey !== autoCamTargetKey) {
-            autoCamTargetKey = bestKey;
-            lastAutoSwitchMs = nowMs;
-            hudCam.textContent = 'AUTO · ' + camPresets[bestKey].label;
-          }
+      // Update Scrubber
+      if (htmlAudio && playlist[trackIdx]?.type === 'url' && htmlAudio.duration) {
+        scrubEl.value = Math.round((htmlAudio.currentTime / htmlAudio.duration) * 1000);
+        timeDispEl.textContent = `${fmtTime(htmlAudio.currentTime)} / ${fmtTime(htmlAudio.duration)}`;
+      } else if (playlist[trackIdx]?.type === 'synth') {
+        scrubEl.value = Math.min(1000, Math.round((synthElapsed / 48) * 1000));
+        timeDispEl.textContent = `${fmtTime(synthElapsed)} / 0:48`;
+      }
+
+      // 1. Animate Lead Guitarist + Upright Vibrating Strings + 5-Finger Articulation (Bite 2)
+      leadGuitarist.torso.position.y = leadGuitarist.torsoBaseY + Math.sin(t * 4.2) * (0.02 + eGuitar * 0.05);
+      leadGuitarist.head.rotation.x = Math.sin(t * 6.0) * (0.04 + eGuitar * 0.14);
+      leadGuitar.fretAnchor.getWorldPosition(tmpTarget);
+      tmpTarget.x += Math.sin(t * 5.2) * 0.14 * (0.2 + eGuitar);
+      solveIKArm(leadGuitarist.leftArm, tmpTarget, poleDown);
+      setHandCurl(leadGuitarist.leftArm.handObj, 0.55 + eGuitar * 0.4, 0.15);
+
+      leadGuitar.strumAnchor.getWorldPosition(tmpTarget);
+      tmpTarget.y += Math.sin(t * 14.0) * (0.04 + eGuitar * 0.11);
+      solveIKArm(leadGuitarist.rightArm, tmpTarget, poleDown);
+      setHandCurl(leadGuitarist.rightArm.handObj, 0.4 + eGuitar * 0.5, 0.05);
+      leadGuitar.strings.forEach((st, idx) => {
+        st.mesh.position.z = 0.048 + Math.sin(t * 48 + idx * 1.3) * eGuitar * 0.012;
+        st.mat.emissiveIntensity = 0.4 + eGuitar * 2.6;
+      });
+      leadGuitar.fretGlow.material.emissiveIntensity = 0.5 + eGuitar * 2.2;
+
+      // 2. Animate Bassist + Upright 4-String Bass
+      bassGuitarist.torso.position.y = bassGuitarist.torsoBaseY + Math.sin(t * 3.4 + 1.0) * (0.02 + eBass * 0.06);
+      bassGuitarist.head.rotation.x = Math.sin(t * 4.8) * (0.03 + eBass * 0.12);
+      bassGuitar.fretAnchor.getWorldPosition(tmpTarget);
+      tmpTarget.x += Math.cos(t * 3.8) * 0.12 * (0.2 + eBass);
+      solveIKArm(bassGuitarist.leftArm, tmpTarget, poleDown);
+      setHandCurl(bassGuitarist.leftArm.handObj, 0.6 + eBass * 0.35, 0.12);
+
+      bassGuitar.strumAnchor.getWorldPosition(tmpTarget);
+      tmpTarget.y += Math.sin(t * 9.5) * (0.03 + eBass * 0.09);
+      solveIKArm(bassGuitarist.rightArm, tmpTarget, poleDown);
+      bassGuitar.strings.forEach((st, idx) => {
+        st.mesh.position.z = 0.048 + Math.sin(t * 32 + idx) * eBass * 0.014;
+        st.mat.emissiveIntensity = 0.35 + eBass * 2.4;
+      });
+
+      // 3. Animate Rishad Shafi Drummer + 12+ Piece Kit + Zmey Gorynych Pedals (Bite 3)
+      drummer.torso.position.y = drummer.torsoBaseY + eKick * 0.04;
+      drummer.head.rotation.x = Math.sin(t * 7.2) * (0.04 + eSnare * 0.14);
+      // Twin Bass Drum Pedals & Rishad's Boots pumping in sync with Kick!
+      const pedalPressL = Math.max(0, Math.sin(t * 10.5)) * eKick;
+      const pedalPressR = Math.max(0, Math.cos(t * 10.5)) * eKick;
+      if (rishadKit.pedals[0]) rishadKit.pedals[0].rotation.x = -0.35 + pedalPressL * 0.42;
+      if (rishadKit.pedals[1]) rishadKit.pedals[1].rotation.x = -0.35 + pedalPressR * 0.42;
+      drummer.leftLeg.rotation.x = -0.55 + pedalPressL * 0.25;
+      drummer.rightLeg.rotation.x = -0.55 + pedalPressR * 0.25;
+      rishadKit.kicks.forEach((k, i) => {
+        const s = 1 + (i === 0 ? pedalPressL : pedalPressR) * 0.09;
+        k.scale.set(s, s, 1);
+      });
+      rishadKit.kickRings.forEach((kr) => { kr.material.emissiveIntensity = 0.9 + eKick * 2.5; });
+
+      // Drumsticks striking Snare, Rack Toms & Cymbals!
+      const tomIdx = Math.floor(t * 3.5) % rishadKit.rackToms.length;
+      const cymIdx = Math.floor(t * 2.2) % rishadKit.cymbals.length;
+      const leftTarget = (eSnare > 0.28) ? rishadKit.snareTarget : rishadKit.rackToms[tomIdx].worldTarget;
+      const rightTarget = (eHigh > 0.26) ? rishadKit.cymbals[cymIdx].worldTarget : rishadKit.floorTarget;
+      tmpTarget.copy(leftTarget); tmpTarget.y += Math.abs(Math.sin(t * 14.0)) * (0.14 + eSnare * 0.26);
+      solveIKArm(drummer.leftArm, tmpTarget, poleBack);
+      tmpTarget.copy(rightTarget); tmpTarget.y += Math.abs(Math.cos(t * 15.5)) * (0.14 + eHigh * 0.28);
+      solveIKArm(drummer.rightArm, tmpTarget, poleBack);
+      rishadKit.cymbals.forEach((c, idx) => {
+        c.mesh.rotation.z = c.baseRz + Math.sin(t * 18 + idx) * eHigh * 0.14;
+      });
+
+      // 4. Animate Lead Singer (Bite 1: Jaw + 5-Bar Mouth EQ strictly from eLeadVocal!)
+      singer.torso.position.y = singer.torsoBaseY + Math.sin(t * 3.6) * (0.02 + eLeadVocal * 0.05);
+      singer.head.rotation.y = Math.sin(t * 1.4) * 0.18;
+      if (singer.jawPivot) singer.jawPivot.rotation.x = eLeadVocal * 0.42;
+      if (singer.mouthBars) {
+        singer.mouthBars.forEach((mb, i) => {
+          const shape = 1.0 - Math.abs(i - 2) * 0.22;
+          const v = Math.max(0.15, eLeadVocal * shape * (0.85 + 0.25 * Math.sin(t * 22 + i)));
+          mb.scale.y = v * 2.8;
+          mb.material.emissiveIntensity = 0.12 + eLeadVocal * 3.2;
+        });
+      }
+      // Left hand expressive gesture, right hand holding mic
+      tmpTarget.set(0.08, 1.58, 2.42);
+      solveIKArm(singer.rightArm, tmpTarget, poleDown);
+      tmpTarget.set(-0.55, 1.38 + Math.sin(t * 3.2) * 0.18 * (0.3 + eLeadVocal), 2.25);
+      solveIKArm(singer.leftArm, tmpTarget, poleDown);
+      setHandCurl(singer.leftArm.handObj, 0.25 + eLeadVocal * 0.5, 0.25);
+
+      // 5. Animate 3 Female Background Singer-Dancer Robots (Bite 4: Synced Dance + Singing Mouths!)
+      divas.forEach((d) => {
+        const ph = t * 4.4 + d.dancePhase;
+        const danceAmp = 0.35 + Math.max(eDivaVocal, eKick * 0.7) * 0.95;
+        d.torso.position.y = d.torsoBaseY + Math.abs(Math.sin(ph)) * 0.07 * danceAmp;
+        d.torso.rotation.z = Math.sin(ph * 0.5) * 0.09 * danceAmp;
+        d.head.rotation.y = Math.sin(ph * 0.5) * 0.16;
+        if (d.jawPivot) d.jawPivot.rotation.x = eDivaVocal * 0.38;
+        if (d.mouthBars) {
+          d.mouthBars.forEach((mb, i) => {
+            const shape = 1.0 - Math.abs(i - 2) * 0.22;
+            mb.scale.y = Math.max(0.14, eDivaVocal * shape * 2.5);
+            mb.material.emissiveIntensity = 0.10 + eDivaVocal * 2.9;
+          });
         }
-      }
+        // Synchronized diva dance arms (right hand mic near mouth, left hand choreography wave)
+        const base = d.root.position;
+        tmpTarget.set(base.x + 0.14, base.y + 1.54, base.z + 0.28);
+        solveIKArm(d.rightArm, tmpTarget, poleDown);
+        tmpTarget.set(base.x - 0.36, base.y + 1.32 + Math.sin(ph) * 0.28 * danceAmp, base.z + 0.32);
+        solveIKArm(d.leftArm, tmpTarget, poleDown);
+      });
 
-      const activeCamKey = camMode === 'auto' ? autoCamTargetKey : camMode;
-      const preset = camPresets[activeCamKey] || camPresets.wide;
-      if (nowMs > userOrbitUntil) {
-        camDesiredPos.copy(preset.pos);
-        camDesiredPos.x += Math.sin(t * 0.45) * 0.42;
-        camDesiredPos.y += Math.cos(t * 0.35) * 0.14;
-        camDesiredLook.copy(preset.look);
-        camera.position.lerp(camDesiredPos, dt * 2.4);
-        controls.target.lerp(camDesiredLook, dt * 2.8);
-      }
+      // 6. Animate Stage & 24-Bar Morphing EQ Wall (Bite 6)
+      stage.animateStage(t, dt, Math.max(eKick, eGuitar, eLeadVocal), eqValues);
+
+      // 7. Update 11-Camera Real Concert Director (Bite 5)
+      director.update(t, dt, nowMs, {
+        eKick, eSnare, eBass, eGuitar, eHigh, eVocal: eLeadVocal, eHarmony: eDivaVocal
+      }, {
+        camera, controls, userOrbitUntil, hudCamEl: hudCam, isBandPlaying: isPlaying, synthSummoned, hornSummoned
+      });
 
       controls.update();
       renderer.render(scene, camera);
@@ -1307,6 +884,28 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
+
+    // Read-only QA Debug Hook for Automated Playwright Verification
+    window.__RB_V8_DEBUG = {
+      selectCam,
+      selectTheme,
+      playTrack,
+      stopCurrentAudio,
+      toggleDrawer: () => drawer.classList.toggle('open'),
+      getState: () => ({
+        version: '8.0',
+        trackIdx,
+        trackTitle: playlist[trackIdx]?.title,
+        isPlaying,
+        camMode: director.getMode(),
+        world: hudWorld.textContent,
+        energies: lastEnergies,
+        singerJaw: singer.jawPivot ? singer.jawPivot.rotation.x : 0,
+        drummerJaw: drummer.jawPivot ? drummer.jawPivot.rotation.x : 0,
+        divaCount: divas.length,
+        drumPieces: rishadKit.kicks.length + rishadKit.rackToms.length + rishadKit.cymbals.length + 6
+      })
+    };
 
     animate();
   </script>
