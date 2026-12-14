@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RB // PhotonBounce 3D Robot Band v3</title>
+<title>RB // PhotonBounce 3D Robot Band v4 (Mobile Self-Hosted)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #050811; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
-  #canvas-wrap { position: fixed; inset: 0; }
+  #canvas-wrap { position: fixed; inset: 0; touch-action: none; }
 
   /* Minimal bottom text-only controls — zero boxes blocking the stage or faces */
   .bottom-text-nav {
@@ -73,17 +73,12 @@
   <span class="txt-ctl" data-cam="drums">Drummer</span>
 </div>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
+<div id="rb-err" style="display:none;position:fixed;top:12px;left:12px;right:12px;background:rgba(127,29,29,0.92);color:#fecaca;padding:10px 14px;border-radius:8px;font-size:12px;z-index:99;font-family:monospace;"></div>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+window.addEventListener('error', e => { const d=document.getElementById('rb-err'); d.style.display='block'; d.textContent='RB Error: '+e.message; });
+window.addEventListener('unhandledrejection', e => { const d=document.getElementById('rb-err'); d.style.display='block'; d.textContent='RB Load Error: '+(e.reason && e.reason.message || e.reason); });
 
 const wrap = document.getElementById('canvas-wrap');
 const scene = new THREE.Scene();
@@ -91,13 +86,14 @@ scene.background = new THREE.Color(0x050811);
 scene.fog = new THREE.FogExp2(0x050811, 0.030);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 140);
-camera.position.set(0, 3.4, 10.8);
+camera.position.set(0, isMobile ? 4.2 : 3.4, isMobile ? 15.5 : 10.8);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || innerWidth < 768;
+const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'default', alpha: false });
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2));
+renderer.shadowMap.enabled = !isMobile;
+if (!isMobile) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.28;
 wrap.appendChild(renderer.domElement);
@@ -334,7 +330,7 @@ for (const [cx, cy, cz, r] of [[-1.18, 1.88, -0.15, 0.44], [1.18, 1.92, -0.15, 0
 
 // --- CAMERA PRESETS ---
 const CAM_PRESETS = {
-  wide:   { pos: [0, 3.4, 10.8],    target: [0, 1.85, -0.3] },
+  wide:   { pos: [0, isMobile ? 4.2 : 3.4, isMobile ? 15.5 : 10.8], target: [0, 1.85, -0.3] },
   singer: { pos: [0, 2.55, 4.1],    target: [0, 2.40, 1.4] },
   guitar: { pos: [-4.6, 2.15, 3.3], target: [-3.1, 1.75, 0.45] },
   bass:   { pos: [4.6, 2.15, 3.3],  target: [3.1, 1.75, 0.45] },
