@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RB — PhotonBounce Dynamic 3D Robot Band Talking-Head Prototype</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #070b14; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+  #canvas-wrap { position: fixed; inset: 0; }
+  .hud-top { position: fixed; top: 18px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand { background: rgba(11,18,32,0.82); border: 1px solid rgba(0,224,255,0.35); border-radius: 12px; padding: 12px 18px; backdrop-filter: blur(8px); }
+  .brand h1 { font-size: 18px; letter-spacing: 0.08em; color: #00e0ff; text-transform: uppercase; }
+  .brand p { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .badge { background: rgba(16,185,129,0.16); border: 1px solid #10b981; color: #34d399; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .hud-bottom { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; background: rgba(11,18,32,0.88); border: 1px solid rgba(148,163,184,0.25); padding: 12px 16px; border-radius: 14px; backdrop-filter: blur(10px); z-index: 10; max-width: 94vw; }
+  button { background: linear-gradient(135deg, #0284c7, #6d28d9); color: #fff; border: none; border-radius: 9px; padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .12s, opacity .15s; }
+  button:hover { transform: translateY(-1px); opacity: 0.95; }
+  button.secondary { background: #1e293b; border: 1px solid #334155; }
+  button.active { background: linear-gradient(135deg, #059669, #0284c7); }
+  .meter { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; padding: 0 8px; }
+  .bar-bg { width: 90px; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; }
+  .bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #00e0ff, #a855f7); transition: width 40ms linear; }
+  #subtitle { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); background: rgba(7,11,20,0.85); border: 1px solid rgba(0,224,255,0.28); padding: 10px 18px; border-radius: 10px; font-size: 14px; color: #f1f5f9; max-width: 720px; text-align: center; z-index: 10; opacity: 0; transition: opacity 0.25s; }
+  #subtitle.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+<div class="hud-top">
+  <div class="brand">
+    <h1>RB // Dynamic 3D Robot Head Prototype v1</h1>
+    <p>PhotonBounce Robot Band · Standalone Three.js WebGL · Real-Time Jaw &amp; Baffle Lip-Sync (0 Pre-Baked Video)</p>
+  </div>
+  <div class="badge" id="status-badge">LIVE 3D · 60 FPS</div>
+</div>
+<div id="subtitle"></div>
+<div class="hud-bottom">
+  <button id="btn-intro">▶ Play Dynamic Self-Introduction</button>
+  <button id="btn-sing" class="secondary">♪ Test Synth Vocal Groove</button>
+  <button id="btn-mic" class="secondary">🎙 Live Mic Lip-Sync</button>
+  <button id="btn-reset" class="secondary">↺ Reset Camera</button>
+  <div class="meter"><span>JAW</span><div class="bar-bg"><div class="bar-fill" id="jaw-bar"></div></div></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const wrap = document.getElementById('canvas-wrap');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070b14, 0.065);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0.35, 5.2);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+wrap.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0.1, 0);
+
+// Studio Rim + Key Lighting (gun-metal mechanical realism)
+scene.add(new THREE.AmbientLight(0x1e293b, 1.4));
+const keyLight = new THREE.DirectionalLight(0xe0f2fe, 2.8);
+keyLight.position.set(3.5, 4.5, 4.0);
+scene.add(keyLight);
+const rimCyan = new THREE.PointLight(0x00e0ff, 5.0, 12);
+rimCyan.position.set(-3.2, 1.8, -2.0);
+scene.add(rimCyan);
+const rimAmber = new THREE.PointLight(0xf59e0b, 3.2, 12);
+rimAmber.position.set(3.2, -1.2, 1.5);
+scene.add(rimAmber);
+
+// Materials (Machined Gunmetal, Titanium, Copper Actuators, Cyan Optics)
+const gunmetal = new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.88, roughness: 0.28 });
+const titanium = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.92, roughness: 0.22 });
+const darkSteel = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.42 });
+const copper = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.9, roughness: 0.25 });
+const opticGlow = new THREE.MeshStandardMaterial({ color: 0x00e0ff, emissive: 0x00d4ff, emissiveIntensity: 2.6, roughness: 0.1 });
+const voiceGlow = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.5, roughness: 0.2 });
+
+const headGroup = new THREE.Group();
+scene.add(headGroup);
+
+// Cranium / Upper Skull Armor
+const cranium = new THREE.Mesh(new THREE.BoxGeometry(1.72, 1.35, 1.65), gunmetal);
+cranium.position.set(0, 0.55, 0);
+headGroup.add(cranium);
+
+const browPlate = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.32, 1.78), titanium);
+browPlate.position.set(0, 0.92, 0.08);
+headGroup.add(browPlate);
+
+const crest = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 1.72), copper);
+crest.position.set(0, 1.28, -0.02);
+headGroup.add(crest);
+
+// Cheek Armor + Ear Servo Pods
+for (const side of [-1, 1]) {
+  const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.72, 1.2), titanium);
+  cheek.position.set(side * 0.86, 0.18, 0.12);
+  headGroup.add(cheek);
+
+  const earPod = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.28, 24), darkSteel);
+  earPod.rotation.z = Math.PI / 2;
+  earPod.position.set(side * 1.02, 0.45, -0.05);
+  headGroup.add(earPod);
+
+  const earRing = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 12, 24), copper);
+  earRing.rotation.y = Math.PI / 2;
+  earRing.position.set(side * 1.15, 0.45, -0.05);
+  headGroup.add(earRing);
+}
+
+// Dual Optical Lenses + Mechanical Eyelids
+const eyeLids = [];
+for (const side of [-1, 1]) {
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.16, 24), darkSteel);
+  socket.rotation.x = Math.PI / 2;
+  socket.position.set(side * 0.42, 0.52, 0.82);
+  headGroup.add(socket);
+
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.19, 24), opticGlow);
+  lens.rotation.x = Math.PI / 2;
+  lens.position.set(side * 0.42, 0.52, 0.83);
+  headGroup.add(lens);
+
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.22), titanium);
+  lid.position.set(side * 0.42, 0.71, 0.86);
+  headGroup.add(lid);
+  eyeLids.push(lid);
+}
+
+// Articulated Upper Lip Baffle
+const upperLip = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.14, 0.34), titanium);
+upperLip.position.set(0, 0.02, 0.78);
+headGroup.add(upperLip);
+
+// Internal Voice Equalizer Bars (visible when jaw opens!)
+const eqBars = [];
+for (let i = -3; i <= 3; i++) {
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.22, 0.08), voiceGlow.clone());
+  bar.position.set(i * 0.14, -0.18, 0.72);
+  headGroup.add(bar);
+  eqBars.push(bar);
+}
+
+// ARTICULATED LOWER JAW / MANDIBLE PIVOT (driven dynamically!)
+const jawPivot = new THREE.Group();
+jawPivot.position.set(0, -0.06, 0.18);
+headGroup.add(jawPivot);
+
+const jawMain = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.38, 1.18), gunmetal);
+jawMain.position.set(0, -0.34, 0.22);
+jawPivot.add(jawMain);
+
+const chinPlate = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.24, 0.26), titanium);
+chinPlate.position.set(0, -0.36, 0.82);
+jawPivot.add(chinPlate);
+
+const lowerLip = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.11, 0.28), copper);
+lowerLip.position.set(0, -0.14, 0.68);
+jawPivot.add(lowerLip);
+
+// Exposed Hydraulic Jaw Pistons
+const pistons = [];
+for (const side of [-1, 1]) {
+  const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.62, 14), copper);
+  piston.position.set(side * 0.76, -0.12, 0.32);
+  headGroup.add(piston);
+  pistons.push(piston);
+}
+
+// Neck Column + Collar
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.56, 1.1, 20), darkSteel);
+neck.position.set(0, -0.95, -0.15);
+headGroup.add(neck);
+const collar = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 12, 28), titanium);
+collar.rotation.x = Math.PI / 2;
+collar.position.set(0, -1.25, -0.15);
+headGroup.add(collar);
+
+// Floor Tech Grid
+const grid = new THREE.GridHelper(18, 24, 0x00e0ff, 0x1e293b);
+grid.position.y = -1.65;
+scene.add(grid);
+
+// Dynamic Lip-Sync State
+let targetJaw = 0;
+let currentJaw = 0;
+let audioCtx = null;
+let analyser = null;
+let freqData = null;
+let micActive = false;
+let speechActive = false;
+let speechSimTimer = 0;
+
+const jawBar = document.getElementById('jaw-bar');
+const subtitle = document.getElementById('subtitle');
+const statusBadge = document.getElementById('status-badge');
+
+function showSub(text) {
+  subtitle.textContent = text;
+  subtitle.classList.toggle('show', Boolean(text));
+}
+
+// 1. Dynamic Self-Introduction via Browser SpeechSynthesis + Real-Time Phoneme Cadence
+document.getElementById('btn-intro').onclick = () => {
+  window.speechSynthesis.cancel();
+  const intro = "Hello Dmitri. I am RB-One, the PhotonBounce dynamic 3D robot band prototype. My machined jaw, hydraulic actuators, and acoustic lip baffles move live in real time — zero pre-rendered video. Ready to front the band on your command.";
+  const u = new SpeechSynthesisUtterance(intro);
+  u.rate = 0.98;
+  u.pitch = 0.82;
+  u.onstart = () => { speechActive = true; showSub(intro); statusBadge.textContent = "SPEAKING · DYNAMIC JAW"; };
+  u.onboundary = () => { targetJaw = 0.45 + Math.random() * 0.55; };
+  u.onend = () => { speechActive = false; targetJaw = 0; showSub(""); statusBadge.textContent = "LIVE 3D · 60 FPS"; };
+  window.speechSynthesis.speak(u);
+};
+
+// 2. Real-Time WebAudio Synth Vocal Groove (driven by actual FFT AnalyserNode!)
+document.getElementById('btn-sing').onclick = async () => {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 256;
+  freqData = new Uint8Array(analyser.frequencyBinCount);
+
+  const notes = [196, 233, 261, 293, 261, 233, 196, 174];
+  const now = audioCtx.currentTime;
+  showSub("♪ Live WebAudio FFT-Driven Synth Vocal Groove (Real-Time Jaw & Equalizer Sync) ♪");
+  statusBadge.textContent = "SINGING · LIVE FFT";
+  notes.forEach((hz, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(hz, now + i * 0.32);
+    gain.gain.setValueAtTime(0.001, now + i * 0.32);
+    gain.gain.exponentialRampToValueAtTime(0.28, now + i * 0.32 + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.32 + 0.28);
+    osc.connect(gain);
+    gain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    osc.start(now + i * 0.32);
+    osc.stop(now + i * 0.32 + 0.30);
+  });
+  setTimeout(() => { showSub(""); statusBadge.textContent = "LIVE 3D · 60 FPS"; }, notes.length * 320 + 250);
+};
+
+// 3. Live Microphone FFT Lip-Sync
+document.getElementById('btn-mic').onclick = async (e) => {
+  if (micActive) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    src.connect(analyser);
+    micActive = true;
+    e.target.classList.add('active');
+    e.target.textContent = '🎙 Mic Active — Speak Now!';
+    statusBadge.textContent = "MIC LIVE · REAL-TIME";
+  } catch (err) {
+    showSub("Microphone permission declined or unavailable.");
+  }
+};
+
+document.getElementById('btn-reset').onclick = () => {
+  camera.position.set(0, 0.35, 5.2);
+  controls.target.set(0, 0.1, 0);
+};
+
+// Animation Loop (60 FPS)
+const clock = new THREE.Clock();
+let nextBlink = 2.5;
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  // Compute live jaw aperture from FFT or Speech cadence
+  let bandEnergy = 0;
+  if (analyser && freqData) {
+    analyser.getByteFrequencyData(freqData);
+    let sum = 0;
+    for (let i = 2; i < 36; i++) sum += freqData[i];
+    bandEnergy = Math.min(1.0, (sum / (34 * 120)));
+  }
+  if (bandEnergy > 0.03) {
+    targetJaw = bandEnergy;
+  } else if (speechActive) {
+    speechSimTimer += 0.16;
+    targetJaw = 0.25 + 0.55 * Math.abs(Math.sin(speechSimTimer * 2.7)) * (0.5 + 0.5 * Math.cos(speechSimTimer * 1.1));
+  } else {
+    targetJaw = 0;
+  }
+
+  currentJaw += (targetJaw - currentJaw) * 0.28;
+  jawPivot.rotation.x = currentJaw * 0.42;
+  jawPivot.position.y = -0.06 - currentJaw * 0.08;
+  upperLip.position.y = 0.02 + currentJaw * 0.03;
+  pistons.forEach(p => { p.scale.y = 1.0 + currentJaw * 0.24; });
+
+  // Animate internal voice equalizer bars
+  eqBars.forEach((b, idx) => {
+    const e = analyser && freqData ? (freqData[4 + idx * 4] / 255) : currentJaw * (0.6 + 0.4 * Math.sin(t * 14 + idx));
+    b.scale.y = Math.max(0.15, 0.2 + e * 1.9);
+    b.material.emissiveIntensity = 0.6 + e * 3.5;
+  });
+
+  // Subtle lifelike head micro-motion & eye blink
+  headGroup.rotation.y = Math.sin(t * 0.65) * 0.12;
+  headGroup.rotation.x = Math.sin(t * 0.42) * 0.04 - currentJaw * 0.05;
+  if (t > nextBlink) {
+    const bPhase = (t - nextBlink) / 0.16;
+    if (bPhase < 1) {
+      const amt = Math.sin(bPhase * Math.PI);
+      eyeLids.forEach(l => l.position.y = 0.71 - amt * 0.20);
+    } else {
+      eyeLids.forEach(l => l.position.y = 0.71);
+      nextBlink = t + 2.8 + Math.random() * 2.5;
+    }
+  }
+
+  jawBar.style.width = Math.round(currentJaw * 100) + '%';
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
