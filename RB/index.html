@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RB // PhotonBounce 3D Robot Band v5 (Mobile Verified)</title>
+<title>RB // PhotonBounce 3D Robot Band v6 (WebGL Verified)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #050811; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
@@ -241,7 +241,9 @@ const singer = buildRobot({ x: 0, y: 0, z: 1.4, rotY: 0, accentHex: 0x00e0ff, ro
 const micStand = new THREE.Group();
 micStand.position.set(0, 0, 2.25);
 scene.add(micStand);
-micStand.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.07, 20), matDark), { position: new THREE.Vector3(0, 0.035, 0) }));
+const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.07, 20), matDark);
+micBase.position.y = 0.035;
+micStand.add(micBase);
 const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.35, 10), matChrome);
 micPole.position.y = 1.18; micStand.add(micPole);
 const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.10, 14, 14), matChrome);
