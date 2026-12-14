@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RB // PhotonBounce 3D Robot Band v4 (Mobile Self-Hosted)</title>
+<title>RB // PhotonBounce 3D Robot Band v5 (Mobile Verified)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #050811; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
@@ -85,10 +85,10 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x050811);
 scene.fog = new THREE.FogExp2(0x050811, 0.030);
 
+const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || innerWidth < 768;
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 140);
 camera.position.set(0, isMobile ? 4.2 : 3.4, isMobile ? 15.5 : 10.8);
 
-const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || innerWidth < 768;
 const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'default', alpha: false });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2));
