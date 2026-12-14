@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RB — Dynamic 3D Robot Band (v7.2 Single Load Track + Full-Band Auto-Split + Concerto Track #1)</title>
+  <title>RB — Dynamic 3D Robot Band (v7.3 Articulating Singer Jaw + 5-Bar Mouth EQ + Vocal Rear EQ)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -545,19 +545,34 @@
       brow.position.set(0, 0.44, 0.18);
       brow.rotation.x = 0.22;
       head.add(brow);
-      const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.40), slatePlate);
-      jaw.position.set(0, 0.16, 0.04);
-      head.add(jaw);
+      const jawPivot = new THREE.Group();
+      jawPivot.position.set(0, 0.21, 0.08);
+      head.add(jawPivot);
+
+      const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.14, 0.36), slatePlate);
+      jaw.position.set(0, -0.07, 0.04);
+      jawPivot.add(jaw);
+      const chinAccent = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.035, 0.06), accentMat);
+      chinAccent.position.set(0, -0.11, 0.21);
+      jawPivot.add(chinAccent);
+
       const crest = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.44), accentMat);
       crest.position.set(0, 0.54, -0.02);
       head.add(crest);
       const visor = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.12, 0.09), accentMat);
-      visor.position.set(0, 0.32, 0.23);
+      visor.position.set(0, 0.35, 0.23);
       head.add(visor);
 
-      const mouthBar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.06), makeGlowMat(accentHex, 0.25));
-      mouthBar.position.set(0, 0.16, 0.25);
-      head.add(mouthBar);
+      // 5-Bar Bright Glowing LED Vocalizer Mouth Grille (clearly visible when singing!)
+      const mouthBars = [];
+      for (let mi = 0; mi < 5; mi++) {
+        const mCol = mi === 2 ? 0xffffff : (mi % 2 === 0 ? accentHex : 0x5ce8ff);
+        const mBar = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.08, 0.08), makeGlowMat(mCol, 0.35));
+        mBar.position.set((mi - 2) * 0.072, 0.21, 0.255);
+        head.add(mBar);
+        mouthBars.push(mBar);
+      }
+      const mouthBar = mouthBars[2];
 
       [-0.27, 0.27].forEach((ex) => {
         const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.08, 12), brightChrome);
@@ -573,7 +588,7 @@
       const rightArm = createIKArm(torso, new THREE.Vector3(0.70, 0.88, 0.02), accentHex, 0.62, 0.58, 1.14);
 
       return {
-        name, root, torso, head, chestCore, visor, mouthBar, accentMat,
+        name, root, torso, head, jawPivot, mouthBars, chestCore, visor, mouthBar, accentMat,
         leftLeg, rightLeg, leftArm, rightArm, baseY: pos[1], torsoBaseY: hipY + 0.14
       };
     }
@@ -685,10 +700,10 @@
     scene.add(micStand);
     const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.30, 0.06, 16), slatePlate);
     micBase.position.set(0, 0.03, 0); micStand.add(micBase);
-    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 2.05, 10), brightChrome);
-    micPole.position.set(0, 1.05, 0); micStand.add(micPole);
-    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), makeGlowMat(0xff52dc, 0.65));
-    micHead.position.set(0, 2.10, -0.08); micStand.add(micHead);
+    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 1.90, 10), brightChrome);
+    micPole.position.set(0, 0.96, 0); micStand.add(micPole);
+    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), makeGlowMat(0xff52dc, 0.75));
+    micHead.position.set(0, 1.94, -0.08); micStand.add(micHead);
 
     // ================= 5 & 6. ADAPTIVE BONUS ROBOTS =================
     const synthPlatform = new THREE.Group();
@@ -734,7 +749,7 @@
     let audioCtx = null, bandGain = null, vocalGain = null;
     let anKick = null, anSnare = null, anBass = null, anGuitar = null, anHigh = null, anFull = null;
     let anVocal = null, anMidVoc = null, anSideVoc = null;
-    let bufKick, bufSnare, bufBass, bufGuitar, bufHigh, bufFull, bufVocal, bufMidVoc, bufSideVoc;
+    let bufKick, bufSnare, bufBass, bufGuitar, bufHigh, bufFull, bufVocal, bufVocalFreq, bufMidVoc, bufSideVoc;
 
     let activeBandEl = null, activeVocalEl = null;
     let isVocalPlaying = false, isBandPlaying = false;
@@ -818,6 +833,7 @@
       bufHigh = new Uint8Array(anHigh.frequencyBinCount);
       bufFull = new Uint8Array(anFull.frequencyBinCount);
       bufVocal = new Uint8Array(anVocal.frequencyBinCount);
+      bufVocalFreq = new Uint8Array(anVocal.frequencyBinCount);
       bufMidVoc = new Uint8Array(anMidVoc.frequencyBinCount);
       bufSideVoc = new Uint8Array(anSideVoc.frequencyBinCount);
     }
@@ -1044,8 +1060,8 @@
           const midR = rmsFromTime(anMidVoc, bufMidVoc);
           const sideR = rmsFromTime(anSideVoc, bufSideVoc);
           // Center-channel vocal formant presence heuristic (isolated center voice > side instruments)
-          if (midR > 0.042 && midR > sideR * 1.08) {
-            eVocal = Math.min(1, (midR - sideR * 0.55) * 5.2);
+          if (midR > 0.020 && midR > sideR * 1.03) {
+            eVocal = Math.min(1, (midR - sideR * 0.45) * 6.5);
           }
         }
       }
@@ -1160,17 +1176,36 @@
       crashCymbal.rotation.x = crashImpulse * 0.30 * Math.sin(t * 28);
       hiHat.position.y = 1.24 - snareImpulse * 0.035;
 
-      // 4. Singer / Poet (active on isolated vocal OR single-track center-channel vocal detect)
-      const vActive = eVocal > 0.035;
-      singer.mouthBar.scale.y = vActive ? (1 + eVocal * 4.8) : 0.6;
-      singer.mouthBar.material.emissiveIntensity = vActive ? (1.5 + eVocal * 3.2) : 0.22;
-      micHead.material.emissiveIntensity = vActive ? (1.7 + eVocal * 2.6) : 0.45;
+      // 4. Singer / Poet — HINGED 3D ARTICULATING JAW + 5-BAR GLOWING MOUTH LED EQ!
+      const vActive = eVocal > 0.028;
+      if (anVocal && isVocalPlaying) anVocal.getByteFrequencyData(bufVocalFreq);
+      else if (anMidVoc && autoVocalExtractEnabled && isBandPlaying) anMidVoc.getByteFrequencyData(bufVocalFreq);
+      else if (bufVocalFreq) bufVocalFreq.fill(0);
+
+      // Articulating lower jaw physically opens/closes to syllables!
+      const targetJawRot = vActive ? THREE.MathUtils.clamp(0.10 + eVocal * 0.44, 0, 0.52) : 0.0;
+      singer.jawPivot.rotation.x = THREE.MathUtils.lerp(singer.jawPivot.rotation.x, targetJawRot, 0.42);
+
+      // 5-bar glowing LED mouth equalizer driven by real vocal FFT formant bins!
+      const formantBins = [3, 7, 13, 21, 31];
+      for (let mi = 0; mi < singer.mouthBars.length; mi++) {
+        const mb = singer.mouthBars[mi];
+        let binE = 0;
+        if (vActive && bufVocalFreq) {
+          binE = Math.max(eVocal * 0.65, bufVocalFreq[Math.min(bufVocalFreq.length - 1, formantBins[mi])] / 255);
+        }
+        const targetSy = vActive ? (0.45 + binE * 2.5) : 0.22;
+        mb.scale.y = THREE.MathUtils.lerp(mb.scale.y, targetSy, 0.45);
+        mb.material.emissiveIntensity = vActive ? (1.8 + binE * 3.4) : 0.20;
+      }
+
+      micHead.material.emissiveIntensity = vActive ? (1.9 + eVocal * 2.8) : 0.45;
       singer.torso.rotation.x = vActive ? THREE.MathUtils.clamp(0.06 + eVocal * 0.16, 0, 0.28) : idleBreath;
       singer.head.rotation.y = vActive ? Math.sin(t * 2.4) * 0.14 : Math.sin(t * 0.8) * 0.06;
-      singer.chestCore.material.emissiveIntensity = vActive ? (1.6 + eVocal * 2.6) : 0.75;
+      singer.chestCore.material.emissiveIntensity = vActive ? (1.7 + eVocal * 2.8) : 0.75;
 
       if (vActive) {
-        tmpTarget.set(-0.08, 2.02, 2.54);
+        tmpTarget.set(-0.08, 1.88, 2.54);
         solveIKArm(singer.leftArm, tmpTarget, poleBackOutL);
         tmpTarget.set(0.54, 1.72 + eVocal * 0.38, 2.38);
         solveIKArm(singer.rightArm, tmpTarget, poleBackOutR);
@@ -1199,13 +1234,16 @@
         hornHandR.getWorldPosition(tmpTarget); solveIKArm(hornBot.rightArm, tmpTarget, poleBackOutR);
       }
 
-      // Rear LED EQ Wall & Spotlights
-      if (anFull && (isBandPlaying || isVocalPlaying)) {
-        anFull.getByteFrequencyData(bufFull);
+      // Rear LED EQ Wall — sums BOTH band bus (anFull) AND isolated vocal bus (anVocal) so singing ALWAYS drives the EQ!
+      if ((anFull && isBandPlaying) || (anVocal && isVocalPlaying)) {
+        if (anFull && isBandPlaying) anFull.getByteFrequencyData(bufFull);
+        else if (bufFull) bufFull.fill(0);
         for (let i = 0; i < eqCount; i++) {
-          const val = bufFull[Math.min(bufFull.length - 1, i * 2 + 1)] / 255;
-          const h = 0.25 + val * 4.8;
-          eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, h, 0.35);
+          const bVal = isBandPlaying ? (bufFull[Math.min(bufFull.length - 1, i * 2 + 1)] / 255) : 0;
+          const vVal = (isVocalPlaying && bufVocalFreq) ? (bufVocalFreq[Math.min(bufVocalFreq.length - 1, i * 2 + 2)] / 255) : 0;
+          const val = Math.max(bVal, vVal * 1.15);
+          const h = 0.25 + val * 4.9;
+          eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, h, 0.38);
           eqBars[i].position.y = eqBars[i].scale.y * 0.5 + 0.05;
         }
       } else {
