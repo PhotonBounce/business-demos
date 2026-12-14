@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="icon" href="data:," />
-  <title>RB v9.0 — 8 Distinct Robots · Rishad 45pc Guinness Cage · Co-Soloist · Per-Song Stage & Outfits</title>
+  <title>RB v10.0 — Hyper-Realistic Reflective Robot Band · Rishad 45pc Ultra-Thin Cage · YouTube Playlist · Dual-Voice Lip-Sync</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #050a18; color: #eef5ff;
+      background: #040916; color: #eef5ff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       user-select: none; -webkit-user-select: none;
     }
@@ -23,7 +23,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Top HUD — ultra-slim floating pills */
     #hud-top {
       position: fixed; top: 8px; left: 10px; right: 10px; z-index: 20;
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
@@ -38,7 +37,23 @@
     }
     .pill b { color: #5ce8ff; font-weight: 700; }
 
-    /* Bottom Ultra-Slim HUD + Direct-Select Camera Dropdown (Bite 1) */
+    /* Compact YouTube Playlist PiP Card (top-right, collapsible) */
+    #yt-pip {
+      display: none; position: fixed; top: 44px; right: 12px; z-index: 30;
+      width: 248px; background: rgba(6, 11, 24, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 80, 100, 0.48); border-radius: 12px;
+      padding: 6px; box-shadow: 0 10px 28px rgba(0,0,0,0.7);
+    }
+    #yt-pip.open { display: block; }
+    #yt-pip-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; color: #ffb3bc; margin-bottom: 4px; font-weight: 700;
+    }
+    #yt-close {
+      background: transparent; border: none; color: #fff; cursor: pointer; font-size: 12px; padding: 0 4px;
+    }
+    #yt-player-host { width: 100%; height: 132px; border-radius: 8px; overflow: hidden; background: #000; }
+
     #dock {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
       z-index: 25; max-width: 98vw;
@@ -46,13 +61,34 @@
     }
     body.stream-kiosk #dock { display: none; }
 
-    /* Bite 1: Direct-Select Camera Dropdown Menu */
+    /* YouTube URL Input Popover */
+    #yt-bar {
+      display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: rgba(6, 11, 24, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 90, 110, 0.45); border-radius: 12px;
+      padding: 6px 10px; max-width: 95vw;
+    }
+    #yt-bar.open { display: flex; }
+    #yt-url {
+      width: min(300px, 60vw); background: rgba(15, 24, 46, 0.9);
+      border: 1px solid rgba(120, 200, 255, 0.35); border-radius: 8px;
+      color: #fff; font-size: 11px; padding: 5px 8px; outline: none;
+      user-select: text; -webkit-user-select: text;
+    }
+    #yt-url::placeholder { color: #8aa5c9; }
+    .yt-go {
+      background: linear-gradient(135deg, #e11d48, #f97316); border: none;
+      color: #fff; font-size: 11px; font-weight: 700; padding: 5px 10px;
+      border-radius: 8px; cursor: pointer;
+    }
+
+    /* Direct-Select Camera Dropdown */
     .cam-wrap { position: relative; display: inline-flex; }
     #cam-menu {
       display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-      min-width: 215px; max-height: 62vh; overflow-y: auto;
-      background: rgba(6, 11, 24, 0.92); backdrop-filter: blur(14px);
-      border: 1px solid rgba(92, 232, 255, 0.42); border-radius: 12px;
+      min-width: 220px; max-height: 62vh; overflow-y: auto;
+      background: rgba(6, 11, 24, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid rgba(92, 232, 255, 0.45); border-radius: 12px;
       padding: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.75);
       z-index: 40; flex-direction: column; gap: 2px;
     }
@@ -69,10 +105,9 @@
     .cam-item .dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
     .cam-item.active .dot { background: #5ce8ff; box-shadow: 0 0 8px #5ce8ff; }
 
-    /* Compact Mix / Stage Drawer */
     #drawer {
       display: none; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
-      background: rgba(6, 11, 24, 0.84); backdrop-filter: blur(12px);
+      background: rgba(6, 11, 24, 0.86); backdrop-filter: blur(12px);
       border: 1px solid rgba(115, 205, 255, 0.30);
       padding: 7px 12px; border-radius: 12px; max-width: 96vw;
       font-size: 10.5px; color: #cfe8ff;
@@ -92,12 +127,12 @@
 
     #scrub-row {
       display: flex; align-items: center; gap: 7px;
-      width: min(540px, 92vw); padding: 0 6px;
+      width: min(560px, 92vw); padding: 0 6px;
       font-size: 10px; color: rgba(215, 236, 255, 0.88);
       text-shadow: 0 1px 4px rgba(0,0,0,0.95);
     }
     #scrub { flex: 1; height: 3px; accent-color: #38bdf8; cursor: pointer; }
-    #track-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #7ee8ff; font-weight: 600; }
+    #track-name { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #7ee8ff; font-weight: 600; }
 
     .slim-bar {
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px;
@@ -115,6 +150,7 @@
     .tbtn:hover { color: #ffffff; background: rgba(92, 232, 255, 0.14); }
     .tbtn.active { color: #ffffff; background: rgba(0, 180, 255, 0.28); border-color: rgba(92, 232, 255, 0.55); }
     .tbtn.accent { color: #7dffda; }
+    .tbtn.yt-btn { color: #ff8c9b; }
     .tbtn.relay-btn { display: none; color: #ff8de8; }
     body.show-relay .tbtn.relay-btn { display: inline-flex; }
     .tsep { width: 1px; height: 12px; background: rgba(130, 200, 255, 0.22); margin: 0 3px; }
@@ -123,8 +159,10 @@
     @media (max-width: 640px) {
       .pill { font-size: 9.5px; padding: 2px 7px; }
       .tbtn { font-size: 10.5px; padding: 4px 6px; }
-      #track-name { max-width: 120px; }
-      #cam-menu { min-width: 190px; }
+      #track-name { max-width: 118px; }
+      #cam-menu { min-width: 195px; }
+      #yt-pip { width: 190px; top: 56px; }
+      #yt-player-host { height: 104px; }
     }
   </style>
 </head>
@@ -133,14 +171,28 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v9.0</b></div>
+    <div class="pill">RB <b>v10.0 HYPER</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">WORLD &amp; OUTFITS: <b id="hud-world">MIDNIGHT BLUES</b></div>
-    <div class="pill">BAND: <b id="hud-band">8 DISTINCT + RISHAD 45PC</b></div>
-    <div class="pill">VOX ISO: <b id="hud-vox">0%</b></div>
+    <div class="pill">BAND: <b id="hud-band">8 HYPER MECHS + RISHAD 45PC</b></div>
+    <div class="pill">VOICE: <b id="hud-vox">IDLE</b></div>
+    <div class="pill">Q-SEED: <b id="hud-qseed">ibm_fez</b></div>
+  </div>
+
+  <div id="yt-pip">
+    <div id="yt-pip-head">
+      <span id="yt-status">📺 YouTube Playlist Mode</span>
+      <button id="yt-close" title="Close YouTube Player">✕</button>
+    </div>
+    <div id="yt-player-host"></div>
   </div>
 
   <div id="dock">
+    <div id="yt-bar">
+      <input type="text" id="yt-url" placeholder="Paste YouTube Playlist or Video URL (list=PL... or youtu.be/...)" />
+      <button class="yt-go" id="btn-yt-go">▶ Play YT</button>
+    </div>
+
     <div id="drawer">
       <div class="drw-group">
         <span class="drw-label">EQ</span>
@@ -174,6 +226,7 @@
       <button class="tbtn" id="btn-next" title="Next Track">⏭</button>
       <div class="tsep"></div>
       <button class="tbtn accent" id="btn-load" title="Load Local MP3/WAV Playlist">↑ Load</button>
+      <button class="tbtn yt-btn" id="btn-yt" title="Plug in YouTube Playlist or Video">📺 YT</button>
       <button class="tbtn relay-btn" id="btn-relay" title="Live Mic Relay">🎙 Relay</button>
       <div class="tsep"></div>
       <div class="cam-wrap">
@@ -190,12 +243,19 @@
     import * as THREE from './vendor/three.module.min.js';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import {
-      makeGlowMat, createPaletteMaterialsV9, setHandCurlV9, solveIKArmV9,
-      attachDrumstickGripV9, solveStickTipIK, createDistinctRobotV9,
-      createDetailedGuitarV9, createRishadKitV9
-    } from './modules/rb_robots_v9.js';
-    import { STAGE_THEMES_V9, pickNextThemeForSong, buildProceduralStageV9 } from './modules/rb_stage_themes_v9.js';
-    import { CONCERT_CAMS_V9, createConcertDirectorV9, computeVocalIsolationV9 } from './modules/rb_audio_cam_v9.js';
+      makeGlowMatV10, createPaletteMaterialsV10, setHandCurlV10, solveIKArmV10,
+      attachDrumstickGripV10, solveStickTipIKV10, createHyperRobotV10,
+      createDetailedGuitarV10, createRishadKitV10
+    } from './modules/rb_robots_v10.js';
+    import {
+      STAGE_THEMES_V10, pickNextThemeForSongV10, createConcertEnvMap, buildProceduralStageV10
+    } from './modules/rb_stage_themes_v10.js';
+    import {
+      CONCERT_CAMS_V10, createConcertDirectorV10, computeVocalIsolationV10
+    } from './modules/rb_audio_cam_v10.js';
+    import {
+      nextQuantumSeed, mulberry32, makeQuantumTexture, createQuantumStageBackdrop
+    } from './modules/rb_quantum_seeds_v10.js';
 
     const errBox = document.getElementById('rb-err');
     function showErr(msg) { errBox.textContent = String(msg); errBox.style.display = 'block'; }
@@ -210,6 +270,7 @@
     const hudCam = document.getElementById('hud-cam');
     const hudWorld = document.getElementById('hud-world');
     const hudVox = document.getElementById('hud-vox');
+    const hudQSeed = document.getElementById('hud-qseed');
     const trackNameEl = document.getElementById('track-name');
     const timeDispEl = document.getElementById('time-disp');
     const scrubEl = document.getElementById('scrub');
@@ -217,34 +278,41 @@
     const drawer = document.getElementById('drawer');
     const camMenu = document.getElementById('cam-menu');
     const btnCamDropdown = document.getElementById('btn-cam-dropdown');
+    const ytBar = document.getElementById('yt-bar');
+    const ytPip = document.getElementById('yt-pip');
+    const ytUrlInput = document.getElementById('yt-url');
+    const ytStatusEl = document.getElementById('yt-status');
 
-    // ================= SCENE / RENDERER / LIGHTING =================
+    // ================= HYPER-REAL SCENE + PMREM HDRI REFLECTIONS =================
     const container = document.getElementById('stage-wrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0f26);
-    scene.fog = new THREE.FogExp2(0x12183a, 0.019);
+    scene.background = new THREE.Color(0x090d22);
+    scene.fog = new THREE.FogExp2(0x101636, 0.018);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 150);
-    camera.position.copy(CONCERT_CAMS_V9.wide.pos);
+    camera.position.copy(CONCERT_CAMS_V10.wide.pos);
 
     const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'high-performance', alpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.44;
+    renderer.toneMappingExposure = 1.38;
     renderer.shadowMap.enabled = !isMobile;
     if (!isMobile) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
+    // Real PMREM Studio/Concert Environment Reflections across ALL clearcoat & chrome meshes!
+    scene.environment = createConcertEnvMap(renderer);
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.6; controls.maxDistance = 26.0;
-    controls.target.copy(CONCERT_CAMS_V9.wide.look);
+    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.5; controls.maxDistance = 26.0;
+    controls.target.copy(CONCERT_CAMS_V10.wide.look);
     let userOrbitUntil = 0;
     controls.addEventListener('start', () => { userOrbitUntil = performance.now() + 9000; });
 
-    scene.add(new THREE.HemisphereLight(0xd8f0ff, 0x1d1636, 1.15));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+    scene.add(new THREE.HemisphereLight(0xdcf0ff, 0x1a1433, 1.05));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
     keyLight.position.set(5, 11, 9);
     if (!isMobile) { keyLight.castShadow = true; keyLight.shadow.mapSize.set(1024, 1024); }
     scene.add(keyLight);
@@ -252,55 +320,51 @@
     spotCyan.position.set(-7.5, 9.5, 5.5); scene.add(spotCyan);
     const spotMagenta = new THREE.SpotLight(0xff2ec4, 3.6, 34, Math.PI * 0.36, 0.45);
     spotMagenta.position.set(7.5, 9.5, 5.5); scene.add(spotMagenta);
-    const rimAmber = new THREE.PointLight(0xffaa33, 2.8, 24);
+    const rimAmber = new THREE.PointLight(0xffaa33, 2.9, 24);
     rimAmber.position.set(0, 4.8, -4.8); scene.add(rimAmber);
     const lights = { spotCyan, spotMagenta, rimAmber };
 
-    const mats = createPaletteMaterialsV9();
-    const stage = buildProceduralStageV9(scene, mats);
+    const mats = createPaletteMaterialsV10();
+    const stage = buildProceduralStageV10(scene);
+    const qBackdrop = createQuantumStageBackdrop(scene);
+    let currentQSeed = null;
 
-    // ================= 8 DISTINCT CUSTOM-RIGGED ROBOTS (NO TWO ALIKE!) =================
-    // 1. Lead Guitarist (Heavy Rocker Mech)
-    const leadGuitarist = createDistinctRobotV9(scene, mats, {
+    // ================= 8 HYPER-REALISTIC SCULPTED ROBOTS (NO TWO ALIKE!) =================
+    const leadGuitarist = createHyperRobotV10(scene, mats, {
       name: 'LEAD-01', style: 'rocker', pos: [-2.65, 0.0, 1.15], rotY: 0.22, accentHex: 0x00e5ff, scale: 1.03
     });
-    const leadGuitar = createDetailedGuitarV9(leadGuitarist.torso, mats, { isBass: false, bodyHex: 0x0b3a66, trimHex: 0x00e5ff });
+    const leadGuitar = createDetailedGuitarV10(leadGuitarist.torso, mats, { isBass: false, bodyHex: 0x0b3a66, trimHex: 0x00e5ff });
 
-    // 2. Bassist (Broad Industrial Titan Frame)
-    const bassGuitarist = createDistinctRobotV9(scene, mats, {
+    const bassGuitarist = createHyperRobotV10(scene, mats, {
       name: 'BASS-02', style: 'titan_bass', pos: [2.85, 0.0, 1.05], rotY: -0.26, accentHex: 0x9b5cff, scale: 1.06
     });
-    const bassGuitar = createDetailedGuitarV9(bassGuitarist.torso, mats, { isBass: true, bodyHex: 0x2b124d, trimHex: 0xb76eff });
+    const bassGuitar = createDetailedGuitarV10(bassGuitarist.torso, mats, { isBass: true, bodyHex: 0x2b124d, trimHex: 0xb76eff });
 
-    // 3. Rishad Shafi Drummer + 45-Piece Multi-Tier Guinness/Museum Drum Cage!
     const drumBase = new THREE.Vector3(0, 0.45, -1.85);
-    const rishadKit = createRishadKitV9(scene, mats, drumBase);
-    const drummer = createDistinctRobotV9(scene, mats, {
+    const rishadKit = createRishadKitV10(scene, mats, drumBase);
+    const drummer = createHyperRobotV10(scene, mats, {
       name: 'RISHAD-03', style: 'rishad', pos: [0, 0.24, -2.62], rotY: 0, accentHex: 0xffb830, scale: 1.05, isSinger: false
     });
-    attachDrumstickGripV9(drummer.leftArm, 0xffaa22);
-    attachDrumstickGripV9(drummer.rightArm, 0xffaa22);
+    attachDrumstickGripV10(drummer.leftArm, 0xffaa22);
+    attachDrumstickGripV10(drummer.rightArm, 0xffaa22);
 
-    // 4. Lead Singer Frontman (VOX-04) + Mic Stand
-    const singer = createDistinctRobotV9(scene, mats, {
+    const singer = createHyperRobotV10(scene, mats, {
       name: 'VOX-04', style: 'frontman', pos: [-0.55, 0.0, 2.05], rotY: 0.06, accentHex: 0x00ffd5, scale: 1.02, isSinger: true
     });
     const micGroup = new THREE.Group(); micGroup.position.set(-0.55, 0, 2.52);
-    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 1.60, 10), mats.brightChrome);
+    const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 1.60, 12), mats.brightChrome);
     micPole.position.y = 0.80; micGroup.add(micPole);
-    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), makeGlowMat(0x00ffd5, 1.5));
+    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 14), makeGlowMatV10(0x00ffd5, 1.5));
     micHead.position.set(0, 1.62, -0.08); micGroup.add(micHead);
     scene.add(micGroup);
 
-    // 5. Bite 3: New Co-Soloist Prototype (DUET-05) standing right beside Lead Singer!
-    const coSoloist = createDistinctRobotV9(scene, mats, {
+    const coSoloist = createHyperRobotV10(scene, mats, {
       name: 'DUET-05', style: 'duet_proto', pos: [0.85, 0.0, 2.00], rotY: -0.10, accentHex: 0xff4fd8, scale: 0.98, isSinger: true, feminine: true
     });
-    const duetMic = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.18, 10), mats.brightChrome);
+    const duetMic = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.18, 10), mats.brightChrome);
     duetMic.position.set(0, -0.06, 0.06); duetMic.rotation.x = 0.5;
     coSoloist.rightArm.handPivot.add(duetMic);
 
-    // 6-8. Bite 4: Three Distinct Choreographed Dancing & Visibly Singing Divas (NO TWO ALIKE!)
     const divaRiser = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.22, 1.45), mats.darkAlloy);
     divaRiser.position.set(-4.65, 0.11, 0.50); scene.add(divaRiser);
     const divas = [
@@ -308,11 +372,11 @@
       { name: 'DIVA-2', style: 'diva_cyber', pos: [-4.65, 0.22, 0.68], hex: 0x38bdf8, phase: 0.8 },
       { name: 'DIVA-3', style: 'diva_prism', pos: [-3.80, 0.22, 0.38], hex: 0xfacc15, phase: 1.6 }
     ].map((ds) => {
-      const d = createDistinctRobotV9(scene, mats, {
+      const d = createHyperRobotV10(scene, mats, {
         name: ds.name, style: ds.style, pos: ds.pos, rotY: 0.38, accentHex: ds.hex, scale: 0.91, isSinger: true, feminine: true
       });
       d.dancePhase = ds.phase;
-      const dMic = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.16, 8), mats.brightChrome);
+      const dMic = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.011, 0.16, 10), mats.brightChrome);
       dMic.position.set(0, -0.05, 0.06); dMic.rotation.x = 0.5;
       d.rightArm.handPivot.add(dMic);
       return d;
@@ -320,30 +384,91 @@
 
     const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, ...divas];
 
-    // Non-singers stay permanently static/dim on mouth
+    // Drummers & guitarists NEVER sing (mouth strictly closed/dim!)
     [leadGuitarist, bassGuitarist, drummer].forEach((bot) => {
-      bot.mouthBars.forEach((mb) => { mb.scale.y = 0.18; mb.material.emissiveIntensity = 0.05; });
+      bot.mouthBars.forEach((mb) => { mb.scale.y = 0.14; mb.material.emissiveIntensity = 0.04; });
       bot.jawPivot.rotation.x = 0;
     });
 
-    // ================= MULTI-TRACK PLAYLIST + AUDIO + PER-SONG STAGE & OUTFIT SWAP =================
+    // ================= PLAYLIST + AUDIO + YOUTUBE PLAYLIST ENGINE =================
     const playlist = [
       { title: 'Midnight Silicon Blues', type: 'url', url: './rb_night_01_midnight_silicon_blues_v1.mp3', theme: 'blues' },
       { title: 'Cyber Arena Guitar Shred', type: 'synth', mode: 'guitar', theme: 'cyber', duration: 48 },
-      { title: 'Space Odyssey Vocal & Diva Anthem', type: 'synth', mode: 'vocal', theme: 'space', duration: 48 },
+      { title: 'Space Odyssey Dual-Voice Anthem', type: 'synth', mode: 'vocal', theme: 'space', duration: 48 },
       { title: 'Tropical Sunset Groove', type: 'synth', mode: 'vocal', theme: 'sunset', duration: 48 },
-      { title: 'Industrial Forge — Rishad 45pc Drum Solo', type: 'synth', mode: 'drums', theme: 'forge', duration: 48 }
+      { title: 'Industrial Forge — Rishad 45pc Solo', type: 'synth', mode: 'drums', theme: 'forge', duration: 48 }
     ];
-    let trackIdx = 0;
-    let manualTheme = 'auto';
-    let lastAppliedThemeId = '';
-    let vocalGainBoost = 1.15;
-
+    let trackIdx = 0, manualTheme = 'auto', lastAppliedThemeId = '', vocalGainBoost = 1.15;
     let audioCtx = null, eqLow = null, eqMid = null, eqHigh = null, masterGain = null;
     let anMain = null, anMidVoc = null, anSideVoc = null;
     let htmlAudio = null, mediaSrc = null, synthTimer = null, synthStartCtx = 0, synthElapsed = 0, synthPaused = false;
     let isPlaying = false, isPureVocalTrack = false, autoVocalExtract = true;
     let relayStream = null, relaySrc = null;
+
+    // YouTube IFrame Player API integration (plug in any YouTube playlist or video!)
+    let ytMode = false, ytPlaying = false, ytPlayer = null, ytApiReady = false, ytLastVideoId = '';
+    function parseYouTubeInput(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return null;
+      const listM = s.match(/[?&]list=([A-Za-z0-9_-]+)/);
+      const vidM  = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      if (listM) return { listId: listM[1], videoId: vidM ? vidM[1] : null };
+      if (vidM)  return { listId: null, videoId: vidM[1] };
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return { listId: null, videoId: s };
+      if (/^(PL|RD|UU|OL)[A-Za-z0-9_-]{10,}$/.test(s)) return { listId: s, videoId: null };
+      return null;
+    }
+    function loadYTApi(cb) {
+      if (window.YT && window.YT.Player) { ytApiReady = true; cb(); return; }
+      window.onYouTubeIframeAPIReady = () => { ytApiReady = true; cb(); };
+      if (!document.getElementById('yt-iframe-api')) {
+        const tag = document.createElement('script');
+        tag.id = 'yt-iframe-api'; tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+    function startYouTubeSource(rawUrl) {
+      const parsed = parseYouTubeInput(rawUrl);
+      if (!parsed) { showErr('Invalid YouTube URL or Playlist ID'); return; }
+      stopCurrentAudio();
+      ytMode = true; ytPlaying = true; ytLastVideoId = '';
+      ytPip.classList.add('open');
+      ytBar.classList.remove('open');
+      btnPlay.textContent = '⏸ YT'; btnPlay.classList.add('active');
+      trackNameEl.textContent = parsed.listId ? `📺 YT Playlist (${parsed.listId.slice(0,10)}…)` : `📺 YT Video (${parsed.videoId})`;
+      applySongTheme({ title: rawUrl, theme: null });
+
+      loadYTApi(() => {
+        const host = document.getElementById('yt-player-host');
+        if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (_) {} }
+        host.innerHTML = '<div id="yt-inner"></div>';
+        const playerVars = { autoplay: 1, controls: 1, rel: 0, modestbranding: 1 };
+        if (parsed.listId) { playerVars.listType = 'playlist'; playerVars.list = parsed.listId; }
+        ytPlayer = new window.YT.Player('yt-inner', {
+          width: '100%', height: '100%',
+          videoId: parsed.videoId || undefined,
+          playerVars,
+          events: {
+            onReady: (e) => { try { e.target.playVideo(); } catch (_) {} },
+            onStateChange: (e) => {
+              ytPlaying = (e.data === 1);
+              if (e.data === 1 && ytPlayer.getVideoData) {
+                const vd = ytPlayer.getVideoData() || {};
+                const vid = vd.video_id || '';
+                const title = vd.title || 'YouTube Track';
+                if (vid && vid !== ytLastVideoId) {
+                  ytLastVideoId = vid;
+                  trackNameEl.textContent = '📺 ' + title;
+                  ytStatusEl.textContent = '📺 Playing: ' + title.slice(0, 26);
+                  // Automatically transform Stage World + Robot Outfits on EVERY YouTube playlist track change!
+                  applySongTheme({ title, theme: null });
+                }
+              }
+            }
+          }
+        });
+      });
+    }
 
     function ensureAudio() {
       if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return; }
@@ -376,15 +501,45 @@
     function applySongTheme(track) {
       let themeId = manualTheme;
       if (themeId === 'auto') {
-        themeId = (track.theme && track.theme !== lastAppliedThemeId) ? track.theme : pickNextThemeForSong(track.title, lastAppliedThemeId);
+        themeId = (track.theme && track.theme !== lastAppliedThemeId) ? track.theme : pickNextThemeForSongV10(track.title, lastAppliedThemeId);
       }
       lastAppliedThemeId = themeId;
-      const th = stage.applyTheme(themeId, { sceneRef: scene, matsRef: mats, lights, robots: allRobots });
+      const th = stage.applyTheme(themeId, { sceneRef: scene, lights, robots: allRobots });
       hudWorld.textContent = th.label.toUpperCase();
+
+      // Genuine Harvested IBM Quantum (ibm_fez) Seeded Procedural Textures + Backdrop on EVERY song!
+      currentQSeed = nextQuantumSeed();
+      hudQSeed.textContent = currentQSeed.label;
+      qBackdrop.reseed(currentQSeed);
+      const qRng = mulberry32(currentQSeed.u32);
+      const o = th.outfit;
+      allRobots.forEach((bot) => {
+        if (bot.outfitArmorMat) {
+          if (bot.outfitArmorMat.map) bot.outfitArmorMat.map.dispose();
+          bot.outfitArmorMat.map = makeQuantumTexture(qRng, bot.outfitArmorMat.color.getHex(), o.glow);
+          bot.outfitArmorMat.needsUpdate = true;
+        }
+        if (bot.outfitPlateMat) {
+          if (bot.outfitPlateMat.map) bot.outfitPlateMat.map.dispose();
+          bot.outfitPlateMat.map = makeQuantumTexture(qRng, o.plate, o.secondary);
+          bot.outfitPlateMat.needsUpdate = true;
+        }
+      });
+      // Quantum-textured drum shells & microphone pole/head!
+      if (mats.drumCrimson.map) mats.drumCrimson.map.dispose();
+      mats.drumCrimson.map = makeQuantumTexture(qRng, 0xa61228, o.glow);
+      mats.drumCrimson.needsUpdate = true;
+      if (micHead.material.map) micHead.material.map.dispose();
+      micHead.material.map = makeQuantumTexture(qRng, o.glow, 0xffffff);
+      micHead.material.needsUpdate = true;
     }
 
     function stopCurrentAudio() {
       isPlaying = false; isPureVocalTrack = false;
+      if (ytMode) {
+        ytMode = false; ytPlaying = false; ytPip.classList.remove('open');
+        if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch (_) {} }
+      }
       if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
       if (htmlAudio) { htmlAudio.pause(); htmlAudio.currentTime = 0; }
       if (relaySrc) { try { relaySrc.disconnect(); } catch (_) {} relaySrc = null; }
@@ -392,6 +547,7 @@
       btnPlay.textContent = '▶ Play'; btnPlay.classList.remove('active');
     }
 
+    // Synth showcase (Track 3 alternates lower male soloist & higher female co-soloist so Dual-Voice Lip-Sync is clearly testable!)
     function startSynthTrack(mode) {
       ensureAudio(); isPlaying = true; synthPaused = false; synthStartCtx = audioCtx.currentTime;
       isPureVocalTrack = (mode === 'vocal');
@@ -425,9 +581,11 @@
           osc.start(now); osc.stop(now + 0.23);
         }
         if (mode === 'vocal' && step % 2 === 0) {
+          // Alternate male-register verse (bars 0-7) and female-register verse (bars 8-15) for distinct Dual-Voice lip-sync!
+          const isHighVoice = (Math.floor(step / 8) % 2 === 1);
           const osc = audioCtx.createOscillator(), bp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-          bp.type = 'bandpass'; bp.frequency.value = 1150 + Math.sin(step) * 320; bp.Q.value = 2.0;
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(scale[step % scale.length] * 1.25, now);
+          bp.type = 'bandpass'; bp.frequency.value = isHighVoice ? 1650 : 620; bp.Q.value = 2.2;
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(scale[step % scale.length] * (isHighVoice ? 2.1 : 0.9), now);
           g.gain.setValueAtTime(0.36, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
           osc.connect(bp); bp.connect(g); g.connect(masterGain); osc.start(now); osc.stop(now + 0.34);
         }
@@ -444,8 +602,7 @@
       trackIdx = (idx + playlist.length) % playlist.length;
       const tr = playlist[trackIdx];
       trackNameEl.textContent = `${trackIdx + 1}/${playlist.length} · ${tr.title}`;
-      applySongTheme(tr); // GUARANTEES stage + robot outfit transformation on EVERY song change!
-
+      applySongTheme(tr);
       if (tr.type === 'synth') { startSynthTrack(tr.mode); return; }
       ensureAudio(); autoVocalExtract = true; isPureVocalTrack = false;
       if (!htmlAudio) {
@@ -459,8 +616,8 @@
       }).catch((e) => showErr('Audio playback blocked until click: ' + e.message));
     }
 
-    // ================= BITE 1: DIRECT-SELECT CAMERA DROPDOWN MENU =================
-    const director = createConcertDirectorV9();
+    // ================= CAMERA DROPDOWN + YOUTUBE + MIX UI =================
+    const director = createConcertDirectorV10();
     let instantSnapFrames = 0;
 
     function selectCam(mode, snap = false) {
@@ -468,18 +625,17 @@
       userOrbitUntil = 0;
       if (snap) instantSnapFrames = 3;
       camMenu.querySelectorAll('.cam-item').forEach(el => el.classList.toggle('active', el.dataset.cam === mode));
-      const lbl = CONCERT_CAMS_V9[mode]?.label || mode;
-      hudCam.textContent = (mode === 'auto' ? 'AUTO · DIRECTOR' : lbl.toUpperCase());
+      const lbl = CONCERT_CAMS_V10[mode]?.label || mode;
+      hudCam.textContent = (mode === 'auto' ? 'AUTO · ALL BAND' : lbl.toUpperCase());
       btnCamDropdown.textContent = `🎥 ${mode === 'auto' ? 'Cam' : lbl.split(' ')[0]} ▾`;
       camMenu.classList.remove('open');
       btnCamDropdown.setAttribute('aria-expanded', 'false');
     }
 
-    Object.entries(CONCERT_CAMS_V9).forEach(([key, cfg]) => {
+    Object.entries(CONCERT_CAMS_V10).forEach(([key, cfg]) => {
       const btn = document.createElement('button');
       btn.className = 'cam-item' + (key === 'auto' ? ' active' : '');
-      btn.dataset.cam = key;
-      btn.setAttribute('role', 'menuitem');
+      btn.dataset.cam = key; btn.setAttribute('role', 'menuitem');
       btn.innerHTML = `<span>${cfg.label}</span><span class="dot"></span>`;
       btn.addEventListener('click', (e) => { e.stopPropagation(); selectCam(key); });
       camMenu.appendChild(btn);
@@ -489,15 +645,25 @@
       e.stopPropagation();
       const open = camMenu.classList.toggle('open');
       btnCamDropdown.setAttribute('aria-expanded', String(open));
-      if (open) { drawer.classList.remove('open'); document.getElementById('btn-drawer').classList.remove('active'); }
+      if (open) { drawer.classList.remove('open'); ytBar.classList.remove('open'); }
     });
-    document.addEventListener('click', () => {
-      camMenu.classList.remove('open');
-      btnCamDropdown.setAttribute('aria-expanded', 'false');
-    });
+    document.addEventListener('click', () => { camMenu.classList.remove('open'); btnCamDropdown.setAttribute('aria-expanded', 'false'); });
 
-    // Transport, Upload, Mix Drawer & EQ Wiring
+    document.getElementById('btn-yt').addEventListener('click', (e) => {
+      e.stopPropagation();
+      ytBar.classList.toggle('open');
+      if (ytBar.classList.contains('open')) { drawer.classList.remove('open'); camMenu.classList.remove('open'); ytUrlInput.focus(); }
+    });
+    document.getElementById('btn-yt-go').addEventListener('click', () => startYouTubeSource(ytUrlInput.value));
+    ytUrlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') startYouTubeSource(ytUrlInput.value); });
+    document.getElementById('yt-close').addEventListener('click', stopCurrentAudio);
+
     btnPlay.addEventListener('click', () => {
+      if (ytMode && ytPlayer) {
+        if (ytPlaying) { ytPlayer.pauseVideo(); ytPlaying = false; btnPlay.textContent = '▶ YT'; }
+        else { ytPlayer.playVideo(); ytPlaying = true; btnPlay.textContent = '⏸ YT'; }
+        return;
+      }
       if (!isPlaying && !synthPaused && (!htmlAudio || htmlAudio.currentTime === 0)) { playTrack(trackIdx); return; }
       const tr = playlist[trackIdx];
       if (tr.type === 'synth') {
@@ -509,8 +675,14 @@
       }
     });
     document.getElementById('btn-stop').addEventListener('click', stopCurrentAudio);
-    document.getElementById('btn-prev').addEventListener('click', () => playTrack(trackIdx - 1));
-    document.getElementById('btn-next').addEventListener('click', () => playTrack(trackIdx + 1));
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (ytMode && ytPlayer && ytPlayer.previousVideo) { ytPlayer.previousVideo(); return; }
+      playTrack(trackIdx - 1);
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (ytMode && ytPlayer && ytPlayer.nextVideo) { ytPlayer.nextVideo(); return; }
+      playTrack(trackIdx + 1);
+    });
 
     const fileInput = document.getElementById('file-track');
     document.getElementById('btn-load').addEventListener('click', () => fileInput.click());
@@ -522,8 +694,7 @@
         const cleanTitle = f.name.replace(/\.[^/.]+$/, '');
         playlist.push({ title: cleanTitle, type: 'url', url: URL.createObjectURL(f), theme: null });
       });
-      playTrack(startAt);
-      fileInput.value = '';
+      playTrack(startAt); fileInput.value = '';
     });
 
     document.getElementById('btn-relay').addEventListener('click', async () => {
@@ -539,9 +710,8 @@
     document.getElementById('btn-drawer').addEventListener('click', () => {
       const open = drawer.classList.toggle('open');
       document.getElementById('btn-drawer').classList.toggle('active', open);
-      if (open) camMenu.classList.remove('open');
+      if (open) { camMenu.classList.remove('open'); ytBar.classList.remove('open'); }
     });
-
     document.getElementById('eq-low').addEventListener('input', (e) => { ensureAudio(); eqLow.gain.value = Number(e.target.value); });
     document.getElementById('eq-mid').addEventListener('input', (e) => { ensureAudio(); eqMid.gain.value = Number(e.target.value); });
     document.getElementById('eq-high').addEventListener('input', (e) => { ensureAudio(); eqHigh.gain.value = Number(e.target.value); });
@@ -557,17 +727,15 @@
       if (htmlAudio && htmlAudio.duration) htmlAudio.currentTime = (Number(scrubEl.value) / 1000) * htmlAudio.duration;
     });
 
-    // Apply initial song theme + robot outfits
+    trackNameEl.textContent = `1/${playlist.length} · ${playlist[0].title}`;
     applySongTheme(playlist[0]);
 
-    // ================= ANIMATION LOOP =================
+    // ================= ANIMATION LOOP (DUAL-VOICE ROUTING + HYBRID MOUTHS + CHORD-FRET PRECISION!) =================
     const freqBuf = new Uint8Array(512), midBuf = new Uint8Array(256), sideBuf = new Uint8Array(256);
     const eqValues = new Array(stage.eqCount).fill(0);
     const clock = new THREE.Clock();
-    const tmpTarget = new THREE.Vector3();
-    const poleDown = new THREE.Vector3(0, -1, 0.25);
-    const poleBack = new THREE.Vector3(0, 0.25, -1);
-    let lastEnergies = { eKick: 0, eSnare: 0, eBass: 0, eGuitar: 0, eHigh: 0, eLeadVocal: 0, eDivaVocal: 0 };
+    const tmpTarget = new THREE.Vector3(), poleDown = new THREE.Vector3(0, -1, 0.25), poleBack = new THREE.Vector3(0, 0.25, -1);
+    let lastVoiceRole = 'IDLE';
 
     function bandAvg(buf, a, b) {
       let s = 0; for (let i = a; i <= b && i < buf.length; i++) s += buf[i];
@@ -590,61 +758,103 @@
       const t = clock.elapsedTime;
       const nowMs = performance.now();
 
-      let eKick = 0, eSnare = 0, eBass = 0, eGuitar = 0, eHigh = 0, rmsMidVoc = 0, rmsSideVoc = 0, rmsVocal = 0;
+      let eKick = 0, eSnare = 0, eBass = 0, eGuitar = 0, eHigh = 0;
+      let rmsMidVoc = 0, rmsSideVoc = 0, rmsVocal = 0;
+      let voxLowBand = 0, voxHighBand = 0, dominantFret = 0.5;
+
       if (isPlaying && anMain) {
         anMain.getByteFrequencyData(freqBuf);
         eKick = bandAvg(freqBuf, 1, 5); eBass = bandAvg(freqBuf, 5, 14);
         eSnare = bandAvg(freqBuf, 14, 34); eGuitar = bandAvg(freqBuf, 24, 95); eHigh = bandAvg(freqBuf, 100, 260);
+        // Vocal formant bands for Dual-Voice Soloist Routing (VOX-04 low-mid vs DUET-05 high-mid!)
+        voxLowBand  = bandAvg(freqBuf, 8, 26);   // ~340-1100 Hz (Lead VOX-04 register)
+        voxHighBand = bandAvg(freqBuf, 28, 72);  // ~1200-3100 Hz (Co-Soloist DUET-05 register)
+        // Dominant pitch bin in guitar range -> exact fret slide along neck!
+        let maxV = 0, maxB = 30;
+        for (let b = 22; b <= 90; b++) { if (freqBuf[b] > maxV) { maxV = freqBuf[b]; maxB = b; } }
+        dominantFret = (maxB - 22) / 68;
+
         rmsMidVoc = rmsTime(anMidVoc, midBuf); rmsSideVoc = rmsTime(anSideVoc, sideBuf); rmsVocal = rmsMidVoc;
         for (let i = 0; i < stage.eqCount; i++) eqValues[i] = freqBuf[Math.floor(2 + (i / stage.eqCount) * 180)] / 255;
+      } else if (ytMode && ytPlaying) {
+        // Live rhythmic concert synthesis while playing cross-origin YouTube playlists!
+        eKick   = Math.pow(Math.max(0, Math.sin(t * 6.4)), 4) * 0.78;
+        eSnare  = Math.pow(Math.max(0, Math.cos(t * 6.4)), 6) * 0.65;
+        eBass   = 0.35 + 0.35 * Math.abs(Math.sin(t * 3.2));
+        eGuitar = 0.38 + 0.42 * Math.abs(Math.sin(t * 4.7 + 0.5));
+        eHigh   = 0.25 + 0.35 * Math.abs(Math.cos(t * 9.1));
+        rmsVocal = 0.08 + 0.14 * Math.max(0, Math.sin(t * 2.1));
+        voxLowBand = (Math.floor(t / 6) % 2 === 0) ? 0.55 : 0.12;
+        voxHighBand = (Math.floor(t / 6) % 2 === 1) ? 0.55 : 0.12;
+        dominantFret = 0.5 + 0.4 * Math.sin(t * 1.4);
+        for (let i = 0; i < stage.eqCount; i++) eqValues[i] = 0.22 + 0.58 * Math.abs(Math.sin(t * 5.2 + i * 0.38));
       } else {
         for (let i = 0; i < stage.eqCount; i++) eqValues[i] = 0.10 + 0.07 * Math.sin(t * 1.9 + i * 0.45);
       }
 
-      const { eLeadVocal, eDivaVocal } = computeVocalIsolationV9({
-        isVocalPlaying: isPureVocalTrack, isBandPlaying: isPlaying, autoVocalExtractEnabled: autoVocalExtract,
+      const activePlaying = isPlaying || (ytMode && ytPlaying);
+      const { eLeadVocal, eDivaVocal } = computeVocalIsolationV10({
+        isVocalPlaying: isPureVocalTrack || (ytMode && ytPlaying),
+        isBandPlaying: activePlaying, autoVocalExtractEnabled: autoVocalExtract,
         rmsVocal, rmsMidVoc, rmsSideVoc, eKick, eSnare, vocalGainBoost
       });
-      lastEnergies = { eKick, eSnare, eBass, eGuitar, eHigh, eLeadVocal, eDivaVocal };
-      hudVox.textContent = Math.round(eLeadVocal * 100) + '%';
 
-      if (htmlAudio && playlist[trackIdx]?.type === 'url' && htmlAudio.duration) {
+      // ADD-ON 3: Distinct Dual-Voice Routing (VOX-04 vs DUET-05 — matching singer sings, NOT always both!)
+      let eVox1 = 0, eVox2 = 0;
+      if (eLeadVocal > 0.04) {
+        const ratio = voxHighBand / Math.max(0.01, voxLowBand + voxHighBand);
+        if (ratio < 0.44) {
+          eVox1 = eLeadVocal; eVox2 = 0; lastVoiceRole = 'VOX-04 SOLO';
+        } else if (ratio > 0.56) {
+          eVox1 = 0; eVox2 = eLeadVocal; lastVoiceRole = 'DUET-05 SOLO';
+        } else {
+          eVox1 = eLeadVocal * 0.92; eVox2 = eLeadVocal * 0.92; lastVoiceRole = 'DUET HARMONY';
+        }
+      } else {
+        lastVoiceRole = 'IDLE';
+      }
+      hudVox.textContent = lastVoiceRole;
+
+      if (htmlAudio && playlist[trackIdx]?.type === 'url' && htmlAudio.duration && !ytMode) {
         scrubEl.value = Math.round((htmlAudio.currentTime / htmlAudio.duration) * 1000);
         timeDispEl.textContent = `${fmtTime(htmlAudio.currentTime)} / ${fmtTime(htmlAudio.duration)}`;
-      } else if (playlist[trackIdx]?.type === 'synth') {
+      } else if (playlist[trackIdx]?.type === 'synth' && !ytMode) {
         scrubEl.value = Math.min(1000, Math.round((synthElapsed / 48) * 1000));
         timeDispEl.textContent = `${fmtTime(synthElapsed)} / 0:48`;
       }
 
-      // 1. Lead Guitarist: Exact Fretboard & Bridge String Contact IK!
-      leadGuitarist.torso.position.y = leadGuitarist.torsoBaseY + Math.sin(t * 4.2) * (0.02 + eGuitar * 0.045);
-      leadGuitarist.head.rotation.x = Math.sin(t * 6.0) * (0.04 + eGuitar * 0.14);
+      // 1. Lead Guitarist: Exact Pitch-Mapped Fret Slide + Independent Finger Chord Tapping + Knee Groove!
+      const gGroove = Math.sin(t * 4.2) * (0.02 + eGuitar * 0.045);
+      leadGuitarist.torso.position.y = leadGuitarist.torsoBaseY + gGroove;
+      leadGuitarist.torso.rotation.y = Math.sin(t * 1.8) * 0.12 * (0.3 + eGuitar);
+      leadGuitarist.head.rotation.x = Math.sin(t * 6.0) * (0.04 + eGuitar * 0.15);
       leadGuitar.fretAnchor.getWorldPosition(tmpTarget);
-      tmpTarget.x += Math.sin(t * 5.0) * 0.09 * (0.2 + eGuitar);
-      solveIKArmV9(leadGuitarist.leftArm, tmpTarget, poleDown);
-      setHandCurlV9(leadGuitarist.leftArm.handObj, 0.88, 0.08);
+      tmpTarget.x += (dominantFret - 0.5) * 0.30; // Slides hand along exact fretboard pitch!
+      solveIKArmV10(leadGuitarist.leftArm, tmpTarget, poleDown);
+      setHandCurlV10(leadGuitarist.leftArm.handObj, 0.86, 0.07, activePlaying ? t * 12.0 : null);
       leadGuitar.strumAnchor.getWorldPosition(tmpTarget);
-      tmpTarget.y += Math.sin(t * 14.0) * (0.02 + eGuitar * 0.07);
-      solveIKArmV9(leadGuitarist.rightArm, tmpTarget, poleDown);
-      setHandCurlV9(leadGuitarist.rightArm.handObj, 0.65 + eGuitar * 0.25, 0.04);
+      tmpTarget.y += Math.sin(t * 15.0) * (0.015 + eGuitar * 0.065);
+      solveIKArmV10(leadGuitarist.rightArm, tmpTarget, poleDown);
+      setHandCurlV10(leadGuitarist.rightArm.handObj, 0.68 + eGuitar * 0.22, 0.04);
       leadGuitar.strings.forEach((st, i) => {
-        st.mesh.position.z = 0.044 + Math.sin(t * 48 + i * 1.2) * eGuitar * 0.010;
-        st.mat.emissiveIntensity = 0.45 + eGuitar * 2.8;
+        st.mesh.position.z = 0.043 + Math.sin(t * 48 + i * 1.2) * eGuitar * 0.010;
+        st.mat.emissiveIntensity = 0.5 + eGuitar * 2.8;
       });
 
-      // 2. Bassist: Exact 4-String Contact IK!
+      // 2. Bassist: Precise 4-String Fret-Finger Contact + Groove!
       bassGuitarist.torso.position.y = bassGuitarist.torsoBaseY + Math.sin(t * 3.4 + 1.0) * (0.02 + eBass * 0.05);
       bassGuitar.fretAnchor.getWorldPosition(tmpTarget);
-      tmpTarget.x += Math.cos(t * 3.8) * 0.08 * (0.2 + eBass);
-      solveIKArmV9(bassGuitarist.leftArm, tmpTarget, poleDown);
-      setHandCurlV9(bassGuitarist.leftArm.handObj, 0.88, 0.08);
+      tmpTarget.x += (0.5 - dominantFret) * 0.24;
+      solveIKArmV10(bassGuitarist.leftArm, tmpTarget, poleDown);
+      setHandCurlV10(bassGuitarist.leftArm.handObj, 0.86, 0.07, activePlaying ? t * 8.0 : null);
       bassGuitar.strumAnchor.getWorldPosition(tmpTarget);
-      tmpTarget.y += Math.sin(t * 9.5) * (0.02 + eBass * 0.06);
-      solveIKArmV9(bassGuitarist.rightArm, tmpTarget, poleDown);
-      setHandCurlV9(bassGuitarist.rightArm.handObj, 0.72, 0.04);
+      tmpTarget.y += Math.sin(t * 9.5) * (0.015 + eBass * 0.055);
+      solveIKArmV10(bassGuitarist.rightArm, tmpTarget, poleDown);
+      setHandCurlV10(bassGuitarist.rightArm.handObj, 0.72, 0.04);
 
-      // 3. Rishad Shafi Drummer: Stick-Tip Contact IK + 3-Beater Zmey Gorynych Pedals (#46427)!
+      // 3. Rishad Shafi Drummer: Whip-Strike Stick-Tip IK + 3-Beater Zmey Gorynych Pedals + Throne Swivel!
       drummer.torso.position.y = drummer.torsoBaseY + eKick * 0.035;
+      drummer.torso.rotation.y = Math.sin(t * 1.9) * (activePlaying ? 0.22 : 0.04);
       drummer.head.rotation.x = Math.sin(t * 7.0) * (0.04 + eSnare * 0.14);
       const pL = Math.max(0, Math.sin(t * 11.0)) * eKick;
       const pC = Math.max(0, Math.sin(t * 11.0 + 2.1)) * eKick;
@@ -658,33 +868,36 @@
 
       const tomIdx = Math.floor(t * 3.6) % rishadKit.rackToms.length;
       const cymIdx = Math.floor(t * 2.4) % rishadKit.cymbals.length;
-      const leftHit  = (eSnare > 0.22 || !isPlaying) ? rishadKit.snareTarget : rishadKit.rackToms[tomIdx].worldTarget;
+      const leftHit  = (eSnare > 0.22 || !activePlaying) ? rishadKit.snareTarget : rishadKit.rackToms[tomIdx].worldTarget;
       const rightHit = (eHigh > 0.22) ? rishadKit.cymbals[cymIdx].worldTarget : rishadKit.rackToms[(tomIdx + 5) % rishadKit.rackToms.length].worldTarget;
-      tmpTarget.copy(leftHit);  tmpTarget.y += Math.abs(Math.sin(t * 13.0)) * (isPlaying ? (0.02 + eSnare * 0.18) : 0.01);
-      solveStickTipIK(drummer.leftArm, tmpTarget, poleBack);
-      tmpTarget.copy(rightHit); tmpTarget.y += Math.abs(Math.cos(t * 14.5)) * (isPlaying ? (0.02 + eHigh * 0.20) : 0.01);
-      solveStickTipIK(drummer.rightArm, tmpTarget, poleBack);
+      const liftL = activePlaying ? Math.pow(Math.abs(Math.sin(t * 13.0)), 2) * (0.02 + eSnare * 0.22) : 0.01;
+      const liftR = activePlaying ? Math.pow(Math.abs(Math.cos(t * 14.5)), 2) * (0.02 + eHigh * 0.24) : 0.01;
+      solveStickTipIKV10(drummer.leftArm, leftHit, poleBack, liftL);
+      solveStickTipIKV10(drummer.rightArm, rightHit, poleBack, liftR);
       rishadKit.cymbals.forEach((c, idx) => { c.mesh.rotation.z = c.baseRz + Math.sin(t * 18 + idx) * eHigh * 0.12; });
 
-      // 4. Lead Singer (VOX-04) & Co-Soloist (DUET-05): Precision Vocal Mouth EQ!
-      [singer, coSoloist].forEach((vox, vi) => {
-        const vEng = vi === 0 ? eLeadVocal : eDivaVocal;
-        vox.torso.position.y = vox.torsoBaseY + Math.sin(t * 3.8 + vi) * (0.02 + vEng * 0.05);
+      // 4. Hybrid Dynamic Reactive Mouths (Jaw Aperture + Vowel Shape + 5-Bar Inner EQ!) on VOX-04 & DUET-05!
+      [[singer, eVox1, 0], [coSoloist, eVox2, 1]].forEach(([vox, vEng, vi]) => {
+        vox.torso.position.y = vox.torsoBaseY + Math.sin(t * 3.8 + vi) * (0.02 + vEng * 0.055);
         vox.head.rotation.y = Math.sin(t * 1.5 + vi) * 0.16;
-        vox.jawPivot.rotation.x = vEng * 0.44;
+        vox.head.rotation.x = -vEng * 0.12; // Natural head tilt back on high vocal notes!
+        const syllable = 0.65 + 0.35 * Math.abs(Math.sin(t * 17.5 + vi * 2.0));
+        const openAmt = vEng * syllable;
+        vox.jawPivot.rotation.x = openAmt * 0.56; // Deeper realistic jaw opening!
         vox.mouthBars.forEach((mb, i) => {
-          const shape = 1.0 - Math.abs(i - 2) * 0.20;
-          mb.scale.y = Math.max(0.18, vEng * shape * 3.0);
-          mb.material.emissiveIntensity = 0.14 + vEng * 3.6;
+          const vowelArch = 1.0 - Math.abs(i - 2) * 0.18;
+          mb.scale.y = Math.max(0.14, openAmt * vowelArch * 3.4);
+          mb.scale.x = 0.85 + openAmt * 0.45; // Dynamic mouth width modulation!
+          mb.material.emissiveIntensity = 0.10 + openAmt * 3.8;
         });
       });
-      tmpTarget.set(-0.48, 1.56, 2.40); solveIKArmV9(singer.rightArm, tmpTarget, poleDown);
-      tmpTarget.set(-1.05, 1.38 + Math.sin(t * 3.4) * 0.18, 2.25); solveIKArmV9(singer.leftArm, tmpTarget, poleDown);
-      tmpTarget.set(0.95, 1.58, 2.28); solveIKArmV9(coSoloist.rightArm, tmpTarget, poleDown);
-      tmpTarget.set(0.35, 1.36 + Math.cos(t * 3.6) * 0.22, 2.24); solveIKArmV9(coSoloist.leftArm, tmpTarget, poleDown);
+      tmpTarget.set(-0.48, 1.56, 2.40); solveIKArmV10(singer.rightArm, tmpTarget, poleDown);
+      tmpTarget.set(-1.05, 1.38 + Math.sin(t * 3.4) * (0.14 + eVox1 * 0.18), 2.25); solveIKArmV10(singer.leftArm, tmpTarget, poleDown);
+      tmpTarget.set(0.95, 1.58, 2.28); solveIKArmV10(coSoloist.rightArm, tmpTarget, poleDown);
+      tmpTarget.set(0.35, 1.36 + Math.cos(t * 3.6) * (0.14 + eVox2 * 0.18), 2.24); solveIKArmV10(coSoloist.leftArm, tmpTarget, poleDown);
 
-      // 5. Bite 4: Choreographed Dancing & Visibly Singing Divas (Knee-Bends + Hip Sway + Arm Waves + Bright Mouth EQ!)
-      divas.forEach((d) => {
+      // 5. Choreographed Dancing & Hybrid-Mouth Singing Divas (DIVA-1..3)!
+      divas.forEach((d, di) => {
         const ph = t * 4.8 + d.dancePhase;
         const groove = 0.45 + Math.max(eDivaVocal, eKick * 0.85, eSnare * 0.65) * 1.0;
         const kneeBend = Math.max(0, Math.sin(ph)) * 0.34 * groove;
@@ -694,24 +907,27 @@
         d.torso.rotation.z = Math.sin(ph * 0.5) * 0.14 * groove;
         d.torso.rotation.y = Math.cos(ph * 0.5) * 0.16 * groove;
         d.head.rotation.y = Math.sin(ph * 0.5) * 0.20;
-        d.jawPivot.rotation.x = eDivaVocal * 0.44;
+        const dSyl = 0.65 + 0.35 * Math.abs(Math.sin(t * 16.0 + di));
+        const dOpen = eDivaVocal * dSyl;
+        d.jawPivot.rotation.x = dOpen * 0.52;
         d.mouthBars.forEach((mb, i) => {
           const shape = 1.0 - Math.abs(i - 2) * 0.18;
-          mb.scale.y = Math.max(0.18, eDivaVocal * shape * 3.1);
-          mb.material.emissiveIntensity = 0.16 + eDivaVocal * 3.6;
+          mb.scale.y = Math.max(0.14, dOpen * shape * 3.3);
+          mb.material.emissiveIntensity = 0.12 + dOpen * 3.8;
         });
         const base = d.root.position;
         tmpTarget.set(base.x + 0.14, base.y + 1.48 - kneeBend * 0.14, base.z + 0.30);
-        solveIKArmV9(d.rightArm, tmpTarget, poleDown);
+        solveIKArmV10(d.rightArm, tmpTarget, poleDown);
         tmpTarget.set(base.x - 0.38 + Math.cos(ph * 0.5) * 0.22, base.y + 1.34 + Math.sin(ph) * 0.34 * groove, base.z + 0.34);
-        solveIKArmV9(d.leftArm, tmpTarget, poleDown);
+        solveIKArmV10(d.leftArm, tmpTarget, poleDown);
       });
 
       stage.animateStage(t, dt, Math.max(eKick, eGuitar, eLeadVocal), eqValues);
+      qBackdrop.draw(t, Math.max(eKick, eGuitar, eLeadVocal));
       director.update(t, dt, nowMs, {
         eKick, eSnare, eBass, eGuitar, eVocal: eLeadVocal, eHarmony: eDivaVocal
       }, {
-        camera, controls, userOrbitUntil, hudCamEl: hudCam, isBandPlaying: isPlaying, instantSnap: instantSnapFrames > 0
+        camera, controls, userOrbitUntil, hudCamEl: hudCam, isBandPlaying: activePlaying, instantSnap: instantSnapFrames > 0
       });
       if (instantSnapFrames > 0) instantSnapFrames--;
 
@@ -725,27 +941,28 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    window.__RB_V9_DEBUG = {
+    window.__RB_V10_DEBUG = {
       selectCam: (m) => selectCam(m, true),
       selectTheme,
       playTrack,
       stopCurrentAudio,
-      openCamMenu: () => { camMenu.classList.add('open'); btnCamDropdown.setAttribute('aria-expanded', 'true'); },
-      closeCamMenu: () => { camMenu.classList.remove('open'); btnCamDropdown.setAttribute('aria-expanded', 'false'); },
-      toggleDrawer: () => drawer.classList.toggle('open'),
+      openYTBar: () => ytBar.classList.add('open'),
+      parseYouTubeInput,
       getState: () => ({
-        version: '9.0',
+        version: '10.0',
         trackIdx, trackTitle: playlist[trackIdx]?.title,
-        isPlaying, camMode: director.getMode(),
-        world: stage.getTheme().id, worldLabel: stage.getTheme().label,
+        isPlaying: isPlaying || (ytMode && ytPlaying),
+        camMode: director.getMode(),
+        autoTarget: director.getAutoTarget(),
+        world: stage.getTheme().id,
         leadArmorHex: '#' + leadGuitarist.outfitArmorMat.color.getHexString(),
-        singerArmorHex: '#' + singer.outfitArmorMat.color.getHexString(),
-        robotStyles: allRobots.map(r => `${r.name}:${r.style}`),
         drumPieces: rishadKit.pieceCount,
-        energies: lastEnergies,
-        singerJaw: singer.jawPivot.rotation.x,
+        voiceRole: lastVoiceRole,
+        vox1Jaw: singer.jawPivot.rotation.x,
+        vox2Jaw: coSoloist.jawPivot.rotation.x,
         drummerJaw: drummer.jawPivot.rotation.x,
-        divaJaw: divas[0].jawPivot.rotation.x,
+        hasEnvMap: Boolean(scene.environment),
+        qSeedLabel: currentQSeed ? currentQSeed.label : null,
         camDropdownCount: camMenu.querySelectorAll('.cam-item').length
       })
     };
