@@ -3,70 +3,74 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RB // PhotonBounce 3D Robot Band — Full 4-Piece Stage v2</title>
+<title>RB // PhotonBounce 3D Robot Band v3</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #050811; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
   #canvas-wrap { position: fixed; inset: 0; }
-  .hud-top { position: fixed; top: 16px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; z-index: 10; flex-wrap: wrap; }
-  .brand { background: rgba(8,13,26,0.84); border: 1px solid rgba(0,224,255,0.35); border-radius: 12px; padding: 11px 16px; backdrop-filter: blur(8px); }
-  .brand h1 { font-size: 16px; letter-spacing: 0.08em; color: #00e0ff; text-transform: uppercase; }
-  .brand p { font-size: 12px; color: #94a3b8; margin-top: 3px; }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { background: rgba(16,185,129,0.16); border: 1px solid #10b981; color: #34d399; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
-  .cam-bar { position: fixed; top: 88px; left: 20px; display: flex; flex-direction: column; gap: 6px; z-index: 10; }
-  .cam-bar button { background: rgba(15,23,42,0.86); border: 1px solid rgba(148,163,184,0.3); color: #cbd5e1; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; transition: all .14s; }
-  .cam-bar button:hover, .cam-bar button.active { background: linear-gradient(135deg, #0284c7, #7c3aed); border-color: #38bdf8; color: #fff; }
-  .hud-bottom { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; align-items: center; background: rgba(8,13,26,0.9); border: 1px solid rgba(148,163,184,0.28); padding: 11px 15px; border-radius: 14px; backdrop-filter: blur(10px); z-index: 10; max-width: 96vw; }
-  .hud-bottom button, .file-btn { background: linear-gradient(135deg, #0284c7, #6d28d9); color: #fff; border: none; border-radius: 9px; padding: 9px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform .12s, opacity .15s; display: inline-flex; align-items: center; gap: 6px; }
-  .hud-bottom button:hover, .file-btn:hover { transform: translateY(-1px); opacity: 0.95; }
-  .hud-bottom button.secondary, .file-btn { background: #1e293b; border: 1px solid #334155; }
-  .hud-bottom button.active { background: linear-gradient(135deg, #059669, #0284c7); }
-  .meters { display: flex; gap: 10px; padding: 0 6px; }
-  .meter { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #94a3b8; font-weight: 600; }
-  .bar-bg { width: 54px; height: 7px; background: #1e293b; border-radius: 4px; overflow: hidden; }
-  .bar-fill { width: 0%; height: 100%; transition: width 40ms linear; }
-  #bar-bass { background: linear-gradient(90deg, #10b981, #34d399); }
-  #bar-vox  { background: linear-gradient(90deg, #00e0ff, #38bdf8); }
-  #bar-gtr  { background: linear-gradient(90deg, #e879f9, #f43f5e); }
-  #subtitle { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: rgba(5,8,17,0.88); border: 1px solid rgba(0,224,255,0.3); padding: 9px 16px; border-radius: 10px; font-size: 13.5px; color: #f1f5f9; max-width: 720px; text-align: center; z-index: 10; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
-  #subtitle.show { opacity: 1; }
+
+  /* Minimal bottom text-only controls — zero boxes blocking the stage or faces */
+  .bottom-text-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 12px;
+    z-index: 20;
+    max-width: 98vw;
+    user-select: none;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+  }
+  .nav-sep { color: rgba(148, 163, 184, 0.4); font-size: 12px; }
+  .txt-ctl {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding: 2px 3px;
+    transition: color 0.14s, text-shadow 0.14s;
+    text-transform: uppercase;
+  }
+  .txt-ctl:hover {
+    color: #e0f2fe;
+    text-shadow: 0 0 10px rgba(0, 224, 255, 0.75);
+  }
+  .txt-ctl.active {
+    color: #00e0ff;
+    text-shadow: 0 0 12px rgba(0, 224, 255, 0.95);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .txt-ctl.guitar-hl.active {
+    color: #f0abfc;
+    text-shadow: 0 0 12px rgba(232, 121, 249, 0.95);
+  }
   input[type=file] { display: none; }
 </style>
 </head>
 <body>
 <div id="canvas-wrap"></div>
-<div class="hud-top">
-  <div class="brand">
-    <h1>RB // PhotonBounce 3D Robot Band — Full 4-Piece Stage v2</h1>
-    <p>Lead Singer · Lead Guitarist (Flying-V) · Bass Guitarist · Drummer + Full Kit · Real-Time 3-Band Audio Sync (WebGL Three.js)</p>
-  </div>
-  <div class="badges">
-    <div class="badge" id="status-badge">4 ROBOTS LIVE · 60 FPS</div>
-  </div>
-</div>
 
-<div class="cam-bar">
-  <button class="active" data-cam="wide">Stage: Wide Shot</button>
-  <button data-cam="singer">Cam 1: Lead Singer</button>
-  <button data-cam="guitar">Cam 2: Lead Guitarist</button>
-  <button data-cam="bass">Cam 3: Bassist</button>
-  <button data-cam="drums">Cam 4: Drummer</button>
-</div>
-
-<div id="subtitle"></div>
-
-<div class="hud-bottom">
-  <button id="btn-jam">▶ Start Full Band Rock Jam</button>
-  <button id="btn-intro" class="secondary">💬 Singer Self-Intro</button>
-  <button id="btn-mic" class="secondary">🎙 Live Mic Sync</button>
-  <label class="file-btn">🎵 Load MP3/WAV<input type="file" id="file-audio" accept="audio/*" /></label>
-  <button id="btn-stop" class="secondary">⏹ Stop</button>
-  <div class="meters">
-    <div class="meter"><span>BASS</span><div class="bar-bg"><div class="bar-fill" id="bar-bass"></div></div></div>
-    <div class="meter"><span>VOX</span><div class="bar-bg"><div class="bar-fill" id="bar-vox"></div></div></div>
-    <div class="meter"><span>GTR</span><div class="bar-bg"><div class="bar-fill" id="bar-gtr"></div></div></div>
-  </div>
+<div class="bottom-text-nav">
+  <span class="txt-ctl guitar-hl" id="ctl-guitar-track">Play Guitar Track</span>
+  <span class="txt-ctl" id="ctl-intro">Singer Intro</span>
+  <span class="txt-ctl" id="ctl-mic">Live Mic</span>
+  <label class="txt-ctl guitar-hl">Load Guitar Audio<input type="file" id="file-guitar" accept="audio/*" /></label>
+  <span class="txt-ctl" id="ctl-stop">Stop</span>
+  <span class="nav-sep">|</span>
+  <span class="txt-ctl active" data-cam="wide">Wide</span>
+  <span class="txt-ctl" data-cam="singer">Singer</span>
+  <span class="txt-ctl guitar-hl" data-cam="guitar">Guitarist</span>
+  <span class="txt-ctl" data-cam="bass">Bassist</span>
+  <span class="txt-ctl" data-cam="drums">Drummer</span>
 </div>
 
 <script type="importmap">
@@ -84,10 +88,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const wrap = document.getElementById('canvas-wrap');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x050811);
-scene.fog = new THREE.FogExp2(0x050811, 0.032);
+scene.fog = new THREE.FogExp2(0x050811, 0.030);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 140);
-camera.position.set(0, 3.6, 11.5);
+camera.position.set(0, 3.4, 10.8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(innerWidth, innerHeight);
@@ -95,36 +99,25 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.toneMappingExposure = 1.28;
 wrap.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.49;
-controls.target.set(0, 1.8, -0.4);
+controls.target.set(0, 1.85, -0.3);
 
 // --- LIGHTING ---
-scene.add(new THREE.AmbientLight(0x1e293b, 1.3));
-const keyDir = new THREE.DirectionalLight(0xe0f2fe, 2.2);
+scene.add(new THREE.AmbientLight(0x1e293b, 1.35));
+const keyDir = new THREE.DirectionalLight(0xe0f2fe, 2.3);
 keyDir.position.set(4, 10, 8);
 keyDir.castShadow = true;
 scene.add(keyDir);
 
-const spotCyan = new THREE.PointLight(0x00e0ff, 14, 22);
-spotCyan.position.set(0, 6.2, 2.5);
-scene.add(spotCyan);
-
-const spotMagenta = new THREE.PointLight(0xe879f9, 14, 22);
-spotMagenta.position.set(-5.2, 5.5, 2.2);
-scene.add(spotMagenta);
-
-const spotEmerald = new THREE.PointLight(0x10b981, 12, 22);
-spotEmerald.position.set(5.2, 5.5, 2.2);
-scene.add(spotEmerald);
-
-const spotOrange = new THREE.PointLight(0xf97316, 12, 20);
-spotOrange.position.set(0, 5.8, -4.5);
-scene.add(spotOrange);
+const spotCyan    = new THREE.PointLight(0x00e0ff, 14, 22); spotCyan.position.set(0, 6.2, 2.8); scene.add(spotCyan);
+const spotMagenta = new THREE.PointLight(0xe879f9, 14, 22); spotMagenta.position.set(-4.8, 5.5, 2.4); scene.add(spotMagenta);
+const spotEmerald = new THREE.PointLight(0x10b981, 12, 22); spotEmerald.position.set(4.8, 5.5, 2.4); scene.add(spotEmerald);
+const spotOrange  = new THREE.PointLight(0xf97316, 12, 20); spotOrange.position.set(0, 5.8, -4.5); scene.add(spotOrange);
 
 // --- MATERIALS ---
 const matGunmetal = new THREE.MeshStandardMaterial({ color: 0x1e2533, metalness: 0.88, roughness: 0.28 });
@@ -133,12 +126,11 @@ const matDark     = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness:
 const matChrome   = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.98, roughness: 0.08 });
 const matCopper   = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.90, roughness: 0.24 });
 const matBrass    = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.94, roughness: 0.16 });
-
 function glowMat(hex, intensity = 2.4) {
   return new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: intensity, roughness: 0.15 });
 }
 
-// --- CONCERT STAGE & LED EQ WALL ---
+// --- STAGE & REAR LED EQ ---
 const stageFloor = new THREE.Mesh(
   new THREE.BoxGeometry(16, 0.5, 11),
   new THREE.MeshStandardMaterial({ color: 0x0b1120, metalness: 0.65, roughness: 0.35 })
@@ -151,88 +143,65 @@ const grid = new THREE.GridHelper(16, 32, 0x00e0ff, 0x1e293b);
 grid.position.set(0, 0.01, -0.8);
 scene.add(grid);
 
-// Drum riser
 const riser = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.55, 3.2), matDark);
 riser.position.set(0, 0.275, -3.4);
 scene.add(riser);
 
-// Rear LED Equalizer Wall (16 bars)
 const eqBars = [];
 const eqGroup = new THREE.Group();
 eqGroup.position.set(0, 0.1, -5.8);
 scene.add(eqGroup);
 for (let i = 0; i < 16; i++) {
-  const hue = (i / 16) * 0.72 + 0.52;
-  const col = new THREE.Color().setHSL(hue % 1, 0.95, 0.55);
+  const col = new THREE.Color().setHSL(((i / 16) * 0.72 + 0.52) % 1, 0.95, 0.55);
   const bar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.0, 0.18), glowMat(col.getHex(), 1.6));
   bar.position.set((i - 7.5) * 0.85, 0.5, 0);
   eqGroup.add(bar);
   eqBars.push(bar);
 }
 
-// --- ROBOT BUILDER HELPER ---
+// --- ROBOT BUILDER ---
 function buildRobot({ x, y, z, rotY = 0, accentHex, role }) {
   const root = new THREE.Group();
   root.position.set(x, y, z);
   root.rotation.y = rotY;
   scene.add(root);
-
   const accent = glowMat(accentHex, 2.5);
 
-  // Legs
   for (const s of [-1, 1]) {
     const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 1.15, 14), matDark);
-    leg.position.set(s * 0.28, 0.58, 0);
-    root.add(leg);
+    leg.position.set(s * 0.28, 0.58, 0); root.add(leg);
     const knee = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), matCopper);
-    knee.position.set(s * 0.28, 0.62, 0.05);
-    root.add(knee);
+    knee.position.set(s * 0.28, 0.62, 0.05); root.add(knee);
     const boot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.52), matGunmetal);
-    boot.position.set(s * 0.28, 0.09, 0.08);
-    root.add(boot);
+    boot.position.set(s * 0.28, 0.09, 0.08); root.add(boot);
   }
 
-  // Torso (animated groove pivot)
   const torsoPivot = new THREE.Group();
   torsoPivot.position.set(0, 1.15, 0);
   root.add(torsoPivot);
 
   const pelvis = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.28, 0.46), matDark);
-  pelvis.position.set(0, 0.12, 0);
-  torsoPivot.add(pelvis);
-
+  pelvis.position.set(0, 0.12, 0); torsoPivot.add(pelvis);
   const chest = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.92, 0.58), matGunmetal);
-  chest.position.set(0, 0.72, 0);
-  torsoPivot.add(chest);
-
+  chest.position.set(0, 0.72, 0); torsoPivot.add(chest);
   const chestCore = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 20), accent);
-  chestCore.rotation.x = Math.PI / 2;
-  chestCore.position.set(0, 0.78, 0.30);
-  torsoPivot.add(chestCore);
+  chestCore.rotation.x = Math.PI / 2; chestCore.position.set(0, 0.78, 0.30); torsoPivot.add(chestCore);
 
-  // Shoulders
   for (const s of [-1, 1]) {
     const pauldron = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.30, 0.46), matTitanium);
-    pauldron.position.set(s * 0.68, 1.06, 0);
-    torsoPivot.add(pauldron);
+    pauldron.position.set(s * 0.68, 1.06, 0); torsoPivot.add(pauldron);
   }
 
-  // Head + Jaw
   const headPivot = new THREE.Group();
   headPivot.position.set(0, 1.48, 0);
   torsoPivot.add(headPivot);
 
   const skull = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.50, 0.58), matGunmetal);
-  skull.position.set(0, 0.18, 0);
-  headPivot.add(skull);
-
+  skull.position.set(0, 0.18, 0); headPivot.add(skull);
   const visor = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.13, 0.06), accent);
-  visor.position.set(0, 0.24, 0.29);
-  headPivot.add(visor);
-
+  visor.position.set(0, 0.24, 0.29); headPivot.add(visor);
   const crest = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.60), matCopper);
-  crest.position.set(0, 0.48, 0);
-  headPivot.add(crest);
+  crest.position.set(0, 0.48, 0); headPivot.add(crest);
 
   const jawPivot = new THREE.Group();
   jawPivot.position.set(0, 0.0, 0.05);
@@ -241,323 +210,220 @@ function buildRobot({ x, y, z, rotY = 0, accentHex, role }) {
   jawMesh.position.set(0, -0.09, 0.04);
   jawPivot.add(jawMesh);
 
-  // Vocal LED mouth bars (for Singer)
   const mouthBars = [];
   if (role === 'singer') {
     for (let i = 0; i < 5; i++) {
-      const mb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.05), glowMat(0x00e0ff, 2.2));
+      const mb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.05), glowMat(0x00e0ff, 2.4));
       mb.position.set((i - 2) * 0.085, -0.02, 0.28);
       headPivot.add(mb);
       mouthBars.push(mb);
     }
   }
 
-  // Arms (L = fretting / left stick, R = strumming / right stick)
   function makeArm(side) {
     const sh = new THREE.Group();
     sh.position.set(side * 0.72, 1.02, 0);
     torsoPivot.add(sh);
     const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.56, 12), matDark);
-    upper.position.set(0, -0.28, 0);
-    sh.add(upper);
+    upper.position.set(0, -0.28, 0); sh.add(upper);
     const elbow = new THREE.Group();
-    elbow.position.set(0, -0.56, 0);
-    sh.add(elbow);
+    elbow.position.set(0, -0.56, 0); sh.add(elbow);
     const joint = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), matCopper);
     elbow.add(joint);
     const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.52, 12), matTitanium);
-    fore.position.set(0, -0.26, 0);
-    elbow.add(fore);
+    fore.position.set(0, -0.26, 0); elbow.add(fore);
     const hand = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.16), matGunmetal);
-    hand.position.set(0, -0.54, 0);
-    elbow.add(hand);
+    hand.position.set(0, -0.54, 0); elbow.add(hand);
     return { sh, elbow, hand };
   }
 
-  const leftArm = makeArm(-1);
-  const rightArm = makeArm(1);
-
-  return { root, torsoPivot, headPivot, jawPivot, mouthBars, leftArm, rightArm, accent };
+  return { root, torsoPivot, headPivot, jawPivot, mouthBars, leftArm: makeArm(-1), rightArm: makeArm(1) };
 }
 
-// --- 1. LEAD SINGER ROBOT (Center Stage) ---
+// --- 1. LEAD SINGER ROBOT ---
 const singer = buildRobot({ x: 0, y: 0, z: 1.4, rotY: 0, accentHex: 0x00e0ff, role: 'singer' });
-// Mic Stand
 const micStand = new THREE.Group();
 micStand.position.set(0, 0, 2.25);
 scene.add(micStand);
-const micBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.07, 20), matDark);
-micBase.position.y = 0.035;
-micStand.add(micBase);
+micStand.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.07, 20), matDark), { position: new THREE.Vector3(0, 0.035, 0) }));
 const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.35, 10), matChrome);
-micPole.position.y = 1.18;
-micStand.add(micPole);
+micPole.position.y = 1.18; micStand.add(micPole);
 const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.10, 14, 14), matChrome);
-micHead.position.set(0, 2.40, -0.18);
-micStand.add(micHead);
+micHead.position.set(0, 2.40, -0.18); micStand.add(micHead);
 const micRing = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.014, 8, 20), glowMat(0x00e0ff, 2.0));
-micRing.position.copy(micHead.position);
-micStand.add(micRing);
+micRing.position.copy(micHead.position); micStand.add(micRing);
 singer.rightArm.sh.rotation.set(-0.85, 0, -0.2);
 singer.rightArm.elbow.rotation.set(-0.75, 0, 0);
 singer.leftArm.sh.rotation.set(-0.35, 0, 0.25);
 singer.leftArm.elbow.rotation.set(-0.6, 0, 0);
 
-// --- 2. LEAD GUITARIST ROBOT (Stage Left — Cyberpunk Flying-V Guitar!) ---
-const leadGuitarist = buildRobot({ x: -3.3, y: 0, z: 0.4, rotY: 0.38, accentHex: 0xe879f9, role: 'guitar' });
+// --- 2. LEAD GUITARIST ROBOT (Cyberpunk Flying-V + Articulated Fret & Strum Hands!) ---
+const leadGuitarist = buildRobot({ x: -3.2, y: 0, z: 0.45, rotY: 0.36, accentHex: 0xe879f9, role: 'guitar' });
 const flyingV = new THREE.Group();
-flyingV.position.set(0.05, 0.56, 0.42);
-flyingV.rotation.z = 0.32;
+flyingV.position.set(0.08, 0.56, 0.44);
+flyingV.rotation.z = 0.30;
 leadGuitarist.torsoPivot.add(flyingV);
-// Flying-V wings
-const gMat = new THREE.MeshStandardMaterial({ color: 0x86198f, metalness: 0.82, roughness: 0.22 });
-const wingTop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.26, 0.09), gMat);
-wingTop.position.set(-0.32, 0.18, 0);
-wingTop.rotation.z = -0.35;
-flyingV.add(wingTop);
-const wingBot = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.26, 0.09), gMat);
-wingBot.position.set(-0.32, -0.18, 0);
-wingBot.rotation.z = 0.35;
-flyingV.add(wingBot);
-const gCore = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.11), matDark);
-flyingV.add(gCore);
-const gNeon = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.06, 0.13), glowMat(0xe879f9, 2.8));
-flyingV.add(gNeon);
-const gNeck = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.11, 0.06), matTitanium);
-gNeck.position.set(0.82, 0, 0);
-flyingV.add(gNeck);
-const gHeadstock = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.06), gMat);
-gHeadstock.position.set(1.58, 0.02, 0);
-flyingV.add(gHeadstock);
-leadGuitarist.leftArm.sh.rotation.set(-0.75, -0.35, 0.45);
-leadGuitarist.leftArm.elbow.rotation.set(-0.85, 0, 0);
-leadGuitarist.rightArm.sh.rotation.set(-0.55, 0.25, -0.15);
-leadGuitarist.rightArm.elbow.rotation.set(-0.95, 0, 0);
 
-// --- 3. BASS GUITARIST ROBOT (Stage Right — 4-String Electric Bass!) ---
-const bassist = buildRobot({ x: 3.3, y: 0, z: 0.4, rotY: -0.38, accentHex: 0x10b981, role: 'bass' });
+const gMat = new THREE.MeshStandardMaterial({ color: 0x86198f, metalness: 0.84, roughness: 0.20 });
+const wingTop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.26, 0.09), gMat);
+wingTop.position.set(-0.32, 0.18, 0); wingTop.rotation.z = -0.35; flyingV.add(wingTop);
+const wingBot = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.26, 0.09), gMat);
+wingBot.position.set(-0.32, -0.18, 0); wingBot.rotation.z = 0.35; flyingV.add(wingBot);
+flyingV.add(new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.36, 0.11), matDark));
+const gPickupGlow = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.07, 0.13), glowMat(0xe879f9, 2.6));
+flyingV.add(gPickupGlow);
+
+const gNeck = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.12, 0.06), matTitanium);
+gNeck.position.set(0.84, 0, 0); flyingV.add(gNeck);
+const gHeadstock = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.06), gMat);
+gHeadstock.position.set(1.64, 0.02, 0); flyingV.add(gHeadstock);
+
+// 6 glowing guitar strings + moving fret-position LED marker
+for (let s = 0; s < 6; s++) {
+  const str = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.006, 0.006), matChrome);
+  str.position.set(0.68, (s - 2.5) * 0.017, 0.042);
+  flyingV.add(str);
+}
+const fretGlow = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.08), glowMat(0xf0abfc, 3.2));
+fretGlow.position.set(0.95, 0, 0.02);
+flyingV.add(fretGlow);
+
+// Articulated mechanical fretting claw riding the neck + strumming pick hand
+const fretHand = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.16, 0.14), matChrome);
+fretHand.position.set(0.95, -0.05, 0.06);
+flyingV.add(fretHand);
+
+// --- 3. BASS GUITARIST ROBOT ---
+const bassist = buildRobot({ x: 3.2, y: 0, z: 0.45, rotY: -0.36, accentHex: 0x10b981, role: 'bass' });
 const bassGuitar = new THREE.Group();
-bassGuitar.position.set(0.05, 0.54, 0.42);
-bassGuitar.rotation.z = 0.26;
+bassGuitar.position.set(0.05, 0.54, 0.42); bassGuitar.rotation.z = 0.26;
 bassist.torsoPivot.add(bassGuitar);
 const bMat = new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.85, roughness: 0.22 });
-const bBody = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.44, 0.10), bMat);
-bBody.position.set(-0.18, 0, 0);
-bassGuitar.add(bBody);
-const bNeon = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.07, 0.12), glowMat(0x34d399, 2.5));
-bNeon.position.set(-0.15, 0, 0);
-bassGuitar.add(bNeon);
-const bNeck = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.10, 0.06), matTitanium);
-bNeck.position.set(0.95, 0, 0);
-bassGuitar.add(bNeck);
+const bBody = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.44, 0.10), bMat); bBody.position.set(-0.18, 0, 0); bassGuitar.add(bBody);
+const bNeon = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.07, 0.12), glowMat(0x34d399, 2.5)); bNeon.position.set(-0.15, 0, 0); bassGuitar.add(bNeon);
+const bNeck = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.10, 0.06), matTitanium); bNeck.position.set(0.95, 0, 0); bassGuitar.add(bNeck);
 bassist.leftArm.sh.rotation.set(-0.70, -0.35, 0.42);
 bassist.leftArm.elbow.rotation.set(-0.85, 0, 0);
 bassist.rightArm.sh.rotation.set(-0.52, 0.25, -0.18);
 bassist.rightArm.elbow.rotation.set(-0.92, 0, 0);
 
-// --- 4. DRUMMER ROBOT + FULL 3D DRUM KIT (Rear Riser) ---
+// --- 4. DRUMMER ROBOT + FULL KIT ---
 const drummer = buildRobot({ x: 0, y: 0.55, z: -3.9, rotY: 0, accentHex: 0xf97316, role: 'drums' });
-// Drumsticks attached to hands
 for (const arm of [drummer.leftArm, drummer.rightArm]) {
   const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.014, 0.72, 8), glowMat(0xfb923c, 1.8));
-  stick.rotation.x = Math.PI / 2;
-  stick.position.set(0, -0.54, 0.34);
+  stick.rotation.x = Math.PI / 2; stick.position.set(0, -0.54, 0.34);
   arm.elbow.add(stick);
   arm.sh.rotation.set(-0.75, 0, 0);
   arm.elbow.rotation.set(-0.55, 0, 0);
 }
-// Full 3D Drum Kit
-const kit = new THREE.Group();
-kit.position.set(0, 0.55, -2.55);
-scene.add(kit);
+const kit = new THREE.Group(); kit.position.set(0, 0.55, -2.55); scene.add(kit);
 const kickDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.62, 24), matGunmetal);
-kickDrum.rotation.x = Math.PI / 2;
-kickDrum.position.set(0, 0.68, 0);
-kit.add(kickDrum);
+kickDrum.rotation.x = Math.PI / 2; kickDrum.position.set(0, 0.68, 0); kit.add(kickDrum);
 const kickRing = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.04, 10, 28), glowMat(0xf97316, 2.5));
-kickRing.position.set(0, 0.68, 0.32);
-kit.add(kickRing);
-const snare = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 20), matChrome);
-snare.position.set(-0.68, 1.05, -0.35);
-kit.add(snare);
-const tomL = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.28, 18), matCopper);
-tomL.position.set(-0.32, 1.48, -0.1);
-tomL.rotation.x = 0.35;
-kit.add(tomL);
-const tomR = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.30, 18), matCopper);
-tomR.position.set(0.32, 1.48, -0.1);
-tomR.rotation.x = 0.35;
-kit.add(tomR);
-const floorTom = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.55, 20), matGunmetal);
-floorTom.position.set(0.88, 0.85, -0.35);
-kit.add(floorTom);
+kickRing.position.set(0, 0.68, 0.32); kit.add(kickRing);
+const snare = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 20), matChrome); snare.position.set(-0.68, 1.05, -0.35); kit.add(snare);
+const tomL = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.28, 18), matCopper); tomL.position.set(-0.32, 1.48, -0.1); tomL.rotation.x = 0.35; kit.add(tomL);
+const tomR = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.30, 18), matCopper); tomR.position.set(0.32, 1.48, -0.1); tomR.rotation.x = 0.35; kit.add(tomR);
+const floorTom = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.55, 20), matGunmetal); floorTom.position.set(0.88, 0.85, -0.35); kit.add(floorTom);
 const cymbals = [];
 for (const [cx, cy, cz, r] of [[-1.18, 1.88, -0.15, 0.44], [1.18, 1.92, -0.15, 0.48], [-1.05, 1.48, -0.45, 0.32]]) {
-  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, cy, 8), matChrome);
-  stand.position.set(cx, cy / 2, cz);
-  kit.add(stand);
-  const cym = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.025, 24), matBrass);
-  cym.position.set(cx, cy, cz);
-  kit.add(cym);
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, cy, 8), matChrome); stand.position.set(cx, cy / 2, cz); kit.add(stand);
+  const cym = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.025, 24), matBrass); cym.position.set(cx, cy, cz); kit.add(cym);
   cymbals.push(cym);
 }
 
 // --- CAMERA PRESETS ---
 const CAM_PRESETS = {
-  wide:   { pos: [0, 3.6, 11.5],    target: [0, 1.8, -0.4] },
-  singer: { pos: [0, 2.55, 4.4],    target: [0, 2.35, 1.4] },
-  guitar: { pos: [-5.1, 2.3, 3.6],  target: [-3.2, 1.8, 0.4] },
-  bass:   { pos: [5.1, 2.3, 3.6],   target: [3.2, 1.8, 0.4] },
-  drums:  { pos: [0.4, 3.2, 0.4],   target: [0, 2.1, -3.4] },
+  wide:   { pos: [0, 3.4, 10.8],    target: [0, 1.85, -0.3] },
+  singer: { pos: [0, 2.55, 4.1],    target: [0, 2.40, 1.4] },
+  guitar: { pos: [-4.6, 2.15, 3.3], target: [-3.1, 1.75, 0.45] },
+  bass:   { pos: [4.6, 2.15, 3.3],  target: [3.1, 1.75, 0.45] },
+  drums:  { pos: [0.4, 3.1, 0.3],   target: [0, 2.05, -3.4] },
 };
 let camGoal = null;
-document.querySelectorAll('.cam-bar button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.cam-bar button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const p = CAM_PRESETS[btn.dataset.cam];
-    camGoal = { pos: new THREE.Vector3(...p.pos), target: new THREE.Vector3(...p.target) };
-  };
-});
+function setCam(name) {
+  document.querySelectorAll('[data-cam]').forEach(el => el.classList.toggle('active', el.dataset.cam === name));
+  const p = CAM_PRESETS[name];
+  camGoal = { pos: new THREE.Vector3(...p.pos), target: new THREE.Vector3(...p.target) };
+}
+document.querySelectorAll('[data-cam]').forEach(el => { el.onclick = () => setCam(el.dataset.cam); });
 
-// --- REAL-TIME WEB AUDIO ENGINE (3-BAND ANALYSER: BASS / VOX / GTR) ---
-let audioCtx = null, analyser = null, freqData = null;
-let jamTimer = null, micStream = null, fileAudioEl = null, speaking = false;
+// --- REAL-TIME WEB AUDIO ENGINE (FFT + Spectral Centroid + Onset Flux) ---
+let audioCtx = null, analyser = null, freqData = null, timeData = null;
+let activeAudioEl = null, activeSource = null, micStream = null, activeMode = 'idle';
 
 function ensureAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 256;
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.42; // Fast & crisp for real lip-sync and guitar strums!
     freqData = new Uint8Array(analyser.frequencyBinCount);
+    timeData = new Uint8Array(analyser.fftSize);
   }
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-function stopAllAudio() {
-  if (jamTimer) { clearInterval(jamTimer); jamTimer = null; }
+function clearActiveAudio() {
+  if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl.currentTime = 0; activeAudioEl = null; }
+  if (activeSource) { try { activeSource.disconnect(); } catch (e) {} activeSource = null; }
   if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-  if (fileAudioEl) { fileAudioEl.pause(); fileAudioEl = null; }
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  speaking = false;
-  document.getElementById('subtitle').classList.remove('show');
-  document.querySelectorAll('.hud-bottom button').forEach(b => b.classList.remove('active'));
+  activeMode = 'idle';
+  ['ctl-guitar-track', 'ctl-intro', 'ctl-mic'].forEach(id => document.getElementById(id).classList.remove('active'));
 }
 
-// Built-in synthesized 124 BPM Cyber-Rock Full Band Jam (Kick + Bass + Power Chords + Lead Synth!)
-function startRockJam() {
-  stopAllAudio();
+function playMediaUrl(url, mode, activeId) {
+  clearActiveAudio();
   ensureAudio();
-  document.getElementById('btn-jam').classList.add('active');
-  const master = audioCtx.createGain();
-  master.gain.value = 0.35;
-  master.connect(analyser);
+  activeMode = mode;
+  if (activeId) document.getElementById(activeId).classList.add('active');
+  const el = new Audio(url);
+  el.crossOrigin = 'anonymous';
+  activeAudioEl = el;
+  const src = audioCtx.createMediaElementSource(el);
+  activeSource = src;
+  src.connect(analyser);
   analyser.connect(audioCtx.destination);
-
-  const bassNotes = [82.41, 82.41, 98.0, 110.0, 82.41, 82.41, 123.47, 110.0];
-  const leadNotes = [329.63, 392.0, 440.0, 493.88, 587.33, 493.88, 440.0, 392.0];
-  let step = 0;
-
-  jamTimer = setInterval(() => {
-    const now = audioCtx.currentTime;
-    // Kick on 0, 2, 4, 6
-    if (step % 2 === 0) {
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(145, now);
-      osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-      g.gain.setValueAtTime(0.9, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.connect(g); g.connect(master);
-      osc.start(now); osc.stop(now + 0.19);
-    }
-    // Snare noise burst on 2, 6
-    if (step % 4 === 2) {
-      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.12, audioCtx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 1400);
-      const src = audioCtx.createBufferSource(); src.buffer = buf;
-      const g = audioCtx.createGain(); g.gain.value = 0.55;
-      src.connect(g); g.connect(master); src.start(now);
-    }
-    // Bass guitar note
-    const bOsc = audioCtx.createOscillator();
-    const bG = audioCtx.createGain();
-    bOsc.type = 'sawtooth';
-    bOsc.frequency.setValueAtTime(bassNotes[step % bassNotes.length], now);
-    bG.gain.setValueAtTime(0.32, now);
-    bG.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-    bOsc.connect(bG); bG.connect(master);
-    bOsc.start(now); bOsc.stop(now + 0.23);
-
-    // Lead electric guitar riff (crunchy square/saw)
-    const gOsc = audioCtx.createOscillator();
-    const gG = audioCtx.createGain();
-    gOsc.type = 'square';
-    gOsc.frequency.setValueAtTime(leadNotes[step % leadNotes.length], now);
-    gG.gain.setValueAtTime(0.18, now);
-    gG.gain.exponentialRampToValueAtTime(0.008, now + 0.20);
-    gOsc.connect(gG); gG.connect(master);
-    gOsc.start(now); gOsc.stop(now + 0.21);
-
-    step++;
-  }, 240);
+  el.onended = () => clearActiveAudio();
+  el.play().catch(err => console.warn('Audio play blocked:', err));
 }
 
-document.getElementById('btn-jam').onclick = startRockJam;
-document.getElementById('btn-stop').onclick = stopAllAudio;
-
-document.getElementById('btn-intro').onclick = () => {
-  stopAllAudio();
-  document.getElementById('btn-intro').classList.add('active');
-  const msg = "Welcome to PhotonBounce Robot Band! On stage tonight: Lead Singer, Cyberpunk Flying-V Lead Guitarist, Bassist, and full-kit Drummer — all driven live in WebGL!";
-  const sub = document.getElementById('subtitle');
-  sub.textContent = msg;
-  sub.classList.add('show');
-  speaking = true;
-  if ('speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(msg);
-    u.rate = 0.96; u.pitch = 0.82;
-    u.onend = () => { speaking = false; sub.classList.remove('show'); document.getElementById('btn-intro').classList.remove('active'); };
-    window.speechSynthesis.speak(u);
-  }
+document.getElementById('ctl-guitar-track').onclick = () => {
+  playMediaUrl('./rb_guitar_audio_dmitri_20261213.mp3', 'guitar', 'ctl-guitar-track');
 };
-
-document.getElementById('btn-mic').onclick = async () => {
-  stopAllAudio();
+document.getElementById('ctl-intro').onclick = () => {
+  playMediaUrl('./singer_intro.mp3', 'singer', 'ctl-intro');
+  setCam('singer');
+};
+document.getElementById('ctl-mic').onclick = async () => {
+  clearActiveAudio();
   ensureAudio();
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const src = audioCtx.createMediaStreamSource(micStream);
-    src.connect(analyser);
-    document.getElementById('btn-mic').classList.add('active');
+    activeSource = audioCtx.createMediaStreamSource(micStream);
+    activeSource.connect(analyser);
+    activeMode = 'mic';
+    document.getElementById('ctl-mic').classList.add('active');
   } catch (e) {
-    alert('Mic permission denied or unavailable.');
+    alert('Microphone permission denied or unavailable.');
   }
 };
-
-document.getElementById('file-audio').onchange = (ev) => {
-  const file = ev.target.files[0];
-  if (!file) return;
-  stopAllAudio();
-  ensureAudio();
-  fileAudioEl = new Audio(URL.createObjectURL(file));
-  const src = audioCtx.createMediaElementSource(fileAudioEl);
-  src.connect(analyser);
-  analyser.connect(audioCtx.destination);
-  fileAudioEl.play();
+document.getElementById('file-guitar').onchange = (ev) => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  playMediaUrl(URL.createObjectURL(f), 'guitar', 'ctl-guitar-track');
 };
+document.getElementById('ctl-stop').onclick = clearActiveAudio;
 
-// --- ANIMATION LOOP ---
+// --- DYNAMIC AUDIO-DRIVEN ANIMATION LOOP ---
 const clock = new THREE.Clock();
 let sBass = 0, sVox = 0, sGtr = 0;
+let gtrAvg = 0.05, strumImpulse = 0, strumDir = 1, fretNorm = 0.45, lastStrumT = 0;
 
 function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
 
-  // Smooth camera preset glide
   if (camGoal) {
     camera.position.lerp(camGoal.pos, 0.08);
     controls.target.lerp(camGoal.target, 0.08);
@@ -565,67 +431,125 @@ function animate() {
   }
   controls.update();
 
-  // Compute 3 frequency bands (Bass, Vocal/Mid, Guitar/High)
-  let bass = 0.08 + Math.abs(Math.sin(t * 2.2)) * 0.08;
-  let vox  = speaking ? (0.35 + Math.abs(Math.sin(t * 15)) * 0.55) : 0.06;
-  let gtr  = 0.08 + Math.abs(Math.sin(t * 3.1)) * 0.08;
+  let bass = 0.03, vox = 0.02, gtr = 0.03, targetFret = 0.45, snareHit = 0;
 
-  if (analyser && freqData && (jamTimer || micStream || fileAudioEl)) {
+  if (analyser && freqData && activeMode !== 'idle') {
     analyser.getByteFrequencyData(freqData);
-    const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += freqData[i]; return s / ((b - a) * 255); };
-    bass = Math.min(1, avg(1, 7) * 1.45);
-    vox  = Math.min(1, avg(7, 26) * 1.65);
-    gtr  = Math.min(1, avg(26, 60) * 2.1);
+    analyser.getByteTimeDomainData(timeData);
 
+    // Time-domain RMS for ultra-responsive syllable-exact lip-sync (identical to Mic!)
+    let sumSq = 0;
+    for (let i = 0; i < timeData.length; i++) {
+      const v = (timeData[i] - 128) / 128;
+      sumSq += v * v;
+    }
+    const rms = Math.sqrt(sumSq / timeData.length);
+
+    const bandAvg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += freqData[i]; return s / ((b - a) * 255); };
+    bass = Math.min(1, bandAvg(1, 5) * 1.45);
+    const midVox = Math.min(1, bandAvg(5, 28) * 1.6);
+    gtr  = Math.min(1, bandAvg(10, 75) * 1.85);
+    snareHit = Math.min(1, bandAvg(45, 110) * 2.2);
+
+    // Real-time syllable-accurate Vocal Envelope (uses RMS + mid-band FFT!)
+    if (activeMode === 'singer' || activeMode === 'mic') {
+      vox = Math.min(1, Math.max(rms * 3.8, midVox * 1.35));
+      if (vox < 0.07) vox = 0; // Crisp jaw close during pauses between words!
+    } else {
+      vox = midVox * 0.45;
+    }
+
+    // Dynamic Guitar Pitch -> Fret Position (spectral centroid across 220Hz - 3800Hz)
+    let wSum = 0, mSum = 0;
+    for (let i = 5; i < 88; i++) {
+      const mag = freqData[i] * freqData[i];
+      wSum += i * mag;
+      mSum += mag;
+    }
+    if (mSum > 4000) {
+      const centroidBin = wSum / mSum;
+      targetFret = THREE.MathUtils.clamp((centroidBin - 8) / 52, 0.05, 0.96);
+    }
+
+    // Onset / Chord Attack Detector for dynamic downstroke/upstroke strums
+    gtrAvg = THREE.MathUtils.lerp(gtrAvg, gtr, 0.09);
+    const flux = gtr - gtrAvg;
+    if (flux > 0.055 && (t - lastStrumT) > 0.11) {
+      strumDir = -strumDir;
+      strumImpulse = Math.min(1.0, 0.55 + flux * 4.5);
+      lastStrumT = t;
+    }
+    strumImpulse *= 0.84;
+
+    // Rear 16-bar EQ Wall
     for (let i = 0; i < eqBars.length; i++) {
-      const v = Math.max(0.15, (freqData[i * 3 + 1] / 255) * 4.8);
-      eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, v, 0.25);
+      const v = Math.max(0.14, (freqData[i * 4 + 1] / 255) * 5.0);
+      eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, v, 0.28);
       eqBars[i].position.y = eqBars[i].scale.y * 0.5;
     }
   } else {
+    strumImpulse *= 0.85;
     for (let i = 0; i < eqBars.length; i++) {
-      const idle = 0.4 + Math.sin(t * 2.5 + i * 0.5) * 0.25;
+      const idle = 0.35 + Math.sin(t * 2.2 + i * 0.45) * 0.18;
       eqBars[i].scale.y = THREE.MathUtils.lerp(eqBars[i].scale.y, idle, 0.12);
       eqBars[i].position.y = eqBars[i].scale.y * 0.5;
     }
   }
 
-  sBass = THREE.MathUtils.lerp(sBass, bass, 0.28);
-  sVox  = THREE.MathUtils.lerp(sVox,  vox,  0.32);
-  sGtr  = THREE.MathUtils.lerp(sGtr,  gtr,  0.30);
+  // Fast attack, smooth release for lifelike mechanical response
+  sBass = THREE.MathUtils.lerp(sBass, bass, bass > sBass ? 0.55 : 0.22);
+  sVox  = THREE.MathUtils.lerp(sVox,  vox,  vox  > sVox  ? 0.68 : 0.30);
+  sGtr  = THREE.MathUtils.lerp(sGtr,  gtr,  gtr  > sGtr  ? 0.50 : 0.20);
+  fretNorm = THREE.MathUtils.lerp(fretNorm, targetFret, 0.18);
 
-  document.getElementById('bar-bass').style.width = `${Math.round(sBass * 100)}%`;
-  document.getElementById('bar-vox').style.width  = `${Math.round(sVox * 100)}%`;
-  document.getElementById('bar-gtr').style.width  = `${Math.round(sGtr * 100)}%`;
+  // 1) Lead Singer: Exact FFT + RMS jaw lip-sync & LED baffle
+  singer.jawPivot.rotation.x = sVox * 0.52;
+  singer.torsoPivot.rotation.z = Math.sin(t * 2.1) * (0.03 + sVox * 0.04);
+  singer.headPivot.rotation.x = Math.sin(t * 3.8) * (0.03 + sVox * 0.10);
+  singer.mouthBars.forEach((b, i) => {
+    const h = 0.28 + sVox * (1.8 + (i % 2) * 0.7);
+    b.scale.y = h;
+    b.material.emissiveIntensity = 0.8 + sVox * 3.0;
+  });
 
-  // 1) Lead Singer: Jaw lip-sync + LED mouth bars + stage sway
-  singer.jawPivot.rotation.x = sVox * 0.48;
-  singer.torsoPivot.rotation.z = Math.sin(t * 2.4) * 0.05;
-  singer.headPivot.rotation.x = Math.sin(t * 4.2) * (0.06 + sVox * 0.12);
-  singer.mouthBars.forEach((b, i) => { b.scale.y = 0.4 + sVox * (1.5 + (i % 2) * 0.8); });
+  // 2) Lead Guitarist: Dynamic chord-driven fretting + onset-driven strumming!
+  // Fret hand slides smoothly along neck (x = 0.32 high frets .. 1.42 low frets near headstock)
+  const neckX = 1.42 - fretNorm * 1.08 + Math.sin(t * 14) * sGtr * 0.025;
+  fretHand.position.x = neckX;
+  fretGlow.position.x = neckX;
+  fretGlow.material.emissiveIntensity = 1.0 + sGtr * 3.8;
+  gPickupGlow.material.emissiveIntensity = 1.0 + strumImpulse * 4.5;
 
-  // 2) Lead Guitarist: Strumming hand shreds + fretting hand slides + headbang
-  leadGuitarist.rightArm.elbow.rotation.x = -0.95 + Math.sin(t * 18) * (0.12 + sGtr * 0.55);
-  leadGuitarist.leftArm.elbow.rotation.z = Math.sin(t * 4.5) * (0.08 + sGtr * 0.22);
-  leadGuitarist.torsoPivot.rotation.x = 0.05 + sGtr * 0.14;
-  leadGuitarist.headPivot.rotation.x = Math.sin(t * 6.5) * (0.08 + sGtr * 0.25);
+  // Left arm tracks the fretting hand along the neck
+  leadGuitarist.leftArm.sh.rotation.set(-0.68 - fretNorm * 0.16, -0.15 - fretNorm * 0.42, 0.25 + fretNorm * 0.35);
+  leadGuitarist.leftArm.elbow.rotation.set(-0.70 - fretNorm * 0.35, 0, Math.sin(t * 12) * sGtr * 0.08);
 
-  // 3) Bassist: Deep groove bob + plucking hand synced to bass
-  bassist.rightArm.elbow.rotation.x = -0.92 + Math.sin(t * 9) * (0.08 + sBass * 0.40);
-  bassist.torsoPivot.position.y = 1.15 - sBass * 0.07;
-  bassist.headPivot.rotation.x = Math.sin(t * 4.2) * (0.06 + sBass * 0.22);
+  // Right arm executes dynamic down/up strums on chord onsets + groove pick motion
+  const strumSwing = strumDir * strumImpulse * 0.58 + Math.sin(t * 11) * sGtr * 0.14;
+  leadGuitarist.rightArm.sh.rotation.set(-0.56 + strumSwing * 0.35, 0.22, -0.14);
+  leadGuitarist.rightArm.elbow.rotation.set(-0.92 + strumSwing, 0, 0);
 
-  // 4) Drummer: Dual alternating stick hits + kick drum LED pulse + cymbal shimmer
-  drummer.leftArm.elbow.rotation.x  = -0.55 + Math.sin(t * 14) * (0.12 + sBass * 0.55);
-  drummer.rightArm.elbow.rotation.x = -0.55 + Math.cos(t * 14) * (0.12 + sGtr * 0.55);
-  drummer.headPivot.rotation.x = sBass * 0.22;
-  kickRing.scale.setScalar(1 + sBass * 0.10);
-  cymbals.forEach((c, idx) => { c.rotation.z = Math.sin(t * 20 + idx) * sGtr * 0.14; });
+  // Guitarist body leans & headbangs into chords
+  leadGuitarist.torsoPivot.rotation.x = 0.04 + sGtr * 0.18 + strumImpulse * 0.08;
+  leadGuitarist.torsoPivot.rotation.z = Math.sin(t * 2.8) * (0.03 + sGtr * 0.08);
+  leadGuitarist.headPivot.rotation.x = Math.sin(t * 5.2) * (0.05 + sGtr * 0.24) + strumImpulse * 0.15;
 
-  // Dynamic spotlights
-  spotMagenta.intensity = 10 + sGtr * 16;
-  spotEmerald.intensity = 10 + sBass * 14;
-  spotCyan.intensity    = 10 + sVox * 14;
+  // 3) Bassist: Deep bass-band groove & plucking hand
+  bassist.rightArm.elbow.rotation.x = -0.92 + Math.sin(t * 8.5) * (0.05 + sBass * 0.45);
+  bassist.torsoPivot.position.y = 1.15 - sBass * 0.08;
+  bassist.headPivot.rotation.x = Math.sin(t * 4.0) * (0.04 + sBass * 0.22);
+
+  // 4) Drummer: Kick/snare/cymbal hits synced to bass & high transients
+  drummer.leftArm.elbow.rotation.x  = -0.55 + Math.sin(t * 13) * (0.06 + sBass * 0.58);
+  drummer.rightArm.elbow.rotation.x = -0.55 + Math.cos(t * 13) * (0.06 + snareHit * 0.62);
+  drummer.headPivot.rotation.x = sBass * 0.24;
+  kickRing.scale.setScalar(1 + sBass * 0.12);
+  cymbals.forEach((c, idx) => { c.rotation.z = Math.sin(t * 22 + idx) * snareHit * 0.18; });
+
+  // Dynamic concert spotlights
+  spotMagenta.intensity = 10 + sGtr * 18 + strumImpulse * 10;
+  spotEmerald.intensity = 10 + sBass * 15;
+  spotCyan.intensity    = 10 + sVox * 16;
   spotOrange.intensity  = 10 + sBass * 16;
 
   renderer.render(scene, camera);
