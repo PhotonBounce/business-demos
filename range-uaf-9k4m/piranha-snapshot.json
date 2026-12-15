@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "utc": "2026-12-15T19:05:06Z",
+  "utc": "2026-12-15T20:05:20Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 24,
+      "queued": 20,
       "claimed": 0,
       "done": 410,
       "failed": 0,
@@ -11,9 +11,29 @@
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T19:05:13Z",
+    "updated_utc": "2026-12-15T20:05:28Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261215191506-bfc5f4",
+        "project_id": "game-t64bv",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
+      },
+      {
+        "piece_id": "PCV-20261215191505-fbcc7e",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
+      },
       {
         "piece_id": "PCV-20261215180004-4140dd",
         "project_id": "show-audio-factory",
@@ -23,16 +43,6 @@
           "text-hard"
         ],
         "title": "[UNSTALL DELIVERABLE] show-audio-factory: Prepare next concrete Occupant Killer SFX + show"
-      },
-      {
-        "piece_id": "PCV-20261215174501-c0da4d",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-weapons: Prepare Fort-12 900-frame turntable render manifest re"
       },
       {
         "piece_id": "PCV-20261215180004-32fa79",
@@ -63,46 +73,6 @@
           "text-hard"
         ],
         "title": "[UNSTALL DELIVERABLE] show-zona: Audit latest Zona Chronicles chapter draft on Drive and l"
-      },
-      {
-        "piece_id": "PCV-20261215181504-2812f6",
-        "project_id": "game-bmp3",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
-      },
-      {
-        "piece_id": "PCV-20261215174501-d514f5",
-        "project_id": "game-bmp3",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
-      },
-      {
-        "piece_id": "PCV-20261215134505-ce11ba",
-        "project_id": "game-t64bv",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
-      },
-      {
-        "piece_id": "PCV-20261215133004-da1543",
-        "project_id": "game-t64bv",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
       }
     ]
   },
