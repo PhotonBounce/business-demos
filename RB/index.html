@@ -176,7 +176,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v16.0 SCULPTED 3D .GLB BAND</b></div>
+    <div class="pill">RB <b>v15.0 NOTE-ACCURATE + DJ-06</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -272,9 +272,6 @@
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
-    import {
-      initStudioPBRV16, attachSculptedGlbRobotV16, updateSculptedGlbRigV16
-    } from './modules/rb_glb_v16.js';
 
     const errBox = document.getElementById('rb-err');
     function showErr(msg) { errBox.textContent = String(msg); errBox.style.display = 'block'; }
@@ -415,21 +412,6 @@
     });
 
     const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, djRobot, ...divas];
-
-    // RB v16.0: Upgrade all 9 band members to REAL rigged sculpted 3D .GLB humanoids!
-    initStudioPBRV16(renderer, scene);
-    window.__RB_GLB_READY__ = false;
-    Promise.all([
-      attachSculptedGlbRobotV16(leadGuitarist, { name: 'LEAD-01', scale: 1.02, keepGroups: [leadGuitar && leadGuitar.group] }),
-      attachSculptedGlbRobotV16(bassGuitarist, { name: 'BASS-02', scale: 1.02, keepGroups: [bassGuitar && bassGuitar.group] }),
-      attachSculptedGlbRobotV16(drummer,       { name: 'RISHAD-03', scale: 1.04, seated: true }),
-      attachSculptedGlbRobotV16(singer,        { name: 'VOX-04', scale: 1.02 }),
-      attachSculptedGlbRobotV16(coSoloist,     { name: 'DUET-05', scale: 1.00 }),
-      attachSculptedGlbRobotV16(djRobot,       { name: 'DJ-06', scale: 1.03 }),
-      ...divas.map((d, i) => attachSculptedGlbRobotV16(d, { name: `DIVA-${i + 1}`, scale: 0.96 })),
-    ]).then((rigs) => {
-      window.__RB_GLB_READY__ = { ok: true, loaded: rigs.filter(Boolean).length, total: rigs.length };
-    });
 
     // Click-any-robot 3D camera focus
     const raycaster = new THREE.Raycaster(), mouseNDC = new THREE.Vector2();
@@ -958,15 +940,6 @@
         setHandCurlV13(d.playerRightArm.handObj, 0.95, 0.02);
         updateSingerVisemeV13(d, bgVoice, activeViseme, t + di * 0.25);
       });
-
-      // 4B) RB v16.0 LIVE RIGGED .GLB BONE SYNC (all 9 sculpted 3D humanoid rigs!)
-      updateSculptedGlbRigV16(leadGuitarist, t, mid, 0.0, 0.0);
-      updateSculptedGlbRigV16(bassGuitarist, t, bass, 0.0, 1.4);
-      updateSculptedGlbRigV16(drummer, t, Math.max(bass, high), 0.0, 0.8);
-      updateSculptedGlbRigV16(singer, t, 0.4 + leadVoice * 0.6, leadVoice, 0.5);
-      updateSculptedGlbRigV16(coSoloist, t, 0.4 + duetVoice * 0.6, duetVoice, 1.9);
-      updateSculptedGlbRigV16(djRobot, t, Math.max(mid, high), 0.0, 2.3);
-      divas.forEach((d, di) => updateSculptedGlbRigV16(d, t, 0.5 + bass * 0.5, bgVoice, d.dancePhase || di));
 
       // 5) ATMOSPHERE, QUANTUM BACKDROP & CAMERA DIRECTOR
       atmosphere.update(t, bass, mid, high, freqMain, currentConcertModeId);
