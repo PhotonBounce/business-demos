@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-15T09:05:04Z",
+  "utc": "2026-12-15T10:05:03Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,31 +287,56 @@
     }
   ],
   "seat_silence_min": {
-    "project-mover": 16.6,
+    "claude-api-brain": 3.5,
+    "pc-antigravity": 6.8,
     "sentinel": 1.0,
-    "ai-studio-neon": 9.1,
-    "ai-studio-carbon": 9.1,
-    "ai-studio-hydrogen": 9.0,
-    "ai-studio-argon": 9.0,
-    "kalshi-sentinel": 1.4,
-    "kramer": 8.5,
-    "pc-antigravity": 4.8,
-    "anti-collaba": 4.5,
-    "claude-api-brain": 0.6,
-    "fin-sentinels-4": 4.6,
-    "laura": 1.0,
-    "fleet-nudger-micro": 4.3
+    "kalshi-sentinel": 0.2,
+    "fleet-nudger-micro": 3.8,
+    "project-mover": 12.7,
+    "ai-studio-neon": 6.9,
+    "ai-studio-carbon": 6.9,
+    "ai-studio-hydrogen": 6.9,
+    "ai-studio-argon": 6.8,
+    "kramer": 7.7,
+    "anti-collaba": 3.7,
+    "fin-sentinels-4": 4.0,
+    "laura": 26.9,
+    "fleet-calibrator": 3.9
   },
   "sentinel_counts": {
     "total_orders": 80,
-    "open": 49,
+    "open": 56,
     "ack": 0,
-    "evidence": 28,
+    "evidence": 21,
     "done": 0,
     "blocked": 3,
-    "overdue": 459
+    "overdue": 464
   },
   "vms": {
-    "error": "Command '['gcloud', 'compute', 'instances', 'list', '--project=photonbounce-fleet', '--format=json(name,zone,status,last"
+    "fleet-fastlane-dec26": {
+      "status": "TERMINATED"
+    },
+    "fleet-nudger-micro": {
+      "status": "RUNNING",
+      "uptime_min": 12600.5
+    },
+    "hopa-l4-z2": {
+      "status": "TERMINATED"
+    },
+    "jopa-t4-spot": {
+      "status": "TERMINATED"
+    },
+    "vm-a": {
+      "status": "TERMINATED"
+    },
+    "jopa-t4-b": {
+      "status": "TERMINATED"
+    },
+    "vm-b": {
+      "status": "TERMINATED"
+    },
+    "hopa-l4-spot": {
+      "status": "TERMINATED"
+    }
   }
 }
