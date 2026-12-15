@@ -172,7 +172,7 @@
 </head>
 <body>
   <div id="stage-wrap"></div>
-  <div id="drop-overlay">📂 Drop MP3 / M4A Tracks to Queue on Optimus Stage</div>
+  <div id="drop-overlay">📂 Drop MP3 / M4A Tracks to Queue on PhotonBounce Stage</div>
   <div id="rb-err"></div>
 
   <div id="hud-top">
@@ -253,21 +253,22 @@
     import * as THREE from './vendor/three.module.min.js';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import {
-      makeGlowMatV14 as makeGlowMatV13, createPaletteMaterialsV14 as createPaletteMaterialsV13,
-      CHORD_LIBRARY_V14 as CHORD_LIBRARY_V13, setHandCurlV14 as setHandCurlV13, solveIKArmV14 as solveIKArmV13,
-      solveFretHandV14 as solveFretHandV13, solveStrumHandV14 as solveStrumHandV13, attachGuitarPickV14 as attachGuitarPickV13,
-      attachDrumstickGripV14 as attachDrumstickGripV13, solveStickTipIKV14 as solveStickTipIKV13,
-      createPhotonHumanoidV14 as createPhotonHumanoidV13, updateSingerVisemeV14 as updateSingerVisemeV13,
-      updateLimbGrooveV14 as updateLimbGrooveV13,
-      createOrganicGuitarV14 as createOrganicGuitarV13, applyChordToGuitarV14 as applyChordToGuitarV13,
-      createRishadKitV14 as createRishadKitV13, createArenaAtmosphereV14 as createArenaAtmosphereV13
-    } from './modules/rb_robots_v14.js';
+      makeGlowMatV15 as makeGlowMatV13, createPaletteMaterialsV15 as createPaletteMaterialsV13,
+      CHORD_LIBRARY_V15 as CHORD_LIBRARY_V13, setHandCurlV15 as setHandCurlV13, solveIKArmV15 as solveIKArmV13,
+      solveNoteAccurateFretHandV15 as solveFretHandV13, solveNoteAccurateStrumHandV15, attachGuitarPickV15 as attachGuitarPickV13,
+      attachDrumstickGripV15 as attachDrumstickGripV13, solveStickTipIKV15 as solveStickTipIKV13,
+      createPhotonHumanoidV15 as createPhotonHumanoidV13, updateSingerVisemeV15 as updateSingerVisemeV13,
+      updateLimbGrooveV15 as updateLimbGrooveV13,
+      createFaithfulGuitarV15 as createOrganicGuitarV13, applyNoteChordToGuitarV15,
+      createFaithfulDrumKitV15 as createRishadKitV13, createArenaAtmosphereV15 as createArenaAtmosphereV13,
+      createDJBoothV15, updateDJPerformanceV15
+    } from './modules/rb_robots_v15.js';
     import {
       CONCERT_MODES_V11, getConcertModeV11, createConcertEnvMapV11, buildProceduralStageV11
-    } from './modules/rb_stage_themes_v11.js';
+    } from './modules/rb_stage_themes_v14.js';
     import {
-      CONCERT_CAMS_V14 as CONCERT_CAMS_V13, createConcertDirectorV14 as createConcertDirectorV13, computeVocalVisemeV14 as computeVocalVisemeV13
-    } from './modules/rb_audio_cam_v14.js';
+      CONCERT_CAMS_V15 as CONCERT_CAMS_V13, createConcertDirectorV15 as createConcertDirectorV13, computeVocalVisemeV15 as computeVocalVisemeV13
+    } from './modules/rb_audio_cam_v15.js';
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
@@ -404,13 +405,19 @@
       return d;
     });
 
-    const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, ...divas];
+    // NEW DJ-06 ROBOT AT FAITHFUL DUAL-TURNTABLE DJ BOOTH (mixes synth/FX/samples nothing else can mimic!)
+    const djBooth = createDJBoothV15(scene, mats, new THREE.Vector3(4.55, 0.0, 0.55), -0.35, 0x00ffaa);
+    const djRobot = createPhotonHumanoidV13(scene, mats, {
+      name: 'DJ-06', style: 'dj_deck', pos: [4.72, 0.0, 0.06], rotY: -0.35, accentHex: 0x00ffaa, scale: 1.03, isSinger: false, isDJ: true
+    });
+
+    const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, djRobot, ...divas];
 
     // Click-any-robot 3D camera focus
     const raycaster = new THREE.Raycaster(), mouseNDC = new THREE.Vector2();
     const robotCamMap = {
       'LEAD-01': 'fret_macro', 'BASS-02': 'bass_close', 'RISHAD-03': 'drums_close',
-      'VOX-04': 'singer_face', 'DUET-05': 'duet_close',
+      'VOX-04': 'singer_face', 'DUET-05': 'duet_close', 'DJ-06': 'dj_booth',
       'DIVA-1': 'divas_close', 'DIVA-2': 'divas_close', 'DIVA-3': 'divas_close'
     };
     let pointerDownPos = { x: 0, y: 0 };
@@ -461,7 +468,7 @@
     const playlist = [
       { title: 'Midnight Silicon Blues', type: 'url', url: './rb_night_01_midnight_silicon_blues_v1.mp3', mode: 'jazz_lounge' },
       { title: 'Cyber Arena Guitar Shred', type: 'synth', synMode: 'guitar', mode: 'cyber_rave', duration: 48 },
-      { title: 'Optimus Studio Showcase', type: 'synth', synMode: 'vocal', mode: 'optimus_studio', duration: 48 },
+      { title: 'Humanoid Studio Showcase', type: 'synth', synMode: 'vocal', mode: 'humanoid_studio', duration: 48 },
       { title: 'Tropical Sunset Groove', type: 'synth', synMode: 'vocal', mode: 'sunset_fest', duration: 48 },
       { title: 'Arena Rock — Rishad 45pc Solo', type: 'synth', synMode: 'drums', mode: 'arena_rock', duration: 48 }
     ];
@@ -837,45 +844,73 @@
       updateLimbGrooveV13(coSoloist, t, 0.55 + duetVoice * 0.55, 1.9);
       divas.forEach((d) => updateLimbGrooveV13(d, t, 0.65 + bass * 0.45, d.dancePhase));
 
-      // 2) HUMAN-ACCURATE ANATOMICAL FRETBOARD FINGER IK & PICK-STRUMMING!
-      const chordIdx = qaOverride.chordIdx !== null ? qaOverride.chordIdx : (Math.floor(t * 0.45) % CHORD_LIBRARY_V13.length);
+      // 2) NOTE-ACCURATE 6-STRING GUITAR & 4-STRING BASS FINGERING + EXACT STRUCK-STRING PICKING (v15.0!)
+      const chordIdx = qaOverride.chordIdx !== null ? qaOverride.chordIdx : (Math.abs(Math.floor(t * 0.45)) % CHORD_LIBRARY_V13.length);
       const activeChord = CHORD_LIBRARY_V13[chordIdx];
-      const bassChord   = CHORD_LIBRARY_V13[(chordIdx + 2) % CHORD_LIBRARY_V13.length];
+      const bassChord   = activeChord; // Bass locks harmonically to the EXACT root note of the active chord!
+      const noteStep = Math.abs(Math.floor(t * 4.0));
+      const leadActiveNote = activeChord.leadNotes[noteStep % activeChord.leadNotes.length];
+      const leadPluckStr = leadActiveNote ? leadActiveNote.s : 2;
+      const bassPluckStr = bassChord.rootBass ? bassChord.rootBass.s : 0;
+
       if (chordIdx !== lastChordIdx) {
         lastChordIdx = chordIdx;
-        hudChord.textContent = `${activeChord.name} (Fret ${activeChord.baseFret})`;
+        hudChord.textContent = `${activeChord.name} (Fret ${activeChord.baseFret} · Str ${leadPluckStr + 1})`;
       }
-      applyChordToGuitarV13(leadGuitar, activeChord, mid);
-      applyChordToGuitarV13(bassGuitar, bassChord, bass);
+      applyNoteChordToGuitarV15(leadGuitar, activeChord, leadPluckStr, mid, t);
+      applyNoteChordToGuitarV15(bassGuitar, bassChord, bassPluckStr, bass, t);
 
       leadGuitarist.torso.rotation.y = Math.sin(t * 1.4) * 0.12;
       leadGuitarist.head.rotation.x = Math.sin(t * 3.6) * 0.10;
       solveFretHandV13(leadGuitarist.playerLeftArm, leadGuitar, activeChord, poleLeft);
-      solveStrumHandV13(leadGuitarist.playerRightArm, leadGuitar, Math.sin(t * 11.5) * (0.032 + mid * 0.055), poleRight);
+      solveNoteAccurateStrumHandV15(leadGuitarist.playerRightArm, leadGuitar, leadPluckStr, Math.sin(t * 14.0) * (0.012 + mid * 0.022), poleRight);
 
       bassGuitarist.torso.rotation.y = -Math.sin(t * 1.2) * 0.12;
       solveFretHandV13(bassGuitarist.playerLeftArm, bassGuitar, bassChord, poleLeft);
-      solveStrumHandV13(bassGuitarist.playerRightArm, bassGuitar, Math.sin(t * 7.2) * (0.026 + bass * 0.045), poleRight);
+      solveNoteAccurateStrumHandV15(bassGuitarist.playerRightArm, bassGuitar, bassPluckStr, Math.sin(t * 8.0) * (0.010 + bass * 0.018), poleRight);
 
-      // 3) RISHAD 45PC SEATED DRUMMER + STICK-TIP IK + ANKLE PEDAL PUMPING + HOLOGRAPHIC SMILE ONLY!
-      const drumBeat = Math.sin(t * 7.6);
-      const leftLift = Math.max(0, drumBeat) * (0.14 + bass * 0.16);
-      const rightLift = Math.max(0, -drumBeat) * (0.14 + high * 0.18);
-      const rTgt = (high > 0.55) ? rishadKit.cymbals[Math.abs(Math.floor(t * 2)) % rishadKit.cymbals.length].worldTarget : rishadKit.rackToms[Math.abs(Math.floor(t * 1.5)) % rishadKit.rackToms.length].worldTarget;
-      solveStickTipIKV13(drummer.playerLeftArm, rishadKit.snareTarget, poleLeft, leftLift);
-      solveStickTipIKV13(drummer.playerRightArm, rTgt, poleRight, rightLift);
-      const kickPump = Math.max(0, Math.sin(t * 7.6)) * (0.28 + bass * 0.25);
-      const hatPump  = Math.max(0, Math.sin(t * 7.6 + 1.4)) * (0.22 + high * 0.20);
-      if (drummer.rightLeg.ankle) drummer.rightLeg.ankle.rotation.x = kickPump;
-      if (drummer.leftLeg.ankle)  drummer.leftLeg.ankle.rotation.x  = hatPump;
-      rishadKit.pedals.forEach((p, pi) => { p.rotation.x = pi === 1 ? kickPump : hatPump; });
-      rishadKit.cymbals.forEach((cym, ci) => {
-        if (high > 0.52 && (ci === Math.floor(t * 2) % rishadKit.cymbals.length)) cym.wobble = 0.22;
-        cym.wobble *= 0.92;
-        cym.mesh.rotation.z = cym.baseRz + Math.sin(t * 24 + ci) * cym.wobble;
+      // 3) NOTE-ACCURATE 7-PIECE DRUM KIT (every drum note hits its EXACT kit piece + pedal beater + flash!)
+      const drumPattern = ['hihat', 'snare', 'hihat', 'tom1', 'hihat', 'snare', 'tom2', 'floortom'];
+      const drumBeatStep = Math.abs(Math.floor(t * 4.0)) % drumPattern.length;
+      const rightPieceKey = (high > 0.62) ? 'crash' : (drumBeatStep % 4 === 0 ? 'ride' : drumPattern[drumBeatStep]);
+      const leftPieceKey  = (drumBeatStep === 1 || drumBeatStep === 5) ? 'snare' : (drumBeatStep === 3 ? 'tom1' : 'snare');
+      const drumPhase = (t * 4.0) % 1.0;
+      const strikeDown = Math.pow(Math.sin(drumPhase * Math.PI), 2);
+      const leftLift  = (1.0 - strikeDown) * (0.16 + mid * 0.14);
+      const rightLift = (1.0 - Math.pow(Math.sin(((t * 4.0 + 0.5) % 1.0) * Math.PI), 2)) * (0.16 + high * 0.16);
+
+      const leftPiece  = rishadKit.pieces[leftPieceKey]  || rishadKit.pieces.snare;
+      const rightPiece = rishadKit.pieces[rightPieceKey] || rishadKit.pieces.hihat;
+      solveStickTipIKV13(drummer.playerLeftArm,  leftPiece.worldTarget,  poleLeft,  leftLift);
+      solveStickTipIKV13(drummer.playerRightArm, rightPiece.worldTarget, poleRight, rightLift);
+
+      // Kick drum pedal + beater physical strike on kick beats!
+      const kickPulse = Math.max(0, Math.sin(t * Math.PI * 2.0)) * (0.35 + bass * 0.45);
+      const hatPulse  = Math.max(0, Math.sin(t * Math.PI * 2.0 + 1.5)) * (0.22 + high * 0.22);
+      if (drummer.rightLeg.ankle) drummer.rightLeg.ankle.rotation.x = kickPulse * 0.7;
+      if (drummer.leftLeg.ankle)  drummer.leftLeg.ankle.rotation.x  = hatPulse * 0.7;
+      rishadKit.pedals.forEach((p, pi) => { p.rotation.x = pi === 1 ? kickPulse * 0.6 : hatPulse * 0.5; });
+      if (rishadKit.pieces.kick && rishadKit.pieces.kick.beaterPivot) {
+        rishadKit.pieces.kick.beaterPivot.rotation.x = -0.35 + kickPulse * 0.75;
+        rishadKit.pieces.kick.flashMat.emissiveIntensity = kickPulse > 0.42 ? 2.4 : 0.08;
+      }
+      if (strikeDown > 0.85) leftPiece.hit = 1.0;
+      if (rightLift < 0.05) { rightPiece.hit = 1.0; if (rightPiece.wobble !== undefined) rightPiece.wobble = 0.24; }
+      Object.values(rishadKit.pieces).forEach((pc, pi) => {
+        if (pc === rishadKit.pieces.kick) return;
+        pc.hit *= 0.86;
+        if (pc.flashMat) pc.flashMat.emissiveIntensity = pc.hit * 2.5;
+        if (pc.wobble !== undefined && pc.mesh) {
+          pc.wobble *= 0.90;
+          pc.mesh.rotation.z = pc.baseRz + Math.sin(t * 26 + pi) * pc.wobble;
+        }
       });
 
-      [leadGuitarist, bassGuitarist, drummer].forEach((bot, bi) => {
+      // 3B) NEW DJ-06 PERFORMANCE (spins vinyl + slides crossfader for synth/FX/electronic layers!)
+      updateLimbGrooveV13(djRobot, t, 0.45 + high * 0.55, 2.3);
+      updateDJPerformanceV15(djRobot, djBooth, t, Math.min(1, (mid + high) * 0.7), high, poleLeft, poleRight);
+
+      [leadGuitarist, bassGuitarist, drummer, djRobot].forEach((bot, bi) => {
         if (bot.holoSmile) bot.holoSmile.haloMat.opacity = 0.28 + Math.sin(t * 3.0 + bi) * 0.08;
       });
 
@@ -951,8 +986,12 @@
         qaOverride.chordIdx = chordIdx; qaOverride.forceVocal = forceVocal; qaOverride.forceViseme = forceViseme; qaOverride.forceGrooveTime = forceGrooveTime;
       },
       getState: () => ({
-        version: 'v13.0-photonbounce-anatomical',
+        version: 'v15.0-photonbounce-sculpted-note-accurate-dj',
         camCount: Object.keys(CONCERT_CAMS_V13).length,
+        leadGuitarStrings: leadGuitar.numStrings,
+        bassGuitarStrings: bassGuitar.numStrings,
+        drumKitPieces: Object.keys(rishadKit.pieces).length,
+        hasDJBooth: !!djBooth && !!djRobot,
         concertModes: CONCERT_MODES_V11.map((m) => m.id),
         guitarNeckXSign: Math.sign(leadGuitar.fretAnchor.position.x),
         chord: hudChord.textContent,
