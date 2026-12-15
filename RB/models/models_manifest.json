@@ -1,0 +1,42 @@
+{
+  "rishad03": {
+    "path": "D:\\fleet-scratch\\business-demos\\RB\\models\\rishad03.glb",
+    "bytes": 3212760,
+    "sha256": "f025095fb8fb1eef354771926910be8188065e32042315a65c89ad5ea2fafca4",
+    "bones": 20,
+    "char_verts": 39202,
+    "char_tris": 78476,
+    "kit_tris": 0,
+    "total_tris": 78476
+  },
+  "dj06": {
+    "path": "D:\\fleet-scratch\\business-demos\\RB\\models\\dj06.glb",
+    "bytes": 3260168,
+    "sha256": "b87d61ef39ba43c34931f4cb18dbe46fb2af0f829716886b3bea0088bb768752",
+    "bones": 20,
+    "char_verts": 39202,
+    "char_tris": 78476,
+    "kit_tris": 0,
+    "total_tris": 78476
+  },
+  "vox04": {
+    "path": "D:\\fleet-scratch\\business-demos\\RB\\models\\vox04.glb",
+    "bytes": 3210304,
+    "sha256": "81c8ff0c880a812248c5bdd70efd470804a4ab9ebb538595ca7eced2c96a82c5",
+    "bones": 20,
+    "char_verts": 39202,
+    "char_tris": 78476,
+    "kit_tris": 0,
+    "total_tris": 78476
+  },
+  "lead01": {
+    "path": "D:\\fleet-scratch\\business-demos\\RB\\models\\lead01.glb",
+    "bytes": 3208612,
+    "sha256": "0c5d5f4b8408cbe0535b745fd0d90392475f82abdb0ed1450f0aafdb13cad32b",
+    "bones": 20,
+    "char_verts": 39202,
+    "char_tris": 78476,
+    "kit_tris": 0,
+    "total_tris": 78476
+  }
+}
