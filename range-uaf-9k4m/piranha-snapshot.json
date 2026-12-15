@@ -1,19 +1,99 @@
 {
   "ok": true,
-  "utc": "2026-12-15T16:05:02Z",
+  "utc": "2026-12-15T17:05:05Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 17,
-      "claimed": 0,
-      "done": 376,
+      "queued": 24,
+      "claimed": 1,
+      "done": 386,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T16:05:04Z",
+    "updated_utc": "2026-12-15T17:05:06Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261215164509-20a476",
+        "project_id": "learn-babel",
+        "status": "claimed",
+        "claimed_by": "ai-studio-hydrogen",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] learn-babel: Grade Babel Round 3 output (dcaeadd3) and prepare next "
+      },
+      {
+        "piece_id": "PCV-20261215164509-a7d193",
+        "project_id": "learn-base-reality",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] learn-base-reality: Review Base Reality Phase B 8x7 falsifier matrix"
+      },
+      {
+        "piece_id": "PCV-20261215170015-876362",
+        "project_id": "show-zona",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] show-zona: Audit latest Zona Chronicles chapter draft on Drive and l"
+      },
+      {
+        "piece_id": "PCV-20261215170015-fbe325",
+        "project_id": "fin-kalshi",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] fin-kalshi: Audit Kalshi paper sentinel 1957+ cycles for edge drift "
+      },
+      {
+        "piece_id": "PCV-20261215170014-49effd",
+        "project_id": "show-fleet-chronicles",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] show-fleet-chronicles: Draft Fleet Chronicles Ep.1 dev-blog narrativ"
+      },
+      {
+        "piece_id": "PCV-20261215170012-c5f9aa",
+        "project_id": "rev-seo",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] rev-seo: Draft concrete homepage/service copy & metadata improvement"
+      },
+      {
+        "piece_id": "PCV-20261215170012-4602c4",
+        "project_id": "show-audio-factory",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] show-audio-factory: Prepare next concrete Occupant Killer SFX + show"
+      },
+      {
+        "piece_id": "PCV-20261215170011-78b359",
+        "project_id": "show-nod",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] show-nod: Draft N O D U S A Episode 3 60-second satirical broadcast "
+      },
       {
         "piece_id": "PCV-20261215134505-ce11ba",
         "project_id": "game-t64bv",
@@ -53,16 +133,6 @@
           "human-eye-QA"
         ],
         "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
-      },
-      {
-        "piece_id": "PCV-20261211123023-e8b935",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "AK-47 Type 2 turntable human-eye QA (9 angles 0..320 deg + frame 900->1 loop)"
       }
     ]
   },
