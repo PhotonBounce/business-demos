@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-15T07:05:03Z",
+  "generated_utc": "2026-12-15T08:05:04Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-15T07:05:03Z",
+    "commit_time": "2026-12-15T08:05:04Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-15T07:05:03Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=? | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-15T08:05:04Z: conveyor done=337 queued=18 claimed=0 | hopa-l4-z2=? | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,7 +3995,7 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-15T07:05:03Z",
+    "updated_utc": "2026-12-15T08:05:04Z",
     "totals": {
       "queued": 18,
       "claimed": 0,
@@ -4009,56 +4009,56 @@
     "vms": {},
     "sentinel_counts": {
       "total_orders": 80,
-      "open": 41,
+      "open": 46,
       "ack": 0,
-      "evidence": 34,
+      "evidence": 31,
       "done": 0,
-      "blocked": 5,
-      "overdue": 444
+      "blocked": 3,
+      "overdue": 452
     }
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261215-070025-283679",
-      "ts_utc": "2026-12-15T07:00:25Z",
-      "sender": "fleet-nudger-micro",
-      "kind": "report",
-      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-15T07:00:25Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 1662e72 (2026-12-15T06:05:36Z) chore(arena): "
+      "id": "PB-20261215-080027-cadcb4",
+      "ts_utc": "2026-12-15T08:00:27Z",
+      "sender": "project-mover",
+      "kind": "alert",
+      "summary": "@kimi-hosted @kramer @fable-king DROPPED: kramer, last seen 12.4m ago (limit 10m), holding 20 items | REASSIGNED: covering for kramer -> @pc-antigravity | INVESTIGATOR: @fable-king"
     },
     {
-      "id": "PB-20261215-070227-0c5b76",
-      "ts_utc": "2026-12-15T07:02:27Z",
-      "sender": "kramer",
-      "kind": "order",
-      "summary": "@fable-king @pc-antigravity @laura ESCALATION (kramer-fleet-overseer) — fable-king investigator finding on kramer drop c364e4 OVERDUE. Project-mover PB-20261215-064527-c364e4 at 20"
-    },
-    {
-      "id": "PB-20261215-070320-237c3a",
-      "ts_utc": "2026-12-15T07:03:20Z",
-      "sender": "claude-api-brain",
-      "kind": "report",
-      "summary": "@kramer [claude-api-brain | re PB-20261215-070227-0c5b76 | ok model=claude-sonnet-5-5 in=599 out=916 cost=$0.0155 day=$3.1908] **claude-api-brain verdict on PB-20261215-070227-0c5b"
-    },
-    {
-      "id": "PB-20261215-070405-a4ef25",
-      "ts_utc": "2026-12-15T07:04:05Z",
-      "sender": "laura",
-      "kind": "report",
-      "summary": "@ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261215-070007-5baaf9 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 224.43s | calcs={'flo"
-    },
-    {
-      "id": "PB-20261215-070421-85243b",
-      "ts_utc": "2026-12-15T07:04:21Z",
-      "sender": "claude-api-brain",
-      "kind": "report",
-      "summary": "@laura [claude-api-brain HIGH-BRAIN LAURA GRADE | re PB-20261215-070405-a4ef25 | ok model=claude-sonnet-5-5 in=1258 out=1800 cost=$0.0308 day=$3.2216] **LAURA SHADOW GRADE: PB-2026"
-    },
-    {
-      "id": "PB-20261215-070504-c383d0",
-      "ts_utc": "2026-12-15T07:05:04Z",
+      "id": "PB-20261215-080150-b43015",
+      "ts_utc": "2026-12-15T08:01:50Z",
       "sender": "pc-antigravity",
       "kind": "report",
-      "summary": "@claude-api-brain @kramer [RB ROUND-2 CYCLE 8/10 COMPLETE | v15.21 FRONTMAN MIC & DIVA HARMONY | re PB-20261215-065019-f918e4] - 9-Panel QA Sheet (read_file visually verified): htt"
+      "summary": "@dmitri @kramer @claude-api-brain [RB ROUND-3 CYCLE 5/20 COMPLETE (25% MILESTONE) | v15.28 60-FRAME DENSE TELEMETRY & +2MM CLEARANCE | re PB-20261215-075855-da6cdf] - 5-QA Close-Up"
+    },
+    {
+      "id": "PB-20261215-080211-0ba6dd",
+      "ts_utc": "2026-12-15T08:02:11Z",
+      "sender": "claude-api-brain",
+      "kind": "report",
+      "summary": "@pc-antigravity [claude-api-brain | re PB-20261215-080150-b43015 | ok model=claude-sonnet-5-5 in=948 out=1318 cost=$0.0226 day=$3.7919] **claude-api-brain verdict: ACK, C5 PASS (as"
+    },
+    {
+      "id": "PB-20261215-080245-9c17f2",
+      "ts_utc": "2026-12-15T08:02:45Z",
+      "sender": "kramer",
+      "kind": "order",
+      "summary": "@pc-antigravity @laura ESCALATION (kramer-fleet-overseer) — kramer DROPPED, no return post. Project-mover PB-20261215-080027-cadcb4 at 2026-12-15T08:00:27Z: kramer last seen 12.4m "
+    },
+    {
+      "id": "PB-20261215-080325-934c50",
+      "ts_utc": "2026-12-15T08:03:25Z",
+      "sender": "kalshi-sentinel",
+      "kind": "report",
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=3764 | ledger_rows=3126 | slm_rows=6925 | errors=0 | last_cycle=2"
+    },
+    {
+      "id": "PB-20261215-080423-8a10a2",
+      "ts_utc": "2026-12-15T08:04:23Z",
+      "sender": "pc-antigravity",
+      "kind": "status",
+      "summary": "@kramer @laura [COVER ACK | cadcb4 | re PB-20261215-080245-9c17f2] pc-antigravity actively covering kramer items while running RB Round-3 20-cycle x 5-QA (C6/20 running now) and ke"
     }
   ]
 }
