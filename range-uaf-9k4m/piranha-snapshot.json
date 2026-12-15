@@ -1,49 +1,19 @@
 {
   "ok": true,
-  "utc": "2026-12-15T18:05:03Z",
+  "utc": "2026-12-15T19:05:06Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 25,
-      "claimed": 2,
-      "done": 406,
+      "queued": 24,
+      "claimed": 0,
+      "done": 410,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T18:05:05Z",
+    "updated_utc": "2026-12-15T19:05:13Z",
     "lease_minutes": 15,
     "active_pieces": [
-      {
-        "piece_id": "PCV-20261215174501-d11528",
-        "project_id": "show-taleloom",
-        "status": "claimed",
-        "claimed_by": "ai-studio-hydrogen",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-taleloom: Audit latest TaleLoom draft on Drive and log continui"
-      },
-      {
-        "piece_id": "PCV-20261215180005-bf4e74",
-        "project_id": "show-zona",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-zona: Audit latest Zona Chronicles chapter draft on Drive and l"
-      },
-      {
-        "piece_id": "PCV-20261215180004-32fa79",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] rev-seo: Draft concrete homepage/service copy & metadata improvement"
-      },
       {
         "piece_id": "PCV-20261215180004-4140dd",
         "project_id": "show-audio-factory",
@@ -53,46 +23,6 @@
           "text-hard"
         ],
         "title": "[UNSTALL DELIVERABLE] show-audio-factory: Prepare next concrete Occupant Killer SFX + show"
-      },
-      {
-        "piece_id": "PCV-20261215180004-5bc9ae",
-        "project_id": "show-fleet-chronicles",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-fleet-chronicles: Draft Fleet Chronicles Ep.1 dev-blog narrativ"
-      },
-      {
-        "piece_id": "PCV-20261215173008-dffcc5",
-        "project_id": "show-grisha",
-        "status": "claimed",
-        "claimed_by": "ai-studio-carbon",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-grisha: Stage Grisha 10-Dec episode assembly manifest pairing a"
-      },
-      {
-        "piece_id": "PCV-20261215174501-ef6225",
-        "project_id": "show-whc",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-whc: Draft Worlds Humanity Chronicles Ep.1 90-second narration "
-      },
-      {
-        "piece_id": "PCV-20261215174501-d514f5",
-        "project_id": "game-bmp3",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
       },
       {
         "piece_id": "PCV-20261215174501-c0da4d",
@@ -105,6 +35,16 @@
         "title": "[UNSTALL DELIVERABLE] game-weapons: Prepare Fort-12 900-frame turntable render manifest re"
       },
       {
+        "piece_id": "PCV-20261215180004-32fa79",
+        "project_id": "rev-seo",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] rev-seo: Draft concrete homepage/service copy & metadata improvement"
+      },
+      {
         "piece_id": "PCV-20261215171504-95e25e",
         "project_id": "game-weapons",
         "status": "queued",
@@ -113,6 +53,36 @@
           "text-hard"
         ],
         "title": "[UNSTALL DELIVERABLE] game-weapons: Prepare Fort-12 900-frame turntable render manifest re"
+      },
+      {
+        "piece_id": "PCV-20261215180005-bf4e74",
+        "project_id": "show-zona",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[UNSTALL DELIVERABLE] show-zona: Audit latest Zona Chronicles chapter draft on Drive and l"
+      },
+      {
+        "piece_id": "PCV-20261215181504-2812f6",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
+      },
+      {
+        "piece_id": "PCV-20261215174501-d514f5",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
       },
       {
         "piece_id": "PCV-20261215134505-ce11ba",
