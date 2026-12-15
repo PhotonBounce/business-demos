@@ -282,6 +282,9 @@ export function computeRobustVocalV152(freqMain, freqMid, freqSide, sampleRate, 
   return { vocalScore, leadVoice, duetVoice, bgVoice, viseme, f1, f2, f3 };
 }
 
+const _SHARED_TONGUE_GEO = new THREE.SphereGeometry(0.018, 12, 8);
+const _SHARED_TONGUE_MAT = new THREE.MeshStandardMaterial({ color: 0xe15b76, roughness: 0.55, metalness: 0.05 });
+
 export function applyExpressiveLipSyncV152(robot, vocalLevel, visemeName = 'REST', t = 0) {
   const vm = robot && robot.vocalMouth;
   if (!vm) return;
@@ -304,44 +307,84 @@ export function applyExpressiveLipSyncV152(robot, vocalLevel, visemeName = 'REST
     vm.lowerLip.scale.set(vm.curWidth, 1.0, vm.curRound);
     vm.lowerLip.position.y = -vm.curJaw * 0.022;
   }
-  if (vm.cavityGroup) vm.cavityGroup.visible = vm.curJaw > 0.035;
+  if (vm.cavityGroup) {
+    vm.cavityGroup.visible = vm.curJaw > 0.035;
+    // v15.23: Attach shared sculpted inner tongue once (strictly 0 runtime Geometry/Material allocs!)
+    if (!vm._tongueMesh) {
+      const tongue = new THREE.Mesh(_SHARED_TONGUE_GEO, _SHARED_TONGUE_MAT);
+      tongue.scale.set(1.25, 0.36, 1.05);
+      tongue.position.set(0, -0.014, 0.012);
+      vm.cavityGroup.add(tongue);
+      vm._tongueMesh = tongue;
+    }
+    vm._tongueMesh.position.y = -0.014 + (visemeName === 'EE' || visemeName === 'SS' ? 0.005 : -0.002);
+  }
   if (vm.upperTeeth) vm.upperTeeth.visible = vm.curJaw > 0.07;
   if (vm.lowerTeeth) vm.lowerTeeth.visible = vm.curJaw > 0.11;
   if (vm.formantBar && vm.formantBar.material) {
     vm.formantBar.material.emissiveIntensity = active ? target.glow * amp : 0.04;
   }
-  // Subtle vocal phrasing micro-head-nod when singing strongly
-  if (robot.head && active && vocalLevel > 0.30) {
-    robot.head.rotation.x += Math.sin(t * 9.5) * 0.015 * vocalLevel;
+  // Subtle vocal phrasing micro-head-nod & chest breath when singing strongly (v15.13!)
+  if (robot.head && active && vocalLevel > 0.25) {
+    robot.head.rotation.x += Math.sin(t * 9.5) * 0.018 * vocalLevel;
+  }
+  if (robot.torso) {
+    const breath = active ? (1.0 + vocalLevel * 0.016) : 1.0;
+    robot.torso.scale.y = THREE.MathUtils.lerp(robot.torso.scale.y || 1.0, breath, 0.22);
   }
   vm.activeViseme = active ? visemeName : 'REST';
 }
 
 // =========================================================================
-// 3. PULLED-BACK CINEMATIC CAMERAS (zero forehead/head or dancer over-zoom!)
+// 3. v15.13 DYNAMIC LIVE WORLD-POSITION CHARACTER-TRACKING CAMERAS
+//    Every character shot frames and focuses the EXACT performing robot!
 // =========================================================================
 export const CONCERT_CAMS_V152 = {
   ...CONCERT_CAMS_V15,
   wide:        { label: 'Wide Arena Hero',              pos: new THREE.Vector3(0.0,  2.85,  8.85), look: new THREE.Vector3(0.0,  1.25,  0.15) },
-  singer_face: { label: 'Lead Singer Medium + Lip-Sync',pos: new THREE.Vector3(-0.20, 1.62, 4.05), look: new THREE.Vector3(-0.45, 1.38, 2.05) },
-  duet_close:  { label: 'Duet Singers Medium Shot',     pos: new THREE.Vector3(1.45,  1.58, 4.35), look: new THREE.Vector3(0.25,  1.34, 2.05) },
-  divas_close: { label: 'Dancers Full-Body Groove',     pos: new THREE.Vector3(-1.35, 1.55, 5.15), look: new THREE.Vector3(-4.10, 1.05, 0.45) },
-  fret_macro:  { label: 'Lead Guitar Medium Shot',      pos: new THREE.Vector3(-1.05, 1.55, 3.85), look: new THREE.Vector3(-2.55, 1.24, 1.15) },
-  bass_close:  { label: 'Bass Guitar Medium Shot',      pos: new THREE.Vector3(1.15,  1.55, 3.85), look: new THREE.Vector3(2.65,  1.24, 1.15) },
-  drums_close: { label: 'RISHAD-03 Drummer Hero',       pos: new THREE.Vector3(0.35,  2.15, 0.85), look: new THREE.Vector3(0.0,   1.28, -2.52) },
-  dj_booth:    { label: 'DJ-06 Turntables & Mixer',     pos: new THREE.Vector3(2.75,  1.88, 3.85), look: new THREE.Vector3(4.58,  1.28, 0.45) },
-  keys_lift:   { label: 'KEYS-07 Floor-Lift Synth',     pos: new THREE.Vector3(-2.15, 1.85, 1.95), look: new THREE.Vector3(-3.85, 1.25, -1.65) },
-  sax_lift:    { label: 'SAX-08 Floor-Lift Tenor Sax',  pos: new THREE.Vector3(2.05,  1.78, 1.95), look: new THREE.Vector3(3.75,  1.28, -1.55) },
+  singer_face: { label: 'VOX-04 Lead Singer Focus',     pos: new THREE.Vector3(-0.42, 1.56, 4.10), look: new THREE.Vector3(-0.55, 1.38, 2.05) },
+  duet_close:  { label: 'DUET-05 Co-Soloist Focus',     pos: new THREE.Vector3(0.62,  1.52, 4.05), look: new THREE.Vector3(0.85,  1.34, 2.00) },
+  divas_close: { label: 'Dancers Trio Full-Body Focus', pos: new THREE.Vector3(-3.35, 1.55, 3.65), look: new THREE.Vector3(-4.65, 1.12, 0.55) },
+  fret_macro:  { label: 'LEAD-01 Guitar & Fret Focus',  pos: new THREE.Vector3(-2.12, 1.38, 3.35), look: new THREE.Vector3(-2.65, 1.18, 1.15) },
+  bass_close:  { label: 'BASS-02 Bass & Fret Focus',    pos: new THREE.Vector3(2.22,  1.38, 3.25), look: new THREE.Vector3(2.85,  1.18, 1.05) },
+  drums_close: { label: 'RISHAD-03 Drummer Focus',      pos: new THREE.Vector3(0.18,  2.05, 0.45), look: new THREE.Vector3(0.0,   1.32, -2.52) },
+  dj_booth:    { label: 'DJ-06 Turntables & Mixer',     pos: new THREE.Vector3(3.75,  1.72, 2.55), look: new THREE.Vector3(4.72,  1.25, 0.06) },
+  keys_lift:   { label: 'KEYS-07 Synth Lift Focus',     pos: new THREE.Vector3(-2.65, 1.65, 0.65), look: new THREE.Vector3(-3.85, 1.22, -1.65) },
+  sax_lift:    { label: 'SAX-08 Tenor Sax Lift Focus',  pos: new THREE.Vector3(2.55,  1.65, 0.75), look: new THREE.Vector3(3.75,  1.25, -1.55) },
 };
+
+const _camTrackPos = new THREE.Vector3();
+const _camFwd = new THREE.Vector3();
 
 export function createConcertDirectorV152() {
   let mode = 'auto';
   let currentKey = 'wide';
   let lastSwitchMs = 0;
-  const cycleOrder = ['wide', 'drums_close', 'singer_face', 'divas_close', 'fret_macro', 'dj_booth', 'wide', 'bass_close', 'duet_close', 'keys_lift', 'sax_lift'];
+  let performers = {};
+  const cycleOrder = ['wide', 'singer_face', 'fret_macro', 'drums_close', 'bass_close', 'divas_close', 'dj_booth', 'wide', 'keys_lift', 'sax_lift'];
   let cycleIdx = 0;
 
+  // Per-character framing specs (distance in front of performer along their facing vector, eye height, look height)
+  const trackSpecs = {
+    singer_face: { dist: 2.35, camY: 1.62, lookY: 1.44, drift: 0.10 },
+    duet_close:  { dist: 2.30, camY: 1.58, lookY: 1.40, drift: 0.10 },
+    fret_macro:  { dist: 2.48, camY: 1.46, lookY: 1.24, drift: 0.12 },
+    bass_close:  { dist: 2.52, camY: 1.46, lookY: 1.24, drift: 0.12 },
+    drums_close: { dist: 2.95, camY: 2.08, lookY: 1.36, drift: 0.14 },
+    dj_booth:    { dist: 2.65, camY: 1.78, lookY: 1.30, drift: 0.12 },
+    keys_lift:   { dist: 2.55, camY: 1.70, lookY: 1.26, drift: 0.12 },
+    sax_lift:    { dist: 2.55, camY: 1.70, lookY: 1.30, drift: 0.12 },
+    divas_close: { dist: 3.10, camY: 1.18, lookY: 0.95, drift: 0.14 },
+  };
+
   return {
+    bindPerformers: (map) => { performers = map || {}; },
+    getAssertionState: () => ({
+      camKey: currentKey,
+      banner: CONCERT_CAMS_V152[currentKey] ? CONCERT_CAMS_V152[currentKey].label : 'Wide',
+      targetName: performers[currentKey] ? (performers[currentKey].name || currentKey) : 'STAGE_WIDE',
+      match: currentKey === 'wide' || !!performers[currentKey]
+    }),
     getMode: () => mode,
     setMode: (m) => {
       mode = m;
@@ -358,12 +401,26 @@ export function createConcertDirectorV152() {
       return currentKey;
     },
     computeCameraPose: (key, t, outPos, outLook) => {
+      const bot = performers[key];
+      const spec = trackSpecs[key];
+      if (bot && bot.root && spec) {
+        bot.root.updateWorldMatrix(true, false);
+        bot.root.getWorldPosition(_camTrackPos);
+        const ry = bot.root.rotation ? bot.root.rotation.y : 0;
+        _camFwd.set(Math.sin(ry), 0, Math.cos(ry)).normalize();
+        outLook.set(_camTrackPos.x, _camTrackPos.y + spec.lookY, _camTrackPos.z);
+        outPos.set(
+          _camTrackPos.x + _camFwd.x * spec.dist + Math.sin(t * 0.25) * spec.drift,
+          _camTrackPos.y + spec.camY + Math.sin(t * 0.35) * 0.04,
+          _camTrackPos.z + _camFwd.z * spec.dist
+        );
+        return;
+      }
       const c = CONCERT_CAMS_V152[key] || CONCERT_CAMS_V152.wide;
       outPos.copy(c.pos);
       outLook.copy(c.look);
-      // Gentle cinematic dolly drift (never zooms into foreheads!)
-      outPos.x += Math.sin(t * 0.24) * (key === 'wide' ? 0.65 : 0.22);
-      outPos.y += Math.sin(t * 0.36) * 0.08;
+      outPos.x += Math.sin(t * 0.24) * (key === 'wide' ? 0.65 : 0.16);
+      outPos.y += Math.sin(t * 0.36) * 0.06;
     }
   };
 }
@@ -490,7 +547,15 @@ export function createFloorLiftPlayersV152(scene, mats) {
       solveIKArmV15(keysBot.playerRightArm, new THREE.Vector3(rx, keysLiftY + 1.015 + Math.abs(Math.cos(t * 11.0)) * 0.025, -1.09), poleRight);
       const activeKey = Math.abs(Math.floor(t * 8.0)) % ledKeys.length;
       ledKeys.forEach((km, idx) => {
-        km.emissiveIntensity = (idx === activeKey || idx === (activeKey + 4) % ledKeys.length) ? (1.8 + mid * 2.2) : 0.22;
+        const pressed = (idx === activeKey || idx === (activeKey + 4) % ledKeys.length);
+        km.emissiveIntensity = pressed ? (1.8 + mid * 2.2) : 0.22;
+      });
+      // v15.19: Subtle physical key-depression travel on active KEYS-07 synth keys!
+      synthGroup.children.forEach((ch) => {
+        if (ch.isMesh && ch.geometry && ch.geometry.type === 'BoxGeometry' && ch.position.y > 0.04 && ch.position.y < 0.075 && ch.position.z > 0.05) {
+          const isLit = ch.material && ch.material.emissiveIntensity > 1.0;
+          ch.position.y = isLit ? 0.052 : 0.060;
+        }
       });
 
       // Cycle 6 (v15.8): Precision sax-key & mouthpiece alignment for SAX-08 (contact tolerance <= 2cm)
@@ -499,7 +564,9 @@ export function createFloorLiftPlayersV152(scene, mats) {
       saxBot.head.rotation.x  = 0.04 - mid * 0.06;
       solveIKArmV15(saxBot.playerLeftArm,  new THREE.Vector3(3.69, saxLiftY + 1.33, -1.30), poleLeft);
       solveIKArmV15(saxBot.playerRightArm, new THREE.Vector3(3.84, saxLiftY + 1.15, -1.28), poleRight);
-      saxBellGlow.material.emissiveIntensity = 0.8 + mid * 2.2;
+      // v15.20: Smooth harmonic brass bell shimmer & subtle reed sway on SAX-08 (zero per-frame alloc)
+      saxBellGlow.material.emissiveIntensity = 0.85 + mid * 2.1 + Math.sin(t * 7.5) * 0.25;
+      saxGroup.rotation.z = -0.25 + Math.sin(t * 2.4) * 0.035;
     }
   };
 }

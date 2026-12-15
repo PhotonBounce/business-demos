@@ -603,7 +603,7 @@ export function createFaithfulGuitarV15(parentTorso, mats, { isBass = false, bod
 
   // Fret Anchor & Strum Anchor
   const fretAnchor = new THREE.Object3D();
-  fretAnchor.position.set(fretPositions[2], -0.068, 0.044);
+  fretAnchor.position.set(fretPositions[2], -0.088, 0.066);
   g.add(fretAnchor);
 
   const strumAnchor = new THREE.Object3D();
@@ -687,7 +687,7 @@ export function solveNoteAccurateFretHandV15(arm, guitar, chord, poleDir) {
     const sIdx = Math.max(0, Math.min(guitar.strings.length - 1, cf.s || 0));
     const fx = guitar.fretPositions[fIdx] + 0.012; // Mid-fret pad contact just behind fret wire!
     const sy = guitar.strings[sIdx].y;
-    const sz = cf.pressed ? 0.044 : 0.068;
+    const sz = cf.pressed ? 0.036 : 0.060; // v15.13: exact fingertip-to-string plane contact, zero neck clip!
 
     _v15FTgtW.set(fx, sy, sz).applyMatrix4(guitar.group.matrixWorld);
     _v15HLoc.copy(_v15FTgtW);
@@ -716,16 +716,19 @@ export function solveNoteAccurateFretHandV15(arm, guitar, chord, poleDir) {
   });
 }
 
-// Right-Hand Pick/Pluck aims directly at the EXACT struck string Y!
+// Right-Hand Pick/Pluck aims directly at the EXACT struck string Y with guaranteed front-of-body clearance!
 const _v15StrumW = new THREE.Vector3();
+const _v15StrumPole = new THREE.Vector3();
 export function solveNoteAccurateStrumHandV15(arm, guitar, targetStringIdx, pluckSweep, poleDir) {
   const sIdx = Math.max(0, Math.min(guitar.strings.length - 1, targetStringIdx || 0));
   const targetY = guitar.strings[sIdx].y + pluckSweep;
-  guitar.strumAnchor.position.set(-0.06, targetY, 0.115); // v15.2: clear of guitar body so palm never clips, pick touches strings!
+  // v15.13: palm + forearm stay 100% in front of guitar body (z=0.148) with forward-biased elbow pole!
+  guitar.strumAnchor.position.set(-0.06, targetY, 0.148);
   guitar.group.updateWorldMatrix(true, false);
   guitar.strumAnchor.getWorldPosition(_v15StrumW);
-  solveIKArmV14(arm, _v15StrumW, poleDir);
-  setHandCurlV14(arm.handObj, 0.82, 0.05);
+  _v15StrumPole.copy(poleDir).add(new THREE.Vector3(0.0, -0.18, 0.85)).normalize();
+  solveIKArmV14(arm, _v15StrumW, _v15StrumPole);
+  setHandCurlV14(arm.handObj, 0.76, 0.08);
 }
 
 // =========================================================================
