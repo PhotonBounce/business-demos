@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "utc": "2026-12-15T21:05:03Z",
+  "utc": "2026-12-15T22:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 20,
+      "queued": 16,
       "claimed": 0,
-      "done": 410,
+      "done": 450,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T21:05:03Z",
+    "updated_utc": "2026-12-15T22:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
@@ -33,46 +33,6 @@
           "human-eye-QA"
         ],
         "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
-      },
-      {
-        "piece_id": "PCV-20261215180004-4140dd",
-        "project_id": "show-audio-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-audio-factory: Prepare next concrete Occupant Killer SFX + show"
-      },
-      {
-        "piece_id": "PCV-20261215180004-32fa79",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] rev-seo: Draft concrete homepage/service copy & metadata improvement"
-      },
-      {
-        "piece_id": "PCV-20261215171504-95e25e",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-weapons: Prepare Fort-12 900-frame turntable render manifest re"
-      },
-      {
-        "piece_id": "PCV-20261215180005-bf4e74",
-        "project_id": "show-zona",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-zona: Audit latest Zona Chronicles chapter draft on Drive and l"
       }
     ]
   },
