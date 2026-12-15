@@ -176,7 +176,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v15.0 NOTE-ACCURATE + DJ-06</b></div>
+    <div class="pill">RB <b>v15.1 REAL-AUDIO ACCURACY + DJ-06</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -272,6 +272,8 @@
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
+    import { createAccuracyEngineV151 } from './modules/rb_accuracy_v151.js';
+    const accuracyEngine = createAccuracyEngineV151();
 
     const errBox = document.getElementById('rb-err');
     function showErr(msg) { errBox.textContent = String(msg); errBox.style.display = 'block'; }
@@ -844,49 +846,59 @@
       updateLimbGrooveV13(coSoloist, t, 0.55 + duetVoice * 0.55, 1.9);
       divas.forEach((d) => updateLimbGrooveV13(d, t, 0.65 + bass * 0.45, d.dancePhase));
 
-      // 2) NOTE-ACCURATE 6-STRING GUITAR & 4-STRING BASS FINGERING + EXACT STRUCK-STRING PICKING (v15.0!)
-      const chordIdx = qaOverride.chordIdx !== null ? qaOverride.chordIdx : (Math.abs(Math.floor(t * 0.45)) % CHORD_LIBRARY_V13.length);
+      // 2) REAL-AUDIO PLAYING-ACCURACY ENGINE (v15.1: 38-400 Hz bass + 80-1400 Hz lead + chromagram + spectral-flux drums + vocal hysteresis!)
+      const isAudioLive = Boolean(anMain && isPlaying && !ytMode);
+      const acc = accuracyEngine.update(freqMain, audioCtx ? audioCtx.sampleRate : 44100, anMain ? anMain.fftSize : 2048, isAudioLive, vocalScore, t);
+      if (isAudioLive && qaOverride.forceVocal === null) {
+        vocalScore = acc.vocalScale;
+        leadVoice  = acc.vocalGateOpen ? leadVoice : 0;
+        duetVoice  = acc.vocalGateOpen ? duetVoice : 0;
+        bgVoice    = acc.vocalGateOpen ? bgVoice   : 0;
+        if (!acc.vocalGateOpen) activeViseme = 'REST';
+      }
+
+      const chordIdx = qaOverride.chordIdx !== null ? qaOverride.chordIdx : (isAudioLive ? acc.chordIdx : (Math.abs(Math.floor(t * 0.45)) % CHORD_LIBRARY_V13.length));
       const activeChord = CHORD_LIBRARY_V13[chordIdx];
-      const bassChord   = activeChord; // Bass locks harmonically to the EXACT root note of the active chord!
+      const bassChord   = activeChord;
       const noteStep = Math.abs(Math.floor(t * 4.0));
-      const leadActiveNote = activeChord.leadNotes[noteStep % activeChord.leadNotes.length];
+      const leadActiveNote = isAudioLive ? acc.leadNote : activeChord.leadNotes[noteStep % activeChord.leadNotes.length];
       const leadPluckStr = leadActiveNote ? leadActiveNote.s : 2;
-      const bassPluckStr = bassChord.rootBass ? bassChord.rootBass.s : 0;
+      const bassPluckStr = isAudioLive ? acc.bassNote.s : (bassChord.rootBass ? bassChord.rootBass.s : 0);
 
       if (chordIdx !== lastChordIdx) {
         lastChordIdx = chordIdx;
-        hudChord.textContent = `${activeChord.name} (Fret ${activeChord.baseFret} · Str ${leadPluckStr + 1})`;
+        hudChord.textContent = `${activeChord.name} (Fret ${leadActiveNote ? leadActiveNote.fret : activeChord.baseFret} · Str ${leadPluckStr + 1})`;
       }
-      applyNoteChordToGuitarV15(leadGuitar, activeChord, leadPluckStr, mid, t);
-      applyNoteChordToGuitarV15(bassGuitar, bassChord, bassPluckStr, bass, t);
+      applyNoteChordToGuitarV15(leadGuitar, activeChord, leadPluckStr, isAudioLive ? acc.leadPluckEnv : mid, t);
+      applyNoteChordToGuitarV15(bassGuitar, bassChord, bassPluckStr, isAudioLive ? acc.bassPluckEnv : bass, t);
 
       leadGuitarist.torso.rotation.y = Math.sin(t * 1.4) * 0.12;
-      leadGuitarist.head.rotation.x = Math.sin(t * 3.6) * 0.10;
+      leadGuitarist.head.rotation.x = Math.sin(t * 3.6) * (0.04 + (isAudioLive ? acc.leadPluckEnv : mid) * 0.08);
       solveFretHandV13(leadGuitarist.playerLeftArm, leadGuitar, activeChord, poleLeft);
-      solveNoteAccurateStrumHandV15(leadGuitarist.playerRightArm, leadGuitar, leadPluckStr, Math.sin(t * 14.0) * (0.012 + mid * 0.022), poleRight);
+      solveNoteAccurateStrumHandV15(leadGuitarist.playerRightArm, leadGuitar, leadPluckStr, Math.sin(t * 14.0) * (isAudioLive ? acc.leadPluckEnv * 0.032 : (0.012 + mid * 0.022)), poleRight);
 
       bassGuitarist.torso.rotation.y = -Math.sin(t * 1.2) * 0.12;
       solveFretHandV13(bassGuitarist.playerLeftArm, bassGuitar, bassChord, poleLeft);
-      solveNoteAccurateStrumHandV15(bassGuitarist.playerRightArm, bassGuitar, bassPluckStr, Math.sin(t * 8.0) * (0.010 + bass * 0.018), poleRight);
+      solveNoteAccurateStrumHandV15(bassGuitarist.playerRightArm, bassGuitar, bassPluckStr, Math.sin(t * 8.0) * (isAudioLive ? acc.bassPluckEnv * 0.028 : (0.010 + bass * 0.018)), poleRight);
 
-      // 3) NOTE-ACCURATE 7-PIECE DRUM KIT (every drum note hits its EXACT kit piece + pedal beater + flash!)
+      // 3) REAL SPECTRAL-FLUX BEAT-ONSET 7-PIECE DRUM KIT (v15.1!)
       const drumPattern = ['hihat', 'snare', 'hihat', 'tom1', 'hihat', 'snare', 'tom2', 'floortom'];
       const drumBeatStep = Math.abs(Math.floor(t * 4.0)) % drumPattern.length;
-      const rightPieceKey = (high > 0.62) ? 'crash' : (drumBeatStep % 4 === 0 ? 'ride' : drumPattern[drumBeatStep]);
-      const leftPieceKey  = (drumBeatStep === 1 || drumBeatStep === 5) ? 'snare' : (drumBeatStep === 3 ? 'tom1' : 'snare');
+      const rightPieceKey = isAudioLive ? acc.rightPieceKey : ((high > 0.62) ? 'crash' : (drumBeatStep % 4 === 0 ? 'ride' : drumPattern[drumBeatStep]));
+      const leftPieceKey  = isAudioLive ? acc.leftPieceKey  : ((drumBeatStep === 1 || drumBeatStep === 5) ? 'snare' : (drumBeatStep === 3 ? 'tom1' : 'snare'));
       const drumPhase = (t * 4.0) % 1.0;
       const strikeDown = Math.pow(Math.sin(drumPhase * Math.PI), 2);
-      const leftLift  = (1.0 - strikeDown) * (0.16 + mid * 0.14);
-      const rightLift = (1.0 - Math.pow(Math.sin(((t * 4.0 + 0.5) % 1.0) * Math.PI), 2)) * (0.16 + high * 0.16);
+      const leftLift  = isAudioLive ? acc.leftStickLift  : (1.0 - strikeDown) * (0.16 + mid * 0.14);
+      const rightLift = isAudioLive ? acc.rightStickLift : (1.0 - Math.pow(Math.sin(((t * 4.0 + 0.5) % 1.0) * Math.PI), 2)) * (0.16 + high * 0.16);
 
       const leftPiece  = rishadKit.pieces[leftPieceKey]  || rishadKit.pieces.snare;
       const rightPiece = rishadKit.pieces[rightPieceKey] || rishadKit.pieces.hihat;
       solveStickTipIKV13(drummer.playerLeftArm,  leftPiece.worldTarget,  poleLeft,  leftLift);
       solveStickTipIKV13(drummer.playerRightArm, rightPiece.worldTarget, poleRight, rightLift);
 
-      // Kick drum pedal + beater physical strike on kick beats!
-      const kickPulse = Math.max(0, Math.sin(t * Math.PI * 2.0)) * (0.35 + bass * 0.45);
-      const hatPulse  = Math.max(0, Math.sin(t * Math.PI * 2.0 + 1.5)) * (0.22 + high * 0.22);
+      // Kick drum pedal + beater physical strike on real kick onsets!
+      const kickPulse = isAudioLive ? acc.kickHit : (Math.max(0, Math.sin(t * Math.PI * 2.0)) * (0.35 + bass * 0.45));
+      const hatPulse  = isAudioLive ? acc.hatHit  : (Math.max(0, Math.sin(t * Math.PI * 2.0 + 1.5)) * (0.22 + high * 0.22));
       if (drummer.rightLeg.ankle) drummer.rightLeg.ankle.rotation.x = kickPulse * 0.7;
       if (drummer.leftLeg.ankle)  drummer.leftLeg.ankle.rotation.x  = hatPulse * 0.7;
       rishadKit.pedals.forEach((p, pi) => { p.rotation.x = pi === 1 ? kickPulse * 0.6 : hatPulse * 0.5; });
@@ -894,8 +906,11 @@
         rishadKit.pieces.kick.beaterPivot.rotation.x = -0.35 + kickPulse * 0.75;
         rishadKit.pieces.kick.flashMat.emissiveIntensity = kickPulse > 0.42 ? 2.4 : 0.08;
       }
-      if (strikeDown > 0.85) leftPiece.hit = 1.0;
-      if (rightLift < 0.05) { rightPiece.hit = 1.0; if (rightPiece.wobble !== undefined) rightPiece.wobble = 0.24; }
+      if ((isAudioLive && acc.snareHit > 0.55) || (!isAudioLive && strikeDown > 0.85)) leftPiece.hit = 1.0;
+      if ((isAudioLive && (acc.hatHit > 0.45 || acc.crashHit > 0.45)) || (!isAudioLive && rightLift < 0.05)) {
+        rightPiece.hit = 1.0;
+        if (rightPiece.wobble !== undefined) rightPiece.wobble = isAudioLive ? (0.14 + acc.crashHit * 0.18) : 0.24;
+      }
       Object.values(rishadKit.pieces).forEach((pc, pi) => {
         if (pc === rishadKit.pieces.kick) return;
         pc.hit *= 0.86;
@@ -906,9 +921,9 @@
         }
       });
 
-      // 3B) NEW DJ-06 PERFORMANCE (spins vinyl + slides crossfader for synth/FX/electronic layers!)
+      // 3B) NEW DJ-06 PERFORMANCE (spins vinyl + slides crossfader locked to live electronic/FX transients!)
       updateLimbGrooveV13(djRobot, t, 0.45 + high * 0.55, 2.3);
-      updateDJPerformanceV15(djRobot, djBooth, t, Math.min(1, (mid + high) * 0.7), high, poleLeft, poleRight);
+      updateDJPerformanceV15(djRobot, djBooth, t, isAudioLive ? acc.djScratch : Math.min(1, (mid + high) * 0.7), high, poleLeft, poleRight);
 
       [leadGuitarist, bassGuitarist, drummer, djRobot].forEach((bot, bi) => {
         if (bot.holoSmile) bot.holoSmile.haloMat.opacity = 0.28 + Math.sin(t * 3.0 + bi) * 0.08;
