@@ -187,7 +187,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v15.23 · R2 10-CYCLE MASTER</b></div>
+    <div class="pill">RB <b>v15.43 · R3 20-CYCLE FINAL MASTER</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -417,22 +417,23 @@
     const divaDeckMat = new THREE.MeshStandardMaterial({ color: 0x151b2a, metalness: 0.78, roughness: 0.28 });
     const divaColMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.88, roughness: 0.24 });
     const divas = [
-      { name: 'DIVA-1', style: 'diva_crown', pos: [-5.50, 0.92, 0.38], hex: 0xff4fd8, phase: 0.0 },
-      { name: 'DIVA-2', style: 'diva_cyber', pos: [-4.65, 0.92, 0.68], hex: 0x38bdf8, phase: 0.8 },
-      { name: 'DIVA-3', style: 'diva_prism', pos: [-3.80, 0.92, 0.38], hex: 0xfacc15, phase: 1.6 }
+      { name: 'DIVA-1', style: 'diva_crown', pos: [-5.50, 0.941, 0.38], hex: 0xff4fd8, phase: 0.0 },
+      { name: 'DIVA-2', style: 'diva_cyber', pos: [-4.65, 0.941, 0.68], hex: 0x38bdf8, phase: 0.8 },
+      { name: 'DIVA-3', style: 'diva_prism', pos: [-3.80, 0.941, 0.38], hex: 0xfacc15, phase: 1.6 }
     ].map((ds) => {
-      const pDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.10, 24), divaDeckMat);
-      pDeck.position.set(ds.pos[0], ds.pos[1] - 0.11, ds.pos[2]);
-      const pRim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.018, 8, 28), makeGlowMatV13(ds.hex, 1.4));
+      const pDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.48, 0.10, 24), divaDeckMat);
+      pDeck.position.set(ds.pos[0], 0.92 - 0.05, ds.pos[2]);
+      const pRim = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.018, 8, 28), makeGlowMatV13(ds.hex, 1.4));
       pRim.rotation.x = Math.PI * 0.5;
-      pRim.position.set(ds.pos[0], ds.pos[1] - 0.06, ds.pos[2]);
-      const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.13, ds.pos[1] - 0.24, 14), divaColMat);
-      pCol.position.set(ds.pos[0], 0.18 + (ds.pos[1] - 0.24) * 0.5, ds.pos[2]);
+      pRim.position.set(ds.pos[0], 0.92 - 0.005, ds.pos[2]);
+      const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.13, ds.pos[1] - 0.18, 14), divaColMat);
+      pCol.position.set(ds.pos[0], 0.18 + (ds.pos[1] - 0.18) * 0.5 - 0.05, ds.pos[2]);
       scene.add(pDeck, pRim, pCol);
       const d = createPhotonHumanoidV13(scene, mats, {
         name: ds.name, style: ds.style, pos: ds.pos, rotY: 0.38, accentHex: ds.hex, scale: 0.94, isSinger: true, feminine: true
       });
       d.dancePhase = ds.phase;
+      d._platRimMat = pRim.material;
       const dMicGrp = new THREE.Group(); dMicGrp.position.set(0, -0.060, 0.030); dMicGrp.rotation.x = 0.45;
       dMicGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.0095, 0.16, 12), mats.brightChrome));
       const dCap = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), makeGlowMatV13(ds.hex, 1.3));
@@ -448,6 +449,17 @@
     });
 
     const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, djRobot, ...divas];
+
+    allRobots.forEach((b) => {
+      if (!b || !b.root || b._contactShadow) return;
+      const shGeo = window.__rbShadowGeo || (window.__rbShadowGeo = new THREE.CircleGeometry(0.36, 20));
+      const shMat = window.__rbShadowMat || (window.__rbShadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false }));
+      const sh = new THREE.Mesh(shGeo, shMat);
+      sh.rotation.x = -Math.PI * 0.5;
+      sh.position.y = 0.004;
+      b.root.add(sh);
+      b._contactShadow = sh;
+    });
 
     // RB v15.2: Sculpted humanoid faces + INDIVIDUAL STAGE OUTFITS + REAL ARTICULATED FEET + VISIBLE MIC + 2 FLOOR LIFTS!
     upgradeHumanoidFaceV152(leadGuitarist, 0x00e5ff, false);
@@ -471,11 +483,19 @@
     // v15.16: Reversible illuminated guitar pick prop on LEAD-01 right hand
     const SHOW_GUITAR_PICKS = true;
     if (SHOW_GUITAR_PICKS && leadGuitarist.playerRightArm && leadGuitarist.playerRightArm.handPivot) {
-      const pickMesh = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.028, 3), makeGlowMatV13(0x38bdf8, 1.8));
+      const pickGeo = new THREE.ConeGeometry(0.017, 0.030, 3);
+      const pickMesh = new THREE.Mesh(pickGeo, makeGlowMatV13(0x38bdf8, 2.1));
       pickMesh.rotation.x = Math.PI * 0.5;
       pickMesh.position.set(0.0, -0.055, 0.028);
       pickMesh.name = 'lead_guitar_pick';
       leadGuitarist.playerRightArm.handPivot.add(pickMesh);
+      if (bassGuitarist.playerRightArm && bassGuitarist.playerRightArm.handPivot) {
+        const bassPick = new THREE.Mesh(pickGeo, makeGlowMatV13(0xa855f7, 2.0));
+        bassPick.rotation.x = Math.PI * 0.5;
+        bassPick.position.set(0.0, -0.055, 0.028);
+        bassPick.name = 'bass_guitar_pick';
+        bassGuitarist.playerRightArm.handPivot.add(bassPick);
+      }
     }
 
     const floorLiftsV152 = createFloorLiftPlayersV152(scene, mats);
@@ -1090,6 +1110,7 @@
         solveIKArmV13(d.playerLeftArm, _divaLTarget, poleLeft);
         setHandCurlV13(d.playerRightArm.handObj, 0.95, 0.02);
         applyExpressiveLipSyncV152(d, bgVoice, activeViseme, t + di * 0.25);
+        if (d._platRimMat) d._platRimMat.emissiveIntensity = 1.25 + bgVoice * 1.1 + bass * 0.45;
       });
 
       // 4B) RB v15.2 FLOOR-LIFT PLAYERS (KEYS-07 & SAX-08) + SOUND-REACTIVE STAGE REFLECTIONS!
@@ -1159,8 +1180,38 @@
       setQAOverride: ({ chordIdx = null, forceVocal = null, forceViseme = null, forceGrooveTime = null } = {}) => {
         qaOverride.chordIdx = chordIdx; qaOverride.forceVocal = forceVocal; qaOverride.forceViseme = forceViseme; qaOverride.forceGrooveTime = forceGrooveTime;
       },
+      getRigTelemetry: () => {
+        const _wp = window.__rbTeleWp || (window.__rbTeleWp = new THREE.Vector3());
+        const _b3 = window.__rbTeleB3 || (window.__rbTeleB3 = new THREE.Box3());
+        const minRoot = Math.min(...divas.map(d => d.root.position.y));
+        const minHipsLocal = Math.min(...divas.map(d => d.hipsGroup.position.y));
+        const minHipsWorld = Math.min(...divas.map(d => { d.root.updateMatrixWorld(true); d.hipsGroup.getWorldPosition(_wp); return _wp.y; }));
+        const perDivaSoleY = divas.map(d => {
+          const sh = d._contactShadow;
+          if (sh) sh.visible = false;
+          d.root.updateMatrixWorld(true);
+          const y = Number(_b3.setFromObject(d.root).min.y.toFixed(4));
+          if (sh) sh.visible = true;
+          return y;
+        });
+        const minSoleBoxY = Math.min(...perDivaSoleY);
+        const derivedWorld = minRoot + minHipsLocal * 0.94;
+        return {
+          divaMinRootY: Number(minRoot.toFixed(4)),
+          divaMinSoleBoxY: Number(minSoleBoxY.toFixed(4)),
+          perDivaSoleY,
+          divaMinHipsLocalY: Number(minHipsLocal.toFixed(4)),
+          divaMinHipsWorldY: Number(minHipsWorld.toFixed(4)),
+          divaWorldDerivedDelta: Number(Math.abs(minHipsWorld - derivedWorld).toFixed(6)),
+          divaPlatformTopY: 0.92,
+          divaClearanceOk: (minSoleBoxY - 0.92) >= 0.0,
+          keysSurfaceY: 0.982,
+          keysLeftHandY: Number((floorLiftsV152.keysBot._kL ? floorLiftsV152.keysBot._kL.y : 0).toFixed(4)),
+          keysRightHandY: Number((floorLiftsV152.keysBot._kR ? floorLiftsV152.keysBot._kR.y : 0).toFixed(4))
+        };
+      },
       getState: () => ({
-        version: 'v15.23-r2-10cycle-master',
+        version: 'v15.43-r3-20cycle-master',
         camCount: Object.keys(CONCERT_CAMS_V13).length,
         leadGuitarStrings: leadGuitar.numStrings,
         bassGuitarStrings: bassGuitar.numStrings,

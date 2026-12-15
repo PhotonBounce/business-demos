@@ -366,15 +366,15 @@ export function createConcertDirectorV152() {
 
   // Per-character framing specs (distance in front of performer along their facing vector, eye height, look height)
   const trackSpecs = {
-    singer_face: { dist: 2.35, camY: 1.62, lookY: 1.44, drift: 0.10 },
+    singer_face: { dist: 2.52, camY: 1.66, lookY: 1.48, drift: 0.10 },
     duet_close:  { dist: 2.30, camY: 1.58, lookY: 1.40, drift: 0.10 },
-    fret_macro:  { dist: 2.48, camY: 1.46, lookY: 1.24, drift: 0.12 },
-    bass_close:  { dist: 2.52, camY: 1.46, lookY: 1.24, drift: 0.12 },
-    drums_close: { dist: 2.95, camY: 2.08, lookY: 1.36, drift: 0.14 },
-    dj_booth:    { dist: 2.65, camY: 1.78, lookY: 1.30, drift: 0.12 },
-    keys_lift:   { dist: 2.55, camY: 1.70, lookY: 1.26, drift: 0.12 },
-    sax_lift:    { dist: 2.55, camY: 1.70, lookY: 1.30, drift: 0.12 },
-    divas_close: { dist: 3.10, camY: 1.18, lookY: 0.95, drift: 0.14 },
+    fret_macro:  { dist: 2.68, camY: 1.54, lookY: 1.32, drift: 0.12 },
+    bass_close:  { dist: 2.70, camY: 1.54, lookY: 1.32, drift: 0.12 },
+    drums_close: { dist: 3.05, camY: 2.15, lookY: 1.40, drift: 0.14 },
+    dj_booth:    { dist: 2.75, camY: 1.84, lookY: 1.36, drift: 0.12 },
+    keys_lift:   { dist: 2.55, camY: 1.82, lookY: 1.24, drift: 0.10 },
+    sax_lift:    { dist: 2.68, camY: 1.76, lookY: 1.36, drift: 0.12 },
+    divas_close: { dist: 3.35, camY: 1.32, lookY: 1.02, drift: 0.12 },
   };
 
   return {
@@ -467,28 +467,36 @@ export function createFloorLiftPlayersV152(scene, mats) {
   upgradeHumanoidFaceV152(keysBot, 0x38bdf8, false);
   keysLift.liftGroup.add(keysBot.root);
 
-  // Dual-tier illuminated synthesizer console
+  // v15.24: Sleek open-top angled stage synthesizer (NO blocking upper wall — hands 100% visible on keys from camera side!)
   const synthGroup = new THREE.Group();
-  synthGroup.position.set(0.26, 0.96, 0.52);
+  synthGroup.position.set(0.24, 0.94, 0.46);
   synthGroup.rotation.y = 0.45;
   const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x111827, metalness: 0.80, roughness: 0.22, clearcoat: 0.9 });
-  const keyStandL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.96, 0.42), bodyMat);
-  keyStandL.position.set(-0.56, -0.48, 0);
+  const keyStandL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.92, 0.34), bodyMat);
+  keyStandL.position.set(-0.58, -0.46, 0);
   const keyStandR = keyStandL.clone();
-  keyStandR.position.x = 0.56;
-  const lowerBoard = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.10, 0.42), bodyMat);
-  const upperBoard = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.08, 0.32), bodyMat);
-  upperBoard.position.set(0, 0.24, -0.06);
-  upperBoard.rotation.x = 0.24;
-  synthGroup.add(keyStandL, keyStandR, lowerBoard, upperBoard);
+  keyStandR.position.x = 0.58;
+  const keyBedGroup = new THREE.Group();
+  keyBedGroup.rotation.x = 0.22; // Tilt keybed toward audience/camera so keys & hands are 100% visible!
+  const lowerBoard = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.06, 0.36), bodyMat);
+  keyBedGroup.add(lowerBoard);
+  synthGroup.add(keyStandL, keyStandR, keyBedGroup);
 
   const ledKeys = [];
+  const keyMeshes = [];
+  const blackKeyMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.35, metalness: 0.3 });
   for (let i = 0; i < 16; i++) {
-    const km = makeGlowMatV15(0x38bdf8, 0.35);
-    const k = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.025, 0.16), km);
-    k.position.set(-0.52 + i * 0.069, 0.06, 0.09);
-    synthGroup.add(k);
+    const km = makeGlowMatV15(0x38bdf8, 0.45);
+    const k = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.022, 0.22), km);
+    k.position.set(-0.52 + i * 0.069, 0.042, 0.03);
+    keyBedGroup.add(k);
     ledKeys.push(km);
+    keyMeshes.push(k);
+    if (i < 15 && (i % 7 !== 2) && (i % 7 !== 6)) {
+      const bk = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.026, 0.13), blackKeyMat);
+      bk.position.set(-0.485 + i * 0.069, 0.052, -0.02);
+      keyBedGroup.add(bk);
+    }
   }
   keysLift.liftGroup.add(synthGroup);
 
@@ -518,6 +526,15 @@ export function createFloorLiftPlayersV152(scene, mats) {
   const saxNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.020, 0.22, 12), brassMat);
   saxNeck.position.set(-0.02, 0.34, -0.06);
   saxNeck.rotation.x = -0.58;
+  // v15.29: Pearl-inlay brass key studs along sax body (zero per-frame alloc)
+  const pearlMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.2, metalness: 0.25 });
+  const studGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.008, 10);
+  for (let si = 0; si < 6; si++) {
+    const st = new THREE.Mesh(studGeo, pearlMat);
+    st.rotation.x = Math.PI * 0.5;
+    st.position.set(0.0, 0.16 - si * 0.065, 0.036);
+    saxGroup.add(st);
+  }
   saxGroup.add(saxTube, saxBow, saxBell, saxBellGlow, saxNeck);
   saxBot.torso.add(saxGroup);
 
@@ -538,24 +555,25 @@ export function createFloorLiftPlayersV152(scene, mats) {
       keysLift.liftGroup.position.y = keysLiftY;
       saxLift.liftGroup.position.y  = saxLiftY;
 
-      // Cycle 6 (v15.8): Precision keybed finger contact for KEYS-07 (contact tolerance <= 2cm)
+      // v15.24: Precision open-top keybed finger contact for KEYS-07 (hands clearly on TOP of keys, zero alloc!)
       keysBot.torso.rotation.y = Math.sin(t * 2.2) * 0.10;
-      keysBot.head.rotation.x  = 0.14 + Math.sin(t * 4.4) * 0.06;
-      const lx = -3.85 + 0.08 + Math.sin(t * 3.8) * 0.20;
-      const rx = -3.85 + 0.40 + Math.cos(t * 4.6) * 0.22;
-      solveIKArmV15(keysBot.playerLeftArm,  new THREE.Vector3(lx, keysLiftY + 1.015 + Math.abs(Math.sin(t * 9.0)) * 0.025, -1.11), poleLeft);
-      solveIKArmV15(keysBot.playerRightArm, new THREE.Vector3(rx, keysLiftY + 1.015 + Math.abs(Math.cos(t * 11.0)) * 0.025, -1.09), poleRight);
+      keysBot.head.rotation.x  = 0.18 + Math.sin(t * 4.4) * 0.06;
+      const _kL = keysBot._kL || (keysBot._kL = new THREE.Vector3());
+      const _kR = keysBot._kR || (keysBot._kR = new THREE.Vector3());
+      const lx = -3.85 + 0.42 + Math.sin(t * 3.8) * 0.14;
+      const rx = -3.85 + 0.02 + Math.cos(t * 4.6) * 0.14;
+      _kL.set(lx, keysLiftY + 1.03 + Math.abs(Math.sin(t * 9.0)) * 0.025, -1.24);
+      _kR.set(rx, keysLiftY + 1.03 + Math.abs(Math.cos(t * 11.0)) * 0.025, -1.08);
+      solveIKArmV15(keysBot.playerLeftArm,  _kL, poleLeft);
+      solveIKArmV15(keysBot.playerRightArm, _kR, poleRight);
+      // v15.25: Pitch pianist wrists forward/downward so palms face naturally onto the keybed
+      if (keysBot.playerLeftArm.handPivot)  keysBot.playerLeftArm.handPivot.rotation.x  = 0.52;
+      if (keysBot.playerRightArm.handPivot) keysBot.playerRightArm.handPivot.rotation.x = 0.52;
       const activeKey = Math.abs(Math.floor(t * 8.0)) % ledKeys.length;
       ledKeys.forEach((km, idx) => {
         const pressed = (idx === activeKey || idx === (activeKey + 4) % ledKeys.length);
-        km.emissiveIntensity = pressed ? (1.8 + mid * 2.2) : 0.22;
-      });
-      // v15.19: Subtle physical key-depression travel on active KEYS-07 synth keys!
-      synthGroup.children.forEach((ch) => {
-        if (ch.isMesh && ch.geometry && ch.geometry.type === 'BoxGeometry' && ch.position.y > 0.04 && ch.position.y < 0.075 && ch.position.z > 0.05) {
-          const isLit = ch.material && ch.material.emissiveIntensity > 1.0;
-          ch.position.y = isLit ? 0.052 : 0.060;
-        }
+        km.emissiveIntensity = pressed ? (1.8 + mid * 2.2) : 0.32;
+        if (keyMeshes[idx]) keyMeshes[idx].position.y = pressed ? 0.034 : 0.042;
       });
 
       // Cycle 6 (v15.8): Precision sax-key & mouthpiece alignment for SAX-08 (contact tolerance <= 2cm)
@@ -656,6 +674,15 @@ export function enhanceStageEnvironmentV152(renderer, scene) {
   riserRim.position.set(0, 0.125, -2.52);
   scene.add(riserDeck, riserRim);
 
+  // v15.37: Sleek low-profile front stage footlight LED bars (zero occlusion, shared geometry/mat)
+  const footGeo = new THREE.BoxGeometry(1.15, 0.035, 0.06);
+  const footMat = makeGlowMatV15(0x38bdf8, 0.95);
+  [-2.6, 0.0, 2.6].forEach((fx) => {
+    const fb = new THREE.Mesh(footGeo, footMat);
+    fb.position.set(fx, 0.02, 3.42);
+    scene.add(fb);
+  });
+
   // Cycle 7 (v15.9): Mobile & prefers-reduced-motion beam gate to protect phone FPS!
   const reducedMotion = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const beamsEnabled = !(typeof window !== 'undefined' && (window.innerWidth < 768 || reducedMotion));
@@ -725,10 +752,11 @@ export function enhanceHumanoidDancersV152(divas, t, bass, mid) {
   const scaleM = reducedMotion ? 0.25 : 1.0;
   divas.forEach((d, i) => {
     const ph = t * (3.4 + i * 0.25) + (d.dancePhase || i * 1.4);
-    // Cycle 7 (v15.9): Varied beat-synced hip bounce, shoulder pop & expressive head groove
+    // v15.24: Preserve base hip height (_baseHipsY) so DIVA-1/2/3 NEVER submerge into their platforms!
     if (d.hipsGroup) {
+      if (d._baseHipsY === undefined) d._baseHipsY = d.hipsGroup.position.y;
       d.hipsGroup.position.x = Math.sin(ph) * (0.045 + bass * 0.055) * scaleM;
-      d.hipsGroup.position.y = Math.abs(Math.cos(ph)) * (0.018 + bass * 0.028) * scaleM;
+      d.hipsGroup.position.y = d._baseHipsY + Math.abs(Math.cos(ph)) * (0.018 + bass * 0.028) * scaleM;
     }
     if (d.torso) {
       d.torso.rotation.z = Math.sin(ph) * (0.09 + bass * 0.11) * scaleM;
