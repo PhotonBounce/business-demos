@@ -37,6 +37,15 @@
       display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
       pointer-events: none;
     }
+    @media (max-width: 640px) {
+      #hud-top { top: 4px; left: 6px; right: 6px; gap: 3px; }
+      .pill { font-size: 9px !important; padding: 2px 6px !important; }
+      #dock { bottom: 4px; max-width: 99vw; gap: 3px; }
+      .slim-bar { flex-wrap: wrap !important; justify-content: center !important; gap: 3px !important; padding: 4px 6px !important; }
+      .tbtn { font-size: 10px !important; padding: 4px 6px !important; }
+      #vol-slider { width: 38px !important; }
+      .tsep { display: none !important; }
+    }
     .pill {
       background: rgba(6, 11, 24, 0.62); backdrop-filter: blur(8px);
       border: 1px solid rgba(115, 205, 255, 0.30);
@@ -176,7 +185,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v15.1 REAL-AUDIO ACCURACY + DJ-06</b></div>
+    <div class="pill">RB <b>v15.2 ACCURACY · FACES · LIP-SYNC · LIFTS</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -241,8 +250,9 @@
       <div class="tsep"></div>
       <div class="cam-wrap">
         <div id="cam-menu" role="menu" aria-label="Select Camera"></div>
-        <button class="tbtn" id="btn-cam-dropdown" aria-haspopup="true" aria-expanded="false" title="18 Camera Modes">🎥 Cam (18) ▾</button>
+        <button class="tbtn" id="btn-cam-dropdown" aria-haspopup="true" aria-expanded="false" title="21 Camera Modes">🎥 Cam (21) ▾</button>
       </div>
+      <button class="tbtn active" id="btn-lifts" title="Toggle On-Demand Hydraulic Floor-Lift Players (KEYS-07 & SAX-08)">⬆ Lifts</button>
       <button class="tbtn" id="btn-drawer" title="6 Concert Modes, EQ & Energy">🏟️ Modes</button>
     </div>
   </div>
@@ -266,13 +276,17 @@
     import {
       CONCERT_MODES_V11, getConcertModeV11, createConcertEnvMapV11, buildProceduralStageV11
     } from './modules/rb_stage_themes_v14.js';
-    import {
-      CONCERT_CAMS_V15 as CONCERT_CAMS_V13, createConcertDirectorV15 as createConcertDirectorV13, computeVocalVisemeV15 as computeVocalVisemeV13
-    } from './modules/rb_audio_cam_v15.js';
+    // (v15.2 cameras & vocal classifier imported directly from rb_v152_upgrade.js)
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
     import { createAccuracyEngineV151 } from './modules/rb_accuracy_v151.js';
+    import {
+      CONCERT_CAMS_V152 as CONCERT_CAMS_V13, createConcertDirectorV152 as createConcertDirectorV13,
+      computeRobustVocalV152 as computeVocalVisemeV13,
+      upgradeHumanoidFaceV152, applyIndividualStyleAndFeetV152, attachVisibleHandheldMicV152,
+      applyExpressiveLipSyncV152, createFloorLiftPlayersV152, enhanceStageEnvironmentV152, enhanceHumanoidDancersV152
+    } from './modules/rb_v152_upgrade.js';
     const accuracyEngine = createAccuracyEngineV151();
 
     const errBox = document.getElementById('rb-err');
@@ -414,6 +428,41 @@
     });
 
     const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, djRobot, ...divas];
+
+    // RB v15.2: Sculpted humanoid faces + INDIVIDUAL STAGE OUTFITS + REAL ARTICULATED FEET + VISIBLE MIC + 2 FLOOR LIFTS!
+    upgradeHumanoidFaceV152(leadGuitarist, 0x00e5ff, false);
+    upgradeHumanoidFaceV152(bassGuitarist, 0x7c3aed, false);
+    upgradeHumanoidFaceV152(drummer,       0xffb830, false);
+    upgradeHumanoidFaceV152(singer,        0x00ffd5, false);
+    upgradeHumanoidFaceV152(coSoloist,     0xff66cc, true);
+    upgradeHumanoidFaceV152(djRobot,       0x00ffaa, false);
+    divas.forEach((d) => upgradeHumanoidFaceV152(d, 0xf472b6, true));
+
+    // Diversify every robot's suit color + upgrade blocky shoes to real articulated humanoid feet!
+    applyIndividualStyleAndFeetV152(leadGuitarist, 0xb91c1c, 0x111827, 0x38bdf8); // Crimson metallic rocker
+    applyIndividualStyleAndFeetV152(bassGuitarist, 0x1d4ed8, 0x0f172a, 0xa855f7); // Deep cobalt chrome
+    applyIndividualStyleAndFeetV152(drummer,       0x334155, 0x0f172a, 0xf59e0b); // Gunmetal titanium & gold
+    applyIndividualStyleAndFeetV152(singer,        0xf1f5f9, 0x0f172a, 0x00ffd5); // Satin pearl tux & cyan
+    applyIndividualStyleAndFeetV152(coSoloist,     0xf4a2b8, 0x1f2937, 0xfde68a); // Rose-gold champagne
+    applyIndividualStyleAndFeetV152(djRobot,       0x111827, 0x052e16, 0x10b981); // Stealth matte black & neon emerald
+    const divaColors = [0xd946ef, 0x8b5cf6, 0x06b6d4];
+    divas.forEach((d, i) => applyIndividualStyleAndFeetV152(d, divaColors[i % 3], 0x1e1b4b, divaColors[i % 3]));
+    attachVisibleHandheldMicV152(singer, 0x00ffd5);
+
+    const floorLiftsV152 = createFloorLiftPlayersV152(scene, mats);
+    applyIndividualStyleAndFeetV152(floorLiftsV152.keysBot, 0x0284c7, 0x0f172a, 0x38bdf8); // Sapphire synthist
+    applyIndividualStyleAndFeetV152(floorLiftsV152.saxBot,  0xb45309, 0x1c1917, 0xfbbf24); // Burnished bronze saxophonist
+    const stageEnvV152 = enhanceStageEnvironmentV152(renderer, scene);
+    allRobots.push(floorLiftsV152.keysBot, floorLiftsV152.saxBot);
+
+    const btnLifts = document.getElementById('btn-lifts');
+    if (btnLifts) {
+      btnLifts.addEventListener('click', () => {
+        const up = floorLiftsV152.toggleForce();
+        btnLifts.classList.toggle('active', up);
+        btnLifts.textContent = up ? '⬆ Lifts: UP' : '⬆ Lifts: AUTO';
+      });
+    }
 
     // Click-any-robot 3D camera focus
     const raycaster = new THREE.Raycaster(), mouseNDC = new THREE.Vector2();
@@ -814,7 +863,7 @@
               activeViseme = visList[Math.floor(t * 4.5) % visList.length];
             }
           } else {
-            const v = computeVocalVisemeV13(freqMid, freqSide, audioCtx.sampleRate, anMidVoc.fftSize, vocalGainBoost);
+            const v = computeVocalVisemeV13(freqMain, freqMid, freqSide, audioCtx.sampleRate, anMidVoc.fftSize, vocalGainBoost, t);
             vocalScore = v.vocalScore; leadVoice = v.leadVoice; duetVoice = v.duetVoice; bgVoice = v.bgVoice; activeViseme = v.viseme;
           }
         } else {
@@ -929,32 +978,37 @@
         if (bot.holoSmile) bot.holoSmile.haloMat.opacity = 0.28 + Math.sin(t * 3.0 + bi) * 0.08;
       });
 
-      // 4) SINGERS (VOX-04, DUET-05, DIVA-1..3) — 6-VISEME VOCALS-ONLY LIP-SYNC & PROPER MIC GRIP!
+      // 4) SINGERS (VOX-04, DUET-05, DIVA-1..3) — FIXED FULL-MIX 6-VISEME LIP-SYNC & PROPER MIC GRIP!
       singer.head.rotation.y = Math.sin(t * 0.9) * 0.14;
       singer.head.rotation.x = -0.04 - leadVoice * 0.11;
       solveIKArmV13(singer.playerRightArm, new THREE.Vector3(-0.55, 1.54, 2.44), poleRight);
       solveIKArmV13(singer.playerLeftArm, new THREE.Vector3(-0.08, 1.38 + leadVoice * 0.28, 2.30), poleLeft);
       setHandCurlV13(singer.playerRightArm.handObj, 0.96, 0.02);
       setHandCurlV13(singer.playerLeftArm.handObj, 0.25 + leadVoice * 0.42, 0.08);
-      updateSingerVisemeV13(singer, leadVoice, activeViseme, t);
+      applyExpressiveLipSyncV152(singer, leadVoice, activeViseme, t);
 
       coSoloist.head.rotation.y = Math.sin(t * 1.0 + 1.5) * 0.16;
       const duetMicY = duetVoice > 0.05 ? 1.58 : 1.38;
       solveIKArmV13(coSoloist.playerRightArm, new THREE.Vector3(0.80, duetMicY, 2.24), poleRight);
       solveIKArmV13(coSoloist.playerLeftArm, new THREE.Vector3(1.26, 1.22 + duetVoice * 0.26, 2.18), poleLeft);
       setHandCurlV13(coSoloist.playerRightArm.handObj, 0.95, 0.02);
-      updateSingerVisemeV13(coSoloist, duetVoice, activeViseme, t + 0.3);
+      applyExpressiveLipSyncV152(coSoloist, duetVoice, activeViseme, t + 0.3);
 
-      hudVox.textContent = vocalScore > 0.12 ? `VOCAL [${activeViseme}]` : 'INSTRUMENTAL [REST]';
+      hudVox.textContent = vocalScore > 0.08 ? `VOCAL [${activeViseme}]` : 'INSTRUMENTAL [REST]';
 
+      enhanceHumanoidDancersV152(divas, t, bass, mid);
       divas.forEach((d, di) => {
         const ph = t * 3.1 + d.dancePhase;
         const divaMicY = bgVoice > 0.05 ? (d.root.position.y + 1.48) : (d.root.position.y + 1.30);
         solveIKArmV13(d.playerRightArm, new THREE.Vector3(d.root.position.x - 0.10, divaMicY, d.root.position.z + 0.28), poleRight);
         solveIKArmV13(d.playerLeftArm, new THREE.Vector3(d.root.position.x + 0.30, d.root.position.y + 1.18 + Math.sin(ph) * 0.16, d.root.position.z + 0.22), poleLeft);
         setHandCurlV13(d.playerRightArm.handObj, 0.95, 0.02);
-        updateSingerVisemeV13(d, bgVoice, activeViseme, t + di * 0.25);
+        applyExpressiveLipSyncV152(d, bgVoice, activeViseme, t + di * 0.25);
       });
+
+      // 4B) RB v15.2 FLOOR-LIFT PLAYERS (KEYS-07 & SAX-08) + SOUND-REACTIVE STAGE REFLECTIONS!
+      floorLiftsV152.update(t, mid, high, bass, isPlaying || ytPlaying, poleLeft, poleRight);
+      stageEnvV152.update(t, bass, mid, high);
 
       // 5) ATMOSPHERE, QUANTUM BACKDROP & CAMERA DIRECTOR
       atmosphere.update(t, bass, mid, high, freqMain, currentConcertModeId);

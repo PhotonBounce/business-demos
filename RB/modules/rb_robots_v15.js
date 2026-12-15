@@ -687,7 +687,7 @@ export function solveNoteAccurateFretHandV15(arm, guitar, chord, poleDir) {
     const sIdx = Math.max(0, Math.min(guitar.strings.length - 1, cf.s || 0));
     const fx = guitar.fretPositions[fIdx] + 0.012; // Mid-fret pad contact just behind fret wire!
     const sy = guitar.strings[sIdx].y;
-    const sz = cf.pressed ? 0.032 : 0.058;
+    const sz = cf.pressed ? 0.044 : 0.068;
 
     _v15FTgtW.set(fx, sy, sz).applyMatrix4(guitar.group.matrixWorld);
     _v15HLoc.copy(_v15FTgtW);
@@ -721,7 +721,7 @@ const _v15StrumW = new THREE.Vector3();
 export function solveNoteAccurateStrumHandV15(arm, guitar, targetStringIdx, pluckSweep, poleDir) {
   const sIdx = Math.max(0, Math.min(guitar.strings.length - 1, targetStringIdx || 0));
   const targetY = guitar.strings[sIdx].y + pluckSweep;
-  guitar.strumAnchor.position.set(-0.08, targetY, 0.058);
+  guitar.strumAnchor.position.set(-0.06, targetY, 0.115); // v15.2: clear of guitar body so palm never clips, pick touches strings!
   guitar.group.updateWorldMatrix(true, false);
   guitar.strumAnchor.getWorldPosition(_v15StrumW);
   solveIKArmV14(arm, _v15StrumW, poleDir);
