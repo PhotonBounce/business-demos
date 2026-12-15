@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="icon" href="data:," />
-  <title>RB v11.0 OPTIMUS MASTER — Tesla Optimus Humanoid Band · 4-Finger Guitar Chords · MP3/M4A &amp; YouTube Player · 6 Concert Modes · 18 Cameras</title>
+  <title>RB v12.0 PHOTONBOUNCE HUMANOID MASTER — Original Organic Ergonomic Band · Human-Accurate Chord IK · Vocals-Only Lip-Sync · Holographic Smiles · 18 Cameras</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -176,7 +176,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v11.0 OPTIMUS</b></div>
+    <div class="pill">RB <b>v12.0 PHOTONBOUNCE</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -253,16 +253,17 @@
     import * as THREE from './vendor/three.module.min.js';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import {
-      makeGlowMatV11, createPaletteMaterialsV11, CHORD_LIBRARY_V11, setHandCurlV11, solveIKArmV11,
-      attachDrumstickGripV11, solveStickTipIKV11, createOptimusRobotV11,
-      createOptimusGuitarV11, applyChordToGuitarV11, createRishadKitV11, createArenaAtmosphereV11
-    } from './modules/rb_robots_v11.js';
+      makeGlowMatV12, createPaletteMaterialsV12, CHORD_LIBRARY_V12, setHandCurlV12, solveIKArmV12,
+      solveFretHandV12, solveStrumHandV12, attachGuitarPickV12,
+      attachDrumstickGripV12, solveStickTipIKV12, createPhotonHumanoidV12, updateSingerVocalMouthV12,
+      createOrganicGuitarV12, applyChordToGuitarV12, createRishadKitV12, createArenaAtmosphereV12
+    } from './modules/rb_robots_v12.js';
     import {
       CONCERT_MODES_V11, getConcertModeV11, createConcertEnvMapV11, buildProceduralStageV11
     } from './modules/rb_stage_themes_v11.js';
     import {
-      CONCERT_CAMS_V11, createConcertDirectorV11, computeVocalIsolationV11
-    } from './modules/rb_audio_cam_v11.js';
+      CONCERT_CAMS_V12, createConcertDirectorV12, computeVocalIsolationV12
+    } from './modules/rb_audio_cam_v12.js';
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
@@ -300,7 +301,7 @@
     scene.fog = new THREE.FogExp2(0x101636, 0.017);
 
     const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 150);
-    camera.position.copy(CONCERT_CAMS_V11.wide.pos);
+    camera.position.copy(CONCERT_CAMS_V12.wide.pos);
 
     const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'high-performance', alpha: false });
     let highQuality = !isMobile;
@@ -316,8 +317,8 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 1.2; controls.maxDistance = 26.0;
-    controls.target.copy(CONCERT_CAMS_V11.wide.look);
+    controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 0.65; controls.maxDistance = 26.0;
+    controls.target.copy(CONCERT_CAMS_V12.wide.look);
     let userOrbitUntil = 0;
     controls.addEventListener('start', () => { userOrbitUntil = performance.now() + 9000; });
 
@@ -334,47 +335,51 @@
     rimAmber.position.set(0, 4.8, -4.8); scene.add(rimAmber);
     const lights = { spotCyan, spotMagenta, rimAmber };
 
-    const mats = createPaletteMaterialsV11();
+    const mats = createPaletteMaterialsV12();
     const stage = buildProceduralStageV11(scene);
     const qBackdrop = createQuantumStageBackdrop(scene);
-    const atmosphere = createArenaAtmosphereV11(scene);
+    const atmosphere = createArenaAtmosphereV12(scene);
     let currentQSeed = null;
 
-    // ================= 8 TESLA OPTIMUS HUMANOID BAND MEMBERS =================
-    const leadGuitarist = createOptimusRobotV11(scene, mats, {
-      name: 'LEAD-01', style: 'rocker', pos: [-2.65, 0.0, 1.15], rotY: 0.22, accentHex: 0x00e5ff, scale: 1.02
+    // ================= 8 PHOTONBOUNCE ORIGINAL ORGANIC HUMANOID BAND MEMBERS =================
+    const leadGuitarist = createPhotonHumanoidV12(scene, mats, {
+      name: 'LEAD-01', style: 'rocker', pos: [-2.65, 0.0, 1.15], rotY: 0.22, accentHex: 0x00e5ff, scale: 1.02, isSinger: false
     });
-    const leadGuitar = createOptimusGuitarV11(leadGuitarist.torso, mats, { isBass: false, bodyHex: 0x0b3a66, trimHex: 0x00e5ff });
+    const leadGuitar = createOrganicGuitarV12(leadGuitarist.torso, mats, { isBass: false, bodyHex: 0x0b3a66, trimHex: 0x00e5ff });
+    attachGuitarPickV12(leadGuitarist.playerRightArm, 0x00e5ff);
 
-    const bassGuitarist = createOptimusRobotV11(scene, mats, {
-      name: 'BASS-02', style: 'titan_bass', pos: [2.85, 0.0, 1.05], rotY: -0.26, accentHex: 0x9b5cff, scale: 1.05
+    const bassGuitarist = createPhotonHumanoidV12(scene, mats, {
+      name: 'BASS-02', style: 'titan_bass', pos: [2.85, 0.0, 1.05], rotY: -0.26, accentHex: 0x9b5cff, scale: 1.05, isSinger: false
     });
-    const bassGuitar = createOptimusGuitarV11(bassGuitarist.torso, mats, { isBass: true, bodyHex: 0x2b124d, trimHex: 0xb76eff });
+    const bassGuitar = createOrganicGuitarV12(bassGuitarist.torso, mats, { isBass: true, bodyHex: 0x2b124d, trimHex: 0xb76eff });
+    attachGuitarPickV12(bassGuitarist.playerRightArm, 0xb76eff);
 
     const drumBase = new THREE.Vector3(0, 0.45, -1.85);
-    const rishadKit = createRishadKitV11(scene, mats, drumBase);
-    const drummer = createOptimusRobotV11(scene, mats, {
-      name: 'RISHAD-03', style: 'rishad', pos: [0, 0.60, -2.48], rotY: 0, accentHex: 0xffb830, scale: 1.05, isSinger: false
+    const rishadKit = createRishadKitV12(scene, mats, drumBase);
+    const drummer = createPhotonHumanoidV12(scene, mats, {
+      name: 'RISHAD-03', style: 'rishad', pos: [0, 0.48, -2.52], rotY: 0, accentHex: 0xffb830, scale: 1.04, isSinger: false, seated: true
     });
-    attachDrumstickGripV11(drummer.playerLeftArm, 0xffaa22);
-    attachDrumstickGripV11(drummer.playerRightArm, 0xffaa22);
+    attachDrumstickGripV12(drummer.playerLeftArm, 0xffaa22);
+    attachDrumstickGripV12(drummer.playerRightArm, 0xffaa22);
 
-    const singer = createOptimusRobotV11(scene, mats, {
+    const singer = createPhotonHumanoidV12(scene, mats, {
       name: 'VOX-04', style: 'frontman', pos: [-0.55, 0.0, 2.05], rotY: 0.06, accentHex: 0x00ffd5, scale: 1.02, isSinger: true
     });
     const micGroup = new THREE.Group(); micGroup.position.set(-0.55, 0, 2.52);
     const micPole = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 1.60, 12), mats.brightChrome);
     micPole.position.y = 0.80; micGroup.add(micPole);
-    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.050, 16, 14), makeGlowMatV11(0x00ffd5, 1.5));
-    micHead.position.set(0, 1.62, -0.08); micGroup.add(micHead);
+    const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 14), makeGlowMatV12(0x00ffd5, 1.5));
+    micHead.position.set(0, 1.64, -0.09); micGroup.add(micHead);
     scene.add(micGroup);
 
-    const coSoloist = createOptimusRobotV11(scene, mats, {
+    const coSoloist = createPhotonHumanoidV12(scene, mats, {
       name: 'DUET-05', style: 'duet_proto', pos: [0.85, 0.0, 2.00], rotY: -0.10, accentHex: 0xff4fd8, scale: 0.98, isSinger: true, feminine: true
     });
-    const duetMic = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.011, 0.18, 10), mats.brightChrome);
-    duetMic.position.set(0, -0.06, 0.06); duetMic.rotation.x = 0.5;
-    coSoloist.playerRightArm.handPivot.add(duetMic);
+    const duetMicGrp = new THREE.Group(); duetMicGrp.position.set(0, -0.068, 0.036); duetMicGrp.rotation.x = 0.45;
+    duetMicGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.011, 0.17, 12), mats.brightChrome));
+    const duetMicCap = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 12), makeGlowMatV12(0xff4fd8, 1.4));
+    duetMicCap.position.y = 0.095; duetMicGrp.add(duetMicCap);
+    coSoloist.playerRightArm.handPivot.add(duetMicGrp);
 
     const divaRiser = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.22, 1.45), mats.darkAlloy);
     divaRiser.position.set(-4.65, 0.11, 0.50); scene.add(divaRiser);
@@ -383,28 +388,25 @@
       { name: 'DIVA-2', style: 'diva_cyber', pos: [-4.65, 0.22, 0.68], hex: 0x38bdf8, phase: 0.8 },
       { name: 'DIVA-3', style: 'diva_prism', pos: [-3.80, 0.22, 0.38], hex: 0xfacc15, phase: 1.6 }
     ].map((ds) => {
-      const d = createOptimusRobotV11(scene, mats, {
-        name: ds.name, style: ds.style, pos: ds.pos, rotY: 0.38, accentHex: ds.hex, scale: 0.92, isSinger: true, feminine: true
+      const d = createPhotonHumanoidV12(scene, mats, {
+        name: ds.name, style: ds.style, pos: ds.pos, rotY: 0.38, accentHex: ds.hex, scale: 0.94, isSinger: true, feminine: true
       });
       d.dancePhase = ds.phase;
-      const dMic = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.010, 0.16, 10), mats.brightChrome);
-      dMic.position.set(0, -0.05, 0.06); dMic.rotation.x = 0.5;
-      d.playerRightArm.handPivot.add(dMic);
+      const dMicGrp = new THREE.Group(); dMicGrp.position.set(0, -0.062, 0.034); dMicGrp.rotation.x = 0.45;
+      dMicGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.010, 0.16, 12), mats.brightChrome));
+      const dCap = new THREE.Mesh(new THREE.SphereGeometry(0.023, 12, 10), makeGlowMatV12(ds.hex, 1.3));
+      dCap.position.y = 0.088; dMicGrp.add(dCap);
+      d.playerRightArm.handPivot.add(dMicGrp);
       return d;
     });
 
     const allRobots = [leadGuitarist, bassGuitarist, drummer, singer, coSoloist, ...divas];
 
-    // Strict non-singer mouth guard
-    [leadGuitarist, bassGuitarist, drummer].forEach((bot) => {
-      bot.mouthBars.forEach((mb) => { mb.scale.y = 0.10; mb.material.emissiveIntensity = 0.02; });
-    });
-
-    // Click-any-robot 3D camera focus (Fleet Improvement #7!)
+    // Click-any-robot 3D camera focus
     const raycaster = new THREE.Raycaster(), mouseNDC = new THREE.Vector2();
     const robotCamMap = {
       'LEAD-01': 'fret_macro', 'BASS-02': 'bass_close', 'RISHAD-03': 'drums_close',
-      'VOX-04': 'optimus_face', 'DUET-05': 'duet_close',
+      'VOX-04': 'singer_face', 'DUET-05': 'duet_close',
       'DIVA-1': 'divas_close', 'DIVA-2': 'divas_close', 'DIVA-3': 'divas_close'
     };
     let pointerDownPos = { x: 0, y: 0 };
@@ -461,8 +463,9 @@
     ];
     let trackIdx = 0, vocalGainBoost = 1.15;
     let audioCtx = null, eqLow = null, eqMid = null, eqHigh = null, masterGain = null;
-    let anMain = null, anMidVoc = null, anSideVoc = null;
+    let anMain = null, anMidVoc = null, anSideVoc = null, vocalBus = null, anDirectVocal = null;
     let htmlAudio = null, mediaSrc = null, synthTimer = null, synthStartCtx = 0, synthElapsed = 0;
+    let synthVocalActive = false, synthVowelF2 = 0.5;
     let isPlaying = false;
 
     function ensureAudioGraph() {
@@ -476,6 +479,11 @@
       anMain = audioCtx.createAnalyser(); anMain.fftSize = 1024; anMain.smoothingTimeConstant = 0.72;
       anMidVoc = audioCtx.createAnalyser(); anMidVoc.fftSize = 1024; anMidVoc.smoothingTimeConstant = 0.65;
       anSideVoc = audioCtx.createAnalyser(); anSideVoc.fftSize = 1024; anSideVoc.smoothingTimeConstant = 0.65;
+      // Dedicated ISOLATED vocal-only bus for built-in synth tracks (zero drum/guitar bleed!)
+      vocalBus = audioCtx.createGain(); vocalBus.gain.value = 1.0;
+      anDirectVocal = audioCtx.createAnalyser(); anDirectVocal.fftSize = 512; anDirectVocal.smoothingTimeConstant = 0.55;
+      vocalBus.connect(anDirectVocal);
+      vocalBus.connect(eqLow);
 
       const splitter = audioCtx.createChannelSplitter(2);
       const midSum = audioCtx.createGain(); midSum.gain.value = 0.5;
@@ -494,7 +502,7 @@
       htmlAudio.addEventListener('ended', () => { loadTrack(trackIdx + 1, true); });
     }
 
-    function stopSynth() { if (synthTimer) { clearInterval(synthTimer); synthTimer = null; } }
+    function stopSynth() { if (synthTimer) { clearInterval(synthTimer); synthTimer = null; } synthVocalActive = false; }
     function startSynthLoop(synMode) {
       stopSynth(); ensureAudioGraph();
       let step = 0;
@@ -502,17 +510,38 @@
       const runBeat = () => {
         if (!isPlaying || !audioCtx) return;
         const now = audioCtx.currentTime;
+        // 1) Instrumental guitar/bass voice -> routed ONLY to eqLow (NEVER to vocalBus!)
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = synMode === 'guitar' ? 'sawtooth' : 'triangle';
         osc.frequency.setValueAtTime(scale[step % scale.length] * (synMode === 'drums' ? 0.5 : 1), now);
-        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-        osc.connect(g); g.connect(eqLow); osc.start(now); osc.stop(now + 0.35);
-        // Kick pulse
+        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+        osc.connect(g); g.connect(eqLow); osc.start(now); osc.stop(now + 0.34);
+        // 2) Kick pulse -> routed ONLY to eqLow (NEVER to vocalBus!)
         if (step % 2 === 0) {
           const ko = audioCtx.createOscillator(), kg = audioCtx.createGain();
           ko.frequency.setValueAtTime(125, now); ko.frequency.exponentialRampToValueAtTime(38, now + 0.14);
           kg.gain.setValueAtTime(0.28, now); kg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           ko.connect(kg); kg.connect(eqLow); ko.start(now); ko.stop(now + 0.18);
+        }
+        // 3) Dedicated Vocal Formant Phrase -> ONLY on synMode==='vocal' during singing bars (bars 0..5 sing, bars 6..7 instrumental break!)
+        const isVocalPhrase = (synMode === 'vocal') && ((step % 16) < 10) && ((step % 4) !== 3);
+        synthVocalActive = isVocalPhrase;
+        if (isVocalPhrase && vocalBus) {
+          const vOsc = audioCtx.createOscillator();
+          const vFormant = audioCtx.createBiquadFilter();
+          const vGain = audioCtx.createGain();
+          const vowels = [0.25, 0.72, 0.45, 0.88, 0.35, 0.62];
+          synthVowelF2 = vowels[step % vowels.length];
+          vOsc.type = 'sawtooth';
+          vOsc.frequency.setValueAtTime(scale[(step + 2) % scale.length] * 1.5, now);
+          vFormant.type = 'bandpass';
+          vFormant.frequency.setValueAtTime(650 + synthVowelF2 * 1650, now);
+          vFormant.Q.value = 4.5;
+          vGain.gain.setValueAtTime(0.001, now);
+          vGain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+          vGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          vOsc.connect(vFormant); vFormant.connect(vGain); vGain.connect(vocalBus);
+          vOsc.start(now); vOsc.stop(now + 0.31);
         }
         step++;
       };
@@ -687,11 +716,11 @@
     });
 
     // ================= 18-CAMERA DIRECT-SELECT DROPDOWN =================
-    const director = createConcertDirectorV11();
+    const director = createConcertDirectorV12();
     function refreshCamMenu() {
       camMenu.innerHTML = '';
       const curMode = director.getMode();
-      const entries = [['auto', '✨ Auto Director (All 18)']].concat(Object.entries(CONCERT_CAMS_V11).map(([k, v]) => [k, v.label]));
+      const entries = [['auto', '✨ Auto Director (All 18)']].concat(Object.entries(CONCERT_CAMS_V12).map(([k, v]) => [k, v.label]));
       entries.forEach(([key, label]) => {
         const b = document.createElement('button');
         b.className = 'cam-item' + (curMode === key ? ' active' : '');
@@ -720,14 +749,13 @@
     loadTrack(0, false);
 
     // ================= MAIN REAL-TIME ANIMATION LOOP =================
-    const freqMain = new Uint8Array(512), freqMid = new Uint8Array(512), freqSide = new Uint8Array(512);
+    const freqMain = new Uint8Array(512), freqMid = new Uint8Array(512), freqSide = new Uint8Array(512), freqDirectVoc = new Uint8Array(256);
     const camGoalPos = new THREE.Vector3(), camGoalLook = new THREE.Vector3();
-    const tmpFretW = new THREE.Vector3(), tmpStrumW = new THREE.Vector3();
-    const tmpBFretW = new THREE.Vector3(), tmpBStrumW = new THREE.Vector3();
-    const poleLeft = new THREE.Vector3(0.4, -0.8, -0.5);
-    const poleRight = new THREE.Vector3(-0.4, -0.8, -0.5);
+    const poleLeft = new THREE.Vector3(0.45, -0.85, -0.42);
+    const poleRight = new THREE.Vector3(-0.45, -0.85, -0.42);
     const clock = new THREE.Clock();
     let lastChordIdx = -1;
+    let qaOverride = { chordIdx: null, forceVocal: null };
 
     function fmtTime(s) {
       const m = Math.floor(s / 60), r = Math.floor(s % 60);
@@ -743,9 +771,10 @@
       let bass = 0.25 + Math.abs(Math.sin(t * 2.8)) * 0.28;
       let mid  = 0.22 + Math.abs(Math.sin(t * 3.7 + 1.1)) * 0.26;
       let high = 0.18 + Math.abs(Math.cos(t * 5.2)) * 0.22;
-      let leadVoice = 0, duetVoice = 0, vocalScore = 0;
+      let leadVoice = 0, duetVoice = 0, bgVoice = 0, vocalScore = 0, vowelF2 = 0.5;
 
       if (anMain && (isPlaying || ytPlaying)) {
+        const curTr = playlist[trackIdx];
         if (!ytMode) {
           anMain.getByteFrequencyData(freqMain);
           anMidVoc.getByteFrequencyData(freqMid);
@@ -757,103 +786,129 @@
           bass = Math.min(1, (bSum / (11 * 255)) * 1.45);
           mid  = Math.min(1, (mSum / (48 * 255)) * 1.55);
           high = Math.min(1, (hSum / (100 * 255)) * 1.65);
-          const v = computeVocalIsolationV11(freqMid, freqSide, audioCtx.sampleRate, anMidVoc.fftSize, vocalGainBoost);
-          vocalScore = v.vocalScore; leadVoice = v.leadVoice; duetVoice = v.duetVoice;
+
+          if (curTr && curTr.type === 'synth' && anDirectVocal) {
+            // STRICT ISOLATED VOCAL BUS for built-in synth tracks (0.00 during guitar/drum tracks & instrumental breaks!)
+            anDirectVocal.getByteFrequencyData(freqDirectVoc);
+            let dvSum = 0;
+            for (let i = 2; i < 80; i++) dvSum += freqDirectVoc[i];
+            const dv = Math.min(1, (dvSum / (78 * 255)) * 3.2 * vocalGainBoost);
+            if (synthVocalActive && dv > 0.08) {
+              vocalScore = dv;
+              leadVoice = dv;
+              duetVoice = Math.sin(t * 0.7) < 0.2 ? dv * 0.92 : dv * 0.35;
+              bgVoice = dv > 0.22 ? dv * 0.80 : 0;
+              vowelF2 = synthVowelF2;
+            }
+          } else {
+            // STRICT VOCALS-ONLY ISOLATION for MP3/M4A (center-channel + formant peakiness + anti-drum/guitar rejection!)
+            const v = computeVocalIsolationV12(freqMid, freqSide, audioCtx.sampleRate, anMidVoc.fftSize, vocalGainBoost);
+            vocalScore = v.vocalScore; leadVoice = v.leadVoice; duetVoice = v.duetVoice; bgVoice = v.bgVoice; vowelF2 = v.vowelF2;
+          }
         } else {
-          // Reactive simulated spectrum when YouTube iframe audio plays
+          // YouTube iframe audio: phrase-gated vocal windows with clean instrumental rest bars (mouths CLOSED on rest bars!)
           bass = 0.35 + Math.abs(Math.sin(t * 3.8)) * 0.55;
           mid  = 0.30 + Math.abs(Math.sin(t * 5.1 + 0.7)) * 0.50;
           high = 0.28 + Math.abs(Math.cos(t * 7.4)) * 0.45;
-          vocalScore = 0.25 + Math.max(0, Math.sin(t * 2.1)) * 0.55;
-          leadVoice = Math.sin(t * 0.6) > 0 ? vocalScore : vocalScore * 0.3;
-          duetVoice = Math.sin(t * 0.6) <= 0 ? vocalScore : vocalScore * 0.3;
+          const phraseGate = Math.sin(t * 0.55) > -0.15 ? 1.0 : 0.0;
+          vocalScore = phraseGate * Math.max(0, Math.sin(t * 3.4) * 0.65 + 0.25);
+          leadVoice = Math.sin(t * 0.45) > 0 ? vocalScore : vocalScore * 0.25;
+          duetVoice = Math.sin(t * 0.45) <= 0 ? vocalScore : vocalScore * 0.25;
+          bgVoice = vocalScore > 0.35 ? vocalScore * 0.75 : 0;
+          vowelF2 = 0.5 + Math.sin(t * 4.2) * 0.4;
         }
       }
 
-      // 1) REAL 4-FINGER CHORD PROGRESSION ON LEFT-FACING GUITARS!
-      const chordIdx = Math.floor(t * 0.45) % CHORD_LIBRARY_V11.length;
-      const activeChord = CHORD_LIBRARY_V11[chordIdx];
+      // QA deterministic override (for verifying both Vocal-Active & Instrumental-Mouth-Closed proofs)
+      if (qaOverride.forceVocal !== null) {
+        vocalScore = qaOverride.forceVocal;
+        leadVoice  = qaOverride.forceVocal;
+        duetVoice  = qaOverride.forceVocal;
+        bgVoice    = qaOverride.forceVocal;
+        vowelF2    = 0.62;
+      }
+
+      // 1) HUMAN-ACCURATE PER-CHORD FRETBOARD FINGER IK & STRUMMING!
+      const chordIdx = qaOverride.chordIdx !== null ? qaOverride.chordIdx : (Math.floor(t * 0.45) % CHORD_LIBRARY_V12.length);
+      const activeChord = CHORD_LIBRARY_V12[chordIdx];
+      const bassChord   = CHORD_LIBRARY_V12[(chordIdx + 2) % CHORD_LIBRARY_V12.length];
       if (chordIdx !== lastChordIdx) {
         lastChordIdx = chordIdx;
         hudChord.textContent = `${activeChord.name} (Fret ${activeChord.baseFret})`;
       }
-      applyChordToGuitarV11(leadGuitar, activeChord, mid);
-      applyChordToGuitarV11(bassGuitar, CHORD_LIBRARY_V11[(chordIdx + 2) % CHORD_LIBRARY_V11.length], bass);
+      applyChordToGuitarV12(leadGuitar, activeChord, mid);
+      applyChordToGuitarV12(bassGuitar, bassChord, bass);
 
-      // Lead Guitarist (playerLeftArm on +X fretboard with exact 4-finger chord voicing; playerRightArm strumming -X bridge!)
-      leadGuitarist.torso.rotation.y = Math.sin(t * 1.4) * 0.14;
-      leadGuitarist.torso.position.y = leadGuitarist.torsoBaseY + Math.sin(t * 3.6) * 0.025 * (0.5 + bass);
-      leadGuitarist.head.rotation.x = Math.sin(t * 3.6) * 0.12;
-      leadGuitar.fretAnchor.getWorldPosition(tmpFretW);
-      leadGuitar.strumAnchor.getWorldPosition(tmpStrumW);
-      tmpStrumW.y += Math.sin(t * 11.5) * (0.04 + mid * 0.07);
-      solveIKArmV11(leadGuitarist.playerLeftArm, tmpFretW, poleLeft);
-      solveIKArmV11(leadGuitarist.playerRightArm, tmpStrumW, poleRight);
-      setHandCurlV11(leadGuitarist.playerLeftArm.handObj, 0.85, 0.08, activeChord);
-      setHandCurlV11(leadGuitarist.playerRightArm.handObj, 0.92, 0.02);
+      // Lead Guitarist (LEFT hand exact per-chord finger IK on +X fretboard; RIGHT hand pick-strumming -X bridge; holographic smile ONLY!)
+      leadGuitarist.torso.rotation.y = Math.sin(t * 1.4) * 0.12;
+      leadGuitarist.torso.position.y = leadGuitarist.torsoBaseY + Math.sin(t * 3.6) * 0.022 * (0.5 + bass);
+      leadGuitarist.head.rotation.x = Math.sin(t * 3.6) * 0.10;
+      solveFretHandV12(leadGuitarist.playerLeftArm, leadGuitar, activeChord, poleLeft);
+      solveStrumHandV12(leadGuitarist.playerRightArm, leadGuitar, Math.sin(t * 11.5) * (0.032 + mid * 0.055), poleRight);
 
-      // Bassist (playerLeftArm on +X bass neck, playerRightArm plucking -X bridge!)
-      bassGuitarist.torso.rotation.y = -Math.sin(t * 1.2) * 0.14;
-      bassGuitarist.torso.position.y = bassGuitarist.torsoBaseY + Math.sin(t * 2.8 + 1) * 0.03 * (0.5 + bass);
-      bassGuitar.fretAnchor.getWorldPosition(tmpBFretW);
-      bassGuitar.strumAnchor.getWorldPosition(tmpBStrumW);
-      tmpBStrumW.y += Math.sin(t * 7.2) * (0.03 + bass * 0.06);
-      solveIKArmV11(bassGuitarist.playerLeftArm, tmpBFretW, poleLeft);
-      solveIKArmV11(bassGuitarist.playerRightArm, tmpBStrumW, poleRight);
-      setHandCurlV11(bassGuitarist.playerLeftArm.handObj, 0.86, 0.10, CHORD_LIBRARY_V11[(chordIdx + 2) % CHORD_LIBRARY_V11.length]);
-      setHandCurlV11(bassGuitarist.playerRightArm.handObj, 0.72, 0.06);
+      // Bassist (LEFT hand exact finger IK on +X bass neck; RIGHT hand plucking -X bridge; holographic smile ONLY!)
+      bassGuitarist.torso.rotation.y = -Math.sin(t * 1.2) * 0.12;
+      bassGuitarist.torso.position.y = bassGuitarist.torsoBaseY + Math.sin(t * 2.8 + 1) * 0.025 * (0.5 + bass);
+      solveFretHandV12(bassGuitarist.playerLeftArm, bassGuitar, bassChord, poleLeft);
+      solveStrumHandV12(bassGuitarist.playerRightArm, bassGuitar, Math.sin(t * 7.2) * (0.026 + bass * 0.045), poleRight);
 
-      // 2) RISHAD 45PC DRUMMER + CYMBAL WOBBLE PHYSICS!
+      // 2) RISHAD 45PC SEATED DRUMMER + STICK-TIP IK + ANKLE PEDAL PUMPING + HOLOGRAPHIC SMILE ONLY!
       const drumBeat = Math.sin(t * 7.6);
       const leftLift = Math.max(0, drumBeat) * (0.14 + bass * 0.16);
       const rightLift = Math.max(0, -drumBeat) * (0.14 + high * 0.18);
       const rTgt = (high > 0.55) ? rishadKit.cymbals[Math.floor(t * 2) % rishadKit.cymbals.length].worldTarget : rishadKit.rackToms[Math.floor(t * 1.5) % rishadKit.rackToms.length].worldTarget;
-      solveStickTipIKV11(drummer.playerLeftArm, rishadKit.snareTarget, poleLeft, leftLift);
-      solveStickTipIKV11(drummer.playerRightArm, rTgt, poleRight, rightLift);
-      rishadKit.pedals.forEach((p, pi) => { p.rotation.x = Math.max(0, Math.sin(t * 7.6 + pi * 1.4)) * (0.28 + bass * 0.25); });
+      solveStickTipIKV12(drummer.playerLeftArm, rishadKit.snareTarget, poleLeft, leftLift);
+      solveStickTipIKV12(drummer.playerRightArm, rTgt, poleRight, rightLift);
+      const kickPump = Math.max(0, Math.sin(t * 7.6)) * (0.28 + bass * 0.25);
+      const hatPump  = Math.max(0, Math.sin(t * 7.6 + 1.4)) * (0.22 + high * 0.20);
+      if (drummer.rightLeg.ankle) drummer.rightLeg.ankle.rotation.x = kickPump;
+      if (drummer.leftLeg.ankle)  drummer.leftLeg.ankle.rotation.x  = hatPump;
+      rishadKit.pedals.forEach((p, pi) => { p.rotation.x = pi === 1 ? kickPump : hatPump; });
       rishadKit.cymbals.forEach((cym, ci) => {
         if (high > 0.52 && (ci === Math.floor(t * 2) % rishadKit.cymbals.length)) cym.wobble = 0.22;
         cym.wobble *= 0.92;
         cym.mesh.rotation.z = cym.baseRz + Math.sin(t * 24 + ci) * cym.wobble;
       });
 
-      // 3) OPTIMUS SINGERS (VOX-04 & DUET-05) — Natural Breath, Weight Shift & Dual-Voice Lip-Sync!
-      singer.torso.position.y = singer.torsoBaseY + Math.sin(t * 2.2) * 0.022;
-      singer.torso.rotation.z = Math.sin(t * 1.1) * 0.04;
-      singer.head.rotation.y = Math.sin(t * 0.9) * 0.18;
-      singer.head.rotation.x = -0.05 - leadVoice * 0.14;
-      const sMicPos = new THREE.Vector3(-0.55, 1.52, 2.40);
-      solveIKArmV11(singer.playerRightArm, sMicPos, poleRight);
-      solveIKArmV11(singer.playerLeftArm, new THREE.Vector3(-0.08, 1.38 + leadVoice * 0.32, 2.30), poleLeft);
-      setHandCurlV11(singer.playerRightArm.handObj, 0.92, 0.02);
-      setHandCurlV11(singer.playerLeftArm.handObj, 0.25 + leadVoice * 0.45, 0.08);
-      singer.mouthBars.forEach((mb, i) => {
-        const s = 0.14 + leadVoice * (0.85 + Math.sin(t * 19 + i * 1.3) * 0.35);
-        mb.scale.y = Math.max(0.12, s);
-        mb.material.emissiveIntensity = 0.25 + leadVoice * 2.8;
+      // Gentle holographic smile shimmer on non-singers (NEVER opens/closes or lip-syncs!)
+      [leadGuitarist, bassGuitarist, drummer].forEach((bot, bi) => {
+        if (bot.holoSmile) bot.holoSmile.haloMat.opacity = 0.28 + Math.sin(t * 3.0 + bi) * 0.08;
       });
 
-      coSoloist.torso.position.y = coSoloist.torsoBaseY + Math.sin(t * 2.5 + 1.2) * 0.025;
-      coSoloist.torso.rotation.z = Math.sin(t * 1.3 + 0.8) * 0.05;
-      coSoloist.head.rotation.y = Math.sin(t * 1.0 + 1.5) * 0.20;
-      solveIKArmV11(coSoloist.playerRightArm, new THREE.Vector3(0.78, 1.54 + duetVoice * 0.05, 2.24), poleRight);
-      solveIKArmV11(coSoloist.playerLeftArm, new THREE.Vector3(1.28, 1.22 + duetVoice * 0.28, 2.18), poleLeft);
-      coSoloist.mouthBars.forEach((mb, i) => {
-        const s = 0.14 + duetVoice * (0.85 + Math.sin(t * 21 + i * 1.2) * 0.35);
-        mb.scale.y = Math.max(0.12, s);
-        mb.material.emissiveIntensity = 0.25 + duetVoice * 2.8;
-      });
+      // 3) PHOTONBOUNCE SINGERS (VOX-04 & DUET-05) — Proper Mic Grip & STRICT VOCALS-ONLY MOUTH ARTICULATION!
+      singer.torso.position.y = singer.torsoBaseY + Math.sin(t * 2.2) * 0.020;
+      singer.torso.rotation.z = Math.sin(t * 1.1) * 0.035;
+      singer.head.rotation.y = Math.sin(t * 0.9) * 0.15;
+      singer.head.rotation.x = -0.04 - leadVoice * 0.12;
+      const sMicPos = new THREE.Vector3(-0.55, 1.54, 2.44);
+      solveIKArmV12(singer.playerRightArm, sMicPos, poleRight);
+      solveIKArmV12(singer.playerLeftArm, new THREE.Vector3(-0.08, 1.38 + leadVoice * 0.30, 2.30), poleLeft);
+      setHandCurlV12(singer.playerRightArm.handObj, 0.96, 0.02);
+      setHandCurlV12(singer.playerLeftArm.handObj, 0.25 + leadVoice * 0.42, 0.08);
+      updateSingerVocalMouthV12(singer, leadVoice, vowelF2, t);
 
-      hudVox.textContent = vocalScore > 0.15 ? (leadVoice >= duetVoice ? 'VOX-04 LEAD' : 'DUET-05 CO-SOLO') : 'INSTRUMENTAL';
+      coSoloist.torso.position.y = coSoloist.torsoBaseY + Math.sin(t * 2.5 + 1.2) * 0.022;
+      coSoloist.torso.rotation.z = Math.sin(t * 1.3 + 0.8) * 0.045;
+      coSoloist.head.rotation.y = Math.sin(t * 1.0 + 1.5) * 0.18;
+      // Raise mic cleanly to mouth when singing, lower gracefully during instrumental breaks!
+      const duetMicY = duetVoice > 0.05 ? 1.58 : 1.38;
+      solveIKArmV12(coSoloist.playerRightArm, new THREE.Vector3(0.80, duetMicY, 2.24), poleRight);
+      solveIKArmV12(coSoloist.playerLeftArm, new THREE.Vector3(1.26, 1.22 + duetVoice * 0.26, 2.18), poleLeft);
+      setHandCurlV12(coSoloist.playerRightArm.handObj, 0.95, 0.02);
+      updateSingerVocalMouthV12(coSoloist, duetVoice, 1.0 - vowelF2 * 0.6, t + 0.4);
 
-      // 4) BACKUP DIVAS CHOREOGRAPHY
-      divas.forEach((d) => {
+      hudVox.textContent = vocalScore > 0.12 ? (leadVoice >= duetVoice ? 'VOX-04 LEAD VOCAL' : 'DUET-05 VOCAL') : 'INSTRUMENTAL (MOUTHS CLOSED)';
+
+      // 4) CURVY BACKUP DIVAS CHOREOGRAPHY — Vocals-Only Harmony Mouths & Proper Mic Grip!
+      divas.forEach((d, di) => {
         const ph = t * 3.1 + d.dancePhase;
-        d.torso.position.y = d.torsoBaseY + Math.abs(Math.sin(ph)) * 0.04;
-        d.torso.rotation.z = Math.sin(ph * 0.5) * 0.07;
-        solveIKArmV11(d.playerRightArm, new THREE.Vector3(d.root.position.x - 0.12, d.root.position.y + 1.44, d.root.position.z + 0.26), poleRight);
-        solveIKArmV11(d.playerLeftArm, new THREE.Vector3(d.root.position.x + 0.32, d.root.position.y + 1.18 + Math.sin(ph) * 0.18, d.root.position.z + 0.22), poleLeft);
-        d.mouthBars.forEach((mb, i) => { mb.scale.y = 0.14 + vocalScore * 0.65; });
+        d.torso.position.y = d.torsoBaseY + Math.abs(Math.sin(ph)) * 0.036;
+        d.torso.rotation.z = Math.sin(ph * 0.5) * 0.065;
+        const divaMicY = bgVoice > 0.05 ? (d.root.position.y + 1.48) : (d.root.position.y + 1.30);
+        solveIKArmV12(d.playerRightArm, new THREE.Vector3(d.root.position.x - 0.10, divaMicY, d.root.position.z + 0.28), poleRight);
+        solveIKArmV12(d.playerLeftArm, new THREE.Vector3(d.root.position.x + 0.30, d.root.position.y + 1.18 + Math.sin(ph) * 0.16, d.root.position.z + 0.22), poleLeft);
+        setHandCurlV12(d.playerRightArm.handObj, 0.95, 0.02);
+        updateSingerVocalMouthV12(d, bgVoice, vowelF2, t + di * 0.3);
       });
 
       // 5) ATMOSPHERE, QUANTUM BACKDROP & CAMERA DIRECTOR
@@ -895,19 +950,27 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Expose clean QA hook for automated Playwright desktop + phone verification
-    window.__RB_V11__ = {
+    // Expose clean QA hook for automated Playwright desktop + phone + fretboard + vocals-only verification
+    const qaApi = {
       setCam: (k) => { director.setMode(k); userOrbitUntil = 0; director.computeCameraPose(k, 0, camGoalPos, camGoalLook); camera.position.copy(camGoalPos); controls.target.copy(camGoalLook); controls.update(); },
       setConcertMode: (m) => applyConcertModeById(m),
+      setQAOverride: ({ chordIdx = null, forceVocal = null } = {}) => { qaOverride.chordIdx = chordIdx; qaOverride.forceVocal = forceVocal; },
       getState: () => ({
-        version: 'v11.0-optimus-master',
-        camCount: Object.keys(CONCERT_CAMS_V11).length,
+        version: 'v12.0-photonbounce-humanoid',
+        camCount: Object.keys(CONCERT_CAMS_V12).length,
         concertModes: CONCERT_MODES_V11.map((m) => m.id),
         guitarNeckXSign: Math.sign(leadGuitar.fretAnchor.position.x),
         chord: hudChord.textContent,
-        hasEnvMap: !!scene.environment
+        hasEnvMap: !!scene.environment,
+        nonSingersHaveZeroMouths: !leadGuitarist.vocalMouth && !bassGuitarist.vocalMouth && !drummer.vocalMouth,
+        nonSingersHaveHoloSmile: !!leadGuitarist.holoSmile && !!bassGuitarist.holoSmile && !!drummer.holoSmile,
+        singerMouthOpen: singer.vocalMouth ? Number(singer.vocalMouth.currentOpen.toFixed(3)) : null,
+        duetMouthOpen: coSoloist.vocalMouth ? Number(coSoloist.vocalMouth.currentOpen.toFixed(3)) : null,
+        diva1MouthOpen: divas[0].vocalMouth ? Number(divas[0].vocalMouth.currentOpen.toFixed(3)) : null
       })
     };
+    window.__RB_V12__ = qaApi;
+    window.__RB_V11__ = qaApi;
   </script>
 </body>
 </html>
