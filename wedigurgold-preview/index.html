@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WeDigUrGold.com — Arizona Desert Mineral Processing Service · 10×10×3 ft Lots · 100% Starlink Live-Streamed</title>
+  <style>
+    :root {
+      --bg: #0f0d0a;
+      --card: #1a1611;
+      --card2: #221d16;
+      --gold: #e5b34b;
+      --gold-soft: #f5d68a;
+      --sand: #c9b596;
+      --text: #f6efe4;
+      --muted: #b3a48f;
+      --border: rgba(229, 179, 75, 0.28);
+      --live: #22c55e;
+      --t1: #38bdf8;
+      --t2: #f59e0b;
+      --t3: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #241b0f 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      position: relative; z-index: 40;
+      background: rgba(15, 13, 10, 0.90); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.03em; color: var(--gold-soft); }
+    .brand span { background: linear-gradient(135deg, #f5d68a, #c78b20); -webkit-background-clip: text; color: transparent; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px var(--live); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 18px 64px; }
+    .preview-banner {
+      background: rgba(229, 179, 75, 0.12); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 16px; margin-bottom: 24px;
+      font-size: 13px; color: var(--gold-soft);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: center;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; font-weight: 900;
+      margin-bottom: 14px; color: #fff7e6;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .lead { font-size: 16px; color: var(--sand); margin-bottom: 20px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat b { display: block; font-size: 20px; color: var(--gold-soft); }
+    .stat small { font-size: 11.5px; color: var(--muted); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, #eab308, #ca8a04); color: #161107; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--gold-soft); }
+    .stream-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .stream-top {
+      background: #14110c; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: var(--sand);
+    }
+    .stream-viewport {
+      height: 230px; position: relative;
+      background: linear-gradient(160deg, #2d2113 0%, #4b3319 42%, #1d150c 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+    }
+    .stream-viewport h3 { color: #fff; font-size: 17px; margin-bottom: 6px; }
+    .stream-viewport p { font-size: 12.5px; color: var(--sand); max-width: 340px; }
+    .stream-foot { padding: 12px 14px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    h2 { font-size: 24px; color: var(--gold-soft); margin: 34px 0 12px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+    .portal-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .portal-grid { grid-template-columns: 1fr; } }
+    .map-card, .detail-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; font-size: 12px; color: var(--sand); }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; }
+    .lot-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+    }
+    .lot {
+      aspect-ratio: 1; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+      color: #fff;
+    }
+    .lot:hover { transform: translateY(-2px); border-color: #fff; }
+    .lot.active { outline: 2px solid #fff; box-shadow: 0 0 14px rgba(229,179,75,0.6); }
+    .lot.tier1 { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.55); }
+    .lot.tier2 { background: rgba(245, 158, 11, 0.26); border-color: rgba(245, 158, 11, 0.60); }
+    .lot.tier3 { background: rgba(249, 115, 22, 0.30); border-color: rgba(249, 115, 22, 0.68); }
+    .lot.done  { background: rgba(255,255,255,0.06); color: #78716c; text-decoration: line-through; }
+
+    .detail-card h3 { font-size: 19px; color: #fff; margin-bottom: 8px; }
+    .kv { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 13.5px; }
+    .kv span:first-child { color: var(--muted); }
+    .kv b { color: var(--gold-soft); }
+    .disclaimer {
+      margin-top: 14px; padding: 12px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 12px; color: var(--sand);
+    }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 800px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .steps { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .step-num { color: var(--gold); font-weight: 900; font-size: 12px; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .step-card h4 { color: #fff; font-size: 15px; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⛏️ <span>WeDigUrGold.com</span></div>
+    <div class="badge-live"><span class="dot-live"></span> 100% STARLINK LIVE-STREAMED PROCESSING</div>
+  </header>
+
+  <main class="wrap">
+    <div class="preview-banner">
+      <span><strong>PUBLIC CLIENT PREVIEW FOR PAUL MAXWELL</strong> — Updated to exact specs: 10×10×3 ft (~11.5 cu yd) lots · Mineral Processing Service · Difficulty-Tiered Fees · Starlink Live-Stream.</span>
+      <span>Status: Awaiting Exact Claim GPS Boundary</span>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h1>Arizona Desert <em>Mineral Processing</em> — Live-Streamed Yard by Yard.</h1>
+        <p class="lead">
+          Select a geofenced <strong>10 ft × 10 ft × 3 ft deep</strong> lot (~11.5 cubic yards) on our Arizona claim.
+          Our crew excavates and runs your full lot through professional mineral processing equipment under
+          <strong>100% continuous Starlink live video</strong> — and ships every recovered mineral concentrate directly to you.
+        </p>
+        <div class="stats-row">
+          <div class="stat"><b>10 × 10 × 3 ft</b><small>~11.5 Cubic Yards / Lot</small></div>
+          <div class="stat"><b>100% Live</b><small>Starlink Multi-Cam Stream</small></div>
+          <div class="stat"><b>3 Tiers</b><small>Priced by Excavation Difficulty</small></div>
+        </div>
+        <div class="cta-row">
+          <a href="#lots" class="btn btn-primary">🗺️ Explore Geofenced Lots</a>
+          <a href="#how" class="btn btn-outline">📡 How Processing Works</a>
+        </div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-top">
+          <span>📡 STARLINK CLAIM FEED · CAM 01 (EXCAVATOR &amp; WASH PLANT)</span>
+          <span style="color:#86efac;font-weight:700;">READY</span>
+        </div>
+        <div class="stream-viewport">
+          <h3>Live Excavation &amp; Processing Transparency</h3>
+          <p>Every shovel, screen, sluice run, and clean-out for your reserved 10×10×3 ft parcel is streamed live via Starlink with timestamped lot ID verification.</p>
+        </div>
+        <div class="stream-foot">
+          <span>Claim Location: Arizona Desert (GPS Boundary Pending)</span>
+          <span>Archive Replay Included</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="lots">
+      <h2>Interactive Geofenced Lot Map (Preview Grid)</h2>
+      <p class="sub">
+        Click any 10×10×3 ft lot below to inspect its terrain class and mineral processing service fee.
+        Pricing reflects <strong>excavation &amp; processing difficulty</strong> (alluvial sand vs. caliche/cobble bedrock) — never speculative recovery promises.
+      </p>
+
+      <div class="portal-grid">
+        <div class="map-card">
+          <div class="legend">
+            <span class="leg-item"><span class="swatch" style="background:var(--t1)"></span> Tier 1 · Standard Alluvial Sand</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--t2)"></span> Tier 2 · Dense Gravel / Cobble</span>
+            <span class="leg-item"><span class="swatch" style="background:var(--t3)"></span> Tier 3 · Hard-Pack / Heavy Excavation</span>
+            <span class="leg-item"><span class="swatch" style="background:#3f3f46"></span> Completed</span>
+          </div>
+          <div class="lot-grid" id="lot-grid"></div>
+        </div>
+
+        <div class="detail-card" id="lot-detail">
+          <h3 id="d-title">Lot A-01 · 10×10×3 ft</h3>
+          <div class="kv"><span>Volume</span><b>~11.5 Cubic Yards (300 cu ft)</b></div>
+          <div class="kv"><span>Service Type</span><b>Full Mineral Processing Service</b></div>
+          <div class="kv"><span>Difficulty Class</span><b id="d-tier">Tier 1 — Standard Alluvial</b></div>
+          <div class="kv"><span>Processing Rationale</span><b id="d-why">Loose desert wash, standard screening</b></div>
+          <div class="kv"><span>Service Fee (Preview)</span><b id="d-fee">TBD by Paul (Tier 1)</b></div>
+          <div class="kv"><span>Live Transparency</span><b>Starlink HD Stream + Replay</b></div>
+          <div class="kv"><span>Status</span><b id="d-status">Available</b></div>
+          <div class="disclaimer">
+            <strong>Transparent Service Model:</strong> WeDigUrGold.com provides a contract <em>mineral processing and excavation service</em> for your selected 10×10×3 ft lot. Fee tiers reflect soil hardness, rock density, and equipment time required to process the lot — with zero guarantees or speculation on mineral yield. Whatever is recovered from your lot belongs 100% to you.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How Your Mineral Processing Order Works</h2>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">STEP 01</div>
+          <h4>Pick Your Geofenced Lot</h4>
+          <p>Choose an available 10×10×3 ft parcel from the live GPS-mapped claim grid based on your preferred difficulty tier.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02</div>
+          <h4>Scheduled Starlink Stream</h4>
+          <p>Receive your excavation date and private/public Starlink live-stream link so you can watch your exact parcel flagged and dug.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03</div>
+          <h4>Full 11.5 cu yd Processing</h4>
+          <p>All ~11.5 cubic yards from your lot are screened and processed live on camera with zero off-camera cuts.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 04</div>
+          <h4>Recovered Material Shipped</h4>
+          <p>Everything recovered during your lot's clean-out is bagged on camera and shipped directly to you with full chain-of-custody video.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 WeDigUrGold.com · Arizona Mineral Processing Service (Public Client Preview)</span>
+      <span>Built by PhotonBounce · Preview URL: photonbounce.github.io/business-demos/wedigurgold-preview/</span>
+    </footer>
+  </main>
+
+  <script>
+    const tiers = {
+      1: { label: 'Tier 1 — Standard Alluvial', why: 'Loose desert wash, standard screening time', fee: 'Tier 1 Base Fee (Paul to set)' },
+      2: { label: 'Tier 2 — Dense Gravel & Cobble', why: 'Heavier rock separation & multi-stage wash', fee: 'Tier 2 Mid Fee (Paul to set)' },
+      3: { label: 'Tier 3 — Hard-Pack / Heavy Excavation', why: 'Compacted caliche & high-effort processing', fee: 'Tier 3 Heavy Fee (Paul to set)' }
+    };
+    const rows = ['A', 'B', 'C', 'D'];
+    const grid = document.getElementById('lot-grid');
+    let selectedBtn = null;
+
+    function selectLot(btn, code, tierNum, isDone) {
+      if (selectedBtn) selectedBtn.classList.remove('active');
+      selectedBtn = btn;
+      btn.classList.add('active');
+      const t = tiers[tierNum];
+      document.getElementById('d-title').textContent = `Lot ${code} · 10×10×3 ft`;
+      document.getElementById('d-tier').textContent = t.label;
+      document.getElementById('d-why').textContent = t.why;
+      document.getElementById('d-fee').textContent = t.fee;
+      document.getElementById('d-status').textContent = isDone ? 'Processed (Replay Archived)' : 'Available for Booking';
+    }
+
+    rows.forEach((r, ri) => {
+      for (let c = 1; c <= 6; c++) {
+        const code = `${r}-0${c}`;
+        const tierNum = (ri === 3 || c >= 5) ? 3 : ((ri >= 1 && c >= 3) ? 2 : 1);
+        const isDone = (r === 'A' && c === 2) || (r === 'B' && c === 4);
+        const btn = document.createElement('button');
+        btn.className = `lot ${isDone ? 'done' : 'tier' + tierNum}`;
+        btn.innerHTML = `<span>${code}</span><small style="opacity:.8;font-size:9.5px">${isDone ? 'DONE' : 'T' + tierNum}</small>`;
+        btn.addEventListener('click', () => selectLot(btn, code, tierNum, isDone));
+        grid.appendChild(btn);
+        if (code === 'A-01') selectLot(btn, code, tierNum, isDone);
+      }
+    });
+  </script>
+</body>
+</html>
