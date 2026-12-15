@@ -1,49 +1,19 @@
 {
   "ok": true,
-  "utc": "2026-12-15T15:05:04Z",
+  "utc": "2026-12-15T16:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 24,
+      "queued": 17,
       "claimed": 0,
-      "done": 368,
+      "done": 376,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T15:05:05Z",
+    "updated_utc": "2026-12-15T16:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
-      {
-        "piece_id": "PCV-20261215143004-ee7ef1",
-        "project_id": "fleet-dialmind-telnyx",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] fleet-dialmind-telnyx: Prepare Dialmind Telnyx key migration from D:"
-      },
-      {
-        "piece_id": "PCV-20261215143004-24ec97",
-        "project_id": "fleet-hub-fallbacks",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] fleet-hub-fallbacks: Implement daily append-only hash-chained Hub+co"
-      },
-      {
-        "piece_id": "PCV-20261215134505-3da528",
-        "project_id": "game-mobile-controls",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-mobile-controls: Produce next concrete touch-control HUD layout"
-      },
       {
         "piece_id": "PCV-20261215134505-ce11ba",
         "project_id": "game-t64bv",
@@ -55,16 +25,6 @@
         "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
       },
       {
-        "piece_id": "PCV-20261215133004-dfb2fd",
-        "project_id": "game-mobile-controls",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-mobile-controls: Produce next concrete touch-control HUD layout"
-      },
-      {
         "piece_id": "PCV-20261215133004-da1543",
         "project_id": "game-t64bv",
         "status": "queued",
@@ -73,36 +33,6 @@
           "human-eye-QA"
         ],
         "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
-      },
-      {
-        "piece_id": "PCV-20261215131607-186370",
-        "project_id": "fleet-dialmind-telnyx",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] fleet-dialmind-telnyx: Prepare Dialmind Telnyx key migration from D:"
-      },
-      {
-        "piece_id": "PCV-20261215131607-964df7",
-        "project_id": "fleet-hub-fallbacks",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[UNSTALL DELIVERABLE] fleet-hub-fallbacks: Implement daily append-only hash-chained Hub+co"
-      },
-      {
-        "piece_id": "PCV-FIX-20261211183404-ff1f9f",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "FIX stalled piece PCV-20261211123023-555537: AK-47 Type 2 turntable chunk 6/6 (frames 751-"
       },
       {
         "piece_id": "PCV-20261211133002-bfae34",
