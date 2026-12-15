@@ -1,98 +1,38 @@
 {
   "ok": true,
-  "utc": "2026-12-15T14:05:04Z",
+  "utc": "2026-12-15T15:05:04Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 39,
+      "queued": 24,
       "claimed": 0,
-      "done": 340,
+      "done": 368,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T14:05:07Z",
+    "updated_utc": "2026-12-15T15:05:05Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261215140008-e2474b",
-        "project_id": "show-grisha",
+        "piece_id": "PCV-20261215143004-ee7ef1",
+        "project_id": "fleet-dialmind-telnyx",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "text-hard"
+          "code"
         ],
-        "title": "[UNSTALL DELIVERABLE] show-grisha: Stage Grisha 10-Dec episode assembly manifest pairing a"
+        "title": "[UNSTALL DELIVERABLE] fleet-dialmind-telnyx: Prepare Dialmind Telnyx key migration from D:"
       },
       {
-        "piece_id": "PCV-20261215140007-df43a7",
-        "project_id": "rev-book-factory",
+        "piece_id": "PCV-20261215143004-24ec97",
+        "project_id": "fleet-hub-fallbacks",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "text-hard"
+          "code"
         ],
-        "title": "[UNSTALL DELIVERABLE] rev-book-factory: Prepare next staged KDP interior/cover production "
-      },
-      {
-        "piece_id": "PCV-20261215140007-53a182",
-        "project_id": "show-fleet-explainer",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-fleet-explainer: Draft 60s Fleet Explainer Film 6-shot storyboa"
-      },
-      {
-        "piece_id": "PCV-20261215140007-68b0b9",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] rev-seo: Draft concrete homepage/service copy & metadata improvement"
-      },
-      {
-        "piece_id": "PCV-20261215140007-c7df47",
-        "project_id": "show-audio-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-audio-factory: Prepare next concrete Occupant Killer SFX + show"
-      },
-      {
-        "piece_id": "PCV-20261215140007-fb83d5",
-        "project_id": "show-fleet-chronicles",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-fleet-chronicles: Draft Fleet Chronicles Ep.1 dev-blog narrativ"
-      },
-      {
-        "piece_id": "PCV-20261215134505-6b318f",
-        "project_id": "rev-book-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] rev-book-factory: Prepare next staged KDP interior/cover production "
-      },
-      {
-        "piece_id": "PCV-20261215134505-12e98f",
-        "project_id": "show-fleet-explainer",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] show-fleet-explainer: Draft 60s Fleet Explainer Film 6-shot storyboa"
+        "title": "[UNSTALL DELIVERABLE] fleet-hub-fallbacks: Implement daily append-only hash-chained Hub+co"
       },
       {
         "piece_id": "PCV-20261215134505-3da528",
@@ -115,36 +55,6 @@
         "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
       },
       {
-        "piece_id": "PCV-20261215134505-408053",
-        "project_id": "learn-laura",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] learn-laura: Prepare Laura LoRA v1 training config & eval gate targe"
-      },
-      {
-        "piece_id": "PCV-20261215134505-506c3b",
-        "project_id": "learn-slm-continuous",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] learn-slm-continuous: Audit Laura shadow #80-#104 arithmetic/rule er"
-      },
-      {
-        "piece_id": "PCV-20261215133004-7d05e1",
-        "project_id": "game-levels-drone",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-levels-drone: Define next concrete playable level/HUD slice del"
-      },
-      {
         "piece_id": "PCV-20261215133004-dfb2fd",
         "project_id": "game-mobile-controls",
         "status": "queued",
@@ -155,16 +65,6 @@
         "title": "[UNSTALL DELIVERABLE] game-mobile-controls: Produce next concrete touch-control HUD layout"
       },
       {
-        "piece_id": "PCV-20261215133004-0f46e9",
-        "project_id": "game-ru-soldier",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig readiness and s"
-      },
-      {
         "piece_id": "PCV-20261215133004-da1543",
         "project_id": "game-t64bv",
         "status": "queued",
@@ -173,26 +73,6 @@
           "human-eye-QA"
         ],
         "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
-      },
-      {
-        "piece_id": "PCV-20261215133004-ebaf5d",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] learn-babel: Grade Babel Round 3 output (dcaeadd3) and prepare next "
-      },
-      {
-        "piece_id": "PCV-20261215133004-363029",
-        "project_id": "learn-base-reality",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] learn-base-reality: Review Base Reality Phase B 8x7 falsifier matrix"
       },
       {
         "piece_id": "PCV-20261215131607-186370",
@@ -213,26 +93,6 @@
           "code"
         ],
         "title": "[UNSTALL DELIVERABLE] fleet-hub-fallbacks: Implement daily append-only hash-chained Hub+co"
-      },
-      {
-        "piece_id": "PCV-20261215131607-2b2c1d",
-        "project_id": "game-bmp2",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-bmp2: Define concrete hero-grade geometry rebuild targets for B"
-      },
-      {
-        "piece_id": "PCV-20261215131606-af6091",
-        "project_id": "fin-kalshi",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[UNSTALL DELIVERABLE] fin-kalshi: Audit Kalshi paper sentinel 1957+ cycles for edge drift "
       },
       {
         "piece_id": "PCV-FIX-20261211183404-ff1f9f",
