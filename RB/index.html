@@ -176,7 +176,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v13.0 ANATOMICAL</b></div>
+    <div class="pill">RB <b>v14.0 PRECISION</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -253,17 +253,21 @@
     import * as THREE from './vendor/three.module.min.js';
     import { OrbitControls } from './vendor/OrbitControls.js';
     import {
-      makeGlowMatV13, createPaletteMaterialsV13, CHORD_LIBRARY_V13, setHandCurlV13, solveIKArmV13,
-      solveFretHandV13, solveStrumHandV13, attachGuitarPickV13,
-      attachDrumstickGripV13, solveStickTipIKV13, createPhotonHumanoidV13, updateSingerVisemeV13, updateLimbGrooveV13,
-      createOrganicGuitarV13, applyChordToGuitarV13, createRishadKitV13, createArenaAtmosphereV13
-    } from './modules/rb_robots_v13.js';
+      makeGlowMatV14 as makeGlowMatV13, createPaletteMaterialsV14 as createPaletteMaterialsV13,
+      CHORD_LIBRARY_V14 as CHORD_LIBRARY_V13, setHandCurlV14 as setHandCurlV13, solveIKArmV14 as solveIKArmV13,
+      solveFretHandV14 as solveFretHandV13, solveStrumHandV14 as solveStrumHandV13, attachGuitarPickV14 as attachGuitarPickV13,
+      attachDrumstickGripV14 as attachDrumstickGripV13, solveStickTipIKV14 as solveStickTipIKV13,
+      createPhotonHumanoidV14 as createPhotonHumanoidV13, updateSingerVisemeV14 as updateSingerVisemeV13,
+      updateLimbGrooveV14 as updateLimbGrooveV13,
+      createOrganicGuitarV14 as createOrganicGuitarV13, applyChordToGuitarV14 as applyChordToGuitarV13,
+      createRishadKitV14 as createRishadKitV13, createArenaAtmosphereV14 as createArenaAtmosphereV13
+    } from './modules/rb_robots_v14.js';
     import {
       CONCERT_MODES_V11, getConcertModeV11, createConcertEnvMapV11, buildProceduralStageV11
     } from './modules/rb_stage_themes_v11.js';
     import {
-      CONCERT_CAMS_V13, createConcertDirectorV13, computeVocalVisemeV13
-    } from './modules/rb_audio_cam_v13.js';
+      CONCERT_CAMS_V14 as CONCERT_CAMS_V13, createConcertDirectorV14 as createConcertDirectorV13, computeVocalVisemeV14 as computeVocalVisemeV13
+    } from './modules/rb_audio_cam_v14.js';
     import {
       nextQuantumSeed, createQuantumStageBackdrop
     } from './modules/rb_quantum_seeds_v10.js';
@@ -857,7 +861,7 @@
       const drumBeat = Math.sin(t * 7.6);
       const leftLift = Math.max(0, drumBeat) * (0.14 + bass * 0.16);
       const rightLift = Math.max(0, -drumBeat) * (0.14 + high * 0.18);
-      const rTgt = (high > 0.55) ? rishadKit.cymbals[Math.floor(t * 2) % rishadKit.cymbals.length].worldTarget : rishadKit.rackToms[Math.floor(t * 1.5) % rishadKit.rackToms.length].worldTarget;
+      const rTgt = (high > 0.55) ? rishadKit.cymbals[Math.abs(Math.floor(t * 2)) % rishadKit.cymbals.length].worldTarget : rishadKit.rackToms[Math.abs(Math.floor(t * 1.5)) % rishadKit.rackToms.length].worldTarget;
       solveStickTipIKV13(drummer.playerLeftArm, rishadKit.snareTarget, poleLeft, leftLift);
       solveStickTipIKV13(drummer.playerRightArm, rTgt, poleRight, rightLift);
       const kickPump = Math.max(0, Math.sin(t * 7.6)) * (0.28 + bass * 0.25);
