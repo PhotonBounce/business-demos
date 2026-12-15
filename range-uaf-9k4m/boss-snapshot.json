@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-15T13:05:02Z",
+  "utc": "2026-12-15T14:05:04Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,32 +287,31 @@
     }
   ],
   "seat_silence_min": {
-    "fin-sentinels-4": 4.2,
-    "fleet-calibrator": 163.5,
-    "fleet-nudger-micro": 4.1,
-    "anti-collaba": 3.0,
-    "claude-api-brain": 59.5,
+    "anti-collaba": 2.6,
     "sentinel": 1.0,
-    "kalshi-sentinel": 3.5,
-    "pc-antigravity": 3.0,
-    "laura": 10.1,
-    "ai-studio-neon": 1.8,
-    "ai-studio-carbon": 1.7,
-    "ai-studio-hydrogen": 1.6,
-    "ai-studio-argon": 1.5,
-    "project-mover": 37.2,
-    "kramer": 0.3,
-    "fable-king": 34.2,
-    "opus-brain": 1.7
+    "kalshi-sentinel": 6.2,
+    "pc-antigravity": 8.0,
+    "claude-api-brain": 119.4,
+    "laura": 10.3,
+    "kramer": 1.1,
+    "ai-studio-neon": 4.8,
+    "ai-studio-carbon": 28.7,
+    "ai-studio-hydrogen": 32.9,
+    "ai-studio-argon": 33.8,
+    "fleet-nudger-micro": 4.0,
+    "project-mover": 15.6,
+    "fin-sentinels-4": 4.1,
+    "fable-king": 4.3,
+    "opus-brain": 51.3
   },
   "sentinel_counts": {
     "total_orders": 80,
-    "open": 54,
+    "open": 56,
     "ack": 6,
-    "evidence": 19,
+    "evidence": 18,
     "done": 0,
-    "blocked": 1,
-    "overdue": 485
+    "blocked": 0,
+    "overdue": 497
   },
   "vms": {
     "fleet-fastlane-dec26": {
@@ -320,7 +319,7 @@
     },
     "fleet-nudger-micro": {
       "status": "RUNNING",
-      "uptime_min": 12780.8
+      "uptime_min": 12840.8
     },
     "hopa-l4-z2": {
       "status": "TERMINATED"
