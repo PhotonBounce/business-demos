@@ -1,19 +1,169 @@
 {
   "ok": true,
-  "utc": "2026-12-15T22:05:02Z",
+  "utc": "2026-12-15T23:05:01Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 16,
+      "queued": 31,
       "claimed": 0,
-      "done": 450,
+      "done": 471,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T22:05:04Z",
+    "updated_utc": "2026-12-15T23:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261215224503-890313",
+        "project_id": "game-32k-campaign",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
+      },
+      {
+        "piece_id": "PCV-20261215230002-b80d64",
+        "project_id": "game-ru-soldier",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
+      },
+      {
+        "piece_id": "PCV-20261215230002-ebde74",
+        "project_id": "learn-babel",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
+      },
+      {
+        "piece_id": "PCV-20261215230002-2af611",
+        "project_id": "learn-base-reality",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
+      },
+      {
+        "piece_id": "PCV-20261215230002-caea45",
+        "project_id": "learn-laura",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-laura: Audit Laura shadow quiz metrics, eval baseline & LoRA readines"
+      },
+      {
+        "piece_id": "PCV-20261215230002-cf4400",
+        "project_id": "learn-slm-continuous",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-slm-continuous: Audit Laura recent shadow arithmetic/rule errors for "
+      },
+      {
+        "piece_id": "PCV-20261215230002-b6bcbf",
+        "project_id": "show-fleet-explainer",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-fleet-explainer: Audit verified architecture artifacts for 60s Fleet E"
+      },
+      {
+        "piece_id": "PCV-20261215225110-6fe27c",
+        "project_id": "rev-book-factory",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Write complete 12-month theme & weekly prompt outline for Q1 2027 KDP planner series (read"
+      },
+      {
+        "piece_id": "PCV-20261215225109-c18a22",
+        "project_id": "show-fleet-chronicles",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Write Fleet Chronicles Ep.1 500-word dev-blog script covering the e2-small Hub upgrade, Ki"
+      },
+      {
+        "piece_id": "PCV-20261215225109-bb9394",
+        "project_id": "rev-seo",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Write improved photon-bounce.com homepage H1/meta description/3 service value blocks + fas"
+      },
+      {
+        "piece_id": "PCV-20261215224503-91c75a",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
+      },
+      {
+        "piece_id": "PCV-20261215224503-d53c55",
+        "project_id": "fleet-github-quota",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-github-quota: Audit GitHub/AWS quota & mirror batching health (read-o"
+      },
+      {
+        "piece_id": "PCV-20261215224503-032d28",
+        "project_id": "rev-seo",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-seo: Audit photon-bounce.com SEO metadata & service copy readiness"
+      },
+      {
+        "piece_id": "PCV-20261215224503-d1bf28",
+        "project_id": "game-levels-drone",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
+      },
+      {
+        "piece_id": "PCV-20261215224503-dcb103",
+        "project_id": "game-mobile-controls",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
+      },
       {
         "piece_id": "PCV-20261215191506-bfc5f4",
         "project_id": "game-t64bv",
