@@ -14,20 +14,36 @@ import { createPhotonHumanoidV15, makeGlowMatV15, solveIKArmV15 } from './rb_rob
 // =========================================================================
 export function upgradeHumanoidFaceV152(bot, accentHex = 0x00e5ff, feminine = false) {
   if (!bot || !bot.head) return;
+  // Cycle 1 (v15.3): Warm satin-matte face materials — eliminates harsh studio reflections on faces!
   const visorMat = new THREE.MeshPhysicalMaterial({
-    color: 0x161d2b,
-    metalness: 0.78,
-    roughness: 0.16,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06
+    color: 0x1a2232,
+    metalness: 0.28,
+    roughness: 0.48,
+    clearcoat: 0.14,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.26
   });
   const metallicSkin = new THREE.MeshPhysicalMaterial({
     color: feminine ? 0xd9c6d4 : 0xcbd5e1,
-    metalness: 0.72,
-    roughness: 0.22,
-    clearcoat: 0.92
+    metalness: 0.16,
+    roughness: 0.58,
+    clearcoat: 0.10,
+    clearcoatRoughness: 0.48,
+    envMapIntensity: 0.22
   });
-  const eyeGlow = makeGlowMatV15(accentHex, 2.2);
+  const eyeGlow = makeGlowMatV15(accentHex, 1.55);
+
+  // Clamp existing cranium/head meshes so NO harsh studio box reflections hit robot faces
+  bot.head.traverse((m) => {
+    if (!m.isMesh || !m.material) return;
+    if (m.material.emissiveIntensity && m.material.emissiveIntensity > 0.6) return;
+    const mat = m.material.clone();
+    if ('roughness' in mat) mat.roughness = Math.max(mat.roughness ?? 0.5, 0.54);
+    if ('metalness' in mat) mat.metalness = Math.min(mat.metalness ?? 0.2, 0.22);
+    if ('clearcoat' in mat) mat.clearcoat = 0.08;
+    if ('envMapIntensity' in mat) mat.envMapIntensity = 0.22;
+    m.material = mat;
+  });
 
   // Subtly elongate the base sphere cranium into an organic humanoid oval!
   bot.head.scale.set(0.94, 1.08, 0.98);
@@ -36,13 +52,17 @@ export function upgradeHumanoidFaceV152(bot, accentHex = 0x00e5ff, feminine = fa
   faceSculpt.position.set(0, 0.22, 0.005);
   bot.head.add(faceSculpt);
 
-  // Smooth sculpted cheekbone & brow contours (organic spheres/capsules — ZERO white Lego blocks!)
-  const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.088, 8, 14), metallicSkin);
-  brow.rotation.z = Math.PI * 0.5;
-  brow.position.set(0, 0.056, 0.112);
-  faceSculpt.add(brow);
-
+  // Cycle 4 (v15.6): Articulated left/right expressive eyebrows + blinking eyes + crisp iris highlights!
+  bot.faceEyes = [];
+  bot.faceBrows = [];
+  const pupilMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   [-1, 1].forEach((sx) => {
+    const browSeg = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, 0.036, 6, 12), metallicSkin);
+    browSeg.rotation.z = Math.PI * 0.5 + sx * 0.12;
+    browSeg.position.set(sx * 0.038, 0.056, 0.120);
+    faceSculpt.add(browSeg);
+    bot.faceBrows.push({ mesh: browSeg, sx, baseY: 0.056, baseRot: Math.PI * 0.5 + sx * 0.12 });
+
     const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.036, 16, 12), visorMat);
     cheek.scale.set(0.75, 0.65, 0.55);
     cheek.position.set(sx * 0.058, -0.012, 0.102);
@@ -56,8 +76,13 @@ export function upgradeHumanoidFaceV152(bot, accentHex = 0x00e5ff, feminine = fa
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.014, 14, 10), eyeGlow);
     eye.scale.set(1.38, 0.58, 0.55);
     eye.position.set(sx * 0.038, 0.024, 0.128);
+    const irisDot = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 8, 8), pupilMat);
+    irisDot.position.set(sx * 0.003, 0.003, 0.011);
+    eye.add(irisDot);
     faceSculpt.add(eye);
+    bot.faceEyes.push(eye);
   });
+  bot.blinkPhase = Math.random() * 5.0;
 
   // Smooth sculpted metallic nose bridge (graceful capsule profile)
   const nose = new THREE.Mesh(new THREE.CapsuleGeometry(0.0075, 0.032, 8, 12), metallicSkin);
@@ -78,11 +103,11 @@ export function applyIndividualStyleAndFeetV152(bot, primaryHex, trimHex = 0x1e2
   if (!bot || !bot.root) return;
   const suitMat = new THREE.MeshPhysicalMaterial({
     color: primaryHex,
-    metalness: 0.62,
-    roughness: 0.22,
-    clearcoat: 0.94,
-    clearcoatRoughness: 0.10,
-    envMapIntensity: 2.0
+    metalness: 0.42,
+    roughness: 0.36,
+    clearcoat: 0.40,
+    clearcoatRoughness: 0.24,
+    envMapIntensity: 0.62
   });
   const trimMat = new THREE.MeshStandardMaterial({
     color: trimHex,
@@ -91,22 +116,43 @@ export function applyIndividualStyleAndFeetV152(bot, primaryHex, trimHex = 0x1e2
   });
   const soleGlow = makeGlowMatV15(accentHex, 1.2);
 
-  // Diversify armor shells across entire robot chassis (skipping head, mouth, instruments & flat floor shadows!)
+  // Cycle 3 (v15.5): TRUE world-Y armor recoloring so every band member wears a distinct signature stage outfit!
+  bot.root.updateMatrixWorld(true);
+  const _wp = new THREE.Vector3();
+  const isDescendant = (node, ancestor) => {
+    let p = node;
+    while (p) { if (p === ancestor) return true; p = p.parent; }
+    return false;
+  };
   bot.root.traverse((obj) => {
     if (!obj.isMesh || !obj.material || !obj.material.color) return;
-    if (bot.head && (obj === bot.head || obj.parent === bot.head || (bot.faceSculpt && obj.parent === bot.faceSculpt))) return;
-    if (bot.vocalMouth && (obj.parent === bot.vocalMouth.group || obj.parent === bot.vocalMouth.jawFront)) return;
+    if (bot.head && isDescendant(obj, bot.head)) return;
+    if (bot.vocalMouth && bot.vocalMouth.group && isDescendant(obj, bot.vocalMouth.group)) return;
     const n = (obj.name || '').toLowerCase();
     if (n.includes('guitar') || n.includes('bass') || n.includes('mic') || n.includes('stick') || n.includes('sax')) return;
     if (obj.geometry && (obj.geometry.type === 'PlaneGeometry' || obj.geometry.type === 'CircleGeometry' || obj.geometry.type === 'RingGeometry')) return;
-    // Skip any flat floor mesh (y < 0.06 in world/local)
+    obj.getWorldPosition(_wp);
     const c = obj.material.color;
-    const isLightArmor = (c.r > 0.60 && c.g > 0.60 && c.b > 0.60);
-    const isNotGlow = (!obj.material.emissiveIntensity || obj.material.emissiveIntensity < 0.35);
-    if (isLightArmor && isNotGlow && obj.position.y > 0.05) {
+    const isLightArmor = (c.r > 0.50 && c.g > 0.50 && c.b > 0.50);
+    const em = obj.material.emissive;
+    const isNotGlow = !em || (em.r + em.g + em.b) < 0.08;
+    if (isLightArmor && isNotGlow && _wp.y > 0.08) {
       obj.material = suitMat;
     }
   });
+
+  // Add signature tailored stage-jacket belt & shoulder accent trim on torso
+  if (bot.torso) {
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.014, 8, 24), trimMat);
+    belt.rotation.x = Math.PI * 0.5;
+    belt.position.set(0, -0.02, 0.0);
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.032, 0.024), soleGlow);
+    buckle.position.set(0, -0.02, 0.148);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.092, 0.012, 8, 22), trimMat);
+    collar.rotation.x = Math.PI * 0.5;
+    collar.position.set(0, 0.34, 0.01);
+    bot.torso.add(belt, buckle, collar);
+  }
 
   // Replace blocky shoes with contoured, articulated humanoid feet (heel + arch + tapered toe + glow sole!)
   [bot.leftLeg, bot.rightLeg].forEach((leg) => {
@@ -156,20 +202,33 @@ export function attachVisibleHandheldMicV152(singerBot, accentHex = 0x00ffd5) {
 }
 
 // =========================================================================
-// 2. FIXED FULL-MIX VOCAL DETECTOR + UNMISTAKABLE 3D LIP-SYNC
+// 2. CYCLE 2 (v15.4): 3-BAND FORMANT + SYLLABLE-FLUX LIP-SYNC ENGINE
 // =========================================================================
 const VISEME_SHAPES_V152 = {
-  REST: { jaw: 0.00, width: 1.00, upper: 0.00, glow: 0.05 },
-  AH:   { jaw: 0.56, width: 1.06, upper: 0.014, glow: 2.60 },
-  EE:   { jaw: 0.28, width: 1.28, upper: 0.012, glow: 2.10 },
-  OO:   { jaw: 0.44, width: 0.72, upper: 0.008, glow: 2.30 },
-  FF:   { jaw: 0.18, width: 1.12, upper: 0.006, glow: 1.60 },
-  SS:   { jaw: 0.22, width: 1.18, upper: 0.009, glow: 1.80 },
+  REST: { jaw: 0.00, width: 1.00, round: 1.00, upper: 0.000, glow: 0.04 },
+  AH:   { jaw: 0.62, width: 1.08, round: 0.96, upper: 0.016, glow: 1.65 },
+  OH:   { jaw: 0.50, width: 0.80, round: 1.24, upper: 0.011, glow: 1.45 },
+  EE:   { jaw: 0.28, width: 1.34, round: 0.84, upper: 0.014, glow: 1.35 },
+  OO:   { jaw: 0.42, width: 0.66, round: 1.32, upper: 0.009, glow: 1.40 },
+  FF:   { jaw: 0.16, width: 1.14, round: 0.92, upper: 0.007, glow: 1.05 },
+  SS:   { jaw: 0.20, width: 1.22, round: 0.88, upper: 0.010, glow: 1.15 },
 };
 
+let _v154FormantEma = 0.08;
+let _v154PrevVocal = 0.0;
+let _v154Override = null;
+
+export function setLipSyncTestOverrideV154(viseme = null, level = 0.0) {
+  _v154Override = viseme ? { viseme, level } : null;
+}
+
 export function computeRobustVocalV152(freqMain, freqMid, freqSide, sampleRate, fftSize, vocalBoost = 1.0, t = 0) {
+  if (_v154Override) {
+    const lv = _v154Override.level;
+    return { vocalScore: lv, leadVoice: lv, duetVoice: lv * 0.85, bgVoice: lv * 0.7, viseme: _v154Override.viseme, f1: lv, f2: lv * 0.8, f3: lv * 0.5 };
+  }
   if (!freqMain || freqMain.length < 64) {
-    return { vocalScore: 0, leadVoice: 0, duetVoice: 0, bgVoice: 0, viseme: 'REST' };
+    return { vocalScore: 0, leadVoice: 0, duetVoice: 0, bgVoice: 0, viseme: 'REST', f1: 0, f2: 0, f3: 0 };
   }
   const sr = sampleRate || 44100;
   const nFft = fftSize || (freqMain.length * 2);
@@ -184,34 +243,43 @@ export function computeRobustVocalV152(freqMain, freqMid, freqSide, sampleRate, 
     return c ? s / (c * 255) : 0;
   };
 
-  // F1 (300-850 Hz) & F2 (900-2800 Hz) vocal formants + mid/side center prominence
-  const f1 = avgBand(freqMain, 300, 850);
-  const f2 = avgBand(freqMain, 900, 2800);
-  const sub = avgBand(freqMain, 40, 140);
-  const midCenter = freqMid ? avgBand(freqMid, 300, 3000) : (f1 + f2) * 0.5;
-  const sideBand  = freqSide ? avgBand(freqSide, 300, 3000) : midCenter * 0.55;
+  // True 3-band vocal formant decomposition: F1 (260-750Hz), F2 (800-2400Hz), F3 sibilants (2600-5800Hz)
+  const f1 = avgBand(freqMain, 260, 750);
+  const f2 = avgBand(freqMain, 800, 2400);
+  const f3 = avgBand(freqMain, 2600, 5800);
+  const sub = avgBand(freqMain, 35, 130);
+  const midCenter = freqMid ? avgBand(freqMid, 280, 3200) : (f1 + f2) * 0.5;
+  const sideBand  = freqSide ? avgBand(freqSide, 280, 3200) : midCenter * 0.55;
 
-  // Works on BOTH centered mono vocals AND wide stereo reverb vocals!
-  const centerBonus = midCenter > sideBand * 0.85 ? 1.25 : 0.92;
-  const rawFormant = (f1 * 0.55 + f2 * 0.75) * centerBonus * vocalBoost;
-  // Suppress pure kick-only techno thumps where sub >> formants
-  const vocalPurity = rawFormant > sub * 0.42 ? 1.0 : 0.35;
-  const vocalScore = Math.max(0, Math.min(1.0, (rawFormant * vocalPurity - 0.06) * 2.6));
+  const centerBonus = midCenter > sideBand * 0.82 ? 1.28 : 0.90;
+  const rawFormant = (f1 * 0.52 + f2 * 0.72 + f3 * 0.24) * centerBonus * vocalBoost;
+  const vocalPurity = rawFormant > sub * 0.44 ? 1.0 : 0.30;
+
+  // Syllable-flux adaptive baseline: closes mouth cleanly between phrases and snaps open on vocal onsets
+  _v154FormantEma = _v154FormantEma * 0.92 + rawFormant * 0.08;
+  const flux = Math.max(0, rawFormant - _v154FormantEma * 0.68);
+  const instantScore = Math.max(0, Math.min(1.0, ((rawFormant * 0.65 + flux * 1.35) * vocalPurity - 0.055) * 2.85));
+  // Fast attack (0.65), clean syllable release (0.34)
+  const alpha = instantScore > _v154PrevVocal ? 0.65 : 0.34;
+  const vocalScore = _v154PrevVocal + (instantScore - _v154PrevVocal) * alpha;
+  _v154PrevVocal = vocalScore;
 
   let viseme = 'REST';
-  if (vocalScore > 0.08) {
-    const ratio = f2 / Math.max(0.02, f1);
-    const syl = Math.floor(t * 7.5) % 4;
-    if (ratio > 1.45) viseme = syl === 0 ? 'SS' : 'EE';
-    else if (ratio < 0.72) viseme = 'OO';
-    else if (vocalScore > 0.42) viseme = 'AH';
-    else viseme = syl % 2 === 0 ? 'AH' : 'FF';
+  if (vocalScore > 0.07) {
+    const f2f1 = f2 / Math.max(0.025, f1);
+    const f3f1 = f3 / Math.max(0.025, f1);
+    if (f3f1 > 1.22 && f3 > 0.14) viseme = 'SS';
+    else if (f2f1 > 1.38) viseme = 'EE';
+    else if (f2f1 < 0.62) viseme = 'OO';
+    else if (f2f1 < 0.84) viseme = 'OH';
+    else if (vocalScore > 0.36) viseme = 'AH';
+    else viseme = 'FF';
   }
 
   const leadVoice = vocalScore;
-  const duetVoice = vocalScore > 0.14 ? vocalScore * (0.65 + 0.35 * Math.sin(t * 1.1)) : 0;
-  const bgVoice   = vocalScore > 0.24 ? vocalScore * 0.85 : 0;
-  return { vocalScore, leadVoice, duetVoice, bgVoice, viseme };
+  const duetVoice = vocalScore > 0.14 ? vocalScore * (0.68 + 0.32 * Math.sin(t * 1.15)) : 0;
+  const bgVoice   = vocalScore > 0.24 ? vocalScore * 0.82 : 0;
+  return { vocalScore, leadVoice, duetVoice, bgVoice, viseme, f1, f2, f3 };
 }
 
 export function applyExpressiveLipSyncV152(robot, vocalLevel, visemeName = 'REST', t = 0) {
@@ -219,23 +287,32 @@ export function applyExpressiveLipSyncV152(robot, vocalLevel, visemeName = 'REST
   if (!vm) return;
   const active = vocalLevel > 0.04 && visemeName !== 'REST';
   const target = active ? (VISEME_SHAPES_V152[visemeName] || VISEME_SHAPES_V152.AH) : VISEME_SHAPES_V152.REST;
-  const amp = active ? Math.min(1.0, 0.35 + vocalLevel * 0.85) * (0.90 + Math.sin(t * 24) * 0.10) : 0.0;
+  const amp = active ? Math.min(1.0, 0.38 + vocalLevel * 0.82) : 0.0;
 
-  // Smooth fast attack/release on hinged 3D jaw!
-  vm.curJaw = THREE.MathUtils.lerp(vm.curJaw || 0, target.jaw * amp, 0.42);
-  vm.curWidth = THREE.MathUtils.lerp(vm.curWidth || 1.0, active ? target.width : 1.0, 0.35);
+  // Spring-damped fast attack / crisp release on hinged jaw, lip spread & lip rounding!
+  const atk = active ? 0.52 : 0.32;
+  vm.curJaw   = THREE.MathUtils.lerp(vm.curJaw || 0, target.jaw * amp, atk);
+  vm.curWidth = THREE.MathUtils.lerp(vm.curWidth || 1.0, active ? target.width : 1.0, 0.42);
+  vm.curRound = THREE.MathUtils.lerp(vm.curRound || 1.0, active ? target.round : 1.0, 0.40);
 
   if (vm.jawHinge) vm.jawHinge.rotation.x = vm.curJaw;
   if (vm.upperLip) {
     vm.upperLip.position.y = target.upper * amp;
-    vm.upperLip.scale.x = vm.curWidth;
+    vm.upperLip.scale.set(vm.curWidth, 1.0, vm.curRound);
   }
-  if (vm.lowerLip) vm.lowerLip.scale.x = vm.curWidth;
-  if (vm.cavityGroup) vm.cavityGroup.visible = vm.curJaw > 0.04;
-  if (vm.upperTeeth) vm.upperTeeth.visible = vm.curJaw > 0.08;
-  if (vm.lowerTeeth) vm.lowerTeeth.visible = vm.curJaw > 0.12;
+  if (vm.lowerLip) {
+    vm.lowerLip.scale.set(vm.curWidth, 1.0, vm.curRound);
+    vm.lowerLip.position.y = -vm.curJaw * 0.022;
+  }
+  if (vm.cavityGroup) vm.cavityGroup.visible = vm.curJaw > 0.035;
+  if (vm.upperTeeth) vm.upperTeeth.visible = vm.curJaw > 0.07;
+  if (vm.lowerTeeth) vm.lowerTeeth.visible = vm.curJaw > 0.11;
   if (vm.formantBar && vm.formantBar.material) {
-    vm.formantBar.material.emissiveIntensity = active ? target.glow * amp : 0.05;
+    vm.formantBar.material.emissiveIntensity = active ? target.glow * amp : 0.04;
+  }
+  // Subtle vocal phrasing micro-head-nod when singing strongly
+  if (robot.head && active && vocalLevel > 0.30) {
+    robot.head.rotation.x += Math.sin(t * 9.5) * 0.015 * vocalLevel;
   }
   vm.activeViseme = active ? visemeName : 'REST';
 }
@@ -404,25 +481,25 @@ export function createFloorLiftPlayersV152(scene, mats) {
       keysLift.liftGroup.position.y = keysLiftY;
       saxLift.liftGroup.position.y  = saxLiftY;
 
-      // KEYS-07 lively piano/synth playing!
-      keysBot.torso.rotation.y = Math.sin(t * 2.2) * 0.12;
-      keysBot.head.rotation.x  = 0.12 + Math.sin(t * 4.4) * 0.08;
-      const lx = -3.85 + 0.05 + Math.sin(t * 3.8) * 0.22;
-      const rx = -3.85 + 0.42 + Math.cos(t * 4.6) * 0.24;
-      solveIKArmV15(keysBot.playerLeftArm,  new THREE.Vector3(lx, keysLiftY + 1.06 + Math.abs(Math.sin(t * 9.0)) * 0.04, -1.16), poleLeft);
-      solveIKArmV15(keysBot.playerRightArm, new THREE.Vector3(rx, keysLiftY + 1.06 + Math.abs(Math.cos(t * 11.0)) * 0.04, -1.12), poleRight);
+      // Cycle 6 (v15.8): Precision keybed finger contact for KEYS-07 (contact tolerance <= 2cm)
+      keysBot.torso.rotation.y = Math.sin(t * 2.2) * 0.10;
+      keysBot.head.rotation.x  = 0.14 + Math.sin(t * 4.4) * 0.06;
+      const lx = -3.85 + 0.08 + Math.sin(t * 3.8) * 0.20;
+      const rx = -3.85 + 0.40 + Math.cos(t * 4.6) * 0.22;
+      solveIKArmV15(keysBot.playerLeftArm,  new THREE.Vector3(lx, keysLiftY + 1.015 + Math.abs(Math.sin(t * 9.0)) * 0.025, -1.11), poleLeft);
+      solveIKArmV15(keysBot.playerRightArm, new THREE.Vector3(rx, keysLiftY + 1.015 + Math.abs(Math.cos(t * 11.0)) * 0.025, -1.09), poleRight);
       const activeKey = Math.abs(Math.floor(t * 8.0)) % ledKeys.length;
       ledKeys.forEach((km, idx) => {
         km.emissiveIntensity = (idx === activeKey || idx === (activeKey + 4) % ledKeys.length) ? (1.8 + mid * 2.2) : 0.22;
       });
 
-      // SAX-08 expressive jazz lean & bell glow!
-      saxBot.torso.rotation.x = -0.06 - mid * 0.14 + Math.sin(t * 1.9) * 0.06;
-      saxBot.torso.rotation.y = Math.sin(t * 1.4) * 0.16;
-      saxBot.head.rotation.x  = -0.08 - mid * 0.08;
-      solveIKArmV15(saxBot.playerLeftArm,  new THREE.Vector3(3.62, saxLiftY + 1.38, -1.28), poleLeft);
-      solveIKArmV15(saxBot.playerRightArm, new THREE.Vector3(3.86, saxLiftY + 1.18, -1.26), poleRight);
-      saxBellGlow.material.emissiveIntensity = 0.8 + mid * 2.6;
+      // Cycle 6 (v15.8): Precision sax-key & mouthpiece alignment for SAX-08 (contact tolerance <= 2cm)
+      saxBot.torso.rotation.x = -0.05 - mid * 0.11 + Math.sin(t * 1.9) * 0.05;
+      saxBot.torso.rotation.y = Math.sin(t * 1.4) * 0.12;
+      saxBot.head.rotation.x  = 0.04 - mid * 0.06;
+      solveIKArmV15(saxBot.playerLeftArm,  new THREE.Vector3(3.69, saxLiftY + 1.33, -1.30), poleLeft);
+      solveIKArmV15(saxBot.playerRightArm, new THREE.Vector3(3.84, saxLiftY + 1.15, -1.28), poleRight);
+      saxBellGlow.material.emissiveIntensity = 0.8 + mid * 2.2;
     }
   };
 }
@@ -434,7 +511,8 @@ export function enhanceStageEnvironmentV152(renderer, scene) {
   try {
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.92;
+    // Cycle 1 (v15.3): Dimmed environment reflections (0.92 -> 0.32) for clean, non-glare faces
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.32;
   } catch (e) {}
 
   // Glossy sound-reactive concentric floor mirror rings + LED EQ columns
@@ -451,43 +529,147 @@ export function enhanceStageEnvironmentV152(renderer, scene) {
 
   const eqBars = [];
   for (let i = 0; i < 16; i++) {
-    const col = i % 2 === 0 ? 0x00e5ff : 0xc084fc;
-    const mat = makeGlowMatV15(col, 1.1);
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.0, 0.12), mat);
+    const col = i % 2 === 0 ? 0x0ea5e9 : 0x8b5cf6;
+    const mat = new THREE.MeshStandardMaterial({
+      color: col, emissive: col, emissiveIntensity: 0.42,
+      roughness: 0.4, metalness: 0.2, transparent: true, opacity: 0.46
+    });
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.0, 0.10), mat);
     bar.position.set(-5.25 + i * 0.70, 0.5, -4.65);
     scene.add(bar);
     eqBars.push({ bar, mat });
+  }
+
+  // Cycle 5 (v15.7): Broadcast Stage Architecture — Guitar/Bass Amp Stacks, Front Monitor Wedges, Drum Riser & Soft Volumetric Beams!
+  const cabMat = new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.72, metalness: 0.25 });
+  const grilleMat = new THREE.MeshStandardMaterial({ color: 0x1e2433, roughness: 0.85, metalness: 0.15 });
+  const trimGold = new THREE.MeshStandardMaterial({ color: 0xd4a64a, roughness: 0.38, metalness: 0.78 });
+  const ledGreen = makeGlowMatV15(0x10b981, 1.4);
+
+  // Dual Backline Amp Stacks (left for LEAD-01, right for BASS-02)
+  [[-3.15, -3.15, 0.28], [3.15, -3.15, -0.28]].forEach(([ax, az, rotY]) => {
+    const stack = new THREE.Group();
+    stack.position.set(ax, 0, az);
+    stack.rotation.y = rotY;
+    const lowerCab = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.88, 0.46), cabMat);
+    lowerCab.position.y = 0.44;
+    const upperCab = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.82, 0.42), cabMat);
+    upperCab.position.y = 1.29;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.28, 0.36), cabMat);
+    head.position.y = 1.84;
+    const grille1 = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.76, 0.03), grilleMat);
+    grille1.position.set(0, 0.44, 0.225);
+    const grille2 = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.70, 0.03), grilleMat);
+    grille2.position.set(0, 1.29, 0.205);
+    const goldStrip = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.035, 0.03), trimGold);
+    goldStrip.position.set(0, 1.84, 0.175);
+    const pwrLed = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), ledGreen);
+    pwrLed.position.set(0.32, 1.84, 0.19);
+    stack.add(lowerCab, upperCab, head, grille1, grille2, goldStrip, pwrLed);
+    scene.add(stack);
+  });
+
+  // 3 Angled Front-Stage Floor Monitor Wedges
+  [[-1.65, 3.05, -0.20], [0.0, 3.22, 0.0], [1.65, 3.05, 0.20]].forEach(([wx, wz, ry]) => {
+    const wedge = new THREE.Group();
+    wedge.position.set(wx, 0.14, wz);
+    wedge.rotation.set(-0.42, ry, 0);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.26, 0.36), cabMat);
+    const face = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.20, 0.03), grilleMat);
+    face.position.set(0, 0, -0.175);
+    wedge.add(box, face);
+    scene.add(wedge);
+  });
+
+  // Illuminated Circular Drum Riser Rim under RISHAD-03
+  const riserDeck = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.62, 0.16, 40), cabMat);
+  riserDeck.position.set(0, 0.04, -2.52);
+  const riserRim = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.020, 8, 48), makeGlowMatV15(0xf59e0b, 0.85));
+  riserRim.rotation.x = Math.PI * 0.5;
+  riserRim.position.set(0, 0.125, -2.52);
+  scene.add(riserDeck, riserRim);
+
+  // Cycle 7 (v15.9): Mobile & prefers-reduced-motion beam gate to protect phone FPS!
+  const reducedMotion = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const beamsEnabled = !(typeof window !== 'undefined' && (window.innerWidth < 768 || reducedMotion));
+
+  // Soft Low-Alpha Overhead Volumetric Spotlight Cones (cinematic depth, zero face glare; gated on mobile/reduced-motion)
+  const beamMeshes = [];
+  if (beamsEnabled) {
+    [[-3.6, 0x0ea5e9], [0.0, 0xf8fafc], [3.6, 0xa855f7]].forEach(([bx, bcol]) => {
+      const bMat = new THREE.MeshBasicMaterial({
+        color: bcol, transparent: true, opacity: 0.040, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 2.35, 8.8, 20, 1, true), bMat);
+      cone.position.set(bx, 4.4, -0.35);
+      cone.rotation.z = bx * -0.055;
+      scene.add(cone);
+      beamMeshes.push({ cone, mat: bMat });
+    });
   }
 
   return {
     update(t, bass, mid, high) {
       rings.forEach((rg, idx) => {
         const e = idx === 0 ? bass : (idx === 1 ? mid : high);
-        rg.mat.emissiveIntensity = 0.5 + e * 2.4;
-        const sc = 1.0 + e * 0.025;
+        rg.mat.emissiveIntensity = 0.28 + e * 1.15;
+        const sc = 1.0 + e * 0.020;
         rg.mesh.scale.set(sc, sc, 1);
       });
       eqBars.forEach((eb, i) => {
-        const wave = 0.35 + Math.abs(Math.sin(t * 4.5 + i * 0.55)) * (0.6 + (i < 6 ? bass : (i < 11 ? mid : high)) * 2.4);
-        eb.bar.scale.y = Math.max(0.25, wave);
+        const wave = 0.28 + Math.abs(Math.sin(t * 4.5 + i * 0.55)) * (0.45 + (i < 6 ? bass : (i < 11 ? mid : high)) * 1.6);
+        eb.bar.scale.y = Math.max(0.22, wave);
         eb.bar.position.y = eb.bar.scale.y * 0.5;
-        eb.mat.emissiveIntensity = 0.6 + wave * 0.65;
+        eb.mat.emissiveIntensity = 0.25 + wave * 0.32;
+      });
+      beamMeshes.forEach((bm, idx) => {
+        bm.mat.opacity = 0.032 + (idx === 1 ? mid : bass) * 0.032;
       });
     }
   };
 }
 
+export function updateExpressiveFacesV156(robots, t, bass = 0, mid = 0, vocalScore = 0) {
+  for (let i = 0; i < robots.length; i++) {
+    const bot = robots[i];
+    if (!bot) continue;
+    // Natural staggered blink every ~4.2s
+    if (bot.faceEyes && bot.faceEyes.length) {
+      const cyc = (t + (bot.blinkPhase || i * 0.9)) % 4.3;
+      const blink = (cyc > 4.14) ? Math.max(0.08, 1.0 - Math.sin(((cyc - 4.14) / 0.16) * Math.PI) * 0.92) : 1.0;
+      for (const eye of bot.faceEyes) {
+        eye.scale.y = 0.58 * blink;
+      }
+    }
+    // Expressive eyebrow lift on vocal/mid peaks & rock furrow on heavy bass drops
+    if (bot.faceBrows && bot.faceBrows.length) {
+      const lift = Math.min(0.012, (vocalScore * 0.008 + mid * 0.006));
+      const tilt = (bass > 0.55 ? -0.14 : 0.08 * vocalScore);
+      for (const br of bot.faceBrows) {
+        br.mesh.position.y = br.baseY + lift;
+        br.mesh.rotation.z = br.baseRot + br.sx * tilt;
+      }
+    }
+  }
+}
+
 export function enhanceHumanoidDancersV152(divas, t, bass, mid) {
+  const reducedMotion = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const scaleM = reducedMotion ? 0.25 : 1.0;
   divas.forEach((d, i) => {
-    const ph = t * 3.6 + (d.dancePhase || i * 1.2);
-    // Expressive humanoid torso sway, shoulder pop & hip groove
+    const ph = t * (3.4 + i * 0.25) + (d.dancePhase || i * 1.4);
+    // Cycle 7 (v15.9): Varied beat-synced hip bounce, shoulder pop & expressive head groove
+    if (d.hipsGroup) {
+      d.hipsGroup.position.x = Math.sin(ph) * (0.045 + bass * 0.055) * scaleM;
+      d.hipsGroup.position.y = Math.abs(Math.cos(ph)) * (0.018 + bass * 0.028) * scaleM;
+    }
     if (d.torso) {
-      d.torso.rotation.z = Math.sin(ph) * (0.08 + bass * 0.10);
-      d.torso.rotation.y = Math.cos(ph * 0.5) * (0.14 + mid * 0.12);
+      d.torso.rotation.z = Math.sin(ph) * (0.09 + bass * 0.11) * scaleM;
+      d.torso.rotation.y = Math.cos(ph * 0.5) * (0.16 + mid * 0.14) * scaleM;
     }
     if (d.head) {
-      d.head.rotation.y = Math.sin(ph * 0.5 + 0.4) * 0.22;
-      d.head.rotation.z = -Math.sin(ph) * 0.07;
+      d.head.rotation.y = Math.sin(ph * 0.5 + 0.4) * 0.24 * scaleM;
+      d.head.rotation.z = -Math.sin(ph) * 0.08 * scaleM;
     }
   });
 }

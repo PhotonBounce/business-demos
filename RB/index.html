@@ -142,23 +142,23 @@
 
     #scrub-row {
       display: flex; align-items: center; gap: 7px;
-      width: min(600px, 94vw); padding: 0 6px;
-      font-size: 10px; color: rgba(215, 236, 255, 0.90);
+      width: min(680px, 94vw); padding: 0 6px;
+      font-size: 10.5px; color: rgba(215, 236, 255, 0.92);
       text-shadow: 0 1px 4px rgba(0,0,0,0.95);
     }
-    #scrub { flex: 1; height: 3px; accent-color: #38bdf8; cursor: pointer; }
-    #track-name { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #7ee8ff; font-weight: 600; }
+    #scrub { flex: 1; height: 5px; accent-color: #38bdf8; cursor: pointer; touch-action: manipulation; }
+    #track-name { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #7ee8ff; font-weight: 600; }
 
     .slim-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px;
-      background: rgba(6, 11, 24, 0.62); backdrop-filter: blur(8px);
-      border: 1px solid rgba(115, 205, 255, 0.30);
-      padding: 3px 8px; border-radius: 999px;
+      display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2px;
+      background: rgba(6, 11, 24, 0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(115, 205, 255, 0.34);
+      padding: 3px 7px; border-radius: 999px;
     }
     .tbtn {
       appearance: none; background: transparent; border: 1px solid transparent;
-      color: #d7ecff; font-size: 11px; font-weight: 600;
-      padding: 4px 8px; border-radius: 999px; cursor: pointer;
+      color: #d7ecff; font-size: 10.5px; font-weight: 600;
+      padding: 4px 6px; border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 3px;
       text-shadow: 0 1px 4px rgba(0,0,0,0.9); white-space: nowrap;
     }
@@ -166,13 +166,15 @@
     .tbtn.active { color: #ffffff; background: rgba(0, 180, 255, 0.28); border-color: rgba(92, 232, 255, 0.55); }
     .tbtn.accent { color: #7dffda; }
     .tbtn.yt-btn { color: #ff8c9b; }
-    .tsep { width: 1px; height: 12px; background: rgba(130, 200, 255, 0.22); margin: 0 3px; }
+    .tsep { width: 1px; height: 12px; background: rgba(130, 200, 255, 0.22); margin: 0 2px; }
     input[type="file"] { display: none; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
+      .slim-bar { flex-wrap: wrap; border-radius: 16px; padding: 4px 6px; }
+      #scrub { height: 8px; }
       .pill { font-size: 9px; padding: 2px 6px; }
-      .tbtn { font-size: 10px; padding: 4px 6px; }
-      #track-name { max-width: 112px; }
+      .tbtn { font-size: 10px; padding: 5px 6px; }
+      #track-name { max-width: 118px; }
       #cam-menu { min-width: 195px; left: auto; right: 0; transform: none; }
       #yt-pip { width: 190px; top: 56px; }
       #yt-player-host { height: 104px; }
@@ -185,7 +187,7 @@
   <div id="rb-err"></div>
 
   <div id="hud-top">
-    <div class="pill">RB <b>v15.2 ACCURACY · FACES · LIP-SYNC · LIFTS</b></div>
+    <div class="pill">RB <b>v15.12 · 10-CYCLE MASTER</b></div>
     <div class="pill">CAM: <b id="hud-cam">AUTO · WIDE ARENA</b></div>
     <div class="pill">MODE: <b id="hud-mode">ARENA ROCK</b></div>
     <div class="pill chord-pill">CHORD: <b id="hud-chord">Am (Fret 1)</b></div>
@@ -249,6 +251,10 @@
       <button class="tbtn yt-btn" id="btn-yt" title="Plug in YouTube URL or Playlist">📺 YT</button>
       <div class="tsep"></div>
       <div class="cam-wrap">
+        <div id="song-menu" role="menu" aria-label="Select Song" style="display:none;position:absolute;bottom:38px;right:0;min-width:230px;max-height:260px;overflow-y:auto;background:rgba(12,16,28,0.95);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:6px;z-index:99;backdrop-filter:blur(10px);"></div>
+        <button class="tbtn" id="btn-songs-dropdown" aria-haspopup="true" aria-expanded="false" title="Band Song Library">🎵 Songs ▾</button>
+      </div>
+      <div class="cam-wrap">
         <div id="cam-menu" role="menu" aria-label="Select Camera"></div>
         <button class="tbtn" id="btn-cam-dropdown" aria-haspopup="true" aria-expanded="false" title="21 Camera Modes">🎥 Cam (21) ▾</button>
       </div>
@@ -285,7 +291,7 @@
       CONCERT_CAMS_V152 as CONCERT_CAMS_V13, createConcertDirectorV152 as createConcertDirectorV13,
       computeRobustVocalV152 as computeVocalVisemeV13,
       upgradeHumanoidFaceV152, applyIndividualStyleAndFeetV152, attachVisibleHandheldMicV152,
-      applyExpressiveLipSyncV152, createFloorLiftPlayersV152, enhanceStageEnvironmentV152, enhanceHumanoidDancersV152
+      applyExpressiveLipSyncV152, setLipSyncTestOverrideV154, updateExpressiveFacesV156, createFloorLiftPlayersV152, enhanceStageEnvironmentV152, enhanceHumanoidDancersV152
     } from './modules/rb_v152_upgrade.js';
     const accuracyEngine = createAccuracyEngineV151();
 
@@ -329,7 +335,7 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, highQuality ? 2 : 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.38;
+    renderer.toneMappingExposure = 1.02;
     renderer.shadowMap.enabled = highQuality;
     if (highQuality) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
@@ -343,16 +349,16 @@
     let userOrbitUntil = 0;
     controls.addEventListener('start', () => { userOrbitUntil = performance.now() + 9000; });
 
-    scene.add(new THREE.HemisphereLight(0xeef6ff, 0x1a1433, 1.15));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    scene.add(new THREE.HemisphereLight(0xdce8f8, 0x16122b, 0.58));
+    const keyLight = new THREE.DirectionalLight(0xfff6ea, 0.98);
     keyLight.position.set(5, 11, 9);
     if (highQuality) { keyLight.castShadow = true; keyLight.shadow.mapSize.set(1024, 1024); }
     scene.add(keyLight);
-    const spotCyan = new THREE.SpotLight(0x00e5ff, 3.8, 34, Math.PI * 0.36, 0.45);
+    const spotCyan = new THREE.SpotLight(0x00e5ff, 1.85, 34, Math.PI * 0.36, 0.72);
     spotCyan.position.set(-7.5, 9.5, 5.5); scene.add(spotCyan);
-    const spotMagenta = new THREE.SpotLight(0xff2ec4, 3.6, 34, Math.PI * 0.36, 0.45);
+    const spotMagenta = new THREE.SpotLight(0xff2ec4, 1.75, 34, Math.PI * 0.36, 0.72);
     spotMagenta.position.set(7.5, 9.5, 5.5); scene.add(spotMagenta);
-    const rimAmber = new THREE.PointLight(0xffaa33, 2.8, 24);
+    const rimAmber = new THREE.PointLight(0xffaa33, 1.35, 24);
     rimAmber.position.set(0, 4.8, -4.8); scene.add(rimAmber);
     const lights = { spotCyan, spotMagenta, rimAmber };
 
@@ -463,6 +469,38 @@
         btnLifts.textContent = up ? '⬆ Lifts: UP' : '⬆ Lifts: AUTO';
       });
     }
+    // Cycle 8 (v15.10): Keyboard-accessible Song Library Drawer (zero autoplay before user click!)
+    const btnSongs = document.getElementById('btn-songs-dropdown');
+    const songMenu = document.getElementById('song-menu');
+    function rebuildSongMenu() {
+      if (!songMenu) return;
+      songMenu.innerHTML = '';
+      playlist.forEach((tr, idx) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.setAttribute('role', 'menuitem');
+        item.style.cssText = 'display:block;width:100%;text-align:left;background:transparent;border:0;color:#e2e8f0;padding:6px 8px;border-radius:6px;font-size:12px;cursor:pointer;';
+        if (idx === trackIdx) item.style.background = 'rgba(56,189,248,0.22)';
+        item.textContent = `${idx + 1}. ${tr.title}`;
+        item.addEventListener('click', () => {
+          loadTrack(idx, true);
+          songMenu.style.display = 'none';
+          if (btnSongs) btnSongs.setAttribute('aria-expanded', 'false');
+        });
+        songMenu.appendChild(item);
+      });
+    }
+    if (btnSongs && songMenu) {
+      btnSongs.addEventListener('click', (e) => {
+        e.stopPropagation();
+        rebuildSongMenu();
+        const open = songMenu.style.display !== 'block';
+        songMenu.style.display = open ? 'block' : 'none';
+        btnSongs.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', () => { songMenu.style.display = 'none'; btnSongs.setAttribute('aria-expanded', 'false'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && songMenu.style.display === 'block') { songMenu.style.display = 'none'; btnSongs.setAttribute('aria-expanded', 'false'); btnSongs.focus(); } });
+    }
 
     // Click-any-robot 3D camera focus
     const raycaster = new THREE.Raycaster(), mouseNDC = new THREE.Vector2();
@@ -515,9 +553,14 @@
       modeChipsEl.appendChild(b);
     });
 
-    // ================= PLAYLIST + MP3/M4A UPLOAD + YOUTUBE ENGINE =================
+    // ================= CYCLE 8 (v15.10): BAND SONG LIBRARY + MP3/M4A UPLOAD + YOUTUBE ENGINE =================
     const playlist = [
       { title: 'Midnight Silicon Blues', type: 'url', url: './rb_night_01_midnight_silicon_blues_v1.mp3', mode: 'jazz_lounge' },
+      { title: 'Dmitri Guitar Session', type: 'url', url: './rb_guitar_audio_dmitri_20261213.mp3', mode: 'arena_rock' },
+      { title: 'Funk & Disco Groove (Studio Master)', type: 'url', url: './audio/marathon_band_01_funk_groove_r2_20261215.mp3', mode: 'sunset_fest' },
+      { title: 'Roots Reggae & Dub (Studio Master)', type: 'url', url: './audio/marathon_band_02_reggae_dub_20261215.mp3', mode: 'sunset_fest' },
+      { title: 'Outrun Synthwave Neon (Studio Master)', type: 'url', url: './audio/marathon_band_03_synthwave_neon_20261215.mp3', mode: 'cyber_rave' },
+      { title: 'Electric Blues-Rock Jam (Studio Master)', type: 'url', url: './audio/marathon_band_04_blues_rock_20261215.mp3', mode: 'arena_rock' },
       { title: 'Cyber Arena Guitar Shred', type: 'synth', synMode: 'guitar', mode: 'cyber_rave', duration: 48 },
       { title: 'Humanoid Studio Showcase', type: 'synth', synMode: 'vocal', mode: 'humanoid_studio', duration: 48 },
       { title: 'Tropical Sunset Groove', type: 'synth', synMode: 'vocal', mode: 'sunset_fest', duration: 48 },
@@ -997,6 +1040,7 @@
       hudVox.textContent = vocalScore > 0.08 ? `VOCAL [${activeViseme}]` : 'INSTRUMENTAL [REST]';
 
       enhanceHumanoidDancersV152(divas, t, bass, mid);
+      updateExpressiveFacesV156(allRobots, t, bass, mid, leadVoice);
       divas.forEach((d, di) => {
         const ph = t * 3.1 + d.dancePhase;
         const divaMicY = bgVoice > 0.05 ? (d.root.position.y + 1.48) : (d.root.position.y + 1.30);
@@ -1050,12 +1094,13 @@
 
     const qaApi = {
       setCam: (k) => { director.setMode(k); userOrbitUntil = 0; director.computeCameraPose(k, 0, camGoalPos, camGoalLook); camera.position.copy(camGoalPos); controls.target.copy(camGoalLook); controls.update(); },
+      testLipSync: (viseme, level = 0.85) => { setLipSyncTestOverrideV154(viseme, level); },
       setConcertMode: (m) => applyConcertModeById(m),
       setQAOverride: ({ chordIdx = null, forceVocal = null, forceViseme = null, forceGrooveTime = null } = {}) => {
         qaOverride.chordIdx = chordIdx; qaOverride.forceVocal = forceVocal; qaOverride.forceViseme = forceViseme; qaOverride.forceGrooveTime = forceGrooveTime;
       },
       getState: () => ({
-        version: 'v15.0-photonbounce-sculpted-note-accurate-dj',
+        version: 'v15.12-10cycle-master',
         camCount: Object.keys(CONCERT_CAMS_V13).length,
         leadGuitarStrings: leadGuitar.numStrings,
         bassGuitarStrings: bassGuitar.numStrings,
