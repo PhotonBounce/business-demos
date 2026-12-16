@@ -2,6 +2,56 @@
   "relay_url": "https://mud-usc-motels-possess.trycloudflare.com",
   "models": [
     {
+      "group": "vehicles",
+      "label": "T-64BV MBT (HD Skin)",
+      "file": "t64bv-hdskin.glb",
+      "url": "./models/t64bv-hdskin.glb",
+      "bytes": 19756912,
+      "mb": 18.84,
+      "sha256": "a15eed6673222598b2de88e29a42b68c57e1f5e90890a69673d06d624d50cc54",
+      "license": "fleet-built (internal/demo)"
+    },
+    {
+      "group": "vehicles",
+      "label": "Ka-52 Alligator (Hostomel)",
+      "file": "ka52_alligator_ok_hostomel.glb",
+      "url": "./models/ka52_alligator_ok_hostomel.glb",
+      "bytes": 273872,
+      "mb": 0.26,
+      "sha256": "3c7e271ba727e11227b3090858637af23dc3e9495420130ef755551d40c0cfb3",
+      "license": "fleet-built (internal/demo)"
+    },
+    {
+      "group": "vehicles",
+      "label": "Mi-8MTV Hip (Hostomel)",
+      "file": "mi8mtv_hip_ok_hostomel.glb",
+      "url": "./models/mi8mtv_hip_ok_hostomel.glb",
+      "bytes": 239576,
+      "mb": 0.23,
+      "sha256": "69948c26bec9080e015cd56f3cfa4e4d24988a9fc2a6c2fd27d53679bee8dfe2",
+      "license": "fleet-built (internal/demo)"
+    },
+    {
+      "group": "vehicles",
+      "label": "An-225 Mriya v2 (Hostomel)",
+      "file": "an225_mriya_v2_ok_hostomel.glb",
+      "url": "./models/an225_mriya_v2_ok_hostomel.glb",
+      "bytes": 483140,
+      "mb": 0.46,
+      "sha256": "445827d5b8642fec9d5e76ab60e4f050ab867f3d9138467ad7947a0c71883114",
+      "license": "fleet-built (internal/demo)"
+    },
+    {
+      "group": "weapons",
+      "label": "Gatling Cannon (HD)",
+      "file": "gatling-hd.glb",
+      "url": "./models/gatling-hd.glb",
+      "bytes": 22089108,
+      "mb": 21.07,
+      "sha256": "458b88a12c223ee16b382c43c02d31e44617e242c2161f0408dc3f523ae69b2d",
+      "license": "fleet-built (internal/demo)"
+    },
+    {
       "group": "weapons",
       "label": "AK-47 / AKM Whole Rifle",
       "file": "owner-ak-whole-rifle.glb",
@@ -9,7 +59,7 @@
       "bytes": 8108584,
       "mb": 7.73,
       "sha256": "b146800f51fa8e16c81f698877eb27a28bfa7de940e082d578843e2d818fe8d0",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -19,7 +69,7 @@
       "bytes": 3942148,
       "mb": 3.76,
       "sha256": "a5f0d7af7ed73d9a2461fa79eb8486c46dbae76ad9c1938a61ae2885f83cc0cf",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -29,7 +79,7 @@
       "bytes": 8505524,
       "mb": 8.11,
       "sha256": "5aa61e7413399dd4880527b359e9729c3436a19bbc61f8e67a5be355d63a54ef",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -39,7 +89,7 @@
       "bytes": 13690372,
       "mb": 13.06,
       "sha256": "108e37f38e2055af815599784a8ffb366931f7620d67dd40d53201a272e5f05c",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -49,7 +99,7 @@
       "bytes": 14645900,
       "mb": 13.97,
       "sha256": "fc70ec35f5a4904c7077fcfec936e17e0b22b4d36e9b8948562fbb85df3ae288",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -59,17 +109,7 @@
       "bytes": 5776544,
       "mb": 5.51,
       "sha256": "3bb081fa5e526c908bd0d77db35e9d0d77b4564234ca04fe25dc639325122217",
-      "license": "fleet-original"
-    },
-    {
-      "group": "weapons",
-      "label": "RPG-7 Launcher (HD)",
-      "file": "rpg7-hd.glb",
-      "url": "../range-uaf-9k4m/models/rpg7-hd.glb",
-      "bytes": 589424,
-      "mb": 0.56,
-      "sha256": "4ab21b1f25131b9cab2423175cd9ae953627d510af50e86fbfb98ae5a03efc8a",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -79,17 +119,7 @@
       "bytes": 5431572,
       "mb": 5.18,
       "sha256": "e45bcacd67454be3029d70d5dd4eda96231bfa6da5b651956e62abe5026376cb",
-      "license": "fleet-original"
-    },
-    {
-      "group": "weapons",
-      "label": "Javelin ATGM (HD)",
-      "file": "javelin-hd.glb",
-      "url": "../range-uaf-9k4m/models/javelin-hd.glb",
-      "bytes": 6172052,
-      "mb": 5.89,
-      "sha256": "eafc054384043379b3ad42f7997af30d078528c36a974da8b64b6ad0ee8294b0",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -99,7 +129,7 @@
       "bytes": 456324,
       "mb": 0.44,
       "sha256": "bc37e9f2dc0252253fd7a92a7f0e3244e535e1c50a60315e91a6d5698302e4df",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -109,7 +139,7 @@
       "bytes": 9464044,
       "mb": 9.03,
       "sha256": "153d19597dc30b20e777334815be95db88dc6ebd363487aa18fee2c844e80fce",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -119,7 +149,7 @@
       "bytes": 5735700,
       "mb": 5.47,
       "sha256": "8f510bd775fc74ffe1bc61ace0401483c2314924a7533df0c226dadab4a55d15",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "weapons",
@@ -129,7 +159,7 @@
       "bytes": 3605592,
       "mb": 3.44,
       "sha256": "d65991661103495ac6656715edb22a39c961c5e3cc3f0b5251327d1ca20be1f8",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -139,27 +169,7 @@
       "bytes": 15664860,
       "mb": 14.94,
       "sha256": "bbc7002f830219d8f29aeda5036c32ca8b63cf82f7ef199c9149b8d0a73e37c4",
-      "license": "fleet-original"
-    },
-    {
-      "group": "vehicles",
-      "label": "T-72B3 MBT (HD)",
-      "file": "t72b3-hd.glb",
-      "url": "../range-uaf-9k4m/models/t72b3-hd.glb",
-      "bytes": 17319180,
-      "mb": 16.52,
-      "sha256": "f4994debd2d474db5c201517f9f4967d02c6fcaed1927c8c8ec27f444abc1dbc",
-      "license": "fleet-original"
-    },
-    {
-      "group": "vehicles",
-      "label": "Leopard 2A4 MBT (HD)",
-      "file": "leopard2a4-hd.glb",
-      "url": "../range-uaf-9k4m/models/leopard2a4-hd.glb",
-      "bytes": 18224528,
-      "mb": 17.38,
-      "sha256": "f4ee2b635f4d7668e69ebf62c1fa5dcb44705b8588ec555dfe92dd43c9d12b9b",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -169,27 +179,7 @@
       "bytes": 17122412,
       "mb": 16.33,
       "sha256": "b1ac003b39878e2e345a0cc2a39e7a39e7bba55a26199879effab19805a36a87",
-      "license": "fleet-original"
-    },
-    {
-      "group": "vehicles",
-      "label": "Gepard SPAAG",
-      "file": "gepard-ext.glb",
-      "url": "../range-uaf-9k4m/models/gepard-ext.glb",
-      "bytes": 905228,
-      "mb": 0.86,
-      "sha256": "1b16abf8e971a72e94040a8eefd9467531e37bbe57deb69755f75be3dcef2922",
-      "license": "fleet-original"
-    },
-    {
-      "group": "vehicles",
-      "label": "PzH 2000 Howitzer",
-      "file": "pzh2000-ext.glb",
-      "url": "../range-uaf-9k4m/models/pzh2000-ext.glb",
-      "bytes": 1411448,
-      "mb": 1.35,
-      "sha256": "bd3e360111f2c84bf180a9ab26ebec880721f8f128555cdf8182b57c44b28eeb",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -199,7 +189,7 @@
       "bytes": 10571376,
       "mb": 10.08,
       "sha256": "2c92dae21d40fdca7b57a898a16e394211effa70b53b1847874b453e73ae041d",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -209,7 +199,7 @@
       "bytes": 9878840,
       "mb": 9.42,
       "sha256": "a8d51fea75cd595706605bed307bfe4baa076679c14caa6d2a08e9e57eacbaa6",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -219,7 +209,7 @@
       "bytes": 13172752,
       "mb": 12.56,
       "sha256": "0405ad207504a9ba42dccdc984eb38fba06b1da37f2ad94ad794c82890e170b5",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -229,7 +219,7 @@
       "bytes": 7424404,
       "mb": 7.08,
       "sha256": "287fb41ed5afaafb425502583d6c256e48af6c056afda0a9571641af0e61764e",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     },
     {
       "group": "vehicles",
@@ -239,7 +229,7 @@
       "bytes": 6768480,
       "mb": 6.45,
       "sha256": "05b9ae518091355c27fb8d063bf91cefbbd5fc3d08b7021ca5607ff083a54b09",
-      "license": "fleet-original"
+      "license": "fleet-built (internal/demo)"
     }
   ]
 }

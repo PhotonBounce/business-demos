@@ -260,6 +260,7 @@
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+    import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
     const DEFAULT_RELAY = "https://mud-usc-motels-possess.trycloudflare.com";
     let RELAY_URL = DEFAULT_RELAY;
@@ -288,10 +289,12 @@
       localStorage.setItem("pb_arena_directive_key", v);
       keyInput.value = "";
       syncKeyUI();
+      loadTelemetry();
     });
     document.getElementById("clear-key-btn").addEventListener("click", () => {
       localStorage.removeItem("pb_arena_directive_key");
       syncKeyUI();
+      loadTelemetry();
     });
 
     // Tab switching
@@ -450,7 +453,9 @@
       const dot = document.getElementById("source-dot");
       const txt = document.getElementById("source-text");
       try {
-        const res = await fetch(RELAY_URL + "/api/arena-status", { cache: "no-store" });
+        const key = getDirectiveKey();
+        const hdrs = key ? { "X-Arena-Directive-Key": key } : {};
+        const res = await fetch(RELAY_URL + "/api/arena-status", { cache: "no-store", headers: hdrs });
         if (!res.ok) throw new Error("HTTP " + res.status);
         currentData = await res.json();
         dot.className = "dot green";
@@ -525,6 +530,8 @@
       const draco = new DRACOLoader();
       draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
       loader.setDRACOLoader(draco);
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      renderer.domElement.style.touchAction = "none";
 
       document.getElementById("reset-cam-btn").addEventListener("click", () => frameObject(currentRoot));
       window.addEventListener("resize", () => {
@@ -545,15 +552,21 @@
 
     function frameObject(obj) {
       if (!obj) return;
+      obj.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(obj);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+      const sphere = box.getBoundingSphere(new THREE.Sphere());
       obj.position.sub(center);
       obj.position.y += size.y * 0.5;
-      const dist = maxDim * 1.9;
-      camera.position.set(dist * 0.75, dist * 0.5, dist * 0.75);
-      controls.target.set(0, size.y * 0.45, 0);
+      const fovRad = (camera.fov * Math.PI) / 180;
+      const radius = Math.max(sphere.radius, 0.15);
+      const dist = (radius / Math.sin(fovRad / 2)) * 1.22;
+      camera.near = Math.max(0.01, radius * 0.01);
+      camera.far = Math.max(500, radius * 40);
+      camera.updateProjectionMatrix();
+      camera.position.set(dist * 0.72, size.y * 0.55 + dist * 0.32, dist * 0.72);
+      controls.target.set(0, size.y * 0.5, 0);
       controls.update();
     }
 
