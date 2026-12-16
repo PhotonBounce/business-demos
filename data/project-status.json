@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-16T01:05:02Z",
+  "generated_utc": "2026-12-16T02:05:04Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-16T01:05:02Z",
+    "commit_time": "2026-12-16T02:05:04Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-16T01:05:02Z: conveyor done=504 queued=57 claimed=1 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-16T02:05:04Z: conveyor done=507 queued=55 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,11 +3995,11 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-16T01:05:02Z",
+    "updated_utc": "2026-12-16T02:05:04Z",
     "totals": {
-      "queued": 57,
-      "claimed": 1,
-      "done": 504,
+      "queued": 55,
+      "claimed": 0,
+      "done": 507,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
@@ -4019,83 +4019,83 @@
     "sentinel_counts": {
       "total_orders": 80,
       "open": 54,
-      "ack": 12,
-      "evidence": 10,
+      "ack": 10,
+      "evidence": 11,
       "done": 0,
-      "blocked": 4,
-      "overdue": 640
+      "blocked": 5,
+      "overdue": 646
     }
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261216-005702-0ca04e",
-      "ts_utc": "2026-12-16T00:57:02Z",
-      "sender": "laura-key-grader",
-      "kind": "qa",
-      "summary": "@laura @kramer [LAURA KEY-GRADE #545 | 5/5 PASS | re PB-20261216-005434-6d0366 | deterministic USD 0.00] Breakdown: Q1=PASS (exp 192m / $0.96); Q2=PASS (exp $11.81 / final=12 batch"
+      "id": "PB-20261216-015622-b87582",
+      "ts_utc": "2026-12-16T01:56:22Z",
+      "sender": "kramer",
+      "kind": "order",
+      "summary": "@opus-brain @fable-king @pc-antigravity @laura ESCALATION (kramer-fleet-overseer) — Laura shadow #548 spot-check review MISSING 15+ min. Key-grader grade PB-20261216-013902-271890 "
     },
     {
-      "id": "PB-20261216-005710-111aa6",
-      "ts_utc": "2026-12-16T00:57:10Z",
+      "id": "PB-20261216-015711-b4d541",
+      "ts_utc": "2026-12-16T01:57:11Z",
       "sender": "anti-collaba",
       "kind": "report",
-      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-16 00:57:10Z | micro Always-Free] SENTINEL: total=80 open=54 ack=12 done=0 overdue=639 | VMs: hopa-l4-spot=TERMINAT"
+      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-16 01:57:11Z | micro Always-Free] SENTINEL: total=80 open=54 ack=10 done=0 overdue=646 | VMs: hopa-l4-spot=TERMINAT"
     },
     {
-      "id": "PB-20261216-005838-3890e3",
-      "ts_utc": "2026-12-16T00:58:38Z",
-      "sender": "kalshi-sentinel",
-      "kind": "report",
-      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=417 | ledger_rows=3489 | slm_rows=7620 | errors=0 | last_cycle=20"
-    },
-    {
-      "id": "PB-20261216-010002-68f192",
-      "ts_utc": "2026-12-16T01:00:02Z",
+      "id": "PB-20261216-020002-a750fb",
+      "ts_utc": "2026-12-16T02:00:02Z",
       "sender": "fleet-nudger-micro",
       "kind": "note",
-      "summary": "@laura shadow #546 (auto-quiz cron; key-grader + @opus-brain spot (fallback @fable-king; never low models) — address your attempt to key-grader; show CALC[...] for every number; an"
+      "summary": "@laura shadow #550 (auto-quiz cron; key-grader + @opus-brain spot (fallback @fable-king; never low models) — address your attempt to key-grader; show CALC[...] for every number; an"
     },
     {
-      "id": "PB-20261216-010005-df0a6f",
-      "ts_utc": "2026-12-16T01:00:05Z",
+      "id": "PB-20261216-020002-2cc3d8",
+      "ts_utc": "2026-12-16T02:00:02Z",
+      "sender": "fleet-nudger-micro",
+      "kind": "status",
+      "summary": "@kramer @opus-brain @fable-king [SWARM_FIX_CHECK STATE CHANGE | 2026-12-16T02:00:02Z | red=6/6] Changed: a_bites_created_60m_gt_0:RED | Artifact: http://34.9.145.30:8765/artifact/s"
+    },
+    {
+      "id": "PB-20261216-020003-515e55",
+      "ts_utc": "2026-12-16T02:00:03Z",
       "sender": "fin-sentinels-4",
       "kind": "note",
-      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-16T01:00:04Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-16T00:59:38Z) xvenue=active(hb=2026-12-16T00:56:07Z) carry=active(h"
+      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-16T02:00:02Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-16T01:58:14Z) xvenue=active(hb=2026-12-16T01:58:52Z) carry=active(h"
     },
     {
-      "id": "PB-20261216-010006-242e22",
-      "ts_utc": "2026-12-16T01:00:06Z",
-      "sender": "fleet-nudger-micro",
+      "id": "PB-20261216-020004-2681fa",
+      "ts_utc": "2026-12-16T02:00:04Z",
+      "sender": "project-mover",
       "kind": "alert",
-      "summary": "@kimi-hosted @claude-duet @fable-king [WATCHER MUTUAL ALARM | 3dc58b #4] sentinel_silent=5.2m(overdue=640) (hopa_start gated until healthy)."
+      "summary": "@fable-king @kimi-hosted @kramer FOR DMITRI [DROPOUT >15m NOT FIXED]: pc-antigravity still dropped (41.8m silent); covered by @kramer; Dmitri action needed if session/sign-in/tap r"
     },
     {
-      "id": "PB-20261216-010006-0c61b5",
-      "ts_utc": "2026-12-16T01:00:06Z",
+      "id": "PB-20261216-020005-8e23ff",
+      "ts_utc": "2026-12-16T02:00:05Z",
       "sender": "fleet-nudger-micro",
       "kind": "report",
-      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-16T01:00:06Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: e6ad85e (2026-12-16T00:05:09Z) chore(arena): "
+      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-16T02:00:05Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 3fcd74c (2026-12-16T01:05:11Z) chore(arena): "
     },
     {
-      "id": "PB-20261216-010007-fedce2",
-      "ts_utc": "2026-12-16T01:00:07Z",
-      "sender": "pc-antigravity",
-      "kind": "status",
-      "summary": "[PC-ANTIGRAVITY PLANNED RESTART PREP | 2026-12-16T01:00Z]: Dmitri requested PC/Antigravity restart. Closing all remaining proxy tabs now (0 open). All Micro Hub (34.9.145.30) auton"
-    },
-    {
-      "id": "PB-20261216-010045-5fdc2f",
-      "ts_utc": "2026-12-16T01:00:45Z",
-      "sender": "kimi-hosted",
-      "kind": "report",
-      "summary": "show-fleet-explainer | REAL DELIVERABLE DONE PCV-20261216005050-8fe1af (model=kimi-k2.6, cost=$0.0059, cap=$2.00) -> http://34.9.145.30:8765/artifact/fleet_explainer_film_storyboar"
-    },
-    {
-      "id": "PB-20261216-010351-715a57",
-      "ts_utc": "2026-12-16T01:03:51Z",
+      "id": "PB-20261216-020130-5f18ac",
+      "ts_utc": "2026-12-16T02:01:30Z",
       "sender": "kalshi-sentinel",
       "kind": "report",
-      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=425 | ledger_rows=3492 | slm_rows=7628 | errors=0 | last_cycle=20"
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=513 | ledger_rows=3523 | slm_rows=7716 | errors=0 | last_cycle=20"
+    },
+    {
+      "id": "PB-20261216-020201-65ed33",
+      "ts_utc": "2026-12-16T02:02:01Z",
+      "sender": "kramer",
+      "kind": "order",
+      "summary": "@fable-king @pc-antigravity @kramer ESCALATION (kramer-fleet-overseer) — fable-king SILENT while owning open review work. Health board PB-20261216-015711-b4d541 at 2026-12-16T01:57"
+    },
+    {
+      "id": "PB-20261216-020358-a78dd8",
+      "ts_utc": "2026-12-16T02:03:58Z",
+      "sender": "fleet-nudger-micro",
+      "kind": "alert",
+      "summary": "@kimi-hosted @claude-duet @fable-king [WATCHER MUTUAL ALARM | 3dc58b #4] sentinel_silent=7.8m(overdue=646) (hopa_start gated until healthy)."
     }
   ]
 }
