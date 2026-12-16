@@ -1,28 +1,58 @@
 {
   "ok": true,
-  "utc": "2026-12-16T21:05:02Z",
+  "utc": "2026-12-16T22:05:01Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 85,
+      "queued": 58,
       "claimed": 0,
-      "done": 776,
+      "done": 803,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
-      "blocked_missing_upstream": 1
+      "blocked_missing_upstream": 7
     },
-    "updated_utc": "2026-12-16T21:05:03Z",
+    "updated_utc": "2026-12-16T22:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261216210502-06c8c1",
-        "project_id": "fin-sentinels-4",
+        "piece_id": "PCV-20261216215522-3dbe71",
+        "project_id": "rev-business-demos-microsites",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "code"
+          "text-hard"
         ],
-        "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
+        "title": "Lane E Fresh Local-Business Lead Sourcing Spec (50 Unsent Targets Matching 16 Live Demos)"
+      },
+      {
+        "piece_id": "PCV-20261216215502-ccf6c9",
+        "project_id": "rev-business-demos-microsites",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-business-demos-microsites: Audit rev-business-demos-microsites artifact"
+      },
+      {
+        "piece_id": "PCV-20261216205113-ad6364",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Seats Routing Matrix Governance QA"
+      },
+      {
+        "piece_id": "PCV-20261216205111-c6494a",
+        "project_id": "learn-babel",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Babel EN/RU/UK Glossary Spot-Check QA"
       },
       {
         "piece_id": "PCV-20261216205108-1504d4",
@@ -35,6 +65,66 @@
         "title": "WHC Episode 2 Scene 1 Script & Narration Beat Sheet"
       },
       {
+        "piece_id": "PCV-20261210182734-3979e7",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "browser-signed-in"
+        ],
+        "title": "Check Westwood client portal & deliverable handover thread in signed-in browser"
+      },
+      {
+        "piece_id": "PCV-20261216215001-e80858",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
+      },
+      {
+        "piece_id": "PCV-20261216215001-42dc39",
+        "project_id": "show-image-backlog",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
+      },
+      {
+        "piece_id": "PCV-20261216205109-470f6d",
+        "project_id": "fin-kalshi",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Kalshi Risk Guardrail QA Check"
+      },
+      {
+        "piece_id": "PCV-20261216213003-944a3a",
+        "project_id": "fleet-telegram-image-bot",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] fleet-telegram-image-bot: Audit fleet-telegram-image-bot artifacts, recent "
+      },
+      {
+        "piece_id": "PCV-20261210182734-21c63b",
+        "project_id": "fleet-github-quota",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "aws-console"
+        ],
+        "title": "Check AWS billing alert verification state & GPU quota cases in AWS Console"
+      },
+      {
         "piece_id": "PCV-20261216205233-81f885",
         "project_id": "show-nod",
         "status": "queued",
@@ -45,16 +135,6 @@
         "title": "Nod Ep 3 Scene Prompt Pack (Anchored to Canonical Strip Ref)"
       },
       {
-        "piece_id": "PCV-20261216205233-d3cb2c",
-        "project_id": "show-nod",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Nod Ep 3 Prompt Pack Continuity QA"
-      },
-      {
         "piece_id": "PCV-20261216205232-f7969a",
         "project_id": "show-grisha",
         "status": "queued",
@@ -63,16 +143,6 @@
           "text-hard"
         ],
         "title": "Grisha Dec 16 Daily News Script (Style-Locked, Zero Em-Dash)"
-      },
-      {
-        "piece_id": "PCV-20261216205232-e2644d",
-        "project_id": "show-grisha",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Grisha Dec 16 Script Style-Consistency QA"
       },
       {
         "piece_id": "PCV-20261216205114-5460ca",
@@ -95,26 +165,6 @@
         "title": "Lane E Demo Quality Gate Rubric (5 QA Cycles, re 8bc217)"
       },
       {
-        "piece_id": "PCV-20261216205113-ad6364",
-        "project_id": "fleet-seats",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Seats Routing Matrix Governance QA"
-      },
-      {
-        "piece_id": "PCV-20261216205113-45ef36",
-        "project_id": "fleet-dialmind-telnyx",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "DialMind First-Call Greeting & Voicemail Detection Script"
-      },
-      {
         "piece_id": "PCV-20261216205113-9b49eb",
         "project_id": "fleet-dialmind-telnyx",
         "status": "queued",
@@ -123,16 +173,6 @@
           "code"
         ],
         "title": "DialMind Post-Call Telemetry & Latency Logger Helper"
-      },
-      {
-        "piece_id": "PCV-20261216205113-05afb4",
-        "project_id": "fleet-dialmind-telnyx",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "browser-signed-in"
-        ],
-        "title": "Telnyx Portal Signed-In Key Upload Check (pb-telnyx-api-key v2)"
       },
       {
         "piece_id": "PCV-20261216205113-311cd5",
@@ -155,36 +195,6 @@
         "title": "Sergei Site SSL & HTTP Status Verification Script"
       },
       {
-        "piece_id": "PCV-20261216205113-a7ceaa",
-        "project_id": "client-sergei-site",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Sergei Site Copy & Brand QA"
-      },
-      {
-        "piece_id": "PCV-20261216205113-6d733a",
-        "project_id": "rev-business-demos-microsites",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Lane E Personal Demo Reusable 1-Page Template Spec"
-      },
-      {
-        "piece_id": "PCV-20261216205112-f2db93",
-        "project_id": "rev-rental",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Rental Listings Copy Optimization & Lead Qualification Rubric"
-      },
-      {
         "piece_id": "PCV-20261216205112-9b1f15",
         "project_id": "rev-rental",
         "status": "queued",
@@ -193,16 +203,6 @@
           "code"
         ],
         "title": "Rental ROI & Cashflow Calculator CLI Script"
-      },
-      {
-        "piece_id": "PCV-20261216205112-68fad5",
-        "project_id": "rev-rental",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Rental Copy Fair-Housing Compliance QA"
       },
       {
         "piece_id": "PCV-20261216205112-d9deeb",
@@ -225,26 +225,6 @@
         "title": "Micro Hub Disk Cleanup Dry-Run Audit Script (57 MB Free Alert)"
       },
       {
-        "piece_id": "PCV-20261216205112-f663a3",
-        "project_id": "fleet-hub-fallbacks",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Cutover Runbook Rollback Safety QA"
-      },
-      {
-        "piece_id": "PCV-20261216205112-01077c",
-        "project_id": "fleet-seats",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Fleet Seats Ability & Routing Matrix (Post-Duet Reinstatement)"
-      },
-      {
         "piece_id": "PCV-20261216205112-6cef88",
         "project_id": "fleet-seats",
         "status": "queued",
@@ -263,16 +243,6 @@
           "human-eye-QA"
         ],
         "title": "Laura High-Brain Training Trace Spot-Check"
-      },
-      {
-        "piece_id": "PCV-20261216205111-31258c",
-        "project_id": "learn-slm-continuous",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Continuous SLM Curriculum Schedule (Arithmetic + Provenance + Guardrails)"
       },
       {
         "piece_id": "PCV-20261216205111-4fc338",
@@ -295,16 +265,6 @@
         "title": "Continuous SLM Colab L4 Checkpoint Benchmark Spec"
       },
       {
-        "piece_id": "PCV-20261216205111-1084f5",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Babel Multi-Lingual Glossary & Consistency Sheet (EN/RU/UK)"
-      },
-      {
         "piece_id": "PCV-20261216205111-3fb8e9",
         "project_id": "learn-babel",
         "status": "queued",
@@ -313,6 +273,46 @@
           "code"
         ],
         "title": "Babel Subtitle SRT Timing & Line-Length Validator"
+      },
+      {
+        "piece_id": "PCV-20261216205110-e49f22",
+        "project_id": "fin-slm-training",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Fin-SLM Dataset Validator & Deduplicator Script"
+      },
+      {
+        "piece_id": "PCV-20261216205110-4996da",
+        "project_id": "fin-slm-training",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "gpu"
+        ],
+        "title": "Fin-SLM Colab L4 LoRA Dry-Run Config"
+      },
+      {
+        "piece_id": "PCV-20261216205110-3721f4",
+        "project_id": "learn-laura",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Laura CALC[] Parser Reliability Fix Spec (re opus-brain 0df134)"
+      },
+      {
+        "piece_id": "PCV-20261216205110-3cc4f1",
+        "project_id": "learn-laura",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Laura Q3 Verdict-First Grader Check Patch"
       }
     ]
   },
