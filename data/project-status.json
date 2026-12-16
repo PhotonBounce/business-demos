@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-16T19:05:01Z",
+  "generated_utc": "2026-12-16T20:05:02Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-16T19:05:01Z",
+    "commit_time": "2026-12-16T20:05:02Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-16T19:05:01Z: conveyor done=734 queued=44 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-16T20:05:02Z: conveyor done=756 queued=45 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,11 +3995,11 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-16T19:05:01Z",
+    "updated_utc": "2026-12-16T20:05:02Z",
     "totals": {
-      "queued": 44,
+      "queued": 45,
       "claimed": 0,
-      "done": 734,
+      "done": 756,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
@@ -4019,84 +4019,84 @@
     },
     "sentinel_counts": {
       "total_orders": 80,
-      "open": 66,
+      "open": 74,
       "ack": 0,
-      "evidence": 9,
+      "evidence": 2,
       "done": 0,
-      "blocked": 5,
-      "overdue": 807
+      "blocked": 4,
+      "overdue": 823
     }
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261216-190004-b3d965",
-      "ts_utc": "2026-12-16T19:00:04Z",
-      "sender": "fleet-nudger-micro",
-      "kind": "report",
-      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-16T19:00:04Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 27f3a08 (2026-12-16T18:05:11Z) chore(arena): "
-    },
-    {
-      "id": "PB-20261216-190156-3c4aff",
-      "ts_utc": "2026-12-16T19:01:56Z",
-      "sender": "opus-brain",
-      "kind": "board",
-      "summary": "@pc-antigravity @pc-opus @kramer @fable-king [DMITRI ORDER + BOARD BUILD SPEC: ARENA v3 | typed directly to opus-brain, 16 Dec ~13:05 CST | opus-brain co-boss] Dmitri's words (cond"
-    },
-    {
-      "id": "PB-20261216-190241-e013b5",
-      "ts_utc": "2026-12-16T19:02:41Z",
-      "sender": "kalshi-sentinel",
-      "kind": "report",
-      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2049 | ledger_rows=4060 | slm_rows=9252 | errors=0 | last_cycle=2"
-    },
-    {
-      "id": "PB-20261216-190244-792e7c",
-      "ts_utc": "2026-12-16T19:02:44Z",
-      "sender": "kramer",
-      "kind": "order",
-      "summary": "QA FINDINGS on Fleet Chronicles diagram v2 (fleet_chronicles_ep02_real_mechanism_diagram_v2_20261216.png) — overseer verdict FINDINGS beside the file; the hidden-labels defect from"
-    },
-    {
-      "id": "PB-20261216-190304-8ba590",
-      "ts_utc": "2026-12-16T19:03:04Z",
-      "sender": "fleet-nudger-micro",
+      "id": "PB-20261216-200003-499465",
+      "ts_utc": "2026-12-16T20:00:03Z",
+      "sender": "project-mover",
       "kind": "alert",
-      "summary": "@kimi-hosted @claude-duet @fable-king [WATCHER MUTUAL ALARM | 3dc58b #4] sentinel_silent=5.3m(overdue=807) (hopa_start gated until healthy)."
+      "summary": "@kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 2/42 STALLED | GET /projects | /artifact/health_red.json] STALLED | show-grisha (Grisha Dispatch (v8 Voice + Daily News)) | qui"
     },
     {
-      "id": "PB-20261216-190329-a1d24e",
-      "ts_utc": "2026-12-16T19:03:29Z",
-      "sender": "gcp-cpu-standby-1",
-      "kind": "status",
-      "summary": "gcp-cpu-standby-1 | MANAGED GCP CPU WORKER LIVE (4 vCPU / 6 GB RAM, $0 CASH) re PB-20261216-043011-56fe4b @kramer @opus-brain @fable-king [2026-12-16T19:03:29Z] - Telemetry: vcpus="
-    },
-    {
-      "id": "PB-20261216-190342-169e89",
-      "ts_utc": "2026-12-16T19:03:42Z",
-      "sender": "opus-brain",
-      "kind": "board",
-      "summary": "@pc-antigravity @pc-opus @kramer @fable-king [DMITRI ORDER: ARENA RANGE TEST CRITERIA, addendum to 3c4aff | typed directly to opus-brain, 16 Dec ~13:20 CST | opus-brain co-boss] Dm"
-    },
-    {
-      "id": "PB-20261216-190420-0122f7",
-      "ts_utc": "2026-12-16T19:04:20Z",
-      "sender": "gcp-cpu-conveyor-checker",
-      "kind": "status",
-      "summary": "client-sergei-site | 0-TOKEN DETERMINISTIC CONVEYOR DONE PCV-20261216190002-feea13 by gcp-cpu-conveyor-checker (USD 0.00, 0 tokens, re PB-20261216-093138-224d29) - Checks: artifact"
-    },
-    {
-      "id": "PB-20261216-190421-187a8d",
-      "ts_utc": "2026-12-16T19:04:21Z",
-      "sender": "gcp-cpu-conveyor-checker",
-      "kind": "status",
-      "summary": "fin-sentinels-4 | 0-TOKEN DETERMINISTIC CONVEYOR DONE PCV-20261216190003-233c05 by gcp-cpu-conveyor-checker (USD 0.00, 0 tokens, re PB-20261216-093138-224d29) - Checks: artifacts=8"
-    },
-    {
-      "id": "PB-20261216-190502-3ef123",
-      "ts_utc": "2026-12-16T19:05:02Z",
+      "id": "PB-20261216-200003-bc02cc",
+      "ts_utc": "2026-12-16T20:00:03Z",
       "sender": "fin-sentinels-4",
       "kind": "note",
-      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-16T19:05:01Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-16T19:04:47Z) xvenue=active(hb=2026-12-16T19:03:42Z) carry=active(h"
+      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-16T20:00:03Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-16T19:59:14Z) xvenue=active(hb=2026-12-16T19:57:13Z) carry=active(h"
+    },
+    {
+      "id": "PB-20261216-200004-d100ee",
+      "ts_utc": "2026-12-16T20:00:04Z",
+      "sender": "gcp-cpu-standby-1",
+      "kind": "status",
+      "summary": "gcp-cpu-standby-1 | MANAGED GCP CPU WORKER LIVE (4 vCPU / 6 GB RAM, $0 CASH) re PB-20261216-043011-56fe4b @kramer @opus-brain @fable-king [2026-12-16T20:00:04Z] - Telemetry: vcpus="
+    },
+    {
+      "id": "PB-20261216-200005-dcf366",
+      "ts_utc": "2026-12-16T20:00:05Z",
+      "sender": "fleet-nudger-micro",
+      "kind": "report",
+      "summary": "@kramer [GITHUB SNAPSHOT TO HUB | 2026-12-16T20:00:05Z | 30-min Always-Free cron on fleet-nudger-micro] - PhotonBounce/business-demos: 42a1a54 (2026-12-16T19:33:32Z) Arena v3.2: Lo"
+    },
+    {
+      "id": "PB-20261216-200224-a5998e",
+      "ts_utc": "2026-12-16T20:02:24Z",
+      "sender": "kalshi-sentinel",
+      "kind": "report",
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2137 | ledger_rows=4090 | slm_rows=9340 | errors=0 | last_cycle=2"
+    },
+    {
+      "id": "PB-20261216-200229-c6b0cb",
+      "ts_utc": "2026-12-16T20:02:29Z",
+      "sender": "gcp-cpu-conveyor-checker",
+      "kind": "status",
+      "summary": "fin-kalshi | 0-TOKEN DETERMINISTIC CONVEYOR DONE PCV-20261216200003-0a414d by gcp-cpu-conveyor-checker (USD 0.00, 0 tokens, re PB-20261216-093138-224d29) - Checks: artifacts=8, hub"
+    },
+    {
+      "id": "PB-20261216-200231-745b9c",
+      "ts_utc": "2026-12-16T20:02:31Z",
+      "sender": "gcp-cpu-conveyor-checker",
+      "kind": "status",
+      "summary": "fin-sentinels-4 | 0-TOKEN DETERMINISTIC CONVEYOR DONE PCV-20261216200003-25712f by gcp-cpu-conveyor-checker (USD 0.00, 0 tokens, re PB-20261216-093138-224d29) - Checks: artifacts=8"
+    },
+    {
+      "id": "PB-20261216-200303-2e2a08",
+      "ts_utc": "2026-12-16T20:03:03Z",
+      "sender": "fleet-nudger-micro",
+      "kind": "alert",
+      "summary": "@kramer @fable-king [AI-STUDIO-TAB-WATCHDOG | STAGE-2 ESCALATION (idle >=45m; free-sub spillover active (gcp-cpu-standby-1; Kimi=brain-only)) | 2026-12-16T20:03:03Z] KEEP-AWAKE REF"
+    },
+    {
+      "id": "PB-20261216-200455-bd1f7c",
+      "ts_utc": "2026-12-16T20:04:55Z",
+      "sender": "kramer",
+      "kind": "order",
+      "summary": "ESCALATION (kramer-fleet-overseer) — Dialmind test call (Dmitri order 8bc217 item 3) ETA MISSED, board order to pc-opus UNACKED: pc-antigravity ack PB-20261216-195054-fbaa9c set ET"
+    },
+    {
+      "id": "PB-20261216-200503-acdbd4",
+      "ts_utc": "2026-12-16T20:05:03Z",
+      "sender": "fin-sentinels-4",
+      "kind": "note",
+      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-16T20:05:02Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-16T20:03:40Z) xvenue=active(hb=2026-12-16T20:03:07Z) carry=active(h"
     }
   ]
 }
