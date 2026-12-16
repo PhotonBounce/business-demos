@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-16T17:05:02Z",
+  "utc": "2026-12-16T18:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 46,
+      "queued": 45,
       "claimed": 0,
-      "done": 688,
+      "done": 710,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-16T17:05:02Z",
+    "updated_utc": "2026-12-16T18:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261216170502-5d13f7",
+        "piece_id": "PCV-20261216180502-3d74d1",
         "project_id": "fleet-hub-fallbacks",
         "status": "queued",
         "claimed_by": "",
@@ -25,7 +25,7 @@
         "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
       },
       {
-        "piece_id": "PCV-20261216170502-c26f52",
+        "piece_id": "PCV-20261216180502-15bf3e",
         "project_id": "fleet-seats",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +35,7 @@
         "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
       },
       {
-        "piece_id": "PCV-20261216170502-916d7a",
+        "piece_id": "PCV-20261216180502-fc37ad",
         "project_id": "game-arena-hub",
         "status": "queued",
         "claimed_by": "",
@@ -45,7 +45,7 @@
         "title": "[HOURLY AUDIT] game-arena-hub: Audit Arena Hub asset manifest, links & latest turntable sy"
       },
       {
-        "piece_id": "PCV-20261216170502-846155",
+        "piece_id": "PCV-20261216180502-de9925",
         "project_id": "rev-rental",
         "status": "queued",
         "claimed_by": "",
@@ -55,7 +55,7 @@
         "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
       },
       {
-        "piece_id": "PCV-20261216170502-238727",
+        "piece_id": "PCV-20261216180502-031b9e",
         "project_id": "show-image-backlog",
         "status": "queued",
         "claimed_by": "",
@@ -65,7 +65,7 @@
         "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
       },
       {
-        "piece_id": "PCV-20261216170502-e3da67",
+        "piece_id": "PCV-20261216180502-fd9145",
         "project_id": "learn-babel",
         "status": "queued",
         "claimed_by": "",
@@ -75,17 +75,17 @@
         "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
       },
       {
-        "piece_id": "PCV-20261216170004-7e2035",
-        "project_id": "rev-business-demos-microsites",
+        "piece_id": "PCV-20261216180003-07c4d4",
+        "project_id": "fin-kalshi",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "text-hard"
+          "code"
         ],
-        "title": "[HOURLY AUDIT] rev-business-demos-microsites: Audit rev-business-demos-microsites artifact"
+        "title": "[HOURLY AUDIT] fin-kalshi: Audit Kalshi paper sentinel cycles, edge drift & latency (paper"
       },
       {
-        "piece_id": "PCV-20261216170004-c3f1e0",
+        "piece_id": "PCV-20261216180003-491935",
         "project_id": "fin-sentinels-4",
         "status": "queued",
         "claimed_by": "",
@@ -95,7 +95,7 @@
         "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
       },
       {
-        "piece_id": "PCV-20261216170004-8c6081",
+        "piece_id": "PCV-20261216180003-7cb978",
         "project_id": "fin-slm-training",
         "status": "queued",
         "claimed_by": "",
@@ -105,7 +105,7 @@
         "title": "[HOURLY AUDIT] fin-slm-training: Audit finance SLM paper-trading dataset & feature pipelin"
       },
       {
-        "piece_id": "PCV-20261216170004-fb9713",
+        "piece_id": "PCV-20261216180003-e60623",
         "project_id": "fleet-dialmind-telnyx",
         "status": "queued",
         "claimed_by": "",
