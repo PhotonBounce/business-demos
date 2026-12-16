@@ -1,1 +1,593 @@
-﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting to PhotonBounce Canonical Arena</title><meta http-equiv="refresh" content="0; url=https://photonbounce.github.io/business-demos/range-uaf-9k4m/"><link rel="canonical" href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/"><script>window.location.replace("https://photonbounce.github.io/business-demos/range-uaf-9k4m/" + (window.location.hash || ""));</script></head><body style="background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;padding:24px">Redirecting to <a href="https://photonbounce.github.io/business-demos/range-uaf-9k4m/" style="color:#58a6ff">https://photonbounce.github.io/business-demos/range-uaf-9k4m/</a></body></html>
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boombastic Fleet — Canonical Arena v3</title>
+  <style>
+    :root {
+      --bg: #0b101c;
+      --panel: #131c30;
+      --panel2: #18233c;
+      --border: #253456;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --gold: #f5b841;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --gray: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: #10182a;
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; color: #fff; letter-spacing: 0.02em; }
+    .brand .sub { font-size: 0.82rem; color: var(--muted); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.yellow { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .dot.paused { background: var(--gray); }
+
+    nav.tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 20px; background: #0e1526; border-bottom: 1px solid var(--border);
+    }
+    nav.tabs button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    nav.tabs button.active {
+      background: var(--gold); color: #0b101c; border-color: var(--gold);
+    }
+
+    main { padding: 18px 20px 40px; max-width: 1440px; margin: 0 auto; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .auth-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 16px; font-size: 0.85rem;
+    }
+    .auth-bar input {
+      background: #0b101c; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 6px; min-width: 220px;
+    }
+    .btn {
+      background: var(--blue); color: #0b101c; border: none; border-radius: 6px;
+      padding: 6px 12px; font-weight: 700; cursor: pointer; font-size: 0.82rem;
+    }
+    .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .group-title {
+      margin: 18px 0 10px; font-size: 0.95rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    }
+    .schematic-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px;
+    }
+    .mod-card {
+      background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--gray);
+      border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mod-card.green { border-left-color: var(--green); }
+    .mod-card.yellow { border-left-color: var(--yellow); }
+    .mod-card.red { border-left-color: var(--red); }
+    .mod-card.paused { border-left-color: var(--gray); }
+
+    .mod-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mod-name { font-weight: 700; font-size: 1rem; color: #fff; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      text-transform: uppercase; display: inline-block;
+    }
+    .badge.green { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid #22c55e; }
+    .badge.yellow { background: rgba(234,179,8,0.18); color: #facc15; border: 1px solid #eab308; }
+    .badge.red { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid #ef4444; }
+    .badge.paused { background: rgba(100,116,139,0.22); color: #cbd5e1; border: 1px solid #64748b; }
+    .badge.checker { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid #38bdf8; }
+
+    .mod-meta { font-size: 0.82rem; color: var(--muted); }
+    .mod-task {
+      background: #0d1424; border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 9px; font-size: 0.82rem; color: var(--text); word-break: break-word;
+    }
+    .stalled-list { color: #f87171; font-size: 0.8rem; font-weight: 600; }
+
+    .dir-row { display: flex; gap: 6px; margin-top: 4px; }
+    .dir-row input {
+      flex: 1; background: #0b101c; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 8px; font-size: 0.82rem; min-width: 0;
+    }
+    .dir-msg { font-size: 0.76rem; color: var(--blue); min-height: 1em; }
+
+    .totals-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; min-width: 130px;
+    }
+    .stat-box .num { font-size: 1.35rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #10182a; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(56,189,248,0.06); }
+
+    .range-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 12px;
+    }
+    .range-controls select {
+      background: #0b101c; color: #fff; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; min-width: 260px;
+    }
+    #viewer-wrap {
+      width: 100%; height: 520px; background: #0e1422; border: 1px solid var(--border);
+      border-radius: 10px; position: relative; overflow: hidden;
+    }
+    #viewer-status {
+      position: absolute; top: 10px; left: 12px; background: rgba(11,16,28,0.85);
+      padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; color: var(--gold); z-index: 2;
+    }
+    .model-prov {
+      margin-top: 10px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: var(--muted);
+      word-break: break-all;
+    }
+    @media (max-width: 640px) {
+      .schematic-grid { grid-template-columns: 1fr; }
+      #viewer-wrap { height: 360px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>BOOMBASTIC FLEET — ARENA v3</h1>
+      <div class="sub">Live Fleet Health Schematic &bull; Piranha Swarm &bull; 42 Projects &bull; 3D Shooting Range</div>
+    </div>
+    <div class="status-pill" id="data-source-pill">
+      <span class="dot yellow" id="source-dot"></span>
+      <span id="source-text">Loading fleet telemetry...</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="health">Fleet Health</button>
+    <button data-tab="piranha">Piranha Swarm</button>
+    <button data-tab="projects">Projects (42)</button>
+    <button data-tab="range">Shooting Range (3D)</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: FLEET HEALTH (LANDING) -->
+    <section id="tab-health" class="tab-pane active">
+      <div class="auth-bar">
+        <strong>Directive Key (stored in localStorage only, never in repo):</strong>
+        <input type="password" id="dir-key-input" placeholder="Enter directive key once to unlock send boxes" />
+        <button class="btn" id="save-key-btn">Unlock Directives</button>
+        <button class="btn secondary" id="clear-key-btn">Lock / Clear</button>
+        <span id="key-state" style="color:var(--muted)">Locked (directive boxes disabled)</span>
+      </div>
+      <div id="health-schematic"></div>
+    </section>
+
+    <!-- TAB 2: PIRANHA SWARM -->
+    <section id="tab-piranha" class="tab-pane">
+      <div class="totals-bar" id="piranha-totals"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Health</th><th>Bite ID</th><th>Project</th><th>Segment</th>
+              <th>Assignee</th><th>State</th><th>Age (m)</th><th>SLA (m)</th><th>Title</th>
+            </tr>
+          </thead>
+          <tbody id="piranha-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROJECTS (42) -->
+    <section id="tab-projects" class="tab-pane">
+      <div class="totals-bar" id="projects-totals"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State</th><th>Project ID</th><th>Owner</th><th>Supervisor</th>
+              <th>Quiet / SLA (m)</th><th>Last Evidence UTC</th><th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="projects-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHOOTING RANGE -->
+    <section id="tab-range" class="tab-pane">
+      <div class="range-controls">
+        <label for="model-select"><strong>Select 3D Model:</strong></label>
+        <select id="model-select"></select>
+        <button class="btn" id="reset-cam-btn">Reset Camera</button>
+        <a class="btn secondary" href="../range-uaf-9k4m/range.html" target="_blank" rel="noopener" style="text-decoration:none">Open Full Animated Firing Range &nearr;</a>
+      </div>
+      <div id="viewer-wrap">
+        <div id="viewer-status">Select Shooting Range tab to initialize 3D viewer</div>
+      </div>
+      <div class="model-prov" id="model-prov">No model loaded yet.</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+    const DEFAULT_RELAY = "https://mud-usc-motels-possess.trycloudflare.com";
+    let RELAY_URL = DEFAULT_RELAY;
+    let currentData = null;
+    let modelsList = [];
+    let viewerInited = false;
+    let scene, camera, renderer, controls, currentRoot = null, loader = null;
+
+    const keyInput = document.getElementById("dir-key-input");
+    const keyState = document.getElementById("key-state");
+
+    function getDirectiveKey() {
+      return (localStorage.getItem("pb_arena_directive_key") || "").trim();
+    }
+    function syncKeyUI() {
+      const hasKey = Boolean(getDirectiveKey());
+      keyState.textContent = hasKey ? "Unlocked (key stored in localStorage; rate limit 10/min)" : "Locked (enter directive key to enable send)";
+      keyState.style.color = hasKey ? "#4ade80" : "#94a3b8";
+      document.querySelectorAll(".dir-send-btn, .dir-input").forEach((el) => {
+        el.disabled = !hasKey;
+      });
+    }
+    document.getElementById("save-key-btn").addEventListener("click", () => {
+      const v = keyInput.value.trim();
+      if (!v) return;
+      localStorage.setItem("pb_arena_directive_key", v);
+      keyInput.value = "";
+      syncKeyUI();
+    });
+    document.getElementById("clear-key-btn").addEventListener("click", () => {
+      localStorage.removeItem("pb_arena_directive_key");
+      syncKeyUI();
+    });
+
+    // Tab switching
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-" + tab).classList.add("active");
+        if (tab === "range") {
+          initViewerIfNeeded();
+        }
+      });
+    });
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function sendDirective(target, scope, text, msgEl) {
+      const key = getDirectiveKey();
+      if (!key) {
+        msgEl.textContent = "Rejected: missing directive key.";
+        return;
+      }
+      if (!text.trim()) {
+        msgEl.textContent = "Enter a directive first.";
+        return;
+      }
+      msgEl.textContent = "Sending to Hub relay...";
+      try {
+        const res = await fetch(RELAY_URL + "/api/directive", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Arena-Directive-Key": key },
+          body: JSON.stringify({ target, scope, text: text.trim() }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (res.ok) {
+          msgEl.textContent = "Sent to Hub (sender=dmitri-arena, kind=directive).";
+        } else {
+          msgEl.textContent = "Rejected (" + res.status + "): " + (j.error || "auth/rate error");
+        }
+      } catch (e) {
+        msgEl.textContent = "Relay unreachable; directive not sent.";
+      }
+    }
+
+    function renderHealth(data) {
+      const root = document.getElementById("health-schematic");
+      const groups = [
+        ["board", "Consensus Board (High Brains)"],
+        ["hub", "Lightning Hub (Primary + Standby)"],
+        ["seat", "Active Fleet Seats & Trainee"],
+        ["monitor", "Automated Monitors & Checkers"],
+        ["paid", "Paid API Brains (Rule 28786b: Stood Down / Batch-Only)"],
+      ];
+      root.innerHTML = "";
+      for (const [gk, gtitle] of groups) {
+        const items = (data.modules || []).filter((m) => m.group === gk);
+        if (!items.length) continue;
+        const h = document.createElement("div");
+        h.className = "group-title";
+        h.textContent = gtitle;
+        root.appendChild(h);
+
+        const grid = document.createElement("div");
+        grid.className = "schematic-grid";
+        for (const m of items) {
+          const ageTxt = m.heartbeat_age_min === null || m.heartbeat_age_min === undefined ? "no recent post" : `${m.heartbeat_age_min}m ago`;
+          const card = document.createElement("div");
+          card.className = `mod-card ${m.health}`;
+          card.innerHTML = `
+            <div class="mod-head">
+              <div>
+                <div class="mod-name">${esc(m.id)}</div>
+                <div class="mod-meta">${esc(m.role)} &bull; ${esc(m.mode)}</div>
+              </div>
+              <span class="badge ${esc(m.health)}">${esc(m.health)}</span>
+            </div>
+            <div class="mod-meta">Heartbeat: <strong>${esc(ageTxt)}</strong> &bull; ETA: <strong>${esc(m.eta)}</strong></div>
+            <div class="mod-task">${esc(m.current_task)}</div>
+            ${m.stalled_tasks && m.stalled_tasks.length ? `<div class="stalled-list">STALLED: ${esc(m.stalled_tasks.join(", "))}</div>` : ""}
+            <div class="dir-row">
+              <input class="dir-input" type="text" placeholder="Directive to @${esc(m.id)}..." />
+              <button class="btn dir-send-btn" data-scope="module">Send</button>
+              <button class="btn secondary dir-send-btn" data-scope="fleet" title="Send directive to entire fleet regarding this module">To Fleet</button>
+            </div>
+            <div class="dir-msg"></div>
+          `;
+          const inp = card.querySelector(".dir-input");
+          const msgEl = card.querySelector(".dir-msg");
+          card.querySelectorAll(".dir-send-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              sendDirective(m.id, b.dataset.scope, inp.value, msgEl);
+              inp.value = "";
+            });
+          });
+          grid.appendChild(card);
+        }
+        root.appendChild(grid);
+      }
+      syncKeyUI();
+    }
+
+    function renderPiranha(data) {
+      const t = data.totals || {};
+      document.getElementById("piranha-totals").innerHTML = `
+        <div class="stat-box"><div class="num" style="color:var(--green)">${esc(t.piranha_green ?? 0)}</div><div class="lbl">Green Bites</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--yellow)">${esc(t.piranha_yellow ?? 0)}</div><div class="lbl">Yellow Bites</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--red)">${esc(t.piranha_red ?? 0)}</div><div class="lbl">Red Bites</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--blue)">${esc(t.bites_served_today ?? 0)}</div><div class="lbl">Non-Audit Served Today</div></div>
+      `;
+      const tbody = document.getElementById("piranha-tbody");
+      tbody.innerHTML = (data.piranha_bites || []).map((b) => `
+        <tr>
+          <td><span class="badge ${esc(b.health)}">${esc(b.health)}</span></td>
+          <td><code>${esc(b.id)}</code></td>
+          <td>${esc(b.project)}</td>
+          <td>${esc(b.segment)}</td>
+          <td>${esc(b.assignee)}</td>
+          <td>${esc(b.state)}</td>
+          <td>${esc(b.age_min)}</td>
+          <td>${esc(b.sla_min)}</td>
+          <td>${esc(b.title)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderProjects(data) {
+      const t = data.totals || {};
+      document.getElementById("projects-totals").innerHTML = `
+        <div class="stat-box"><div class="num">${esc(t.projects_total ?? 0)}</div><div class="lbl">Total Projects</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--green)">${esc(t.projects_active ?? 0)}</div><div class="lbl">Active</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--red)">${esc(t.projects_stalled ?? 0)}</div><div class="lbl">Stalled</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--yellow)">${esc(t.projects_blocked ?? 0)}</div><div class="lbl">Blocked</div></div>
+      `;
+      const tbody = document.getElementById("projects-tbody");
+      tbody.innerHTML = (data.projects || []).map((p) => {
+        const cls = p.state === "ACTIVE" ? "green" : (p.state === "STALLED" ? "red" : "yellow");
+        return `
+          <tr>
+            <td><span class="badge ${cls}">${esc(p.state)}</span></td>
+            <td><strong>${esc(p.id)}</strong></td>
+            <td>${esc(p.owner)}</td>
+            <td>${esc(p.supervisor)}</td>
+            <td>${esc(p.minutes_since_movement)} / ${esc(p.max_quiet_min)}</td>
+            <td>${esc(p.last_evidence_utc)}</td>
+            <td>${esc(p.last_evidence_sender)} ${p.checker_only ? '<span class="badge checker">checker-only</span>' : ""}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadTelemetry() {
+      const dot = document.getElementById("source-dot");
+      const txt = document.getElementById("source-text");
+      try {
+        const res = await fetch(RELAY_URL + "/api/arena-status", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        currentData = await res.json();
+        dot.className = "dot green";
+        txt.textContent = "LIVE HTTPS Relay | Updated " + (currentData.generated_utc || "");
+      } catch (_) {
+        try {
+          const res = await fetch("./arena-status-snapshot.json", { cache: "no-store" });
+          currentData = await res.json();
+          const gen = currentData.generated_utc ? new Date(currentData.generated_utc) : new Date();
+          const ageM = Math.max(0, Math.round((Date.now() - gen.getTime()) / 60000));
+          dot.className = "dot yellow";
+          txt.textContent = `Fallback Snapshot (snapshot age ${ageM} min)`;
+        } catch (e2) {
+          dot.className = "dot red";
+          txt.textContent = "Telemetry unavailable";
+          return;
+        }
+      }
+      renderHealth(currentData);
+      renderPiranha(currentData);
+      renderProjects(currentData);
+    }
+
+    async function loadModelsManifest() {
+      const res = await fetch("./models-manifest.json", { cache: "no-store" });
+      const doc = await res.json();
+      if (doc.relay_url) RELAY_URL = doc.relay_url;
+      modelsList = doc.models || [];
+      const sel = document.getElementById("model-select");
+      sel.innerHTML = "";
+      const ogW = document.createElement("optgroup");
+      ogW.label = "WEAPONS";
+      const ogV = document.createElement("optgroup");
+      ogV.label = "VEHICLES";
+      modelsList.forEach((m, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${m.label} (${m.mb} MB)`;
+        (m.group === "weapons" ? ogW : ogV).appendChild(opt);
+      });
+      sel.appendChild(ogW);
+      sel.appendChild(ogV);
+      sel.addEventListener("change", () => loadModelByIndex(Number(sel.value)));
+    }
+
+    function initViewerIfNeeded() {
+      if (viewerInited) return;
+      viewerInited = true;
+      const wrap = document.getElementById("viewer-wrap");
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0e1422);
+      camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.05, 500);
+      camera.position.set(3.5, 2.0, 3.5);
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      wrap.appendChild(renderer.domElement);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+
+      scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.4));
+      const dir1 = new THREE.DirectionalLight(0xffffff, 1.8);
+      dir1.position.set(5, 8, 5);
+      scene.add(dir1);
+      const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.9);
+      dir2.position.set(-5, 4, -5);
+      scene.add(dir2);
+      scene.add(new THREE.GridHelper(12, 24, 0x38bdf8, 0x1e293b));
+
+      loader = new GLTFLoader();
+      const draco = new DRACOLoader();
+      draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
+      loader.setDRACOLoader(draco);
+
+      document.getElementById("reset-cam-btn").addEventListener("click", () => frameObject(currentRoot));
+      window.addEventListener("resize", () => {
+        if (!wrap.clientWidth) return;
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      (function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      })();
+
+      if (modelsList.length) loadModelByIndex(0);
+    }
+
+    function frameObject(obj) {
+      if (!obj) return;
+      const box = new THREE.Box3().setFromObject(obj);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+      obj.position.sub(center);
+      obj.position.y += size.y * 0.5;
+      const dist = maxDim * 1.9;
+      camera.position.set(dist * 0.75, dist * 0.5, dist * 0.75);
+      controls.target.set(0, size.y * 0.45, 0);
+      controls.update();
+    }
+
+    function loadModelByIndex(idx) {
+      const m = modelsList[idx];
+      if (!m || !loader) return;
+      const st = document.getElementById("viewer-status");
+      const prov = document.getElementById("model-prov");
+      st.textContent = `Loading ${m.label} (${m.mb} MB)...`;
+      prov.innerHTML = `<strong>Source:</strong> <code>${esc(m.file)}</code> &bull; <strong>Size:</strong> ${esc(m.mb)} MB &bull; <strong>License:</strong> ${esc(m.license)}<br/><strong>SHA-256:</strong> <code>${esc(m.sha256)}</code>`;
+      if (currentRoot) {
+        scene.remove(currentRoot);
+        currentRoot = null;
+      }
+      loader.load(
+        m.url,
+        (gltf) => {
+          currentRoot = gltf.scene;
+          scene.add(currentRoot);
+          frameObject(currentRoot);
+          st.textContent = `Loaded: ${m.label} — Drag to orbit, scroll to zoom`;
+        },
+        undefined,
+        (err) => {
+          st.textContent = `Load error for ${m.file}: ${err.message || "network/format error"}`;
+        }
+      );
+    }
+
+    (async () => {
+      await loadModelsManifest();
+      await loadTelemetry();
+      setInterval(loadTelemetry, 60000);
+    })();
+  </script>
+</body>
+</html>
