@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-16T16:05:02Z",
+  "utc": "2026-12-16T17:05:02Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,25 +287,25 @@
     }
   ],
   "seat_silence_min": {
-    "kalshi-sentinel": 5.1,
-    "opus-brain": 8.0,
-    "anti-collaba": 7.5,
-    "fleet-nudger-micro": 2.0,
-    "pc-opus": 6.3,
-    "sentinel": 1.0,
-    "fin-sentinels-4": 5.0,
-    "gcp-cpu-conveyor-checker": 1.5,
-    "project-mover": 5.0,
-    "pc-antigravity": 0.5,
-    "claude-api-brain": 21.3,
-    "kramer": 1.9,
-    "gcp-cpu-standby-1": 12.5,
-    "laura": 12.5,
-    "laura-key-grader": 11.0,
-    "pavlo-guestbook": 96.1,
-    "fable-king": 28.7,
-    "brain-dispatcher": 12.0,
-    "kimi-hosted": 11.0
+    "kramer": 17.3,
+    "claude-api-brain": 80.5,
+    "pc-antigravity": 7.6,
+    "fin-sentinels-4": 4.2,
+    "kalshi-sentinel": 0.3,
+    "project-mover": 13.3,
+    "gcp-cpu-standby-1": 11.3,
+    "gcp-cpu-conveyor-checker": 4.8,
+    "laura": 11.4,
+    "anti-collaba": 6.8,
+    "laura-key-grader": 10.3,
+    "opus-brain": 27.7,
+    "pc-opus": 5.6,
+    "fleet-nudger-micro": 4.2,
+    "sentinel": 9.2,
+    "pavlo-guestbook": 155.4,
+    "fable-king": 26.2,
+    "brain-dispatcher": 71.3,
+    "kimi-hosted": 70.3
   },
   "sentinel_counts": {
     "total_orders": 80,
@@ -314,7 +314,7 @@
     "evidence": 20,
     "done": 0,
     "blocked": 6,
-    "overdue": 789
+    "overdue": 800
   },
   "vms": {
     "fleet-fastlane-dec26": {
@@ -322,11 +322,11 @@
     },
     "fleet-hub-standby-1": {
       "status": "RUNNING",
-      "uptime_min": 701.4
+      "uptime_min": 759.6
     },
     "fleet-nudger-micro": {
       "status": "RUNNING",
-      "uptime_min": 1177.3
+      "uptime_min": 1235.5
     },
     "hopa-l4-z2": {
       "status": "TERMINATED"
