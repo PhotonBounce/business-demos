@@ -1,158 +1,28 @@
 {
   "ok": true,
-  "utc": "2026-12-16T22:05:01Z",
+  "utc": "2026-12-16T23:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 58,
-      "claimed": 0,
-      "done": 803,
+      "queued": 48,
+      "claimed": 1,
+      "done": 830,
       "failed": 0,
-      "flagged_brain": 21,
+      "flagged_brain": 22,
       "returned_to_cutter": 1,
-      "blocked_missing_upstream": 7
+      "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-16T22:05:02Z",
+    "updated_utc": "2026-12-16T23:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261216215522-3dbe71",
-        "project_id": "rev-business-demos-microsites",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Lane E Fresh Local-Business Lead Sourcing Spec (50 Unsent Targets Matching 16 Live Demos)"
-      },
-      {
-        "piece_id": "PCV-20261216215502-ccf6c9",
-        "project_id": "rev-business-demos-microsites",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] rev-business-demos-microsites: Audit rev-business-demos-microsites artifact"
-      },
-      {
-        "piece_id": "PCV-20261216205113-ad6364",
-        "project_id": "fleet-seats",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Seats Routing Matrix Governance QA"
-      },
-      {
-        "piece_id": "PCV-20261216205111-c6494a",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Babel EN/RU/UK Glossary Spot-Check QA"
-      },
-      {
-        "piece_id": "PCV-20261216205108-1504d4",
-        "project_id": "show-whc",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "WHC Episode 2 Scene 1 Script & Narration Beat Sheet"
-      },
-      {
         "piece_id": "PCV-20261210182734-3979e7",
         "project_id": "client-westwood",
-        "status": "queued",
-        "claimed_by": "",
+        "status": "claimed",
+        "claimed_by": "pc-opus",
         "abilities": [
           "browser-signed-in"
         ],
         "title": "Check Westwood client portal & deliverable handover thread in signed-in browser"
-      },
-      {
-        "piece_id": "PCV-20261216215001-e80858",
-        "project_id": "rev-rental",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
-      },
-      {
-        "piece_id": "PCV-20261216215001-42dc39",
-        "project_id": "show-image-backlog",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
-      },
-      {
-        "piece_id": "PCV-20261216205109-470f6d",
-        "project_id": "fin-kalshi",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Kalshi Risk Guardrail QA Check"
-      },
-      {
-        "piece_id": "PCV-20261216213003-944a3a",
-        "project_id": "fleet-telegram-image-bot",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] fleet-telegram-image-bot: Audit fleet-telegram-image-bot artifacts, recent "
-      },
-      {
-        "piece_id": "PCV-20261210182734-21c63b",
-        "project_id": "fleet-github-quota",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "aws-console"
-        ],
-        "title": "Check AWS billing alert verification state & GPU quota cases in AWS Console"
-      },
-      {
-        "piece_id": "PCV-20261216205233-81f885",
-        "project_id": "show-nod",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Nod Ep 3 Scene Prompt Pack (Anchored to Canonical Strip Ref)"
-      },
-      {
-        "piece_id": "PCV-20261216205232-f7969a",
-        "project_id": "show-grisha",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Grisha Dec 16 Daily News Script (Style-Locked, Zero Em-Dash)"
-      },
-      {
-        "piece_id": "PCV-20261216205114-5460ca",
-        "project_id": "rev-business-demos-microsites",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "Business-Demos Index & Link Checker Script"
       },
       {
         "piece_id": "PCV-20261216205114-5034e9",
@@ -165,94 +35,94 @@
         "title": "Lane E Demo Quality Gate Rubric (5 QA Cycles, re 8bc217)"
       },
       {
-        "piece_id": "PCV-20261216205113-9b49eb",
-        "project_id": "fleet-dialmind-telnyx",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "DialMind Post-Call Telemetry & Latency Logger Helper"
-      },
-      {
-        "piece_id": "PCV-20261216205113-311cd5",
-        "project_id": "client-sergei-site",
+        "piece_id": "PCV-20261216224627-f1336f",
+        "project_id": "rev-book-factory",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "Sergei Steel Doors SEO Meta & Conversion Copy Polish"
+        "title": "Book Factory KDP Q1 2027 Niche Calendar & Series Blueprint"
       },
       {
-        "piece_id": "PCV-20261216205113-d6e9cc",
-        "project_id": "client-sergei-site",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "Sergei Site SSL & HTTP Status Verification Script"
-      },
-      {
-        "piece_id": "PCV-20261216205112-9b1f15",
-        "project_id": "rev-rental",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "Rental ROI & Cashflow Calculator CLI Script"
-      },
-      {
-        "piece_id": "PCV-20261216205112-d9deeb",
-        "project_id": "fleet-hub-fallbacks",
+        "piece_id": "PCV-20261216224627-8753ca",
+        "project_id": "rev-book-factory",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "SHMUNDRA Hub Cutover Runbook Checklist (Steps 0-5, Micro Kept ON)"
+        "title": "Book Factory KDP Metadata & Keyword QA Checklist"
       },
       {
-        "piece_id": "PCV-20261216205112-edea88",
-        "project_id": "fleet-hub-fallbacks",
+        "piece_id": "PCV-20261216224627-dd427e",
+        "project_id": "rev-book-factory",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "code"
+          "text-hard"
         ],
-        "title": "Micro Hub Disk Cleanup Dry-Run Audit Script (57 MB Free Alert)"
+        "title": "Book Factory Cover Prompt Style Guide (Series Consistency)"
       },
       {
-        "piece_id": "PCV-20261216205112-6cef88",
-        "project_id": "fleet-seats",
+        "piece_id": "PCV-20261216224627-851c8b",
+        "project_id": "rev-seo",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "code"
+          "text-hard"
         ],
-        "title": "Seats.json Schema & Sync Parity Checker Script"
+        "title": "photon-bounce.com Technical SEO & Schema Audit Checklist (No Blogs)"
       },
       {
-        "piece_id": "PCV-20261216205111-15ab0a",
-        "project_id": "learn-laura",
+        "piece_id": "PCV-20261216224627-c2305b",
+        "project_id": "rev-seo",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "human-eye-QA"
+          "text-hard"
         ],
-        "title": "Laura High-Brain Training Trace Spot-Check"
+        "title": "Local Business Demo Vertical Keyword & Landing Page Matrix"
       },
       {
-        "piece_id": "PCV-20261216205111-4fc338",
-        "project_id": "learn-slm-continuous",
+        "piece_id": "PCV-20261216224627-d3c759",
+        "project_id": "rev-seo",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "code"
+          "text-hard"
         ],
-        "title": "Continuous SLM Eval Harness Score Aggregator"
+        "title": "Google Business Profile Optimization Playbook for AI Receptionist Clients"
+      },
+      {
+        "piece_id": "PCV-20261216224627-db23ae",
+        "project_id": "rev-social",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Social Short-Form Hook & Script Templates for DialMind & Demo Showcase"
+      },
+      {
+        "piece_id": "PCV-20261216224627-93a6b9",
+        "project_id": "rev-social",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "LinkedIn & Local Business Outreach Social Proof Cadence Plan"
+      },
+      {
+        "piece_id": "PCV-20261216224627-f3181a",
+        "project_id": "rev-social",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Social Asset UTM & Attribution Tracking Spec"
       },
       {
         "piece_id": "PCV-20261216205111-cb190b",
@@ -265,26 +135,6 @@
         "title": "Continuous SLM Colab L4 Checkpoint Benchmark Spec"
       },
       {
-        "piece_id": "PCV-20261216205111-3fb8e9",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "Babel Subtitle SRT Timing & Line-Length Validator"
-      },
-      {
-        "piece_id": "PCV-20261216205110-e49f22",
-        "project_id": "fin-slm-training",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "Fin-SLM Dataset Validator & Deduplicator Script"
-      },
-      {
         "piece_id": "PCV-20261216205110-4996da",
         "project_id": "fin-slm-training",
         "status": "queued",
@@ -295,24 +145,124 @@
         "title": "Fin-SLM Colab L4 LoRA Dry-Run Config"
       },
       {
-        "piece_id": "PCV-20261216205110-3721f4",
-        "project_id": "learn-laura",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Laura CALC[] Parser Reliability Fix Spec (re opus-brain 0df134)"
-      },
-      {
-        "piece_id": "PCV-20261216205110-3cc4f1",
-        "project_id": "learn-laura",
+        "piece_id": "PCV-FIX-20261216222249-50121a",
+        "project_id": "game-32k-campaign",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "Laura Q3 Verdict-First Grader Check Patch"
+        "title": "FIX stalled piece PCV-20261210182735-535a43: Execute next approved 4K/8K vehicle campaign "
+      },
+      {
+        "piece_id": "PCV-20261216221805-8995fb",
+        "project_id": "show-fleet-explainer",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-fleet-explainer"
+      },
+      {
+        "piece_id": "PCV-20261216221805-37ddc6",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-bmp3"
+      },
+      {
+        "piece_id": "PCV-20261216221805-12a20d",
+        "project_id": "game-t64bv",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-t64bv"
+      },
+      {
+        "piece_id": "PCV-20261216221805-4f6427",
+        "project_id": "show-zona",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-zona"
+      },
+      {
+        "piece_id": "PCV-20261216221805-3c3771",
+        "project_id": "game-weapons",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-weapons"
+      },
+      {
+        "piece_id": "PCV-20261216221805-6ae2a0",
+        "project_id": "show-fleet-chronicles",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-fleet-chronicles"
+      },
+      {
+        "piece_id": "PCV-20261216221805-f0edfb",
+        "project_id": "show-taleloom",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-taleloom"
+      },
+      {
+        "piece_id": "PCV-20261216221805-cdb574",
+        "project_id": "show-wakeborn",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-wakeborn"
+      },
+      {
+        "piece_id": "PCV-20261216221805-bf8db4",
+        "project_id": "show-audio-factory",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-audio-factory"
+      },
+      {
+        "piece_id": "PCV-20261216221805-ef3eaf",
+        "project_id": "game-ru-soldier",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-ru-soldier"
+      },
+      {
+        "piece_id": "PCV-20261216221805-247720",
+        "project_id": "game-bmp2",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-bmp2"
       }
     ]
   },
