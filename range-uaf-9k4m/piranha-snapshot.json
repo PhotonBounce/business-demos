@@ -1,19 +1,69 @@
 {
   "ok": true,
-  "utc": "2026-12-16T09:54:23Z",
+  "utc": "2026-12-16T10:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 55,
+      "queued": 54,
       "claimed": 0,
-      "done": 528,
+      "done": 534,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-16T09:54:23Z",
+    "updated_utc": "2026-12-16T10:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261216100503-441d7d",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
+      },
+      {
+        "piece_id": "PCV-20261216100003-6c21e9",
+        "project_id": "game-arena-hub",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-arena-hub: Audit Arena Hub asset manifest, links & latest turntable sy"
+      },
+      {
+        "piece_id": "PCV-20261216100003-bfb535",
+        "project_id": "show-image-backlog",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
+      },
+      {
+        "piece_id": "PCV-20261216095502-3ee4e3",
+        "project_id": "learn-babel",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
+      },
+      {
+        "piece_id": "PCV-20261216095502-7b7962",
+        "project_id": "learn-slm-continuous",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-slm-continuous: Audit Laura recent shadow arithmetic/rule errors for "
+      },
       {
         "piece_id": "PCV-20261216095002-24f175",
         "project_id": "learn-laura",
@@ -263,56 +313,6 @@
           "code"
         ],
         "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
-      },
-      {
-        "piece_id": "PCV-20261215231502-f7d507",
-        "project_id": "fleet-seats",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
-      },
-      {
-        "piece_id": "PCV-20261215231502-0b052d",
-        "project_id": "game-arena-hub",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-arena-hub: Audit Arena Hub asset manifest, links & latest turntable sy"
-      },
-      {
-        "piece_id": "PCV-20261215231502-8940be",
-        "project_id": "game-ok-finalization",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
-      },
-      {
-        "piece_id": "PCV-20261215231502-1c106e",
-        "project_id": "rev-rental",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
-      },
-      {
-        "piece_id": "PCV-20261215231502-131755",
-        "project_id": "rev-social",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] rev-social: Audit social video/post staging artifacts & next publish-ready "
       }
     ]
   },
