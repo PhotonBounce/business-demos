@@ -162,6 +162,26 @@
       border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: var(--muted);
       word-break: break-all;
     }
+    #login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: radial-gradient(circle at top, #152238 0%, #0b101c 65%);
+    }
+    .login-card {
+      width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--border);
+      border-top: 3px solid var(--gold); border-radius: 14px; padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 1.35rem; color: #fff; }
+    .login-card p { margin: 0 0 18px; font-size: 0.85rem; color: var(--muted); }
+    .login-card input {
+      width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b101c; color: #fff; font-size: 0.95rem; margin-bottom: 12px;
+    }
+    .login-card button {
+      width: 100%; padding: 11px; border: none; border-radius: 8px; background: var(--gold);
+      color: #0b101c; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    }
+    .login-err { margin-top: 12px; font-size: 0.84rem; color: #f87171; min-height: 1.2em; }
     @media (max-width: 640px) {
       .schematic-grid { grid-template-columns: 1fr; }
       #viewer-wrap { height: 360px; }
@@ -177,14 +197,30 @@
   </script>
 </head>
 <body>
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>BOOMBASTIC FLEET — ARENA</h1>
+      <p>Protected command console. Enter your Arena password to unlock live fleet telemetry and direct-to-Hub orders.</p>
+      <form id="login-form">
+        <input type="password" id="login-pw" placeholder="Arena password" autocomplete="current-password" required autofocus />
+        <button type="submit" id="login-btn">Sign In to Arena</button>
+      </form>
+      <div class="login-err" id="login-err">Checking session...</div>
+    </div>
+  </div>
+
+  <div id="arena-app" style="display:none">
   <header>
     <div class="brand">
-      <h1>BOOMBASTIC FLEET — ARENA v3</h1>
+      <h1>BOOMBASTIC FLEET — ARENA v3.2</h1>
       <div class="sub">Live Fleet Health Schematic &bull; Piranha Swarm &bull; 42 Projects &bull; 3D Shooting Range</div>
     </div>
-    <div class="status-pill" id="data-source-pill">
-      <span class="dot yellow" id="source-dot"></span>
-      <span id="source-text">Loading fleet telemetry...</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="status-pill" id="data-source-pill">
+        <span class="dot yellow" id="source-dot"></span>
+        <span id="source-text">Loading fleet telemetry...</span>
+      </div>
+      <button class="btn secondary" id="logout-btn">Lock / Sign Out</button>
     </div>
   </header>
 
@@ -199,11 +235,8 @@
     <!-- TAB 1: FLEET HEALTH (LANDING) -->
     <section id="tab-health" class="tab-pane active">
       <div class="auth-bar">
-        <strong>Directive Key (stored in localStorage only, never in repo):</strong>
-        <input type="password" id="dir-key-input" placeholder="Enter directive key once to unlock send boxes" />
-        <button class="btn" id="save-key-btn">Unlock Directives</button>
-        <button class="btn secondary" id="clear-key-btn">Lock / Clear</button>
-        <span id="key-state" style="color:var(--muted)">Locked (directive boxes disabled)</span>
+        <strong>Authenticated Session (HttpOnly server-side cookie):</strong>
+        <span id="key-state" style="color:#4ade80">Orders posted here go straight to Both Hubs as <code>sender=dmitri-arena, kind=order</code> (hard spend/deny-list/provenance/2FA limits still apply).</span>
       </div>
       <div id="health-schematic"></div>
     </section>
@@ -254,6 +287,7 @@
       <div class="model-prov" id="model-prov">No model loaded yet.</div>
     </section>
   </main>
+  </div>
 
   <script type="module">
     import * as THREE from "three";
@@ -269,32 +303,60 @@
     let viewerInited = false;
     let scene, camera, renderer, controls, currentRoot = null, loader = null;
 
-    const keyInput = document.getElementById("dir-key-input");
-    const keyState = document.getElementById("key-state");
+    const loginScreen = document.getElementById("login-screen");
+    const arenaApp = document.getElementById("arena-app");
+    const loginErr = document.getElementById("login-err");
+    const loginPw = document.getElementById("login-pw");
+    let pollTimer = null;
 
-    function getDirectiveKey() {
-      return (localStorage.getItem("pb_arena_directive_key") || "").trim();
+    function showLogin(msg) {
+      arenaApp.style.display = "none";
+      loginScreen.style.display = "flex";
+      loginErr.textContent = msg || "";
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     }
-    function syncKeyUI() {
-      const hasKey = Boolean(getDirectiveKey());
-      keyState.textContent = hasKey ? "Unlocked (key stored in localStorage; rate limit 10/min)" : "Locked (enter directive key to enable send)";
-      keyState.style.color = hasKey ? "#4ade80" : "#94a3b8";
-      document.querySelectorAll(".dir-send-btn, .dir-input").forEach((el) => {
-        el.disabled = !hasKey;
-      });
+
+    function showApp() {
+      loginScreen.style.display = "none";
+      arenaApp.style.display = "block";
+      if (!pollTimer) pollTimer = setInterval(loadTelemetry, 60000);
     }
-    document.getElementById("save-key-btn").addEventListener("click", () => {
-      const v = keyInput.value.trim();
-      if (!v) return;
-      localStorage.setItem("pb_arena_directive_key", v);
-      keyInput.value = "";
-      syncKeyUI();
-      loadTelemetry();
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = loginPw.value;
+      if (!pw) return;
+      loginErr.textContent = "Verifying with SHMUNDRA relay...";
+      try {
+        const res = await fetch(RELAY_URL + "/api/login", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pw }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (res.ok && j.ok) {
+          loginPw.value = "";
+          loginErr.textContent = "";
+          await loadModelsManifest();
+          await loadTelemetry();
+        } else if (res.status === 429) {
+          loginErr.textContent = "Too many attempts (limit: 5 per 10 min). Wait and retry.";
+        } else if (res.status === 503) {
+          loginErr.textContent = "Arena password not yet set — complete one-time setup on SHMUNDRA first.";
+        } else {
+          loginErr.textContent = "Invalid password." + (j.remaining_attempts !== undefined ? ` (${j.remaining_attempts} attempts left)` : "");
+        }
+      } catch (_) {
+        loginErr.textContent = "Relay unreachable. Please try again shortly.";
+      }
     });
-    document.getElementById("clear-key-btn").addEventListener("click", () => {
-      localStorage.removeItem("pb_arena_directive_key");
-      syncKeyUI();
-      loadTelemetry();
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      try {
+        await fetch(RELAY_URL + "/api/logout", { method: "POST", credentials: "include" });
+      } catch (_) {}
+      showLogin("Signed out.");
     });
 
     // Tab switching
@@ -316,30 +378,28 @@
     }
 
     async function sendDirective(target, scope, text, msgEl) {
-      const key = getDirectiveKey();
-      if (!key) {
-        msgEl.textContent = "Rejected: missing directive key.";
-        return;
-      }
       if (!text.trim()) {
-        msgEl.textContent = "Enter a directive first.";
+        msgEl.textContent = "Enter an order first.";
         return;
       }
-      msgEl.textContent = "Sending to Hub relay...";
+      msgEl.textContent = "Sending order to Hub relay...";
       try {
         const res = await fetch(RELAY_URL + "/api/directive", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Arena-Directive-Key": key },
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ target, scope, text: text.trim() }),
         });
         const j = await res.json().catch(() => ({}));
         if (res.ok) {
-          msgEl.textContent = "Sent to Hub (sender=dmitri-arena, kind=directive).";
+          msgEl.textContent = `Order posted to Hub (sender=dmitri-arena, kind=order, ${j.ts_utc || "now"}).`;
+        } else if (res.status === 401) {
+          showLogin("Session expired. Please sign in again.");
         } else {
           msgEl.textContent = "Rejected (" + res.status + "): " + (j.error || "auth/rate error");
         }
       } catch (e) {
-        msgEl.textContent = "Relay unreachable; directive not sent.";
+        msgEl.textContent = "Relay unreachable; order not sent.";
       }
     }
 
@@ -397,7 +457,6 @@
         }
         root.appendChild(grid);
       }
-      syncKeyUI();
     }
 
     function renderPiranha(data) {
@@ -453,26 +512,20 @@
       const dot = document.getElementById("source-dot");
       const txt = document.getElementById("source-text");
       try {
-        const key = getDirectiveKey();
-        const hdrs = key ? { "X-Arena-Directive-Key": key } : {};
-        const res = await fetch(RELAY_URL + "/api/arena-status", { cache: "no-store", headers: hdrs });
+        const res = await fetch(RELAY_URL + "/api/arena-status", { cache: "no-store", credentials: "include" });
+        if (res.status === 401) {
+          const j = await res.json().catch(() => ({}));
+          showLogin(j.password_configured === false ? "Arena password setup pending on SHMUNDRA." : "");
+          return;
+        }
         if (!res.ok) throw new Error("HTTP " + res.status);
         currentData = await res.json();
+        showApp();
         dot.className = "dot green";
         txt.textContent = "LIVE HTTPS Relay | Updated " + (currentData.generated_utc || "");
       } catch (_) {
-        try {
-          const res = await fetch("./arena-status-snapshot.json", { cache: "no-store" });
-          currentData = await res.json();
-          const gen = currentData.generated_utc ? new Date(currentData.generated_utc) : new Date();
-          const ageM = Math.max(0, Math.round((Date.now() - gen.getTime()) / 60000));
-          dot.className = "dot yellow";
-          txt.textContent = `Fallback Snapshot (snapshot age ${ageM} min)`;
-        } catch (e2) {
-          dot.className = "dot red";
-          txt.textContent = "Telemetry unavailable";
-          return;
-        }
+        showLogin("Relay unreachable. Sign in once relay is online.");
+        return;
       }
       renderHealth(currentData);
       renderPiranha(currentData);
@@ -599,7 +652,6 @@
     (async () => {
       await loadModelsManifest();
       await loadTelemetry();
-      setInterval(loadTelemetry, 60000);
     })();
   </script>
 </body>
