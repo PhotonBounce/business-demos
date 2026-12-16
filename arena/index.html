@@ -182,6 +182,30 @@
       color: #0b101c; font-weight: 800; font-size: 0.95rem; cursor: pointer;
     }
     .login-err { margin-top: 12px; font-size: 0.84rem; color: #f87171; min-height: 1.2em; }
+    .prog-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .prog-header h2 { margin: 0; font-size: 1.15rem; color: #fff; }
+    .prog-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 14px; }
+    .prog-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    }
+    .prog-box h3 { margin: 0 0 10px; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+    .prog-box ul { margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--text); }
+    .prog-box li { margin-bottom: 6px; }
+    .comment-item {
+      background: #0d1424; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+      margin-bottom: 8px; font-size: 0.84rem;
+    }
+    .comment-meta { font-size: 0.74rem; color: var(--blue); margin-bottom: 3px; }
+    .comment-form { display: flex; gap: 8px; margin-top: 10px; }
+    .comment-form textarea {
+      flex: 1; min-height: 60px; background: #0b101c; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.85rem; resize: vertical;
+    }
+    @media (max-width: 820px) { .prog-grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
       .schematic-grid { grid-template-columns: 1fr; }
       #viewer-wrap { height: 360px; }
@@ -229,6 +253,12 @@
     <button data-tab="piranha">Piranha Swarm</button>
     <button data-tab="projects">Projects (42)</button>
     <button data-tab="range">Shooting Range (3D)</button>
+    <button data-tab="prog-resume-program">Resume Program</button>
+    <button data-tab="prog-hourly-signups">Hourly Sign-ups</button>
+    <button data-tab="prog-gigs-lane">Gigs</button>
+    <button data-tab="prog-craigslist-lanes">Craigslist Lanes</button>
+    <button data-tab="prog-indeed-daily">Indeed Daily</button>
+    <button data-tab="prog-instantly-lanes">Instantly Lanes</button>
   </nav>
 
   <main>
@@ -286,6 +316,14 @@
       </div>
       <div class="model-prov" id="model-prov">No model loaded yet.</div>
     </section>
+
+    <!-- DEDICATED OUTREACH PROGRAM PROJECT PAGES (re PB-20261216-203309-0326ff) -->
+    <section id="tab-prog-resume-program" class="tab-pane"></section>
+    <section id="tab-prog-hourly-signups" class="tab-pane"></section>
+    <section id="tab-prog-gigs-lane" class="tab-pane"></section>
+    <section id="tab-prog-craigslist-lanes" class="tab-pane"></section>
+    <section id="tab-prog-indeed-daily" class="tab-pane"></section>
+    <section id="tab-prog-instantly-lanes" class="tab-pane"></section>
   </main>
   </div>
 
@@ -530,6 +568,96 @@
       renderHealth(currentData);
       renderPiranha(currentData);
       renderProjects(currentData);
+      renderOutreachPrograms(currentData);
+    }
+
+    async function postProgramComment(programId, text, msgEl) {
+      if (!text.trim()) { msgEl.textContent = "Enter a comment first."; return; }
+      msgEl.textContent = "Saving comment & posting to Hub...";
+      try {
+        const res = await fetch(RELAY_URL + "/api/program-comment", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ program_id: programId, text: text.trim() }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (res.ok && j.ok) {
+          msgEl.textContent = "Saved on page & posted directly to Hub (sender=dmitri-arena, kind=order).";
+          await loadTelemetry();
+        } else if (res.status === 401) {
+          showLogin("Session expired. Sign in again.");
+        } else {
+          msgEl.textContent = "Error (" + res.status + "): " + (j.error || "failed");
+        }
+      } catch (_) {
+        msgEl.textContent = "Relay unreachable; comment not saved.";
+      }
+    }
+
+    function renderOutreachPrograms(data) {
+      const progs = data.outreach_programs || [];
+      for (const p of progs) {
+        const sec = document.getElementById("tab-prog-" + p.id);
+        if (!sec) continue;
+        const metricsHtml = (p.metrics || []).map((m) => `
+          <div class="stat-box"><div class="num" style="font-size:1.05rem">${esc(m.value)}</div><div class="lbl">${esc(m.label)}</div></div>
+        `).join("");
+        const evHtml = (p.evidence || []).map((e) => `<li>${esc(e)}</li>`).join("");
+        const actHtml = (p.recent_activity || []).length
+          ? p.recent_activity.map((a) => `
+              <tr><td>${esc(a.ts_utc)}</td><td><strong>${esc(a.sender)}</strong></td><td>${esc(a.excerpt)}</td></tr>
+            `).join("")
+          : `<tr><td colspan="3" style="color:var(--muted)">No matching Hub posts yet in recent feed window.</td></tr>`;
+        const comHtml = (p.comments || []).length
+          ? p.comments.map((c) => `
+              <div class="comment-item">
+                <div class="comment-meta">${esc(c.author)} &bull; ${esc(c.ts_utc)}</div>
+                <div>${esc(c.text)}</div>
+              </div>
+            `).join("")
+          : `<div style="color:var(--muted);font-size:0.84rem">No comments yet on this program. Add a comment/order below.</div>`;
+
+        sec.innerHTML = `
+          <div class="prog-header">
+            <div>
+              <h2>${esc(p.title)}</h2>
+              <div class="mod-meta">Owner: <strong>${esc(p.owner)}</strong> &bull; Cadence: <strong>${esc(p.cadence)}</strong> &bull; Next Run: <strong>${esc(p.next_run)}</strong></div>
+            </div>
+            <span class="badge ${esc(p.health)}">${esc(p.state)}</span>
+          </div>
+          <div class="totals-bar">${metricsHtml}</div>
+          <div class="prog-grid">
+            <div class="prog-box">
+              <h3>Evidence &amp; Recent Hub Activity</h3>
+              <ul>${evHtml}</ul>
+              <div class="table-wrap" style="margin-top:12px">
+                <table>
+                  <thead><tr><th>UTC</th><th>Sender</th><th>Activity</th></tr></thead>
+                  <tbody>${actHtml}</tbody>
+                </table>
+              </div>
+            </div>
+            <div class="prog-box">
+              <h3>Dmitri Comments &amp; Direct Orders</h3>
+              <div class="comments-list">${comHtml}</div>
+              <div class="comment-form">
+                <textarea class="prog-comment-input" placeholder="Comment or order for ${esc(p.tab_label)} (saved here + posted straight to Hub)..."></textarea>
+                <button class="btn prog-comment-btn">Post Comment</button>
+              </div>
+              <div class="dir-msg prog-comment-msg" style="margin-top:6px"></div>
+            </div>
+          </div>
+        `;
+        const ta = sec.querySelector(".prog-comment-input");
+        const btn = sec.querySelector(".prog-comment-btn");
+        const msg = sec.querySelector(".prog-comment-msg");
+        btn.addEventListener("click", () => {
+          const val = ta.value;
+          ta.value = "";
+          postProgramComment(p.id, val, msg);
+        });
+      }
     }
 
     async function loadModelsManifest() {
