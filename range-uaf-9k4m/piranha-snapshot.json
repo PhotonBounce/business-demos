@@ -1,19 +1,59 @@
 {
   "ok": true,
-  "utc": "2026-12-16T09:05:02Z",
+  "utc": "2026-12-16T09:54:23Z",
   "summary": {
     "conveyor_totals": {
       "queued": 55,
       "claimed": 0,
-      "done": 524,
+      "done": 528,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-16T09:05:03Z",
+    "updated_utc": "2026-12-16T09:54:23Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261216095002-24f175",
+        "project_id": "learn-laura",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] learn-laura: Audit Laura shadow quiz metrics, eval baseline & LoRA readines"
+      },
+      {
+        "piece_id": "PCV-20261216095002-226173",
+        "project_id": "fleet-github-quota",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-github-quota: Audit GitHub/AWS quota & mirror batching health (read-o"
+      },
+      {
+        "piece_id": "PCV-20261216094504-0a581e",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
+      },
+      {
+        "piece_id": "PCV-20261216094504-230536",
+        "project_id": "game-32k-campaign",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
+      },
       {
         "piece_id": "PCV-20261216001503-e3d8b4",
         "project_id": "rev-kdp",
@@ -165,16 +205,6 @@
         "title": "[HOURLY AUDIT] rev-book-factory: Audit Book Factory staged manuscripts & production queue"
       },
       {
-        "piece_id": "PCV-20261215224503-890313",
-        "project_id": "game-32k-campaign",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
-      },
-      {
         "piece_id": "PCV-20261215233003-03d9ed",
         "project_id": "game-bmp3",
         "status": "queued",
@@ -283,36 +313,6 @@
           "text-hard"
         ],
         "title": "[HOURLY AUDIT] rev-social: Audit social video/post staging artifacts & next publish-ready "
-      },
-      {
-        "piece_id": "PCV-20261215231502-19d4bf",
-        "project_id": "show-image-backlog",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
-      },
-      {
-        "piece_id": "PCV-20261215230002-b80d64",
-        "project_id": "game-ru-soldier",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
-      },
-      {
-        "piece_id": "PCV-20261215230002-ebde74",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
       }
     ]
   },
