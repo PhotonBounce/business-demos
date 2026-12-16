@@ -1,19 +1,169 @@
 {
   "ok": true,
-  "utc": "2026-12-15T23:05:01Z",
+  "utc": "2026-12-16T00:05:01Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 31,
+      "queued": 55,
       "claimed": 0,
-      "done": 471,
+      "done": 490,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-15T23:05:02Z",
+    "updated_utc": "2026-12-16T00:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
+      {
+        "piece_id": "PCV-20261216000030-cc568c",
+        "project_id": "show-nod",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "N O D U S A Ep 2 Scene 3 Satire Script & Finale Gag"
+      },
+      {
+        "piece_id": "PCV-20261216000030-f0024f",
+        "project_id": "rev-craigslist",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Craigslist Resume Posting Draft v1 (first name Dmitriy only, ref 1371f6, staged for QA)"
+      },
+      {
+        "piece_id": "PCV-20261216000030-8fdc81",
+        "project_id": "game-weapons",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Occupant Killer Weapons Ballistics, Recoil & Audio Spec (Fort-12, AK-47 Type 2, SVD, PKM, "
+      },
+      {
+        "piece_id": "PCV-20261216000004-0b7560",
+        "project_id": "rev-instantly-outreach",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-instantly-outreach: Audit Instantly outreach templates & bounce/reply t"
+      },
+      {
+        "piece_id": "PCV-20261216000003-319ae3",
+        "project_id": "show-fleet-chronicles",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-fleet-chronicles: Audit verified Hub milestones for Fleet Chronicles d"
+      },
+      {
+        "piece_id": "PCV-20261216000003-d1d9dc",
+        "project_id": "show-taleloom",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-taleloom: Audit TaleLoom chapter drafts & QA continuity status"
+      },
+      {
+        "piece_id": "PCV-20261216000003-078124",
+        "project_id": "show-wakeborn",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-wakeborn: Audit Wakeborn chapter drafts & QA continuity status"
+      },
+      {
+        "piece_id": "PCV-20261216000003-fe7c60",
+        "project_id": "show-whc",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-whc: Audit Worlds Humanity Chronicles narration script & opener video "
+      },
+      {
+        "piece_id": "PCV-20261216000003-b85242",
+        "project_id": "fleet-drive-cred",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-drive-cred: Audit Google Drive service-account doc sync & relay state"
+      },
+      {
+        "piece_id": "PCV-20261215234503-377fe5",
+        "project_id": "fin-slm-training",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] fin-slm-training: Audit finance SLM paper-trading dataset & feature pipelin"
+      },
+      {
+        "piece_id": "PCV-20261215234503-f84d09",
+        "project_id": "fleet-dialmind-telnyx",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-dialmind-telnyx: Audit Dialmind Telnyx secret migration readiness (ze"
+      },
+      {
+        "piece_id": "PCV-20261215234503-897e25",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
+      },
+      {
+        "piece_id": "PCV-20261215234503-47588a",
+        "project_id": "game-bmp2",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-bmp2: Audit BMP-2 studio refs & geometry rebuild targets for next 3D p"
+      },
+      {
+        "piece_id": "PCV-20261215234503-b776e0",
+        "project_id": "game-weapons",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-weapons: Audit AK-47/Fort-12/PKM/SVD/Makarov model & render provenance"
+      },
+      {
+        "piece_id": "PCV-20261215234503-9188a2",
+        "project_id": "rev-book-factory",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-book-factory: Audit Book Factory staged manuscripts & production queue"
+      },
       {
         "piece_id": "PCV-20261215224503-890313",
         "project_id": "game-32k-campaign",
@@ -23,6 +173,126 @@
           "text-hard"
         ],
         "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
+      },
+      {
+        "piece_id": "PCV-20261215233003-03d9ed",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-bmp3: Audit BMP-3 4K clay render artifacts, SHA-256 hashes & upstream "
+      },
+      {
+        "piece_id": "PCV-20261215233003-f22dce",
+        "project_id": "game-t64bv",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] game-t64bv: Audit T-64BV v3.6/v3.7 render artifacts, SHA-256 inventory & 5/"
+      },
+      {
+        "piece_id": "PCV-20261215233003-1757f2",
+        "project_id": "show-nod",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-nod: Audit N O D U S A episode scripts, key-art artifacts & next shot "
+      },
+      {
+        "piece_id": "PCV-20261215233003-bf53fa",
+        "project_id": "show-zona",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-zona: Audit Zona Chronicles chapter drafts & QA continuity status"
+      },
+      {
+        "piece_id": "PCV-20261215233003-68dd90",
+        "project_id": "fin-kalshi",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fin-kalshi: Audit Kalshi paper sentinel cycles, edge drift & latency (paper"
+      },
+      {
+        "piece_id": "PCV-20261215233003-a80958",
+        "project_id": "fin-sentinels-4",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
+      },
+      {
+        "piece_id": "PCV-20261215231502-f7d507",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
+      },
+      {
+        "piece_id": "PCV-20261215231502-0b052d",
+        "project_id": "game-arena-hub",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-arena-hub: Audit Arena Hub asset manifest, links & latest turntable sy"
+      },
+      {
+        "piece_id": "PCV-20261215231502-8940be",
+        "project_id": "game-ok-finalization",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
+      },
+      {
+        "piece_id": "PCV-20261215231502-1c106e",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
+      },
+      {
+        "piece_id": "PCV-20261215231502-131755",
+        "project_id": "rev-social",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-social: Audit social video/post staging artifacts & next publish-ready "
+      },
+      {
+        "piece_id": "PCV-20261215231502-19d4bf",
+        "project_id": "show-image-backlog",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
       },
       {
         "piece_id": "PCV-20261215230002-b80d64",
@@ -43,146 +313,6 @@
           "text-hard"
         ],
         "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
-      },
-      {
-        "piece_id": "PCV-20261215230002-2af611",
-        "project_id": "learn-base-reality",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
-      },
-      {
-        "piece_id": "PCV-20261215230002-caea45",
-        "project_id": "learn-laura",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] learn-laura: Audit Laura shadow quiz metrics, eval baseline & LoRA readines"
-      },
-      {
-        "piece_id": "PCV-20261215230002-cf4400",
-        "project_id": "learn-slm-continuous",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] learn-slm-continuous: Audit Laura recent shadow arithmetic/rule errors for "
-      },
-      {
-        "piece_id": "PCV-20261215230002-b6bcbf",
-        "project_id": "show-fleet-explainer",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] show-fleet-explainer: Audit verified architecture artifacts for 60s Fleet E"
-      },
-      {
-        "piece_id": "PCV-20261215225110-6fe27c",
-        "project_id": "rev-book-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Write complete 12-month theme & weekly prompt outline for Q1 2027 KDP planner series (read"
-      },
-      {
-        "piece_id": "PCV-20261215225109-c18a22",
-        "project_id": "show-fleet-chronicles",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Write Fleet Chronicles Ep.1 500-word dev-blog script covering the e2-small Hub upgrade, Ki"
-      },
-      {
-        "piece_id": "PCV-20261215225109-bb9394",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Write improved photon-bounce.com homepage H1/meta description/3 service value blocks + fas"
-      },
-      {
-        "piece_id": "PCV-20261215224503-91c75a",
-        "project_id": "client-westwood",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
-      },
-      {
-        "piece_id": "PCV-20261215224503-d53c55",
-        "project_id": "fleet-github-quota",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] fleet-github-quota: Audit GitHub/AWS quota & mirror batching health (read-o"
-      },
-      {
-        "piece_id": "PCV-20261215224503-032d28",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] rev-seo: Audit photon-bounce.com SEO metadata & service copy readiness"
-      },
-      {
-        "piece_id": "PCV-20261215224503-d1bf28",
-        "project_id": "game-levels-drone",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
-      },
-      {
-        "piece_id": "PCV-20261215224503-dcb103",
-        "project_id": "game-mobile-controls",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
-      },
-      {
-        "piece_id": "PCV-20261215191506-bfc5f4",
-        "project_id": "game-t64bv",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-t64bv: Inspect T-64BV v3.6 4K launchers & drums renders and log"
-      },
-      {
-        "piece_id": "PCV-20261215191505-fbcc7e",
-        "project_id": "game-bmp3",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "[UNSTALL DELIVERABLE] game-bmp3: Independently QA the 5 BMP-3 4K matte-clay renders (PB-20"
       }
     ]
   },
