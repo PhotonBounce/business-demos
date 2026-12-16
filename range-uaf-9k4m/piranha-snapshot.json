@@ -1,48 +1,78 @@
 {
   "ok": true,
-  "utc": "2026-12-16T00:05:01Z",
+  "utc": "2026-12-16T01:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 55,
-      "claimed": 0,
-      "done": 490,
+      "queued": 57,
+      "claimed": 1,
+      "done": 504,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-16T00:05:02Z",
+    "updated_utc": "2026-12-16T01:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261216000030-cc568c",
-        "project_id": "show-nod",
-        "status": "queued",
-        "claimed_by": "",
+        "piece_id": "PCV-20261216002042-ec1db3",
+        "project_id": "show-audio-factory",
+        "status": "claimed",
+        "claimed_by": "kimi-hosted",
         "abilities": [
           "text-hard"
         ],
-        "title": "N O D U S A Ep 2 Scene 3 Satire Script & Finale Gag"
+        "title": "Occupant Killer Combat & Ambient SFX Prompt Pack v2 (20 Layered Cues)"
       },
       {
-        "piece_id": "PCV-20261216000030-f0024f",
-        "project_id": "rev-craigslist",
+        "piece_id": "PCV-20261216002042-71b189",
+        "project_id": "rev-seo",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "Craigslist Resume Posting Draft v1 (first name Dmitriy only, ref 1371f6, staged for QA)"
+        "title": "Photon Bounce Service Landing Pages SEO Copy Pack (Web Design, Voice AI, Automation)"
       },
       {
-        "piece_id": "PCV-20261216000030-8fdc81",
-        "project_id": "game-weapons",
+        "piece_id": "PCV-20261216002042-5c2169",
+        "project_id": "rev-social",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "Occupant Killer Weapons Ballistics, Recoil & Audio Spec (Fort-12, AK-47 Type 2, SVD, PKM, "
+        "title": "PhotonBounce 7-Day Short-Form Video Hooks & Captions Pack (TikTok/Reels/Shorts, staged)"
+      },
+      {
+        "piece_id": "PCV-20261216001503-e3d8b4",
+        "project_id": "rev-kdp",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] rev-kdp: Audit KDP 2027 planner trim/spine metadata & pre-publish checklist"
+      },
+      {
+        "piece_id": "PCV-20261216001503-383ccf",
+        "project_id": "show-audio-factory",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-audio-factory: Audit Occupant Killer SFX & show background music pack "
+      },
+      {
+        "piece_id": "PCV-20261216001503-e562ce",
+        "project_id": "show-grisha",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "[HOURLY AUDIT] show-grisha: Audit Grisha Daily News audio/visual assets & episode assembly"
       },
       {
         "piece_id": "PCV-20261216000004-0b7560",
@@ -283,36 +313,6 @@
           "text-hard"
         ],
         "title": "[HOURLY AUDIT] rev-social: Audit social video/post staging artifacts & next publish-ready "
-      },
-      {
-        "piece_id": "PCV-20261215231502-19d4bf",
-        "project_id": "show-image-backlog",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
-      },
-      {
-        "piece_id": "PCV-20261215230002-b80d64",
-        "project_id": "game-ru-soldier",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
-      },
-      {
-        "piece_id": "PCV-20261215230002-ebde74",
-        "project_id": "learn-babel",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
       }
     ]
   },
