@@ -1,158 +1,318 @@
 {
   "ok": true,
-  "utc": "2026-12-16T20:05:02Z",
+  "utc": "2026-12-16T21:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 45,
+      "queued": 85,
       "claimed": 0,
-      "done": 756,
+      "done": 776,
       "failed": 0,
       "flagged_brain": 21,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 1
     },
-    "updated_utc": "2026-12-16T20:05:04Z",
+    "updated_utc": "2026-12-16T21:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261216200503-32c3a9",
-        "project_id": "fleet-hub-fallbacks",
+        "piece_id": "PCV-20261216210502-06c8c1",
+        "project_id": "fin-sentinels-4",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
+        "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
       },
       {
-        "piece_id": "PCV-20261216200503-49d805",
-        "project_id": "fleet-seats",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
-      },
-      {
-        "piece_id": "PCV-20261216200503-1c044b",
-        "project_id": "game-arena-hub",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-arena-hub: Audit Arena Hub asset manifest, links & latest turntable sy"
-      },
-      {
-        "piece_id": "PCV-20261216200503-730261",
-        "project_id": "rev-rental",
+        "piece_id": "PCV-20261216205108-1504d4",
+        "project_id": "show-whc",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
+        "title": "WHC Episode 2 Scene 1 Script & Narration Beat Sheet"
       },
       {
-        "piece_id": "PCV-20261216200503-c632f4",
-        "project_id": "show-image-backlog",
+        "piece_id": "PCV-20261216205233-81f885",
+        "project_id": "show-nod",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] show-image-backlog: Audit show key-art image backlog & verified artifact li"
+        "title": "Nod Ep 3 Scene Prompt Pack (Anchored to Canonical Strip Ref)"
       },
       {
-        "piece_id": "PCV-20261216200503-f487f6",
-        "project_id": "learn-babel",
+        "piece_id": "PCV-20261216205233-d3cb2c",
+        "project_id": "show-nod",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Nod Ep 3 Prompt Pack Continuity QA"
+      },
+      {
+        "piece_id": "PCV-20261216205232-f7969a",
+        "project_id": "show-grisha",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
+        "title": "Grisha Dec 16 Daily News Script (Style-Locked, Zero Em-Dash)"
       },
       {
-        "piece_id": "PCV-20261216200003-3e07fa",
-        "project_id": "client-sergei-site",
+        "piece_id": "PCV-20261216205232-e2644d",
+        "project_id": "show-grisha",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "text-hard"
+          "human-eye-QA"
         ],
-        "title": "[HOURLY AUDIT] client-sergei-site: Audit client-sergei-site artifacts, recent Hub state & "
+        "title": "Grisha Dec 16 Script Style-Consistency QA"
       },
       {
-        "piece_id": "PCV-20261216200003-c30143",
+        "piece_id": "PCV-20261216205114-5460ca",
         "project_id": "rev-business-demos-microsites",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "text-hard"
+          "code"
         ],
-        "title": "[HOURLY AUDIT] rev-business-demos-microsites: Audit rev-business-demos-microsites artifact"
+        "title": "Business-Demos Index & Link Checker Script"
       },
       {
-        "piece_id": "PCV-20261216200003-b592d3",
-        "project_id": "fin-slm-training",
+        "piece_id": "PCV-20261216205114-5034e9",
+        "project_id": "rev-business-demos-microsites",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Lane E Demo Quality Gate Rubric (5 QA Cycles, re 8bc217)"
+      },
+      {
+        "piece_id": "PCV-20261216205113-ad6364",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Seats Routing Matrix Governance QA"
+      },
+      {
+        "piece_id": "PCV-20261216205113-45ef36",
+        "project_id": "fleet-dialmind-telnyx",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] fin-slm-training: Audit finance SLM paper-trading dataset & feature pipelin"
+        "title": "DialMind First-Call Greeting & Voicemail Detection Script"
       },
       {
-        "piece_id": "PCV-20261216200003-bcfbf5",
+        "piece_id": "PCV-20261216205113-9b49eb",
         "project_id": "fleet-dialmind-telnyx",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] fleet-dialmind-telnyx: Audit Dialmind Telnyx secret migration readiness (ze"
+        "title": "DialMind Post-Call Telemetry & Latency Logger Helper"
       },
       {
-        "piece_id": "PCV-20261216191003-2f6040",
-        "project_id": "game-bmp2",
+        "piece_id": "PCV-20261216205113-05afb4",
+        "project_id": "fleet-dialmind-telnyx",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "browser-signed-in"
+        ],
+        "title": "Telnyx Portal Signed-In Key Upload Check (pb-telnyx-api-key v2)"
+      },
+      {
+        "piece_id": "PCV-20261216205113-311cd5",
+        "project_id": "client-sergei-site",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] game-bmp2: Audit BMP-2 studio refs & geometry rebuild targets for next 3D p"
+        "title": "Sergei Steel Doors SEO Meta & Conversion Copy Polish"
       },
       {
-        "piece_id": "PCV-20261216191003-b7647f",
-        "project_id": "game-levels-drone",
+        "piece_id": "PCV-20261216205113-d6e9cc",
+        "project_id": "client-sergei-site",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
+        "title": "Sergei Site SSL & HTTP Status Verification Script"
       },
       {
-        "piece_id": "PCV-20261216185501-5f8761",
-        "project_id": "game-ok-finalization",
+        "piece_id": "PCV-20261216205113-a7ceaa",
+        "project_id": "client-sergei-site",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
-          "code"
+          "human-eye-QA"
         ],
-        "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
+        "title": "Sergei Site Copy & Brand QA"
       },
       {
-        "piece_id": "PCV-20261216181002-d212f5",
-        "project_id": "game-ru-soldier",
+        "piece_id": "PCV-20261216205113-6d733a",
+        "project_id": "rev-business-demos-microsites",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "text-hard"
         ],
-        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
+        "title": "Lane E Personal Demo Reusable 1-Page Template Spec"
+      },
+      {
+        "piece_id": "PCV-20261216205112-f2db93",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Rental Listings Copy Optimization & Lead Qualification Rubric"
+      },
+      {
+        "piece_id": "PCV-20261216205112-9b1f15",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Rental ROI & Cashflow Calculator CLI Script"
+      },
+      {
+        "piece_id": "PCV-20261216205112-68fad5",
+        "project_id": "rev-rental",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Rental Copy Fair-Housing Compliance QA"
+      },
+      {
+        "piece_id": "PCV-20261216205112-d9deeb",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "SHMUNDRA Hub Cutover Runbook Checklist (Steps 0-5, Micro Kept ON)"
+      },
+      {
+        "piece_id": "PCV-20261216205112-edea88",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Micro Hub Disk Cleanup Dry-Run Audit Script (57 MB Free Alert)"
+      },
+      {
+        "piece_id": "PCV-20261216205112-f663a3",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Cutover Runbook Rollback Safety QA"
+      },
+      {
+        "piece_id": "PCV-20261216205112-01077c",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Fleet Seats Ability & Routing Matrix (Post-Duet Reinstatement)"
+      },
+      {
+        "piece_id": "PCV-20261216205112-6cef88",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Seats.json Schema & Sync Parity Checker Script"
+      },
+      {
+        "piece_id": "PCV-20261216205111-15ab0a",
+        "project_id": "learn-laura",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "human-eye-QA"
+        ],
+        "title": "Laura High-Brain Training Trace Spot-Check"
+      },
+      {
+        "piece_id": "PCV-20261216205111-31258c",
+        "project_id": "learn-slm-continuous",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Continuous SLM Curriculum Schedule (Arithmetic + Provenance + Guardrails)"
+      },
+      {
+        "piece_id": "PCV-20261216205111-4fc338",
+        "project_id": "learn-slm-continuous",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Continuous SLM Eval Harness Score Aggregator"
+      },
+      {
+        "piece_id": "PCV-20261216205111-cb190b",
+        "project_id": "learn-slm-continuous",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "gpu"
+        ],
+        "title": "Continuous SLM Colab L4 Checkpoint Benchmark Spec"
+      },
+      {
+        "piece_id": "PCV-20261216205111-1084f5",
+        "project_id": "learn-babel",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "text-hard"
+        ],
+        "title": "Babel Multi-Lingual Glossary & Consistency Sheet (EN/RU/UK)"
+      },
+      {
+        "piece_id": "PCV-20261216205111-3fb8e9",
+        "project_id": "learn-babel",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "Babel Subtitle SRT Timing & Line-Length Validator"
       }
     ]
   },

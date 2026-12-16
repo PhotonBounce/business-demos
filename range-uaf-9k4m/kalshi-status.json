@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T20:05:02Z",
+  "updated_utc": "2026-12-16T21:05:02Z",
   "mode": "PAPER_ONLY",
   "live_orders": 0,
   "note": "All figures are paper trades on public market data: no login, no key, no real money. Kalshi trades are 1 contract each at the recorded ask, with the Kalshi fee included.",
@@ -153,11 +153,11 @@
     "An hourly refresher for this file does not exist yet and is needed."
   ],
   "latest_heartbeat": {
-    "ts_utc": "2026-12-16T20:02:24Z",
-    "body": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2137 | ledger_rows=4090 | slm_rows=9340 | errors=0 | last_cycle=2026-12-16T20:02:14Z | gap_honest=2026-12-05T04:43:37Z..2026-12-10T13:53Z(no_backfill) | http://34.9.145.30:8765/artifact"
+    "ts_utc": "2026-12-16T21:01:39Z",
+    "body": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=2225 | ledger_rows=4133 | slm_rows=9428 | errors=0 | last_cycle=2026-12-16T21:01:29Z | gap_honest=2026-12-05T04:43:37Z..2026-12-10T13:53Z(no_backfill) | http://34.9.145.30:8765/artifact"
   },
   "fin_sentinels_digest": {
-    "ts_utc": "2026-12-16T20:05:02Z",
+    "ts_utc": "2026-12-16T21:05:02Z",
     "project": "fin-sentinels-4",
     "host": "fleet-nudger-micro",
     "paper_only": true,
@@ -168,31 +168,31 @@
         "service": "fin-polymarket.service",
         "active": "active",
         "pid": 382,
-        "heartbeat_mtime_utc": "2026-12-16T20:03:40Z",
-        "heartbeat_sha256": "940f450a7ae6d0aba5a49e7d36228e967eea6ad8306e5c5baaccbe546ce6c7a0",
+        "heartbeat_mtime_utc": "2026-12-16T21:04:37Z",
+        "heartbeat_sha256": "c24f668244a4af597d790f2f329560cdb1402486fdc039ed581ec6c7bad901ba",
         "heartbeat": {
           "name": "polymarket",
-          "ts_utc": "2026-12-16T20:03:40Z",
+          "ts_utc": "2026-12-16T21:04:37Z",
           "paper_only": true,
-          "ticks": 652,
+          "ticks": 680,
           "errors": 0,
           "last_error": null,
           "ledger_rows": 139,
           "decisions_rows": 139,
-          "slm_decisions_rows": 3142
+          "slm_decisions_rows": 3156
         }
       },
       "xvenue": {
         "service": "fin-xvenue.service",
         "active": "active",
         "pid": 384,
-        "heartbeat_mtime_utc": "2026-12-16T20:03:07Z",
-        "heartbeat_sha256": "d01a16deff99bf2be0f8e5ef79c06f6940e2119ea26316c4ad3b958c714c5dc0",
+        "heartbeat_mtime_utc": "2026-12-16T21:02:28Z",
+        "heartbeat_sha256": "a99362ed38b9e9df3af0cb23be6deb451b7b057f1ae8942d4fa367bbd7b7b510",
         "heartbeat": {
           "name": "xvenue",
-          "ts_utc": "2026-12-16T20:03:07Z",
+          "ts_utc": "2026-12-16T21:02:28Z",
           "paper_only": true,
-          "ticks": 234,
+          "ticks": 244,
           "errors": 1,
           "last_error": "2026-12-15T20:27:26Z URLError: <urlopen error [Errno -3] Temporary failure in name resolution>",
           "ledger_rows": 37,
@@ -204,36 +204,36 @@
         "service": "fin-carry.service",
         "active": "active",
         "pid": 381,
-        "heartbeat_mtime_utc": "2026-12-16T20:04:18Z",
-        "heartbeat_sha256": "1e93b65689e11138b5d95d3f77cc04132c728321fb57d411a39735aac47254b8",
+        "heartbeat_mtime_utc": "2026-12-16T21:04:49Z",
+        "heartbeat_sha256": "2d2684617a274bc60203607ab85e7c67ff00ece2203f8034cadf972a05f1cffa",
         "heartbeat": {
           "name": "carry",
-          "ts_utc": "2026-12-16T20:04:18Z",
+          "ts_utc": "2026-12-16T21:04:49Z",
           "paper_only": true,
-          "ticks": 1313,
+          "ticks": 1369,
           "errors": 0,
           "last_error": null,
           "ledger_rows": 0,
           "decisions_rows": 0,
-          "slm_decisions_rows": 1350
+          "slm_decisions_rows": 1359
         }
       },
       "spread": {
         "service": "fin-spread.service",
         "active": "active",
         "pid": 383,
-        "heartbeat_mtime_utc": "2026-12-16T20:04:33Z",
-        "heartbeat_sha256": "ad6926eb309900f0a71353e652bf9103fe51b7987d2fda2224b739d1c6958e2c",
+        "heartbeat_mtime_utc": "2026-12-16T21:04:54Z",
+        "heartbeat_sha256": "4802e9e1697c8eec56270d2bd012744fa154fbbb26771b4d223a0bc2144743dd",
         "heartbeat": {
           "name": "spread",
-          "ts_utc": "2026-12-16T20:04:33Z",
+          "ts_utc": "2026-12-16T21:04:54Z",
           "paper_only": true,
-          "ticks": 2661,
+          "ticks": 2774,
           "errors": 0,
           "last_error": null,
           "ledger_rows": 0,
           "decisions_rows": 0,
-          "slm_decisions_rows": 2622
+          "slm_decisions_rows": 2637
         }
       }
     }
