@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-17T00:05:03Z",
+  "utc": "2026-12-17T01:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 52,
+      "queued": 48,
       "claimed": 0,
-      "done": 854,
+      "done": 894,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T00:05:04Z",
+    "updated_utc": "2026-12-17T01:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261217000504-cc0e2d",
+        "piece_id": "PCV-20261217010503-c393e3",
         "project_id": "game-mobile-controls",
         "status": "queued",
         "claimed_by": "",
@@ -25,7 +25,7 @@
         "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
       },
       {
-        "piece_id": "PCV-20261217000504-ae8f01",
+        "piece_id": "PCV-20261217010503-f2d65d",
         "project_id": "game-ok-finalization",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +35,7 @@
         "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
       },
       {
-        "piece_id": "PCV-20261217000504-186dd7",
+        "piece_id": "PCV-20261217010503-2dda0a",
         "project_id": "learn-base-reality",
         "status": "queued",
         "claimed_by": "",
@@ -45,34 +45,24 @@
         "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
       },
       {
-        "piece_id": "PCV-20261217000504-21a037",
-        "project_id": "game-32k-campaign",
+        "piece_id": "PCV-20261217010503-07d959",
+        "project_id": "fin-kalshi",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
+        "title": "[HOURLY AUDIT] fin-kalshi: Audit Kalshi paper sentinel cycles, edge drift & latency (paper"
       },
       {
-        "piece_id": "PCV-20261217000504-383ea3",
-        "project_id": "game-bmp3",
+        "piece_id": "PCV-20261217010503-1008fb",
+        "project_id": "fleet-github-quota",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] game-bmp3: Audit BMP-3 4K clay render artifacts, SHA-256 hashes & upstream "
-      },
-      {
-        "piece_id": "PCV-20261217000504-527a3c",
-        "project_id": "game-ru-soldier",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
+        "title": "[HOURLY AUDIT] fleet-github-quota: Audit GitHub/AWS quota & mirror batching health (read-o"
       },
       {
         "piece_id": "PCV-20261210182734-3979e7",
@@ -93,96 +83,6 @@
           "human-eye-QA"
         ],
         "title": "Arena v3.4 Phone-Viewport Usability QA Cycle 1 of 5 (arena_usability_c1.json)"
-      },
-      {
-        "piece_id": "PCV-20261216224627-f1336f",
-        "project_id": "rev-book-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Book Factory KDP Q1 2027 Niche Calendar & Series Blueprint"
-      },
-      {
-        "piece_id": "PCV-20261216224627-dd427e",
-        "project_id": "rev-book-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Book Factory Cover Prompt Style Guide (Series Consistency)"
-      },
-      {
-        "piece_id": "PCV-20261216224627-d3c759",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Google Business Profile Optimization Playbook for AI Receptionist Clients"
-      },
-      {
-        "piece_id": "PCV-20261216224627-db23ae",
-        "project_id": "rev-social",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Social Short-Form Hook & Script Templates for DialMind & Demo Showcase"
-      },
-      {
-        "piece_id": "PCV-20261216224627-93a6b9",
-        "project_id": "rev-social",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "LinkedIn & Local Business Outreach Social Proof Cadence Plan"
-      },
-      {
-        "piece_id": "PCV-20261216224627-f3181a",
-        "project_id": "rev-social",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Social Asset UTM & Attribution Tracking Spec"
-      },
-      {
-        "piece_id": "PCV-20261216205111-cb190b",
-        "project_id": "learn-slm-continuous",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "gpu"
-        ],
-        "title": "Continuous SLM Colab L4 Checkpoint Benchmark Spec"
-      },
-      {
-        "piece_id": "PCV-20261216205110-4996da",
-        "project_id": "fin-slm-training",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "gpu"
-        ],
-        "title": "Fin-SLM Colab L4 LoRA Dry-Run Config"
-      },
-      {
-        "piece_id": "PCV-FIX-20261216222249-50121a",
-        "project_id": "game-32k-campaign",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "FIX stalled piece PCV-20261210182735-535a43: Execute next approved 4K/8K vehicle campaign "
       }
     ]
   },
