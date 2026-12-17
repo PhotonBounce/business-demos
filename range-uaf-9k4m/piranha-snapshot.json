@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-17T04:05:02Z",
+  "utc": "2026-12-17T05:05:01Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 44,
+      "queued": 42,
       "claimed": 0,
-      "done": 1012,
+      "done": 1054,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T04:05:03Z",
+    "updated_utc": "2026-12-17T05:05:02Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261217040502-eacb45",
+        "piece_id": "PCV-20261217050502-58d101",
         "project_id": "game-levels-drone",
         "status": "queued",
         "claimed_by": "",
@@ -25,7 +25,7 @@
         "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
       },
       {
-        "piece_id": "PCV-20261217040502-4962b2",
+        "piece_id": "PCV-20261217050502-733c6c",
         "project_id": "game-mobile-controls",
         "status": "queued",
         "claimed_by": "",
@@ -33,26 +33,6 @@
           "code"
         ],
         "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
-      },
-      {
-        "piece_id": "PCV-20261217040502-bc1a02",
-        "project_id": "game-ok-finalization",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
-      },
-      {
-        "piece_id": "PCV-20261217040502-7451dd",
-        "project_id": "learn-base-reality",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
       }
     ]
   },
