@@ -1,0 +1,25 @@
+{
+  "exact_site_name": "ALT Imagery",
+  "category": "Portrait Photography",
+  "verified_location": "Germantown, WI",
+  "official_url": "https://www.altimagery.com/",
+  "location_matched_phone": "847-650-8365",
+  "public_email": "info@altimagery.com",
+  "fact_sources": {
+    "exact_site_name": "https://www.altimagery.com/ (title 'Professional Portrait Photography in Germantown | ALT Imagery', heading 'ALT IMAGERY PHOTO STUDIO')",
+    "category": "https://www.altimagery.com/ (title 'Professional Portrait Photography in Germantown | ALT Imagery')",
+    "verified_location": "https://www.altimagery.com/ ('GERMANTOWN, WI' & 'Germantown, WI 53022')",
+    "location_matched_phone": "https://www.altimagery.com/ ('847-650-8365')",
+    "public_email": "https://www.altimagery.com/ ('info@altimagery.com')",
+    "verified_sections": "https://www.altimagery.com/ (verbatim homepage service headings)"
+  },
+  "verified_sections": [
+    "Headshots",
+    "Portraits",
+    "Senior Photos",
+    "Maternity",
+    "Model Portfolio",
+    "Commercial",
+    "Events"
+  ]
+}

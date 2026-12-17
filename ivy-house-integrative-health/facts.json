@@ -1,0 +1,21 @@
+{
+  "exact_site_name": "Ivy House Integrative Health",
+  "category": "Integrative Health",
+  "verified_location": "Hartland, WI",
+  "official_url": "https://ivyhousehealth.com/",
+  "location_matched_phone": "262.777.9080",
+  "public_email": "info@ivyhousehealth.com",
+  "fact_sources": {
+    "exact_site_name": "https://ivyhousehealth.com/ (title 'Ivy House Health - Ivy House Integrative Health' & footer)",
+    "category": "https://ivyhousehealth.com/ (site name & headings)",
+    "verified_location": "https://ivyhousehealth.com/ (footer 'Visit N68W28550 Sussex Rd Hartland, WI')",
+    "location_matched_phone": "https://ivyhousehealth.com/ (footer '262.777.9080')",
+    "public_email": "https://ivyhousehealth.com/ (footer 'info@ivyhousehealth.com')",
+    "verified_sections": "https://ivyhousehealth.com/ (verbatim homepage h3 headings)"
+  },
+  "verified_sections": [
+    "Root Cause Health",
+    "Advanced Diagnostics",
+    "Personalized Care Plan"
+  ]
+}

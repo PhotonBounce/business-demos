@@ -1,0 +1,22 @@
+{
+  "exact_site_name": "SpeechWorks LLC",
+  "category": "Speech-Language Therapy",
+  "verified_location": "Oconomowoc, WI",
+  "official_url": "https://speechworksllc.com/",
+  "location_matched_phone": "(262) 490-5653",
+  "public_email": "jann@speechworksllc.com",
+  "fact_sources": {
+    "exact_site_name": "https://speechworksllc.com/ (footer 'SpeechWorks LLC')",
+    "category": "https://speechworksllc.com/ ('Speech-Language Therapy for Toddlers to Teens')",
+    "verified_location": "https://speechworksllc.com/ (title & footer 'Oconomowoc, WI')",
+    "location_matched_phone": "https://speechworksllc.com/ ('(262) 490-5653')",
+    "public_email": "https://speechworksllc.com/ ('jann@speechworksllc.com')",
+    "verified_sections": "https://speechworksllc.com/ (verbatim h3 headings under 'SpeechWorks Offers Services In:')"
+  },
+  "verified_sections": [
+    "Screening",
+    "Evaluation",
+    "Treatment",
+    "Presentations"
+  ]
+}
