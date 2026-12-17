@@ -1,34 +1,15 @@
 {
-  "business_name": {
-    "value": "Anita's Gardens",
-    "source_url": "https://anitasgardens.com/"
-  },
-  "site_title": {
-    "value": "Anita's Gardens Retirement Communities",
-    "source_url": "https://anitasgardens.com/"
-  },
-  "category": {
-    "value": "Assisted Living & Memory Care",
-    "source_url": "https://anitasgardens.com/"
-  },
-  "location": {
-    "value": "Grafton & Port Washington, WI",
-    "source_url": "https://anitasgardens.com/"
-  },
-  "summary": {
-    "value": "Anita's Gardens \u2014 Assisted Living & Memory Care (Grafton & Port Washington, WI).",
-    "source_url": "https://anitasgardens.com/"
-  },
-  "site_sections": {
-    "value": [
-      "Our story begins with family.",
-      "A New Chapter in Saukville: Anita\u2019s Gardens Community Now Open",
-      "Get In Touch"
-    ],
-    "source_url": "https://anitasgardens.com/"
-  },
-  "phone": {
-    "value": "262-235-4888",
-    "source_url": "https://anitasgardens.com/"
+  "exact_site_name": "Anita's Gardens",
+  "category": "Assisted Living & Memory Care",
+  "verified_location": "Saukville, Grafton & Brookfield, WI",
+  "official_url": "https://anitasgardens.com/",
+  "location_matched_phone": "262-235-4888",
+  "public_email": "info@anitasgardens.com",
+  "fact_sources": {
+    "exact_site_name": "https://anitasgardens.com/",
+    "category": "https://anitasgardens.com/",
+    "verified_location": "https://anitasgardens.com/ (Saukville, Grafton & Brookfield per site & demo_qa_batch1_20261217.json)",
+    "location_matched_phone": "https://anitasgardens.com/",
+    "public_email": "https://anitasgardens.com/"
   }
 }
