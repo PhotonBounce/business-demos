@@ -1,31 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-17T02:05:02Z",
+  "utc": "2026-12-17T03:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 49,
+      "queued": 46,
       "claimed": 0,
-      "done": 931,
+      "done": 970,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T02:05:04Z",
+    "updated_utc": "2026-12-17T03:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261217020503-f244b1",
-        "project_id": "game-levels-drone",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
-      },
-      {
-        "piece_id": "PCV-20261217020503-77de73",
+        "piece_id": "PCV-20261217030503-905d85",
         "project_id": "game-mobile-controls",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +25,7 @@
         "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
       },
       {
-        "piece_id": "PCV-20261217020503-ca0b80",
+        "piece_id": "PCV-20261217030503-9b676c",
         "project_id": "game-ok-finalization",
         "status": "queued",
         "claimed_by": "",
@@ -45,7 +35,7 @@
         "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
       },
       {
-        "piece_id": "PCV-20261217020503-691c28",
+        "piece_id": "PCV-20261217030503-1eee52",
         "project_id": "learn-base-reality",
         "status": "queued",
         "claimed_by": "",
@@ -55,24 +45,34 @@
         "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
       },
       {
-        "piece_id": "PCV-20261217020503-cb21a7",
-        "project_id": "show-fleet-explainer",
+        "piece_id": "PCV-20261217030503-f24315",
+        "project_id": "game-t64bv",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] show-fleet-explainer: Audit verified architecture artifacts for 60s Fleet E"
+        "title": "[HOURLY AUDIT] game-t64bv: Audit T-64BV v3.6/v3.7 render artifacts, SHA-256 inventory & 5/"
       },
       {
-        "piece_id": "PCV-20261217020503-7711ba",
-        "project_id": "rev-instantly-outreach",
+        "piece_id": "PCV-20261217030503-3384a1",
+        "project_id": "rev-rental",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] rev-instantly-outreach: Audit Instantly outreach templates & bounce/reply t"
+        "title": "[HOURLY AUDIT] rev-rental: Audit rental lead/listing assets & next revenue step"
+      },
+      {
+        "piece_id": "PCV-20261217030502-9bef54",
+        "project_id": "game-levels-drone",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
       },
       {
         "piece_id": "PCV-20261217010942-6444e4",
@@ -93,16 +93,6 @@
           "text-hard"
         ],
         "title": "Write Wakeborn Ep 3 Scene 2 full production script (from bible + Ep 3 Scene 1)"
-      },
-      {
-        "piece_id": "PCV-20261216232453-69ac97",
-        "project_id": "game-arena-hub",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "human-eye-QA"
-        ],
-        "title": "Arena v3.4 Phone-Viewport Usability QA Cycle 1 of 5 (arena_usability_c1.json)"
       }
     ]
   },
