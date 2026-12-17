@@ -1,70 +1,19 @@
 {
   "ok": true,
-  "utc": "2026-12-17T19:05:18Z",
+  "utc": "2026-12-17T20:05:28Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 44,
-      "claimed": 1,
-      "done": 1427,
+      "queued": 40,
+      "claimed": 0,
+      "done": 1432,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T19:05:34Z",
+    "updated_utc": "2026-12-17T20:05:34Z",
     "lease_minutes": 15,
-    "active_pieces": [
-      {
-        "piece_id": "PCV-20261217190523-c079c8",
-        "project_id": "show-zona",
-        "status": "claimed",
-        "claimed_by": "shmundra-code-eater",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] show-zona: Audit Zona Chronicles chapter drafts & QA continuity status"
-      },
-      {
-        "piece_id": "PCV-20261217190524-c9b7e2",
-        "project_id": "show-wakeborn",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] show-wakeborn: Audit Wakeborn chapter drafts & QA continuity status"
-      },
-      {
-        "piece_id": "PCV-20261217190524-498996",
-        "project_id": "show-whc",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] show-whc: Audit Worlds Humanity Chronicles narration script & opener video "
-      },
-      {
-        "piece_id": "PCV-20261217190523-d39072",
-        "project_id": "fin-slm-training",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] fin-slm-training: Audit finance SLM paper-trading dataset & feature pipelin"
-      },
-      {
-        "piece_id": "PCV-20261217190523-c956d8",
-        "project_id": "learn-slm-continuous",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] learn-slm-continuous: Audit Laura recent shadow arithmetic/rule errors for "
-      }
-    ]
+    "active_pieces": []
   },
   "tasks": [
     {
