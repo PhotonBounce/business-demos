@@ -1,0 +1,35 @@
+{
+  "business_name": {
+    "value": "Sports AdvantEdge - Oconomowoc",
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "site_title": {
+    "value": "Sports AdvantEdge | Strength | Conditioning | Youth Athletic Training",
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "category": {
+    "value": "Athletic Performance & Sports Training",
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "location": {
+    "value": "Oconomowoc, WI",
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "summary": {
+    "value": "Research shows that up to 90% of an athlete",
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "site_sections": {
+    "value": [
+      "We Help Athletes Improve Performance & Avoid Injuries",
+      "Training That Works for You",
+      "Listen to the Get Your Edge podcast",
+      "Keep in touch"
+    ],
+    "source_url": "https://sportsadvantedge.com/"
+  },
+  "phone": {
+    "value": "608-225-9951",
+    "source_url": "https://sportsadvantedge.com/"
+  }
+}

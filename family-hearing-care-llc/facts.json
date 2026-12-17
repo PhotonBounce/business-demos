@@ -1,0 +1,33 @@
+{
+  "business_name": {
+    "value": "Family Hearing Care, LLC",
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "site_title": {
+    "value": "Family Hearing Care - Hearing Tests & Hearing Aids in West Bend, WI",
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "category": {
+    "value": "Audiology & Hearing Care",
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "location": {
+    "value": "Wisconsin",
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "summary": {
+    "value": "Visit Family Hearing Care in West Bend, WI for hearing tests, hearing aid fittings, and repairs. Request an appointment for personalized hearing care.",
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "site_sections": {
+    "value": [
+      "One welcoming place for lifelong hearing care.",
+      "Simple steps, carefully guided."
+    ],
+    "source_url": "https://www.familyhearingcare.net/"
+  },
+  "phone": {
+    "value": "(262) 338-3553",
+    "source_url": "https://www.familyhearingcare.net/"
+  }
+}
