@@ -1,38 +1,98 @@
 {
   "ok": true,
-  "utc": "2026-12-16T23:05:02Z",
+  "utc": "2026-12-17T00:05:03Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 48,
-      "claimed": 1,
-      "done": 830,
+      "queued": 52,
+      "claimed": 0,
+      "done": 854,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-16T23:05:02Z",
+    "updated_utc": "2026-12-17T00:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
+        "piece_id": "PCV-20261217000504-cc0e2d",
+        "project_id": "game-mobile-controls",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
+      },
+      {
+        "piece_id": "PCV-20261217000504-ae8f01",
+        "project_id": "game-ok-finalization",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
+      },
+      {
+        "piece_id": "PCV-20261217000504-186dd7",
+        "project_id": "learn-base-reality",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] learn-base-reality: Audit Base Reality falsifier matrix artifacts & next de"
+      },
+      {
+        "piece_id": "PCV-20261217000504-21a037",
+        "project_id": "game-32k-campaign",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-32k-campaign: Audit 32K vehicle campaign render readiness & 5/5 QA gat"
+      },
+      {
+        "piece_id": "PCV-20261217000504-383ea3",
+        "project_id": "game-bmp3",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-bmp3: Audit BMP-3 4K clay render artifacts, SHA-256 hashes & upstream "
+      },
+      {
+        "piece_id": "PCV-20261217000504-527a3c",
+        "project_id": "game-ru-soldier",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
+      },
+      {
         "piece_id": "PCV-20261210182734-3979e7",
         "project_id": "client-westwood",
-        "status": "claimed",
-        "claimed_by": "pc-opus",
+        "status": "queued",
+        "claimed_by": "",
         "abilities": [
           "browser-signed-in"
         ],
         "title": "Check Westwood client portal & deliverable handover thread in signed-in browser"
       },
       {
-        "piece_id": "PCV-20261216205114-5034e9",
-        "project_id": "rev-business-demos-microsites",
+        "piece_id": "PCV-20261216232453-69ac97",
+        "project_id": "game-arena-hub",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "human-eye-QA"
         ],
-        "title": "Lane E Demo Quality Gate Rubric (5 QA Cycles, re 8bc217)"
+        "title": "Arena v3.4 Phone-Viewport Usability QA Cycle 1 of 5 (arena_usability_c1.json)"
       },
       {
         "piece_id": "PCV-20261216224627-f1336f",
@@ -45,16 +105,6 @@
         "title": "Book Factory KDP Q1 2027 Niche Calendar & Series Blueprint"
       },
       {
-        "piece_id": "PCV-20261216224627-8753ca",
-        "project_id": "rev-book-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Book Factory KDP Metadata & Keyword QA Checklist"
-      },
-      {
         "piece_id": "PCV-20261216224627-dd427e",
         "project_id": "rev-book-factory",
         "status": "queued",
@@ -63,26 +113,6 @@
           "text-hard"
         ],
         "title": "Book Factory Cover Prompt Style Guide (Series Consistency)"
-      },
-      {
-        "piece_id": "PCV-20261216224627-851c8b",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "photon-bounce.com Technical SEO & Schema Audit Checklist (No Blogs)"
-      },
-      {
-        "piece_id": "PCV-20261216224627-c2305b",
-        "project_id": "rev-seo",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Local Business Demo Vertical Keyword & Landing Page Matrix"
       },
       {
         "piece_id": "PCV-20261216224627-d3c759",
@@ -153,116 +183,6 @@
           "code"
         ],
         "title": "FIX stalled piece PCV-20261210182735-535a43: Execute next approved 4K/8K vehicle campaign "
-      },
-      {
-        "piece_id": "PCV-20261216221805-8995fb",
-        "project_id": "show-fleet-explainer",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-fleet-explainer"
-      },
-      {
-        "piece_id": "PCV-20261216221805-37ddc6",
-        "project_id": "game-bmp3",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-bmp3"
-      },
-      {
-        "piece_id": "PCV-20261216221805-12a20d",
-        "project_id": "game-t64bv",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-t64bv"
-      },
-      {
-        "piece_id": "PCV-20261216221805-4f6427",
-        "project_id": "show-zona",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-zona"
-      },
-      {
-        "piece_id": "PCV-20261216221805-3c3771",
-        "project_id": "game-weapons",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-weapons"
-      },
-      {
-        "piece_id": "PCV-20261216221805-6ae2a0",
-        "project_id": "show-fleet-chronicles",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-fleet-chronicles"
-      },
-      {
-        "piece_id": "PCV-20261216221805-f0edfb",
-        "project_id": "show-taleloom",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-taleloom"
-      },
-      {
-        "piece_id": "PCV-20261216221805-cdb574",
-        "project_id": "show-wakeborn",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-wakeborn"
-      },
-      {
-        "piece_id": "PCV-20261216221805-bf8db4",
-        "project_id": "show-audio-factory",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for show-audio-factory"
-      },
-      {
-        "piece_id": "PCV-20261216221805-ef3eaf",
-        "project_id": "game-ru-soldier",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-ru-soldier"
-      },
-      {
-        "piece_id": "PCV-20261216221805-247720",
-        "project_id": "game-bmp2",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "text-hard"
-        ],
-        "title": "Next Concrete Deliverable Spec & Acceptance Checklist for game-bmp2"
       }
     ]
   },
