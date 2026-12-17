@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-17T08:05:02Z",
+  "utc": "2026-12-17T09:05:03Z",
   "summary": {
     "conveyor_totals": {
       "queued": 46,
       "claimed": 0,
-      "done": 1180,
+      "done": 1226,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T08:05:03Z",
+    "updated_utc": "2026-12-17T09:05:04Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261217080503-f48919",
+        "piece_id": "PCV-20261217090503-6bba32",
         "project_id": "client-westwood",
         "status": "queued",
         "claimed_by": "",
@@ -25,7 +25,7 @@
         "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
       },
       {
-        "piece_id": "PCV-20261217080503-dfba28",
+        "piece_id": "PCV-20261217090503-6a4fe2",
         "project_id": "fin-sentinels-4",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +35,17 @@
         "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
       },
       {
-        "piece_id": "PCV-20261217080503-cbe372",
+        "piece_id": "PCV-20261217090503-84c26a",
+        "project_id": "fleet-dialmind-telnyx",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-dialmind-telnyx: Audit Dialmind Telnyx secret migration readiness (ze"
+      },
+      {
+        "piece_id": "PCV-20261217090503-043e7d",
         "project_id": "fleet-drive-cred",
         "status": "queued",
         "claimed_by": "",
@@ -45,7 +55,7 @@
         "title": "[HOURLY AUDIT] fleet-drive-cred: Audit Google Drive service-account doc sync & relay state"
       },
       {
-        "piece_id": "PCV-20261217080503-d4f92a",
+        "piece_id": "PCV-20261217090503-f04f44",
         "project_id": "fleet-hub-fallbacks",
         "status": "queued",
         "claimed_by": "",
@@ -55,7 +65,7 @@
         "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
       },
       {
-        "piece_id": "PCV-20261217080503-f77bdb",
+        "piece_id": "PCV-20261217090503-271a42",
         "project_id": "fleet-seats",
         "status": "queued",
         "claimed_by": "",
@@ -63,16 +73,6 @@
           "code"
         ],
         "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
-      },
-      {
-        "piece_id": "PCV-20261217080503-1d048f",
-        "project_id": "fleet-telegram-image-bot",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] fleet-telegram-image-bot: Audit fleet-telegram-image-bot artifacts, recent "
       }
     ]
   },
