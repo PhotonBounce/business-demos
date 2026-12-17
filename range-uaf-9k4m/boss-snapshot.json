@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-17T22:05:17Z",
+  "utc": "2026-12-17T23:05:19Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,37 +287,66 @@
     }
   ],
   "seat_silence_min": {
-    "gcp-cpu-standby-1": 6.1,
-    "pc-opus": 5.9,
-    "ai-studio-neon": 1.0,
-    "ai-studio-carbon": 0.9,
-    "ai-studio-hydrogen": 0.9,
-    "ai-studio-argon": 0.8,
-    "opus-brain": 4.0,
-    "pc-antigravity": 2.6,
-    "kramer": 3.1,
-    "kalshi-sentinel": 1.1,
-    "fleet-nudger-micro": 3.3,
-    "fin-sentinels-4": 3.6,
-    "ai-studio-helium": 5.6,
-    "ai-studio-lithium": 5.6,
-    "sentinel": 10.4,
-    "laura": 0.5,
-    "anti-collaba": 6.8,
-    "fleet-receipts": 59.2,
-    "laura-key-grader": 8.4,
-    "project-mover": 4.1
+    "ai-studio-hydrogen": 10.2,
+    "ai-studio-argon": 10.2,
+    "laura": 13.1,
+    "laura-key-grader": 7.9,
+    "fin-sentinels-4": 3.2,
+    "pc-antigravity": 1.5,
+    "ai-studio-helium": 4.4,
+    "ai-studio-lithium": 4.3,
+    "opus-brain": 10.3,
+    "kramer": 1.8,
+    "project-mover": 3.3,
+    "gcp-cpu-standby-1": 4.0,
+    "kalshi-sentinel": 4.8,
+    "sentinel": 4.1,
+    "pc-opus": 5.3,
+    "fleet-nudger-micro": 2.9,
+    "ai-studio-neon": 10.4,
+    "ai-studio-carbon": 10.3,
+    "fleet-receipts": 58.8,
+    "anti-collaba": 5.5,
+    "claude-plugin": 52.6
   },
   "sentinel_counts": {
     "total_orders": 80,
-    "open": 80,
+    "open": 79,
     "ack": 0,
     "evidence": 0,
     "done": 0,
-    "blocked": 0,
-    "overdue": 1449
+    "blocked": 1,
+    "overdue": 1469
   },
   "vms": {
-    "error": "Command '['gcloud', 'compute', 'instances', 'list', '--project=photonbounce-fleet', '--format=json(name,zone,status,last"
+    "fleet-fastlane-dec26": {
+      "status": "TERMINATED"
+    },
+    "fleet-hub-standby-1": {
+      "status": "RUNNING",
+      "uptime_min": 2560.4
+    },
+    "fleet-nudger-micro": {
+      "status": "RUNNING",
+      "uptime_min": 3036.3
+    },
+    "hopa-l4-z2": {
+      "status": "TERMINATED"
+    },
+    "jopa-t4-spot": {
+      "status": "TERMINATED"
+    },
+    "vm-a": {
+      "status": "TERMINATED"
+    },
+    "jopa-t4-b": {
+      "status": "TERMINATED"
+    },
+    "vm-b": {
+      "status": "TERMINATED"
+    },
+    "hopa-l4-spot": {
+      "status": "TERMINATED"
+    }
   }
 }
