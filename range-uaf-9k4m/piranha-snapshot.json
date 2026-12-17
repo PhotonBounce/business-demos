@@ -1,31 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-17T06:05:01Z",
+  "utc": "2026-12-17T07:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 43,
+      "queued": 45,
       "claimed": 0,
-      "done": 1096,
+      "done": 1138,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T06:05:02Z",
+    "updated_utc": "2026-12-17T07:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261217060502-bd9014",
-        "project_id": "client-westwood",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
-      },
-      {
-        "piece_id": "PCV-20261217060502-206a16",
+        "piece_id": "PCV-20261217070503-e75de4",
         "project_id": "fin-sentinels-4",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +25,7 @@
         "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
       },
       {
-        "piece_id": "PCV-20261217060502-c481f4",
+        "piece_id": "PCV-20261217070503-bb4583",
         "project_id": "fleet-drive-cred",
         "status": "queued",
         "claimed_by": "",
@@ -43,6 +33,36 @@
           "code"
         ],
         "title": "[HOURLY AUDIT] fleet-drive-cred: Audit Google Drive service-account doc sync & relay state"
+      },
+      {
+        "piece_id": "PCV-20261217070503-abffee",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
+      },
+      {
+        "piece_id": "PCV-20261217070503-36ab9a",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
+      },
+      {
+        "piece_id": "PCV-20261217070502-6bbffb",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
       }
     ]
   },
