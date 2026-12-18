@@ -1,19 +1,60 @@
 {
   "ok": true,
-  "utc": "2026-12-18T07:05:19Z",
+  "utc": "2026-12-18T08:05:27Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 40,
-      "claimed": 0,
-      "done": 1768,
+      "queued": 43,
+      "claimed": 1,
+      "done": 1824,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-18T07:05:38Z",
+    "updated_utc": "2026-12-18T08:05:37Z",
     "lease_minutes": 15,
-    "active_pieces": []
+    "active_pieces": [
+      {
+        "piece_id": "PCV-20261218080519-7f2ca8",
+        "project_id": "fleet-drive-cred",
+        "status": "claimed",
+        "claimed_by": "shmundra-code-eater",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-drive-cred: Audit Google Drive service-account doc sync & relay state"
+      },
+      {
+        "piece_id": "PCV-20261218080520-4e79e2",
+        "project_id": "fleet-seats",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-seats: Audit /etc/fleet/seats.json liveness, abilities & active polle"
+      },
+      {
+        "piece_id": "PCV-20261218080520-2da167",
+        "project_id": "fleet-telegram-image-bot",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-telegram-image-bot: Audit fleet-telegram-image-bot artifacts, recent "
+      },
+      {
+        "piece_id": "PCV-20261218080519-a9d4de",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
+      }
+    ]
   },
   "tasks": [
     {
