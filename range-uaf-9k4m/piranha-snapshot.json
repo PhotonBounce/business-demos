@@ -1,70 +1,19 @@
 {
   "ok": true,
-  "utc": "2026-12-18T09:05:25Z",
+  "utc": "2026-12-18T10:05:18Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 44,
-      "claimed": 1,
-      "done": 1864,
+      "queued": 40,
+      "claimed": 0,
+      "done": 1918,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-18T09:05:39Z",
+    "updated_utc": "2026-12-18T10:05:25Z",
     "lease_minutes": 15,
-    "active_pieces": [
-      {
-        "piece_id": "PCV-20261218090537-339dc3",
-        "project_id": "bounty-b2-guide",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] bounty-b2-guide: Audit bounty-b2-guide artifacts, recent Hub state & next c"
-      },
-      {
-        "piece_id": "PCV-20261218090534-c7e49e",
-        "project_id": "bounty-b1-agent",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] bounty-b1-agent: Audit bounty-b1-agent artifacts, recent Hub state & next c"
-      },
-      {
-        "piece_id": "PCV-20261218090533-a5a4fd",
-        "project_id": "app-robot-band",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] app-robot-band: Audit app-robot-band artifacts, recent Hub state & next con"
-      },
-      {
-        "piece_id": "PCV-20261218090531-bce4c0",
-        "project_id": "ai-laura-slm",
-        "status": "claimed",
-        "claimed_by": "shmundra-code-eater",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] ai-laura-slm: Audit ai-laura-slm artifacts, recent Hub state & next concret"
-      },
-      {
-        "piece_id": "PCV-20261218090532-b2ff7e",
-        "project_id": "app-dialmind",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] app-dialmind: Audit app-dialmind artifacts, recent Hub state & next concret"
-      }
-    ]
+    "active_pieces": []
   },
   "tasks": [
     {
