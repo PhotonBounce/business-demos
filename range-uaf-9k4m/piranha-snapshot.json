@@ -1,19 +1,30 @@
 {
   "ok": true,
-  "utc": "2026-12-18T10:05:18Z",
+  "utc": "2026-12-18T11:05:18Z",
   "summary": {
     "conveyor_totals": {
       "queued": 40,
-      "claimed": 0,
-      "done": 1918,
+      "claimed": 1,
+      "done": 1966,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-18T10:05:25Z",
+    "updated_utc": "2026-12-18T11:05:29Z",
     "lease_minutes": 15,
-    "active_pieces": []
+    "active_pieces": [
+      {
+        "piece_id": "PCV-20261218110046-36790f",
+        "project_id": "ai-laura-slm",
+        "status": "claimed",
+        "claimed_by": "shmundra-code-eater",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] ai-laura-slm: Audit ai-laura-slm artifacts, recent Hub state & next concret"
+      }
+    ]
   },
   "tasks": [
     {
