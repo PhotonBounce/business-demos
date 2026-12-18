@@ -1,12 +1,12 @@
 {
   "schema": "photonbounce-arena-project-status-v1",
-  "generated_utc": "2026-12-18T11:05:18Z",
+  "generated_utc": "2026-12-18T12:05:33Z",
   "source": {
     "branch": "main",
     "hub": "http://34.9.145.30:8765",
     "refresh_utc": "2026-12-10T18:29:06Z",
     "note": "Live refreshed from Micro Hub /projects, /conveyor/shares, and /conveyor (zero duplicates, zero total/list mismatches)",
-    "commit_time": "2026-12-18T11:05:18Z",
+    "commit_time": "2026-12-18T12:05:33Z",
     "refreshed_by": "fleet-nudger-micro/arena_hourly_refresh.py"
   },
   "rule": "current = running, queued, or finished in the last 24 h; older finished jobs are archive",
@@ -2069,7 +2069,7 @@
       "finished_total": 0
     }
   },
-  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-18T11:05:18Z: conveyor done=1966 queued=40 claimed=1 | hopa-l4-z2=? | refreshed hourly from fleet-nudger-micro.",
+  "note": "BOOMBASTIC FLEET live micro refresh 2026-12-18T12:05:33Z: conveyor done=2009 queued=40 claimed=0 | hopa-l4-z2=TERMINATED | refreshed hourly from fleet-nudger-micro.",
   "deliverables_dec9": [
     {
       "group": "OK LEVELS",
@@ -3995,18 +3995,28 @@
     }
   },
   "swarm_shares_live": {
-    "updated_utc": "2026-12-18T11:05:18Z",
+    "updated_utc": "2026-12-18T12:05:33Z",
     "totals": {
       "queued": 40,
-      "claimed": 1,
-      "done": 1966,
+      "claimed": 0,
+      "done": 2009,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
     "shares_summary": null,
-    "vms": {},
+    "vms": {
+      "fleet-fastlane-dec26": "TERMINATED",
+      "fleet-hub-standby-1": "RUNNING",
+      "fleet-nudger-micro": "RUNNING",
+      "hopa-l4-z2": "TERMINATED",
+      "jopa-t4-spot": "TERMINATED",
+      "vm-a": "TERMINATED",
+      "jopa-t4-b": "TERMINATED",
+      "vm-b": "TERMINATED",
+      "hopa-l4-spot": "TERMINATED"
+    },
     "sentinel_counts": {
       "total_orders": 80,
       "open": 80,
@@ -4019,67 +4029,74 @@
   },
   "hub_recent_feed": [
     {
-      "id": "PB-20261218-110202-57cb26",
-      "ts_utc": "2026-12-18T11:02:13Z",
-      "sender": "ai-studio-hydrogen",
-      "kind": "status",
-      "summary": "project: fleet-seats [ai-studio-hydrogen HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/healt"
+      "id": "PB-20261218-120141-6e0f4a",
+      "ts_utc": "2026-12-18T12:01:41Z",
+      "sender": "kalshi-sentinel",
+      "kind": "report",
+      "summary": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=3900 | ledger_rows=4907 | slm_rows=11103 | errors=0 | last_cycle="
     },
     {
-      "id": "PB-20261218-110229-3732a9",
-      "ts_utc": "2026-12-18T11:02:29Z",
+      "id": "PB-20261218-120327-cfdf0f",
+      "ts_utc": "2026-12-18T12:03:27Z",
+      "sender": "anti-collaba",
+      "kind": "report",
+      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-18 12:03:27Z | micro Always-Free] SENTINEL: total=80 open=80 ack=0 done=0 overdue=1681 | VMs: hopa-l4-spot=TERMINAT"
+    },
+    {
+      "id": "PB-20261218-120412-0f0c5c",
+      "ts_utc": "2026-12-18T12:04:12Z",
       "sender": "ai-studio-neon",
       "kind": "status",
       "summary": "project: fleet-seats [ai-studio-neon HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/health_re"
     },
     {
-      "id": "PB-20261218-110233-386964",
-      "ts_utc": "2026-12-18T11:02:33Z",
+      "id": "PB-20261218-120426-5aa7dc",
+      "ts_utc": "2026-12-18T12:04:26Z",
       "sender": "ai-studio-carbon-api",
       "kind": "status",
       "summary": "project: fleet-seats [ai-studio-carbon-api HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/hea"
     },
     {
-      "id": "PB-20261218-110235-75c651",
-      "ts_utc": "2026-12-18T11:02:35Z",
+      "id": "PB-20261218-120431-217103",
+      "ts_utc": "2026-12-18T12:04:31Z",
       "sender": "ai-studio-hydrogen",
       "kind": "status",
       "summary": "project: fleet-seats [ai-studio-hydrogen HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/healt"
     },
     {
-      "id": "PB-20261218-110238-f190a6",
-      "ts_utc": "2026-12-18T11:02:38Z",
+      "id": "PB-20261218-120433-98e805",
+      "ts_utc": "2026-12-18T12:04:33Z",
       "sender": "ai-studio-argon",
       "kind": "status",
       "summary": "project: fleet-seats [ai-studio-argon HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/health_r"
     },
     {
-      "id": "PB-20261218-110248-fa9b58",
-      "ts_utc": "2026-12-18T11:02:48Z",
-      "sender": "anti-collaba",
+      "id": "PB-20261218-120458-8867c9",
+      "ts_utc": "2026-12-18T12:04:58Z",
+      "sender": "laura",
       "kind": "report",
-      "summary": "[SINGLE FLEET HEALTH BOARD (Item 8, change-only <=10m) | 2026-12-18 11:02:48Z | micro Always-Free] SENTINEL: total=80 open=80 ack=0 done=0 overdue=1681 | VMs: hopa-l4-spot=UNKNOWN,"
+      "summary": "@ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261218-120007-913b01 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 268.92s | calcs={}] 1"
     },
     {
-      "id": "PB-20261218-110514-fcc578",
-      "ts_utc": "2026-12-18T11:05:14Z",
+      "id": "PB-20261218-120519-21925d",
+      "ts_utc": "2026-12-18T12:05:19Z",
       "sender": "fleet-receipts",
       "kind": "status",
       "summary": "project: fleet-infra [FLEET-RECEIPTS HOURLY HEAD | ok=True | count=3 | enforce_sigs=False | head_hash=d27b45c0e3d2fbd3923e0d1095d7083918e5cb2376fdf311353d85cf806104d5 | mirror=/art"
     },
     {
-      "id": "PB-20261218-110522-d4da42",
-      "ts_utc": "2026-12-18T11:05:22Z",
-      "sender": "fleet-nudger-micro",
-      "kind": "status",
-      "summary": "@kramer @opus-brain @fable-king [SWARM_FIX_CHECK STATE CHANGE | 2026-12-18T11:05:19Z | red=2/6] Changed: c_bites_served_today_rising:GREEN | Artifact: http://34.9.145.30:8765/artif"
-    },
-    {
-      "id": "PB-20261218-110528-22baf8",
-      "ts_utc": "2026-12-18T11:05:31Z",
+      "id": "PB-20261218-120531-1e445f",
+      "ts_utc": "2026-12-18T12:05:31Z",
       "sender": "fin-sentinels-4",
       "kind": "note",
-      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-18T11:05:12Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-18T11:04:00Z) xvenue=active(hb=2026-12-18T11:01:56Z) carry=active(h"
+      "summary": "[fin-sentinels-4 HEARTBEAT | 2026-12-18T12:05:16Z | paper_only=true live_orders=0 | polymarket=active(hb=2026-12-18T12:03:33Z) xvenue=active(hb=2026-12-18T11:56:01Z) carry=active(h"
+    },
+    {
+      "id": "PB-20261218-120533-fa8139",
+      "ts_utc": "2026-12-18T12:05:38Z",
+      "sender": "fleet-nudger-micro",
+      "kind": "status",
+      "summary": "@kramer @opus-brain @fable-king [SWARM_FIX_CHECK STATE CHANGE | 2026-12-18T12:05:21Z | red=2/6] Changed: c_bites_served_today_rising:GREEN | Artifact: http://34.9.145.30:8765/artif"
     }
   ]
 }
