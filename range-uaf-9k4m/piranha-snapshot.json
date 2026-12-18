@@ -1,19 +1,40 @@
 {
   "ok": true,
-  "utc": "2026-12-17T23:05:19Z",
+  "utc": "2026-12-18T00:05:13Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 40,
+      "queued": 42,
       "claimed": 0,
-      "done": 1432,
+      "done": 1438,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-17T23:05:27Z",
+    "updated_utc": "2026-12-18T00:05:27Z",
     "lease_minutes": 15,
-    "active_pieces": []
+    "active_pieces": [
+      {
+        "piece_id": "PCV-20261218000527-68828d",
+        "project_id": "client-sergei-site",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] client-sergei-site: Audit client-sergei-site artifacts, recent Hub state & "
+      },
+      {
+        "piece_id": "PCV-20261218000527-f34db8",
+        "project_id": "client-westwood",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
+      }
+    ]
   },
   "tasks": [
     {

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-17T23:05:19Z",
+  "utc": "2026-12-18T00:05:13Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,27 +287,28 @@
     }
   ],
   "seat_silence_min": {
-    "ai-studio-hydrogen": 10.2,
-    "ai-studio-argon": 10.2,
-    "laura": 13.1,
-    "laura-key-grader": 7.9,
-    "fin-sentinels-4": 3.2,
-    "pc-antigravity": 1.5,
-    "ai-studio-helium": 4.4,
-    "ai-studio-lithium": 4.3,
-    "opus-brain": 10.3,
-    "kramer": 1.8,
-    "project-mover": 3.3,
-    "gcp-cpu-standby-1": 4.0,
-    "kalshi-sentinel": 4.8,
-    "sentinel": 4.1,
-    "pc-opus": 5.3,
-    "fleet-nudger-micro": 2.9,
-    "ai-studio-neon": 10.4,
-    "ai-studio-carbon": 10.3,
-    "fleet-receipts": 58.8,
-    "anti-collaba": 5.5,
-    "claude-plugin": 52.6
+    "pc-antigravity": 1.4,
+    "laura": 15.2,
+    "fin-sentinels-4": 3.4,
+    "opus-brain": 30.3,
+    "kramer": 2.0,
+    "kalshi-sentinel": 2.7,
+    "ai-studio-neon": 7.8,
+    "ai-studio-carbon": 7.7,
+    "anti-collaba": 4.8,
+    "pc-opus": 5.8,
+    "project-mover": 6.9,
+    "sentinel": 8.7,
+    "fleet-nudger-micro": 3.2,
+    "gcp-cpu-standby-1": 10.9,
+    "ai-studio-helium": 3.7,
+    "ai-studio-lithium": 3.6,
+    "laura-key-grader": 14.2,
+    "ai-studio-hydrogen": 7.6,
+    "ai-studio-argon": 7.5,
+    "fleet-receipts": 59.2,
+    "claude-plugin": 112.9,
+    "gcp-cpu-conveyor-checker": 2.8
   },
   "sentinel_counts": {
     "total_orders": 80,
@@ -316,37 +317,9 @@
     "evidence": 0,
     "done": 0,
     "blocked": 1,
-    "overdue": 1469
+    "overdue": 1494
   },
   "vms": {
-    "fleet-fastlane-dec26": {
-      "status": "TERMINATED"
-    },
-    "fleet-hub-standby-1": {
-      "status": "RUNNING",
-      "uptime_min": 2560.4
-    },
-    "fleet-nudger-micro": {
-      "status": "RUNNING",
-      "uptime_min": 3036.3
-    },
-    "hopa-l4-z2": {
-      "status": "TERMINATED"
-    },
-    "jopa-t4-spot": {
-      "status": "TERMINATED"
-    },
-    "vm-a": {
-      "status": "TERMINATED"
-    },
-    "jopa-t4-b": {
-      "status": "TERMINATED"
-    },
-    "vm-b": {
-      "status": "TERMINATED"
-    },
-    "hopa-l4-spot": {
-      "status": "TERMINATED"
-    }
+    "error": "Command '['gcloud', 'compute', 'instances', 'list', '--project=photonbounce-fleet', '--format=json(name,zone,status,last"
   }
 }
