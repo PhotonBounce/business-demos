@@ -1,19 +1,60 @@
 {
   "ok": true,
-  "utc": "2026-12-18T02:05:32Z",
+  "utc": "2026-12-18T03:05:25Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 40,
-      "claimed": 0,
-      "done": 1534,
+      "queued": 43,
+      "claimed": 1,
+      "done": 1582,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-18T02:05:43Z",
+    "updated_utc": "2026-12-18T03:05:34Z",
     "lease_minutes": 15,
-    "active_pieces": []
+    "active_pieces": [
+      {
+        "piece_id": "PCV-20261218030530-b7e343",
+        "project_id": "fleet-hub-fallbacks",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-hub-fallbacks: Audit Micro Hub failover chain, dispatcher state & bac"
+      },
+      {
+        "piece_id": "PCV-20261218030526-a4cdd8",
+        "project_id": "client-westwood",
+        "status": "claimed",
+        "claimed_by": "shmundra-code-eater",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] client-westwood: Audit Westwood client deliverable status & handover checkl"
+      },
+      {
+        "piece_id": "PCV-20261218030529-2fecf9",
+        "project_id": "fleet-drive-cred",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fleet-drive-cred: Audit Google Drive service-account doc sync & relay state"
+      },
+      {
+        "piece_id": "PCV-20261218030528-527ebb",
+        "project_id": "fin-sentinels-4",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] fin-sentinels-4: Audit carry/polymarket/spread/xvenue paper sentinel teleme"
+      }
+    ]
   },
   "tasks": [
     {
