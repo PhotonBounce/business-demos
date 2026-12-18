@@ -148,10 +148,11 @@
   <div id="range-drawer">
     <div class="proj-panel">
       <div class="proj-head">
-        <div><h2 style="margin:0;font-size:18px;">3D Shooting Range &amp; EXACTO Armory (Updated 8 Dec (Single Canonical Arena))</h2><div class="sub">Interactive WebGL firing range. Current photo-measured builds live-fire with mechanical cycling, real optics, 5 armed drones, destructible fortifications, and JOPA T4 Spot GPU acceleration.</div></div>
+        <div><h2 style="margin:0;font-size:18px;">3D Shooting Range &amp; EXACTO Armory (Updated 18 Dec (Single Canonical Arena))</h2><div class="sub">Interactive WebGL firing range. Current photo-measured builds live-fire with mechanical cycling, real optics, 5 armed drones, destructible fortifications, and JOPA T4 Spot GPU acceleration.</div></div>
         <div style="text-align:right;"><span class="pill ok">AK-47 LIVE FIRE + 5 DRONES ARMED</span><div class="eta">Active GPU: <b>JOPA T4 Spot (GCP) · AK-47 r12 GOLD, SVD r2, Makarov r2, Fort-12 r3</b></div></div>
       </div>
       <div class="grid3">
+        <div class="box done" id="dec18-fleet-status" style="margin-bottom:14px;"><h3 style="margin:0 0 8px;color:#38bdf8;">LIVE FLEET STATUS &mdash; 18 DEC 2026 (Updated 2026-12-18T03:49:35Z)</h3><div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">Labeling Policy: AI images are <b>AI CONCEPT ART</b>. <b>Render</b> applies only where a 3D model hash is on record (P-1 to P-6).</div><ul><li><b>DialMind (<code>app-dialmind</code>):</b> v4.29f (<code>SHA 4b109a50</code>) countersigned (<code>c47224</code>, 4/4 fresh legs PASS). Day-2 live calls resume 08:00 CST (14:00Z Manhattan, 15:00Z Austin/Chicago); 2-min IVR cap active; inbound OFF pending Dmitri.</li><li><b>Drone Game / Occupant Killer (<code>game-levels-drone</code>):</b> Drone Yard controller v3 countersigned; v3.1 (staggered spawns, levelStatus, balance) delivered as code; v3.2 balance proposal marked <b>PROPOSED</b> pending owner sign-off, gld_check, and work-branch commit (no live merge).</li><li><b>Rev-Book-Factory (<code>rev-book-factory</code>):</b> <b>Draft, not published</b> (pen name &amp; imprint await Dmitri). Ch1 v2 PASS, Ch2 v3 PASS, Ch3 v2 PASS, Ch4 v2 PASS, Ch5 v1 PASS (v2 queued C30), Intro+Blurb v2 PASS, Appendices A &amp; B v1 PASS (v2 queued C31-C32).</li><li><b>Wakeborn Book 2 (<code>book-wakeborn</code>):</b> <b>Draft, not published.</b> Book 2 Ch03 v3 draft; Ch04 outline canon direction HY11 approved (<code>90800c</code>) and polished in HY21 (awaiting QA before prose).</li><li><b>Zona Chronicles (<code>show-zona</code>):</b> <b>PARKED since 9 Dec, awaiting Dmitri</b> (evidence <code>PB-20261218-010046-d6adb5</code> / <code>PB-20261218-034309-9c49da</code>). Ch9 &amp; Ch10 remain AWAITING VERIFY since 2026-12-09.</li><li><b>8-Seat AI Studio Ultra Engine (<code>fleet-seats</code>):</b> 8 official Ultra seats active; 4 graduated to 20-min QA (FLASHLITE-3.5, FLASHLITE-LATEST, KRYPTON, FLASH-LATEST); <code>owed_fixes.json</code> ledger live.</li></ul></div>
         <div class="box done"><h4>Latest Live Builds (5–6 Dec)</h4><ul><li><b>AK-47 Type 2 (m8r2 + PSO-1 Hybrid r6 + r12 GOLD):</b> Live-firing in 3D Range with moving bolt carrier, bolt, trigger, magazine reload, 3D ejected shell casings, AUTO/SEMI/SAFE selector &amp; see-through 4x PSO-1</li><li><b>SVD Dragunov r2 / c127 fix1 + PSO-1 r6:</b> Live-firing in 3D Range</li><li><b>Makarov PM r2 / r6d (4K HD + Cutaway):</b> Live-firing + sectioned cutaway</li><li><b>Fort-12 r3 / v5.1 Rigged:</b> Live-firing + animations in 3D Range</li><li><b>5 Armed Drones (<code>vehfire.js</code>):</b> FPV-10 PG-7V Warhead, Vampire Heavy Drop, Loiter-X Guided Strike, ReconQuad ISR Marker, Vykhor-7 7.62mm Rotary Gun-Drone — all live on open terrain with targets &amp; fortifications</li><li><b>JOPA T4 Spot:</b> Online on GCP Spot T4 for fast Blender/Cycles &amp; video renders</li></ul></div>
         <div class="box wip"><h4>In Progress / Queued</h4><ul><li>AK-47 r12 GOLD final 8K/16K master &amp; UE5 level-building pass</li><li>SVD r2 / Makarov r2 / Fort-12 r3 final texture bakes on JOPA T4 Spot</li><li>Grisha 3x15s multi-angle lipsync clips final assembly</li></ul></div>
         <div class="box prob"><h4>Open Notes</h4><ul><li><b>Legacy procedural guns</b> (<code>gun:AK</code>, etc.) archived to the bottom of the model picker under <i>Legacy / Archive</i></li><li><b>UE5 / Blender Hostomel L1</b> full 3.5 km streamed airport build queued for Colab/JOPA</li></ul></div>
@@ -458,7 +459,7 @@ window.openInRange = function(val){
     </div>
     
   
-      <div class="banner">Live Web Playable Build: <a href="https://photon-bounce.com/ok/" target="_blank"><b>https://photon-bounce.com/ok/</b></a> &nbsp;|&nbsp; Local UE5/Arena Sandbox: <a href="http://localhost:8765/#occupant" target="_blank">http://localhost:8765/#occupant</a></div>
+      <div class="banner">Live Web Playable Build: <a href="https://photon-bounce.com/ok/" target="_blank"><b>https://photon-bounce.com/ok/</b></a></div>
     
   <h3 style="margin:6px 0 10px;">Hostomel Airport Level 1 — COMPLETE c99 (28–29 Nov · Copernicus GLO-30 DEM + 127 OSM Ways) &middot; <a href="hub-media/2026-11-29/hostomel_level1_complete.glb" download>Download Complete GLB (4.5 MB)</a></h3>
   <div class="grid3" style="margin-bottom:14px;">
@@ -502,7 +503,7 @@ window.openInRange = function(val){
 <section id="pane-zona" class="pane"><div class="wrap">
   <div class="proj-panel">
     <div class="proj-head">
-      <div><h2 style="margin:0;font-size:18px;">Zona Chronicles</h2><div class="sub">Storyline 1 by Nova Kestrel. Off KDP under R-6; writing and production continue. Live state is in the "now" panel above.</div></div>
+      <div><h2 style="margin:0;font-size:18px;">Zona Chronicles</h2><div class="sub">Storyline 1 by Nova Kestrel. <b>PARKED since 9 Dec, awaiting Dmitri</b> (evidence PB-20261218-010046-d6adb5 / PB-20261218-034309-9c49da). Ch9 &amp; Ch10 remain AWAITING VERIFY since 2026-12-09; off KDP until Dmitri lifts the hold.</div></div>
     </div>
     <div class="order-box" data-tab="zona">
       <div class="order-top"><b>Owner Comments &amp; Direct Orders — Zona Chronicles</b><div class="order-btns"><select class="o-type"><option value="ORDER">ORDER</option><option value="BUG">BUG</option><option value="APPROVAL">APPROVAL</option><option value="NOTE">NOTE</option></select><button type="button" class="btn-pri" onclick="addOrder('zona')">Save Comment / Order</button></div></div>
@@ -1207,7 +1208,7 @@ function wbAction(action) {
   alert('Sent to Fleet Brain (#2246): ' + msg);
 }
 const STORE_KEY = 'pb_arena_owner_orders_v1';
-const FLEET_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/fleet-comment' : 'http://localhost:8765/api/fleet-comment';
+const FLEET_API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api/fleet-comment' : '';
 function loadOrders() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; } }
 function saveOrders(arr) { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); renderOrders(); }
 async function sendToFleet(tab, asset, kind, text, statusEl) {

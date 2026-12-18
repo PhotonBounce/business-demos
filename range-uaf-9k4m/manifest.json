@@ -1,7 +1,7 @@
 {
   "schema": "photonbounce-arena-manifest-v2",
   "order": "ORDER-109-ARENA-TABS-ALL-PROJECTS+ARCHIVE-LEGACY-RELEASE-FOCUS",
-  "updated_utc": "2026-12-18T03:05:25Z",
+  "updated_utc": "2026-12-18T03:49:35Z",
   "repo_public": "https://photonbounce.github.io/business-demos/range-uaf-9k4m/",
   "feedback_issue_base": "https://github.com/PhotonBounce/photonbounce/issues/new",
   "feedback_label": "arena-feedback",
@@ -2227,6 +2227,60 @@
   ],
   "latest_builds": [
     {
+      "title": "DialMind v4.29f — Countersigned for Day-2 Call Window (18 Dec)",
+      "project": "app-dialmind",
+      "kind": "status",
+      "date_utc": "2026-12-18T01:23:27Z",
+      "status": "passed",
+      "range_key": "",
+      "note": "v4.29f (SHA 4b109a50) countersigned (c47224, 4/4 fresh legs PASS); Day-2 live calls resume 08:00 CST (14:00Z Manhattan, 15:00Z Austin/Chicago); 2-min IVR cap active; inbound OFF pending Dmitri."
+    },
+    {
+      "title": "Drone Game / Occupant Killer — v3.1 Code & v3.2 Proposed (18 Dec)",
+      "project": "game-levels-drone",
+      "kind": "status",
+      "date_utc": "2026-12-18T03:46:00Z",
+      "status": "wip",
+      "range_key": "",
+      "note": "Drone Yard controller v3 countersigned; v3.1 (staggered spawns, levelStatus, balance) delivered as code; v3.2 balance proposal marked PROPOSED pending owner sign-off, gld_check, and work-branch commit (no live merge)."
+    },
+    {
+      "title": "Rev-Book-Factory — Ch1-5 QA State (18 Dec, Draft — Not Published)",
+      "project": "rev-book-factory",
+      "kind": "status",
+      "date_utc": "2026-12-18T03:43:45Z",
+      "status": "wip",
+      "range_key": "",
+      "note": "Draft, not published (pen name & imprint await Dmitri). Ch1 v2 PASS, Ch2 v3 PASS, Ch3 v2 PASS, Ch4 v2 PASS, Ch5 v1 PASS (v2 queued C30), Intro+Blurb v2 PASS, Appendices A & B v1 PASS (v2 queued C31-C32)."
+    },
+    {
+      "title": "Wakeborn Book 2 — Ch03 v3 Draft & Ch04 Outline (18 Dec, Draft — Not Published)",
+      "project": "book-wakeborn",
+      "kind": "status",
+      "date_utc": "2026-12-18T03:25:00Z",
+      "status": "wip",
+      "range_key": "",
+      "note": "Draft, not published. Book 2 Ch03 v3 draft; Ch04 outline canon direction HY11 approved (90800c) and polished in HY21 (awaiting QA before prose)."
+    },
+    {
+      "title": "Zona Chronicles — PARKED Since 9 Dec, Awaiting Dmitri (18 Dec)",
+      "project": "show-zona",
+      "kind": "status",
+      "date_utc": "2026-12-18T03:43:09Z",
+      "status": "parked",
+      "range_key": "",
+      "note": "PARKED since 9 Dec, awaiting Dmitri (evidence PB-20261218-010046-d6adb5, PB-20261218-034309-9c49da). Ch9 and Ch10 remain AWAITING VERIFY since 2026-12-09."
+    },
+    {
+      "title": "8-Seat AI Studio Ultra Engine — 4 Seats Graduated to 20-Min QA (18 Dec)",
+      "project": "fleet-seats",
+      "kind": "status",
+      "date_utc": "2026-12-18T03:41:22Z",
+      "status": "passed",
+      "range_key": "",
+      "note": "8 official Ultra Playground seats active; 4 graduated to 20-min QA (FLASHLITE-3.5, FLASHLITE-LATEST, KRYPTON, FLASH-LATEST); owed_fixes.json ledger active."
+    },
+    {
       "title": "Makarov PM Cutaway c440 Web GLB + 3x 8K Renders (5 Dec)",
       "project": "Makarov",
       "kind": "model",
@@ -2615,5 +2669,66 @@
       "source": "exacto/weapons/ak-t2-measured/2026-12-04/glb/ak47_type2_m8r2_factory_baked4k.glb",
       "note": "Re-bake of m5 with a real blued-steel albedo (~0.045/0.050/0.065 linear); Draco, 4K atlases; rendered with its own maps. Fires in the range (30 rounds, AK sound)."
     }
-  ]
+  ],
+  "dec18_status_rows": {
+    "updated_utc": "2026-12-18T03:49:35Z",
+    "order_ref": "PB-20261218-034520-7d5c42",
+    "image_label_policy": "AI images are labeled AI CONCEPT ART; Render applies only where a 3D model hash is on record (P-1 to P-6).",
+    "rows": [
+      {
+        "title": "DialMind v4.29f — Countersigned for Day-2 Call Window (18 Dec)",
+        "project": "app-dialmind",
+        "kind": "status",
+        "date_utc": "2026-12-18T01:23:27Z",
+        "status": "passed",
+        "range_key": "",
+        "note": "v4.29f (SHA 4b109a50) countersigned (c47224, 4/4 fresh legs PASS); Day-2 live calls resume 08:00 CST (14:00Z Manhattan, 15:00Z Austin/Chicago); 2-min IVR cap active; inbound OFF pending Dmitri."
+      },
+      {
+        "title": "Drone Game / Occupant Killer — v3.1 Code & v3.2 Proposed (18 Dec)",
+        "project": "game-levels-drone",
+        "kind": "status",
+        "date_utc": "2026-12-18T03:46:00Z",
+        "status": "wip",
+        "range_key": "",
+        "note": "Drone Yard controller v3 countersigned; v3.1 (staggered spawns, levelStatus, balance) delivered as code; v3.2 balance proposal marked PROPOSED pending owner sign-off, gld_check, and work-branch commit (no live merge)."
+      },
+      {
+        "title": "Rev-Book-Factory — Ch1-5 QA State (18 Dec, Draft — Not Published)",
+        "project": "rev-book-factory",
+        "kind": "status",
+        "date_utc": "2026-12-18T03:43:45Z",
+        "status": "wip",
+        "range_key": "",
+        "note": "Draft, not published (pen name & imprint await Dmitri). Ch1 v2 PASS, Ch2 v3 PASS, Ch3 v2 PASS, Ch4 v2 PASS, Ch5 v1 PASS (v2 queued C30), Intro+Blurb v2 PASS, Appendices A & B v1 PASS (v2 queued C31-C32)."
+      },
+      {
+        "title": "Wakeborn Book 2 — Ch03 v3 Draft & Ch04 Outline (18 Dec, Draft — Not Published)",
+        "project": "book-wakeborn",
+        "kind": "status",
+        "date_utc": "2026-12-18T03:25:00Z",
+        "status": "wip",
+        "range_key": "",
+        "note": "Draft, not published. Book 2 Ch03 v3 draft; Ch04 outline canon direction HY11 approved (90800c) and polished in HY21 (awaiting QA before prose)."
+      },
+      {
+        "title": "Zona Chronicles — PARKED Since 9 Dec, Awaiting Dmitri (18 Dec)",
+        "project": "show-zona",
+        "kind": "status",
+        "date_utc": "2026-12-18T03:43:09Z",
+        "status": "parked",
+        "range_key": "",
+        "note": "PARKED since 9 Dec, awaiting Dmitri (evidence PB-20261218-010046-d6adb5, PB-20261218-034309-9c49da). Ch9 and Ch10 remain AWAITING VERIFY since 2026-12-09."
+      },
+      {
+        "title": "8-Seat AI Studio Ultra Engine — 4 Seats Graduated to 20-Min QA (18 Dec)",
+        "project": "fleet-seats",
+        "kind": "status",
+        "date_utc": "2026-12-18T03:41:22Z",
+        "status": "passed",
+        "range_key": "",
+        "note": "8 official Ultra Playground seats active; 4 graduated to 20-min QA (FLASHLITE-3.5, FLASHLITE-LATEST, KRYPTON, FLASH-LATEST); owed_fixes.json ledger active."
+      }
+    ]
+  }
 }
