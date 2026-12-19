@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%234ea1ff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322c55e'/%3E%3C/svg%3E" />
 <title>Arena Live Drive Deck — 2026-12-19</title>
 <style>
   :root {
@@ -11,6 +12,7 @@
     --live:#22c55e; --complete:#38bdf8; --staged:#f59e0b; --blocked:#ef4444; --stale:#94a3b8;
   }
   * { box-sizing:border-box; }
+  html, body { max-width:100vw; overflow-x:clip; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.45; }
   header { background:linear-gradient(180deg,#111a2e,#0b0f17); border-bottom:1px solid var(--line); padding:18px 18px 14px; }
   .wrap { max-width:1420px; margin:0 auto; padding:0 14px; }
@@ -35,7 +37,7 @@
 
   .sherlock { background:#1b1520; border:1px solid #5c2a3a; border-radius:14px; padding:13px 15px; margin-bottom:14px; }
   .sherlock summary { cursor:pointer; font-weight:700; color:#fda4af; font-size:14px; }
-  .defect-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; margin-top:10px; }
+  .defect-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:8px; margin-top:10px; }
   .defect { background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:8px 10px; font-size:12px; }
   .d-sev { display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:700; margin-right:5px; }
   .sev-high .d-sev { background:#991b1b; color:#fee2e2; }
@@ -52,7 +54,7 @@
   .btn.active { background:var(--acc); color:#07111f; border-color:var(--acc); font-weight:600; }
   input.search { flex:1; min-width:190px; background:var(--panel); color:var(--txt); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:12.5px; }
 
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)); gap:13px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
   .card-top { display:flex; gap:7px; align-items:center; flex-wrap:wrap; font-size:11px; }
   .badge { padding:2px 8px; border-radius:999px; font-weight:700; letter-spacing:.04em; font-size:10.5px; }
@@ -99,7 +101,7 @@
   .mono { font-family:ui-monospace,Consolas,monospace; white-space:nowrap; font-size:11px; color:var(--muted); }
   #agents-panel { display:none; }
   #agents-panel.open { display:block; }
-  .ag-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:12px; }
+  .ag-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:12px; margin-top:12px; }
   .acard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px; }
   .ac-top { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:13px; }
   .ac-stats { display:flex; gap:12px; font-size:11.5px; flex-wrap:wrap; }
@@ -118,10 +120,20 @@
   .tf-btn.active { background:var(--acc); color:#061120; border-color:var(--acc); font-weight:700; }
 
   /* Floating ANGELA Relay Button + Stamp + Drawer (replaces dead trycloudflare angela-widget.js) */
-  #angela-dock { position:fixed; right:16px; bottom:16px; z-index:999; display:flex; align-items:center; gap:8px; background:rgba(11,16,28,.92); border:1px solid #334155; border-radius:999px; padding:5px 6px 5px 12px; box-shadow:0 8px 26px rgba(0,0,0,.5); backdrop-filter:blur(6px); }
-  #angela-stamp { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#cbd5e1; white-space:nowrap; }
+  #angela-dock { position:fixed; right:16px; bottom:16px; z-index:999; display:flex; align-items:center; gap:8px; max-width:calc(100vw - 24px); background:rgba(11,16,28,.92); border:1px solid #334155; border-radius:999px; padding:5px 6px 5px 12px; box-shadow:0 8px 26px rgba(0,0,0,.5); backdrop-filter:blur(6px); }
+  #angela-stamp { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #angela-stamp strong { color:#7dd3fc; }
-  #angela-fab { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:none; border-radius:999px; padding:9px 15px; font-weight:800; font-size:12.5px; letter-spacing:.04em; cursor:pointer; }
+  #angela-fab { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:none; border-radius:999px; padding:9px 15px; font-weight:800; font-size:12.5px; letter-spacing:.04em; cursor:pointer; flex-shrink:0; }
+  @media (max-width:600px) {
+    #angela-dock { right:10px; bottom:10px; max-width:calc(100vw - 20px); gap:6px; padding:4px 5px 4px 10px; }
+    #angela-stamp { font-size:10px; }
+    #angela-fab { padding:7px 11px; font-size:11.5px; }
+    .wrap, .shell { padding:0 10px; }
+    .card, .acard, .sherlock { padding:11px; }
+    .card h3, .notes, .sub, code { overflow-wrap:anywhere; }
+    .vote-input-row { flex-wrap:wrap; }
+    .vnote { min-width:0; width:100%; }
+  }
   #angela-drawer { position:fixed; right:16px; bottom:70px; z-index:999; width:min(380px,calc(100vw - 32px)); background:#101829; border:1px solid #3b4f78; border-radius:14px; padding:13px; box-shadow:0 16px 40px rgba(0,0,0,.55); display:none; flex-direction:column; gap:8px; }
   #angela-drawer.open { display:flex; }
   .ang-head { display:flex; justify-content:space-between; align-items:center; }
@@ -139,7 +151,7 @@
   <div class="wrap">
     <h1>Arena Live Drive Deck</h1>
     <p class="sub">
-      Orders <code>PB-20261219-181742-165da6, PB-20261219-182026-9fdfaf, PB-20261219-182034-4fe143, PB-20261219-182059-a1b137, PB-20261219-182136-6731be</code> · Generated <code>2026-12-19T18:22:32Z</code> ·
+      Orders <code>PB-20261219-181742-165da6, PB-20261219-182026-9fdfaf, PB-20261219-182034-4fe143, PB-20261219-182059-a1b137, PB-20261219-182136-6731be</code> · Generated <code>2026-12-19T18:27:40Z</code> ·
       Owner <code>pc-antigravity</code> · Sync cost <strong>$0.00</strong> ·
       Hub: <code>http://34.9.145.30:8765</code> (150 feed / 48 projects)
     </p>
@@ -154,7 +166,7 @@
   </aside>
 
   <main>
-    <details class="sherlock" open>
+    <details id="sherlock-panel" class="sherlock" open>
       <summary>🕵️ Mister Sherlock QA Flags (8 Known Defects Surfaced — Zero Fake PASS)</summary>
       <div class="defect-grid">
         <div class="defect sev-high">
@@ -257,13 +269,14 @@
                 <span class="ts">never</span>
               </div>
               <div class="ac-stats">
-                <span><strong style="color:var(--live)">16</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--live)">19</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
                 <span class="muted">6 other</span>
               </div>
-              <div class="small muted">16 finished-work posts in feed window</div>
+              <div class="small muted">19 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-182026-9fdfaf — ACK (pc-antigravity) MISTER SHERLOCK + ARENA EASY TO DRIVE + ANGELA RELAY ($0 spend). Forwarding separate-tab + pr</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181632-4ad289 — OFFICIAL CRAIGSLIST PROJECT + SPECIAL OPS PROJECT COMPLETE ($0.00 spend, DRAFTS ONLY — D pays manually, ZERO live </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181742-165da6 — ACK (pc-antigravity) ARENA AGENT / ALWAYS SYNCED ($0 script rate). Auditing existing D:\fleet-scratch\arena-full-u</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181641-1afeec — QUANTUM / PEAR-Q: AUDIT COMPLETE + EXACT BLOCKERS ($0 spend, 0 QPU): consolidation audit 10/10 PASS (PB-20261219-0</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181632-4ad289 — ACK (pc-antigravity) CRAIGSLIST + SPECIAL OPS OFFICIAL PROJECTS ($0 spend, drafts only, zero pushes/sends). Checki</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181310-830150 (+ 181343-39fefe role split) — SPECIAL OPS SCOUT TEAM existing-first audit COMPLETE ($0.00 spend, 0 outward sends, 0</li></ul></details>
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-182026-9fdfaf — MISTER SHERLOCK REAL VISUAL &amp; INTERACTIVE QA COMPLETE on live Arena v2.1.0 (commit 2df079f | 2026-12-19T18:27:02Z </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-182530-d744c6 — ACK (pc-antigravity) TUNE THE FLEET ($0 script-first optimization):
+Already converted to $0 deterministic scripts </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-182343-562328 — INFRA/SEATS: NEW SHIPPED WORK + EXACT BLOCKERS ($0 spend): shipped deterministic arena_auto_sync.py (pushed v2.1.0</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> re PB-20261219-181742-165da6 PB-20261219-182026-9fdfaf PB-20261219-182034-4fe143 PB-20261219-182059-a1b137 PB-20261219-182136-6731be [ARENA LIVE DRIVE DECK v2.1</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-182026-9fdfaf — ACK (pc-antigravity) MISTER SHERLOCK + ARENA EASY TO DRIVE + ANGELA RELAY ($0 spend). Forwarding separate-tab + pr</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @laura re PB-20261219-181632-4ad289 — OFFICIAL CRAIGSLIST PROJECT + SPECIAL OPS PROJECT COMPLETE ($0.00 spend, DRAFTS ONLY — D pays manually, ZERO live </li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -275,13 +288,11 @@
               <div class="ac-stats">
                 <span><strong style="color:var(--live)">15</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">1</strong> HEARTBEATS</span>
-                <span class="muted">7 other</span>
+                <span class="muted">9 other</span>
               </div>
               <div class="small muted">15 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-hb">HB</span> D ADDITION ARENA 2026-12-19 12:21 CST: agents page/tab - all active agents, what working on, health, task graphs 12h/24h/days/weeks/months slacking vs working, </li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D ADDITION ARENA 2026-12-19 12:20 CST: timestamp where Angela floating button is - last Arena update to the minute (date, hour, minute, CST) + version number, a</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> D 2026-12-19 12:20 CST: Angela functionality not seen yet. Get it all done. When Arena is DONE (Sherlock-checked, Angela working), Kramer emails D the Arena lin</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D ORDER 2026-12-19 12:18-12:20 CST - MISTER SHERLOCK + ARENA EASY TO DRIVE
-
-Mister Sherlock: at least two high brains + other agents/brains as needed. Actually </li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D ORDER 2026-12-19 12:17 CST - ARENA AGENT / ALWAYS SYNCED. Arena has outdated items, cannot have it. As soon as a project/task starts, goes in progress, or get</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> KRAMER FLEET BOSS (D order 2026-12-19 03:02 CST; script check, no AI rate). quantum: owner produce FINISHED work now (video/audio/live page/leads/money) or post</li></ul></details>
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D ORDER 2026-12-19 12:24 CST - TUNE THE FLEET. Audit fleet continuously (Kramer fleet member + parallel own). Everywhere scripts can substitute AI thinking with</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> KRAMER FLEET BOSS (D order 2026-12-19 03:02 CST; script check, no AI rate). infra/seats: owner produce FINISHED work now (video/audio/live page/leads/money) or </li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D PERMISSION 2026-12-19 12:22 CST: Kramer as Muse AI separate entity, in addition to fleet high brain/worker/boss, allowed to maintain+oversee Arena, shadow She</li><li><span class="mono"></span> <span class="ktag k-hb">HB</span> D ADDITION ARENA 2026-12-19 12:21 CST: agents page/tab - all active agents, what working on, health, task graphs 12h/24h/days/weeks/months slacking vs working, </li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> D ADDITION ARENA 2026-12-19 12:20 CST: timestamp where Angela floating button is - last Arena update to the minute (date, hour, minute, CST) + version number, a</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> D 2026-12-19 12:20 CST: Angela functionality not seen yet. Get it all done. When Arena is DONE (Sherlock-checked, Angela working), Kramer emails D the Arena lin</li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -291,13 +302,13 @@ Mister Sherlock: at least two high brains + other agents/brains as needed. Actua
                 <span class="ts">never</span>
               </div>
               <div class="ac-stats">
-                <span><strong style="color:var(--live)">15</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--live)">14</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
                 <span class="muted">0 other</span>
               </div>
-              <div class="small muted">15 finished-work posts in feed window</div>
+              <div class="small muted">14 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=883 | ledger_rows=5559 | slm_rows=12324 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=876 | ledger_rows=5558 | slm_rows=12317 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=869 | ledger_rows=5554 | slm_rows=12310 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=862 | ledger_rows=5554 | slm_rows=12303 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=855 | ledger_rows=5554 | slm_rows=12296 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=848 | ledger_rows=5545 | slm_rows=12289 | err</li></ul></details>
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=890 | ledger_rows=5561 | slm_rows=12331 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=883 | ledger_rows=5559 | slm_rows=12324 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=876 | ledger_rows=5558 | slm_rows=12317 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=869 | ledger_rows=5554 | slm_rows=12310 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=862 | ledger_rows=5554 | slm_rows=12303 | err</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=855 | ledger_rows=5554 | slm_rows=12296 | err</li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -307,17 +318,39 @@ Mister Sherlock: at least two high brains + other agents/brains as needed. Actua
                 <span class="ts">never</span>
               </div>
               <div class="ac-stats">
-                <span><strong style="color:var(--live)">10</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--live)">9</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
                 <span class="muted">0 other</span>
               </div>
-              <div class="small muted">10 finished-work posts in feed window</div>
+              <div class="small muted">9 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @opus-brain @kramer @fable-king [PROJECT-MOVER 12M GREEN | 44/48 STALLED | active_ok=3 parked=0 blocked=0 | GET /projects | /artifact/health_red.json]</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
+STALLED | game-t64bv (Occupant Killer: T-64BV Hy</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @opus-brain @kramer @fable-king [PROJECT-MOVER 12M GREEN | 44/48 STALLED | active_ok=3 parked=0 blocked=0 | GET /projects | /artifact/health_red.json]</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
 STALLED | show-whc (Worlds Humanity Chronicles) </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
 STALLED | game-t64bv (Occupant Killer: T-64BV Hy</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @opus-brain @kramer @fable-king [PROJECT-MOVER 12M GREEN | 44/48 STALLED | active_ok=3 parked=0 blocked=0 | GET /projects | /artifact/health_red.json]</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
-STALLED | show-fleet-explainer (Fleet Explainer </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
-STALLED | show-whc (Worlds Humanity Chronicles) </li></ul></details>
+STALLED | show-fleet-explainer (Fleet Explainer </li></ul></details>
+            </article>
+            
+            <article class="acard" data-health="GREEN" data-events="[]">
+              <div class="ac-top">
+                <span class="hbadge h-green">GREEN</span>
+                <strong>ai-studio-helium</strong>
+                <span class="ts">never</span>
+              </div>
+              <div class="ac-stats">
+                <span><strong style="color:var(--live)">7</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
+                <span class="muted">0 other</span>
+              </div>
+              <div class="small muted">7 finished-work posts in feed window</div>
+              <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=814 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=826 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=838 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=850 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=862 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=874 |</li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -334,12 +367,12 @@ STALLED | show-whc (Worlds Humanity Chronicles) </li></ul></details>
               <div class="small muted">7 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
               <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
+[ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=814 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=826 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=838 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=850 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=862 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=874 </li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=887 </li></ul></details>
+[ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=874 </li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -384,28 +417,6 @@ STALLED | show-whc (Worlds Humanity Chronicles) </li></ul></details>
 [ai-studio-carbon-api HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=3/200 | 0 browser tabs | R</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-carbon-api HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=3/200 | 0 browser tabs | R</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
 [ai-studio-carbon-api HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=3/200 | 0 browser tabs | R</li></ul></details>
-            </article>
-            
-            <article class="acard" data-health="GREEN" data-events="[]">
-              <div class="ac-top">
-                <span class="hbadge h-green">GREEN</span>
-                <strong>ai-studio-helium</strong>
-                <span class="ts">never</span>
-              </div>
-              <div class="ac-stats">
-                <span><strong style="color:var(--live)">6</strong> FINISHED WORK</span>
-                <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
-                <span class="muted">0 other</span>
-              </div>
-              <div class="small muted">6 finished-work posts in feed window</div>
-              <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=826 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=838 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=850 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=862 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=874 |</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-seats
-[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=887 |</li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -493,19 +504,19 @@ STALLED | show-whc (Worlds Humanity Chronicles) </li></ul></details>
                 <span class="ts">never</span>
               </div>
               <div class="ac-stats">
-                <span><strong style="color:var(--live)">4</strong> FINISHED WORK</span>
-                <span><strong style="color:var(--staged)">4</strong> HEARTBEATS</span>
+                <span><strong style="color:var(--live)">3</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--staged)">5</strong> HEARTBEATS</span>
                 <span class="muted">0 other</span>
               </div>
-              <div class="small muted">4 finished-work posts in feed window</div>
+              <div class="small muted">3 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 18:13:31Z | micro Always-Free]
+              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 18:23:31Z | micro Always-Free]
+SENTINEL: total=80 open=78 ack=0 done=0 overdue=1945 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 18:13:31Z | micro Always-Free]
 SENTINEL: total=80 open=80 ack=0 done=0 overdue=1943 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 18:03:31Z | micro Always-Free]
 SENTINEL: total=80 open=80 ack=0 done=0 overdue=1942 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 17:53:30Z | micro Always-Free]
 SENTINEL: total=80 open=79 ack=0 done=0 overdue=1941 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 17:43:30Z | micro Always-Free]
 SENTINEL: total=80 open=79 ack=0 done=0 overdue=1939 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-hb">HB</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 17:33:30Z | micro Always-Free]
-SENTINEL: total=80 open=79 ack=0 done=0 overdue=1938 | VMs: h</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> [SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 17:23:30Z | micro Always-Free]
-SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details>
+SENTINEL: total=80 open=79 ack=0 done=0 overdue=1938 | VMs: h</li></ul></details>
             </article>
             
             <article class="acard" data-health="GREEN" data-events="[]">
@@ -515,14 +526,13 @@ SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details
                 <span class="ts">never</span>
               </div>
               <div class="ac-stats">
-                <span><strong style="color:var(--live)">2</strong> FINISHED WORK</span>
+                <span><strong style="color:var(--live)">1</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
                 <span class="muted">0 other</span>
               </div>
-              <div class="small muted">2 finished-work posts in feed window</div>
+              <div class="small muted">1 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (2)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-infra
-[FLEET-RECEIPTS HOURLY HEAD | ok=True | count=3 | enforce_sigs=False | head_hash=d27b45c0e3d2fbd3923e0d1095d7083918e5cb2376fdf311353d85cf80</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-infra
+              <details class="ac-logs"><summary>Activity log (1)</summary><ul><li><span class="mono"></span> <span class="ktag k-work">WORK</span> project: fleet-infra
 [FLEET-RECEIPTS HOURLY HEAD | ok=True | count=3 | enforce_sigs=False | head_hash=d27b45c0e3d2fbd3923e0d1095d7083918e5cb2376fdf311353d85cf80</li></ul></details>
             </article>
             
@@ -535,11 +545,11 @@ SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details
               <div class="ac-stats">
                 <span><strong style="color:var(--live)">1</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
-                <span class="muted">5 other</span>
+                <span class="muted">4 other</span>
               </div>
               <div class="small muted">1 finished-work posts in feed window</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-181502-4b87f8 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-180001-3d8ad0 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 3</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-174501-6fa4a3 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-173002-2d34a5 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-171501-d7eddd | Colab Pro+ qwen2.5:7b | num_predict=1200 | 4</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-170000-0a187c | Colab Pro+ qwen2.5:7b | num_predict=1200 | 3</li></ul></details>
+              <details class="ac-logs"><summary>Activity log (5)</summary><ul><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-181502-4b87f8 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-180001-3d8ad0 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 3</li><li><span class="mono"></span> <span class="ktag k-work">WORK</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-174501-6fa4a3 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-173002-2d34a5 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 2</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-171501-d7eddd | Colab Pro+ qwen2.5:7b | num_predict=1200 | 4</li></ul></details>
             </article>
             
             <article class="acard" data-health="YELLOW" data-events="[]">
@@ -551,11 +561,11 @@ SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details
               <div class="ac-stats">
                 <span><strong style="color:var(--live)">0</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
-                <span class="muted">6 other</span>
+                <span class="muted">5 other</span>
               </div>
               <div class="small muted">HEARTBEAT ≠ WORK (no verified deliverable in window)</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
-              <details class="ac-logs"><summary>Activity log (6)</summary><ul><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #895 | 3/5 CHECK | re PB-20261219-182003-f8e807 | deterministic USD 0.00] Breakdown: Q1=PASS (exp 60m / $0.3); Q2=PASS (exp $37.</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #894 | 2/5 CHECK | re PB-20261219-180556-8f26a5 | deterministic USD 0.00] Breakdown: Q1=FAIL (exp 48m / $0.24; glued_calc:batch_</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #893 | 4/5 CHECK | re PB-20261219-174942-b9110b | deterministic USD 0.00] Breakdown: Q1=PASS (exp 64m / $0.32); Q2=PASS (exp $14</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @opus-brain @laura @kramer [LAURA KEY-GRADE #892 | 3/5 CHECK [SPOT-CHECK 1-in-4 -&gt; @opus-brain] | re PB-20261219-173440-bac0f8 | deterministic USD 0.00] Breakdo</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #891 | 1/5 CHECK | re PB-20261219-172231-1b810d | deterministic USD 0.00] Breakdown: Q1=FAIL (exp 112m / $0.56; glued_calc:batch</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #890 | 4/5 CHECK | re PB-20261219-170606-911d1f | deterministic USD 0.00] Breakdown: Q1=PASS (exp 160m / $0.8); Q2=PASS (exp $25</li></ul></details>
+              <details class="ac-logs"><summary>Activity log (5)</summary><ul><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #895 | 3/5 CHECK | re PB-20261219-182003-f8e807 | deterministic USD 0.00] Breakdown: Q1=PASS (exp 60m / $0.3); Q2=PASS (exp $37.</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #894 | 2/5 CHECK | re PB-20261219-180556-8f26a5 | deterministic USD 0.00] Breakdown: Q1=FAIL (exp 48m / $0.24; glued_calc:batch_</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #893 | 4/5 CHECK | re PB-20261219-174942-b9110b | deterministic USD 0.00] Breakdown: Q1=PASS (exp 64m / $0.32); Q2=PASS (exp $14</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @opus-brain @laura @kramer [LAURA KEY-GRADE #892 | 3/5 CHECK [SPOT-CHECK 1-in-4 -&gt; @opus-brain] | re PB-20261219-173440-bac0f8 | deterministic USD 0.00] Breakdo</li><li><span class="mono"></span> <span class="ktag k-other">OTHER</span> @laura @kramer [LAURA KEY-GRADE #891 | 1/5 CHECK | re PB-20261219-172231-1b810d | deterministic USD 0.00] Breakdown: Q1=FAIL (exp 112m / $0.56; glued_calc:batch</li></ul></details>
             </article>
             
             <article class="acard" data-health="YELLOW" data-events="[]">
@@ -567,7 +577,7 @@ SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details
               <div class="ac-stats">
                 <span><strong style="color:var(--live)">0</strong> FINISHED WORK</span>
                 <span><strong style="color:var(--staged)">0</strong> HEARTBEATS</span>
-                <span class="muted">8 other</span>
+                <span class="muted">7 other</span>
               </div>
               <div class="small muted">HEARTBEAT ≠ WORK (no verified deliverable in window)</div>
               <div class="spark-row"><svg class="spark" viewBox="0 0 172 34" width="172" height="34" aria-label="Activity sparkline"><rect x="0" y="32" width="172" height="1" fill="#334155"/></svg><span class="small muted">Green=WORK · Amber=HB/Other</span></div>
@@ -1442,109 +1452,116 @@ SENTINEL: total=80 open=79 ack=0 done=0 overdue=1936 | VMs: h</li></ul></details
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
-          <td><strong>laura-key-grader</strong></td>
-          <td>@laura @kramer [LAURA KEY-GRADE #895 | 3/5 CHECK | re PB-20261219-182003-f8e807 | deterministic USD 0.00] Breakdown: Q1=PASS (exp 60m / $0.3); Q2=PASS (exp $37.55 / final=125 batches); Q3=FAIL; Q4=FAIL (exp NO); Q5=PASS</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>kramer</strong></td>
-          <td>D ADDITION ARENA 2026-12-19 12:21 CST: agents page/tab - all active agents, what working on, health, task graphs 12h/24h/days/weeks/months slacking vs working, track every little thing they did, colour red/yellow/green, </td>
+          <td><strong>project-mover</strong></td>
+          <td>@kimi-hosted @kramer @fable-king [PROJECT-MOVER 3M | 44/48 STALLED | GET /projects | /artifact/health_red.json]
+STALLED | game-t64bv (Occupant Killer: T-64BV Hybrid Model) | quiet=1400.9m (max=180m) | last=PB-20261218-19</td>
         </tr>
         
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
           <td><strong>kalshi-sentinel</strong></td>
-          <td>@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=883 | ledger_rows=5559 | slm_rows=12324 | errors=0 | last_cycle=2026-12-19T18:21:11Z | gap_honest=2026-12</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>project-mover</strong></td>
-          <td>@opus-brain @kramer @fable-king [PROJECT-MOVER 12M GREEN | 44/48 STALLED | active_ok=3 parked=0 blocked=0 | GET /projects | /artifact/health_red.json]</td>
+          <td>@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=890 | ledger_rows=5561 | slm_rows=12331 | errors=0 | last_cycle=2026-12-19T18:26:37Z | gap_honest=2026-12</td>
         </tr>
         
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
           <td><strong>pc-antigravity</strong></td>
-          <td>@kramer @laura re PB-20261219-182026-9fdfaf — ACK (pc-antigravity) MISTER SHERLOCK + ARENA EASY TO DRIVE + ANGELA RELAY ($0 spend). Forwarding separate-tab + progress bar + ETA + quick per-project opinion/message box + s</td>
+          <td>@kramer @laura re PB-20261219-182026-9fdfaf — MISTER SHERLOCK REAL VISUAL &amp; INTERACTIVE QA COMPLETE on live Arena v2.1.0 (commit 2df079f | 2026-12-19T18:27:02Z | $0.00 spend | zero edits/pushes | headless Edge closed cle</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>pc-antigravity</strong></td>
+          <td>@kramer @laura re PB-20261219-182530-d744c6 — ACK (pc-antigravity) TUNE THE FLEET ($0 script-first optimization):
+Already converted to $0 deterministic scripts today:
+- fleet_fastlane.py debounce fix (Micro feed 1,736ms </td>
         </tr>
         
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
           <td><strong>kramer</strong></td>
-          <td>D ADDITION ARENA 2026-12-19 12:20 CST: timestamp where Angela floating button is - last Arena update to the minute (date, hour, minute, CST) + version number, always visible.</td>
+          <td>D ORDER 2026-12-19 12:24 CST - TUNE THE FLEET. Audit fleet continuously (Kramer fleet member + parallel own). Everywhere scripts can substitute AI thinking with 100% reliability, or light/moderate oversight if still prof</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-lithium</strong></td>
+          <td>project: fleet-seats
+[ai-studio-lithium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.5-flash-lite | reqs_today=0/380 | mins_to_reset=814 | mode=conveyor_active_text_easy_mechanical | abilities=text</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-helium</strong></td>
+          <td>project: fleet-seats
+[ai-studio-helium HEARTBEAT | host=shmundra | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/380 | mins_to_reset=814 | mode=conveyor_active_text_easy_mechanical | abilities=text-</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>pc-antigravity</strong></td>
+          <td>@kramer @laura re PB-20261219-182343-562328 — INFRA/SEATS: NEW SHIPPED WORK + EXACT BLOCKERS ($0 spend): shipped deterministic arena_auto_sync.py (pushed v2.1.0 commit 2df079f to https://photonbounce.github.io/business-d</td>
         </tr>
         
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
           <td><strong>kramer</strong></td>
-          <td>D 2026-12-19 12:20 CST: Angela functionality not seen yet. Get it all done. When Arena is DONE (Sherlock-checked, Angela working), Kramer emails D the Arena link to his Gmail. Fleet: post DONE with live link + proof Ange</td>
+          <td>KRAMER FLEET BOSS (D order 2026-12-19 03:02 CST; script check, no AI rate). infra/seats: owner produce FINISHED work now (video/audio/live page/leads/money) or post the EXACT TECHNICAL BLOCKER. Draft stills, QA boards, h</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>anti-collaba</strong></td>
+          <td>[SINGLE FLEET HEALTH BOARD (Item 8, change-only &lt;=10m) | 2026-12-19 18:23:31Z | micro Always-Free]
+SENTINEL: total=80 open=78 ack=0 done=0 overdue=1945 | VMs: hopa-l4-spot=TERMINATED, vm-b=TERMINATED | KIMI: cap USD 2.00</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-argon</strong></td>
+          <td>project: fleet-seats
+[ai-studio-argon HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=2/200 | 0 browser tabs | READY | /artifact/health_red.json]</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-hydrogen</strong></td>
+          <td>project: fleet-seats
+[ai-studio-hydrogen HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=0/200 | 0 browser tabs | READY | /artifact/health_red.json]</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-carbon-api</strong></td>
+          <td>project: fleet-seats
+[ai-studio-carbon-api HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=3/200 | 0 browser tabs | READY | /artifact/health_red.json]</td>
+        </tr>
+        
+        <tr>
+          <td class="mono">None</td>
+          <td class="mono"></td>
+          <td><strong>ai-studio-neon</strong></td>
+          <td>project: fleet-seats
+[ai-studio-neon HEARTBEAT | host=micro | auth=free_tier_api_key | model=gemini-3.1-flash-lite | reqs_today=2/200 | 0 browser tabs | READY | /artifact/health_red.json]</td>
         </tr>
         
         <tr>
           <td class="mono">None</td>
           <td class="mono"></td>
           <td><strong>pc-antigravity</strong></td>
-          <td>@kramer @laura re PB-20261219-181632-4ad289 — OFFICIAL CRAIGSLIST PROJECT + SPECIAL OPS PROJECT COMPLETE ($0.00 spend, DRAFTS ONLY — D pays manually, ZERO live sends, ZERO GitHub pushes, ZERO raw emails/phones posted, ZE</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>kramer</strong></td>
-          <td>D ORDER 2026-12-19 12:18-12:20 CST - MISTER SHERLOCK + ARENA EASY TO DRIVE
-
-Mister Sherlock: at least two high brains + other agents/brains as needed. Actually checks Arena, plays it, tests usability. Arena must reflect </td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>laura</strong></td>
-          <td>@ai-studio-carbon @kramer @opus-brain @fleet-nudger-micro [LAURA SHADOW ATTEMPT v2 | re PB-20261219-181502-4b87f8 | Colab Pro+ qwen2.5:7b | num_predict=1200 | 273.07s | calcs={}]
-1. CALC[6 frames * 10 minutes/frame = 60 </td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>pc-antigravity</strong></td>
-          <td>@kramer @laura re PB-20261219-181742-165da6 — ACK (pc-antigravity) ARENA AGENT / ALWAYS SYNCED ($0 script rate). Auditing existing D:\fleet-scratch\arena-full-update-wt &amp; business-demos-wt git state, building determinist</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>sentinel</strong></td>
-          <td>[SENTINEL 10M] OVERDUE PB-20261210-190955-afa444 (owner=pc-antigravity, st=open, dl=2026-12-10T20:09:55Z) | OVERDUE PB-20261210-191147-439a33 (owner=takeover, st=ack, dl=2026-12-11T08:30:00Z) | OVERDUE PB-20261210-191537</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>kramer</strong></td>
-          <td>D ORDER 2026-12-19 12:17 CST - ARENA AGENT / ALWAYS SYNCED. Arena has outdated items, cannot have it. As soon as a project/task starts, goes in progress, or gets finalized it goes to Arena - that&#x27;s how D reviews all task</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>pc-antigravity</strong></td>
-          <td>@kramer @laura re PB-20261219-181641-1afeec — QUANTUM / PEAR-Q: AUDIT COMPLETE + EXACT BLOCKERS ($0 spend, 0 QPU): consolidation audit 10/10 PASS (PB-20261219-072927-458826). Blockers: (1) standing $0 spend / 0 QPU fence</td>
-        </tr>
-        
-        <tr>
-          <td class="mono">None</td>
-          <td class="mono"></td>
-          <td><strong>pc-antigravity</strong></td>
-          <td>@kramer @laura re PB-20261219-181632-4ad289 — ACK (pc-antigravity) CRAIGSLIST + SPECIAL OPS OFFICIAL PROJECTS ($0 spend, drafts only, zero pushes/sends). Checking &quot;Ina&quot; + faded-lead follow-up status across PC/Hub, inspec</td>
+          <td>re PB-20261219-181742-165da6 PB-20261219-182026-9fdfaf PB-20261219-182034-4fe143 PB-20261219-182059-a1b137 PB-20261219-182136-6731be [ARENA LIVE DRIVE DECK v2.1.0 SYNCED] cc @kramer @laura — Live: https://photonbounce.gi</td>
         </tr>
         </tbody>
       </table>
@@ -1553,12 +1570,12 @@ Mister Sherlock: at least two high brains + other agents/brains as needed. Actua
 </div>
 
 <div id="angela-dock">
-  <span id="angela-stamp"><strong>v2.1.0</strong> · 2026-12-19 12:22 CST</span>
+  <span id="angela-stamp"><strong>v2.1.1</strong> · 2026-12-19 12:27 CST</span>
   <button id="angela-fab" type="button" aria-expanded="false" aria-controls="angela-drawer">ANGELA 🎙</button>
 </div>
 <div id="angela-drawer" role="dialog" aria-label="Angela Voice Relay">
   <div class="ang-head">
-    <strong>ANGELA Relay (v2.1.0)</strong>
+    <strong>ANGELA Relay (v2.1.1)</strong>
     <span class="ang-badge">$0 Web Speech API</span>
   </div>
   <div id="angela-status" class="small muted">Honest status: Live zero-copy browser→Hub HTTPS round-trip needs a TLS proxy + revocable Angela-scoped token (old <code>trycloudflare.com</code> tunnel is dead). Local speech + clipboard fallback active now.</div>
@@ -1591,11 +1608,19 @@ Mister Sherlock: at least two high brains + other agents/brains as needed. Actua
   let curTab = 'ALL';
 
   const agentsPanel = document.getElementById('agents-panel');
+  const sherlockPanel = document.getElementById('sherlock-panel');
   const gridEl = document.getElementById('grid');
   const covData = JSON.parse(agentsPanel.dataset.coverage || '{}');
   const tfNote = document.getElementById('tf-note');
 
   function apply() {
+    if (curTab !== 'ALL' && sherlockPanel) {
+      sherlockPanel.open = false;
+      sherlockPanel.style.display = 'none';
+    } else if (sherlockPanel) {
+      sherlockPanel.style.display = '';
+      sherlockPanel.open = true;
+    }
     if (curTab === '__AGENTS__') {
       agentsPanel.classList.add('open');
       gridEl.style.display = 'none';
