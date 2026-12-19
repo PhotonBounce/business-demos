@@ -1,19 +1,30 @@
 {
   "ok": true,
-  "utc": "2026-12-19T10:05:02Z",
+  "utc": "2026-12-19T11:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 40,
+      "queued": 41,
       "claimed": 0,
-      "done": 2459,
+      "done": 2507,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-19T10:05:03Z",
+    "updated_utc": "2026-12-19T11:05:03Z",
     "lease_minutes": 15,
-    "active_pieces": []
+    "active_pieces": [
+      {
+        "piece_id": "PCV-20261219110503-566a53",
+        "project_id": "game-levels-drone",
+        "status": "queued",
+        "claimed_by": "",
+        "abilities": [
+          "code"
+        ],
+        "title": "[HOURLY AUDIT] game-levels-drone: Audit Moscow Drone Mission playable slice files & next H"
+      }
+    ]
   },
   "tasks": [
     {
