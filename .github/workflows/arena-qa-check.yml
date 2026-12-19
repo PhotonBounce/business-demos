@@ -1,0 +1,55 @@
+name: Arena Live QA Check ($0 Public Runner)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'arena-live/**'
+      - 'pearq/**'
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check live Arena pages, ANGELA dock, version stamp & pearq/seals.txt
+        run: |
+          python3 - <<'PY'
+          import re, sys, urllib.request
+
+          checks = [
+              ("https://photonbounce.github.io/business-demos/arena-live/", True),
+              ("https://photonbounce.github.io/business-demos/arena-live/craigslist.html", True),
+              ("https://photonbounce.github.io/business-demos/arena-live/special-ops.html", True),
+              ("https://photonbounce.github.io/business-demos/arena-live/arena_live_status_20261219.json", False),
+              ("https://photonbounce.github.io/business-demos/pearq/seals.txt", False),
+          ]
+          errors = []
+          for url, is_html in checks:
+              req = urllib.request.Request(url, headers={"User-Agent": "Arena-GH-Actions-QA/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      body = r.read().decode("utf-8", "replace")
+                      print(f"OK {r.status} {len(body)}B {url}")
+                      if is_html:
+                          if "angela-fab" not in body and "angela-dock" not in body:
+                              errors.append(f"MISSING_ANGELA: {url}")
+                          if not re.search(r"v\d+\.\d+\.\d+", body):
+                              errors.append(f"MISSING_VERSION: {url}")
+                          if "trycloudflare.com/angela-widget.js" in body:
+                              errors.append(f"DEAD_TRYCLOUDFLARE_SCRIPT: {url}")
+              except Exception as e:
+                  errors.append(f"FETCH_FAIL: {url} -> {e}")
+          if errors:
+              print("FAILURES:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print("ALL ARENA QA CHECKS PASSED")
+          PY
