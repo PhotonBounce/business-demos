@@ -98,6 +98,24 @@ ul.clean { margin: 6px 0 0 18px; padding: 0; }
 ul.clean li { margin-bottom: 5px; font-size: 0.88rem; }
 footer { color: var(--muted); font-size: 0.78rem; text-align: center; margin-top: 24px; }
 </style>
+<!-- ARENA-ANGELA-HEAD-START -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%234ea1ff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322c55e'/%3E%3C/svg%3E" />
+<style>
+  html, body { max-width: 100vw; overflow-x: clip; }
+  #angela-dock { position:fixed; right:14px; bottom:14px; z-index:9999; display:flex; align-items:center; gap:7px; max-width:calc(100vw - 20px); background:rgba(11,16,28,.94); border:1px solid #334155; border-radius:999px; padding:4px 6px 4px 11px; box-shadow:0 8px 24px rgba(0,0,0,.5); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  #angela-stamp { font-family:ui-monospace,Consolas,monospace; font-size:10.5px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #angela-stamp strong { color:#7dd3fc; }
+  #angela-fab { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:none; border-radius:999px; padding:7px 12px; font-weight:800; font-size:11.5px; letter-spacing:.03em; cursor:pointer; flex-shrink:0; }
+  #angela-drawer { position:fixed; right:14px; bottom:62px; z-index:9999; width:min(360px,calc(100vw - 28px)); background:#101829; color:#e8eefc; border:1px solid #3b4f78; border-radius:14px; padding:12px; box-shadow:0 16px 40px rgba(0,0,0,.55); display:none; flex-direction:column; gap:7px; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-size:12px; }
+  #angela-drawer.open { display:flex; }
+  #angela-text { width:100%; min-height:64px; background:#0b1120; color:#e8eefc; border:1px solid #243047; border-radius:8px; padding:6px; font-size:12px; box-sizing:border-box; }
+  .ang-cfg { width:100%; background:#0b1120; color:#e8eefc; border:1px solid #243047; border-radius:6px; padding:5px 7px; font-size:11px; box-sizing:border-box; }
+  .ang-actions { display:flex; gap:5px; flex-wrap:wrap; }
+  .ang-actions button { flex:1; cursor:pointer; padding:6px 8px; border-radius:7px; border:1px solid #243047; background:#172033; color:#e8eefc; font-size:11.5px; font-weight:600; }
+  .ang-actions button.primary { background:#4ea1ff; color:#061120; border-color:#4ea1ff; }
+  @media (max-width:600px) { #angela-dock { right:10px; bottom:10px; max-width:calc(100vw - 20px); } #angela-stamp { font-size:10px; } }
+</style>
+<!-- ARENA-ANGELA-HEAD-END -->
 </head>
 <body>
 <div class="wrap">
@@ -169,5 +187,37 @@ footer { color: var(--muted); font-size: 0.78rem; text-align: center; margin-top
 
   <footer>Photon Bounce Arena · Staged Local Draft (awaiting D GO for GitHub Pages publish) · Zero external CDNs · Zero raw PII</footer>
 </div>
+<!-- ARENA-ANGELA-DOCK-START -->
+<div id="angela-dock">
+  <span id="angela-stamp"><strong>v2.2.0</strong> · 2026-12-19 12:31 CST</span>
+  <button id="angela-fab" type="button" aria-expanded="false" aria-controls="angela-drawer">ANGELA 🎙</button>
+</div>
+<div id="angela-drawer" role="dialog" aria-label="Angela Voice Relay">
+  <div style="display:flex;justify-content:space-between;align-items:center;"><strong>ANGELA Relay (v2.2.0)</strong><a href="./index.html" style="color:#4ea1ff;font-size:11px;text-decoration:none;">← Arena Live</a></div>
+  <div style="color:#9fb0d0;font-size:11px;">$0 Web Speech API + clipboard fallback (zero hardcoded tokens). Old trycloudflare tunnel is dead.</div>
+  <textarea id="angela-text" placeholder="Dictate or type a Hub note..."></textarea>
+  <input id="angela-relay-url" class="ang-cfg" type="url" placeholder="Optional HTTPS Hub relay URL (localStorage only)" />
+  <div class="ang-actions">
+    <button id="ang-mic" type="button">🎙 Mic</button>
+    <button id="ang-speak" type="button">🔊 Speak</button>
+    <button id="ang-copy" class="primary" type="button">📋 Copy</button>
+  </div>
+  <div id="ang-msg" style="color:#9fb0d0;font-size:11px;"></div>
+</div>
+<script>
+(function(){
+  var fab=document.getElementById('angela-fab'),dr=document.getElementById('angela-drawer'),tx=document.getElementById('angela-text'),msg=document.getElementById('ang-msg');
+  var ru=document.getElementById('angela-relay-url');
+  try{if(localStorage.getItem('angela_relay_url'))ru.value=localStorage.getItem('angela_relay_url');}catch(e){}
+  fab.addEventListener('click',function(){var o=dr.classList.toggle('open');fab.setAttribute('aria-expanded',o?'true':'false');});
+  ru.addEventListener('change',function(){try{localStorage.setItem('angela_relay_url',ru.value.trim());}catch(e){}});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var mb=document.getElementById('ang-mic');
+  if(!SR){mb.disabled=true;}else{var r=new SR();r.lang='en-US';mb.addEventListener('click',function(){msg.textContent='Listening...';try{r.start();}catch(e){msg.textContent=e.message;}});r.onresult=function(ev){tx.value=(tx.value?tx.value+' ':'')+ev.results[0][0].transcript;msg.textContent='Captured ($0).';};r.onerror=function(ev){msg.textContent='Mic: '+ev.error;};}
+  document.getElementById('ang-speak').addEventListener('click',function(){if('speechSynthesis'in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(tx.value||'Angela Relay ready.'));msg.textContent='Speaking locally.';}});
+  document.getElementById('ang-copy').addEventListener('click',function(){navigator.clipboard.writeText('[ANGELA RELAY] '+(tx.value||'(empty)')).then(function(){msg.textContent='Copied for Hub.';}).catch(function(){msg.textContent='Clipboard blocked.';});});
+})();
+</script>
+<!-- ARENA-ANGELA-DOCK-END -->
 </body>
 </html>
