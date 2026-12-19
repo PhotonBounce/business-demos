@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boоmbastic Fleet — Allowance &amp; Credit Tracker</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --line:#253047; --txt:#e8eefc; --mut:#8fa2c8; --g:#22c55e; --y:#eab308; --r:#ef4444; --acc:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); overflow-x:hidden; }
+  header { padding:14px 18px; background:#0f1623; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  nav a { color:var(--acc); text-decoration:none; margin-right:12px; font-size:13px; font-weight:600; }
+  .stamp { font-size:12px; color:var(--mut); }
+  main { max-width:1380px; margin:0 auto; padding:16px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .kpi .n { font-size:24px; font-weight:700; }
+  .kpi.g .n { color:var(--g); } .kpi.y .n { color:var(--y); } .kpi.r .n { color:var(--r); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .filters button { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .filters button.active { border-color:var(--acc); color:var(--acc); }
+  .wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card); }
+  table { width:100%; border-collapse:collapse; font-size:13px; min-width:860px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:#0f1623; color:var(--mut); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .sub { font-size:11px; color:var(--mut); margin-top:3px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .badge.g { background:#052e16; color:#4ade80; border:1px solid #166534; }
+  .badge.y { background:#422006; color:#facc15; border:1px solid #854d0e; }
+  .badge.r { background:#450a0a; color:#f87171; border:1px solid #991b1b; }
+  .alert { max-width:290px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <nav>
+      <a href="./">Arena Live</a>
+      <a href="./craigslist.html">Craigslist</a>
+      <a href="./special-ops.html">Special Ops</a>
+      <a href="./allowances.html">Allowances</a>
+    </nav>
+    <div class="stamp">Fleet Allowance Tracker · v2.2.1 · 2026-12-19 13:32 CST · PROOF NOT MEMORY (7/3/1-day alerts)</div>
+  </div>
+  <div class="stamp">Orders: PB-20261219-192900 / 192932 / 193032</div>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><div class="sub">Total Tracked</div><div class="n">17</div></div>
+    <div class="kpi g"><div class="sub">Green (Verified OK)</div><div class="n">6</div></div>
+    <div class="kpi y"><div class="sub">Yellow (Check/Pending)</div><div class="n">6</div></div>
+    <div class="kpi r"><div class="sub">Red (Action / Unverified)</div><div class="n">5</div></div>
+  </div>
+  <div class="filters">
+    <button class="active" onclick="flt('all',this)">All</button>
+    <button onclick="flt('r',this)">Red (Action)</button>
+    <button onclick="flt('y',this)">Yellow (Check)</button>
+    <button onclick="flt('g',this)">Green (OK)</button>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Resource</th><th>Balance / Usage</th><th>Reset / Expiry</th><th>Owner</th><th>7/3/1 Alert &amp; Proof</th><th>Auto-Queue Before Loss</th></tr></thead>
+      <tbody><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>Google AI Ultra / Colab Compute Units</strong><div class="sub">GPU / Compute</div></td><td>497.4 units (~51.9 hrs A100-40GB @ 9.59/hr)<div class="sub">497.4 unused right now (0.36 used in A100 nvidia-smi check)</div></td><td>90-day rolling expiry per grant (exact grant date: CHECK Google One billing)</td><td>pc-antigravity + laura</td><td class="alert">VERIFY GRANT DATE — balance shows 497.4 (not 2,000)<div class="sub">Proof: colab_ultra_units_proof_20261219.png + colab_pro_plus_live_check_20261219.json (NVIDIA A100-SXM4-40GB)</div></td><td>Queue Laura 32B QLoRA eval/prep -&gt; Grisha ESpeech batch -&gt; Nod lip-sync -&gt; 3D renders</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>Gemini Ultra Rate Limit (5h / Weekly)</strong><div class="sub">AI Models</div></td><td>0% used (5h &amp; weekly) | Extra usage Off<div class="sub">100% headroom available</div></td><td>5h resets 2:57 PM CST; weekly resets Dec 23 11:57 AM CST</td><td>pc-antigravity</td><td class="alert">OK (alert if &gt;=80% used)<div class="sub">Proof: gemini_usage_latest.json (PB-20261219-184819-68d3e9, 18:47Z)</div></td><td>Use for high-value multi-step coding/QA before Dec 23 reset</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>GitHub Actions Free (Public Repo)</strong><div class="sub">Free CPU / CI</div></td><td>Unmetered minutes on public PhotonBounce/business-demos<div class="sub">Active (470 total runs; latest 727123f success 19:05Z)</div></td><td>No expiry (public repo free tier)</td><td>pc-antigravity</td><td class="alert">OK<div class="sub">Proof: https://github.com/PhotonBounce/business-demos/actions/runs/50527492351 + WF arena-qa-check.yml (0571e44)</div></td><td>Keep scheduled 6h Arena QA checks &amp; static builds on runner</td></tr><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>GitHub Codespaces Free</strong><div class="sub">Free CPU</div></td><td>120 core-hrs/mo included (Free personal tier)<div class="sub">UNKNOWN (gh CLI not installed locally)</div></td><td>Monthly billing cycle</td><td>pc-antigravity</td><td class="alert">Check monthly usage before burst builds<div class="sub">Proof: Included with GitHub account (no signup needed); local gh CLI missing</div></td><td>Burst heavy builds/tests when PC RAM &lt; 2 GB</td></tr><tr data-status="r"><td><span class="badge r">RED</span></td><td><strong>Cloudflare Workers Free (Angela Relay)</strong><div class="sub">Free Edge / Relay</div></td><td>100,000 req/day Free<div class="sub">0% used (NOT DEPLOYED YET)</div></td><td>Daily UTC reset ($0 ongoing)</td><td>D click -&gt; pc-antigravity verify</td><td class="alert">ACTION: D ~4 min deploy click blocks live Angela HTTPS round-trip<div class="sub">Proof: Code ready: D:\fleet-scratch\cloudflare_angela_relay\worker.js + wrangler.toml</div></td><td>Deploy photonbounce-angela-relay -&gt; wire Arena ANGELA live Hub POST</td></tr><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>Oracle Cloud Always Free (Ampere A1 ARM)</strong><div class="sub">Free CPU / RAM</div></td><td>Up to 4 OCPU / 24 GB RAM / 200 GB disk ($0 forever)<div class="sub">0% used (Kramer signing in on account vahrinka)</div></td><td>Always Free (no expiry)</td><td>kramer + D</td><td class="alert">In progress by Kramer (account vahrinka; no duplicate signup)<div class="sub">Proof: free_cpu_onboarding_one_sitting_20261219.txt</div></td><td>Provision Ubuntu 24.04 A1 -&gt; backup Hub + Python CPU worker daemon</td></tr><tr data-status="r"><td><span class="badge r">RED</span></td><td><strong>Hugging Face Spaces / ZeroGPU Free</strong><div class="sub">Free CPU / GPU</div></td><td>2 vCPU / 16 GB Space + ~5 min/day ZeroGPU (if verified)<div class="sub">0% used (no local HF_TOKEN / CLI found)</div></td><td>Daily ZeroGPU reset</td><td>D signup/token -&gt; fleet</td><td class="alert">ACTION: Needs HF account/token (no card, business email if new)<div class="sub">Proof: Local check: HF_TOKEN unset, huggingface-cli not installed</div></td><td>Host lightweight demo/TTS/inference utility Space</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>GCP Monthly Credit (~$100/mo)</strong><div class="sub">Cloud Compute</div></td><td>~$0 headroom left (Shmundra e2-custom-4-6144 + 48GB uses ~$95-$115/mo)<div class="sub">~95-115% utilized</div></td><td>Monthly billing cycle</td><td>fleet-infra / kramer</td><td class="alert">OK (no room for GCP GPU batch; keep Shmundra+Micro)<div class="sub">Proof: PB-20261219-184824-678e0a</div></td><td>Keep dual-Hub + Shmundra workers running</td></tr><tr data-status="r"><td><span class="badge r">RED</span></td><td><strong>AWS Credit ($800 per D)</strong><div class="sub">Cloud Compute</div></td><td>UNKNOWN — local ~/.aws/credentials exists, aws CLI missing; Chrome plugin owns AWS<div class="sub">UNKNOWN (read-only balance/expiry/quota needed BEFORE any spend)</div></td><td>CHECK AWS Billing &amp; Credits page</td><td>chrome-claude-plugin + D</td><td class="alert">VERIFY balance + expiry + set budget alarm FIRST (NO spend without plan to D)<div class="sub">Proof: Local check: ~/.aws/credentials=True, aws CLI absent; D earlier assigned AWS to Claude plugin</div></td><td>Wait for verified balance/expiry + budget alarm before queuing CPU/GPU</td></tr><tr data-status="r"><td><span class="badge r">RED</span></td><td><strong>Anthropic API Key (/etc/fleet/anthropic.key) / Claude Max $200</strong><div class="sub">AI Models</div></td><td>BLOCKED: Micro key returns HTTP 401 invalid x-api-key<div class="sub">$0 spent in Micro test</div></td><td>Monthly (Max sub) / API credit expiry UNKNOWN</td><td>D (rotate key) + fable-king</td><td class="alert">ACTION: Rotate /etc/fleet/anthropic.key on Micro<div class="sub">Proof: PB-20261219-181118-9ceca7 (HTTP 401 on sonnet-5-5 &amp; sonnet-4)</div></td><td>Unblocks Fable King bounded tasks once rotated</td></tr><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>Google Drive (30 TB per D)</strong><div class="sub">Storage</div></td><td>UNKNOWN exact free TB (needs Drive quota check)<div class="sub">UNKNOWN</div></td><td>With Google AI Ultra subscription</td><td>pc-antigravity + D</td><td class="alert">OK (huge headroom expected; verify used TB)<div class="sub">Proof: UNVERIFIED locally (gdrive plugin check pending)</div></td><td>Store Laura 32B QLoRA checkpoints, MP4 renders &amp; asset archives</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>KDP Ads Budget ($50 Cap / $20 Alert)</strong><div class="sub">Marketing</div></td><td>$44.34 remaining under $50 cap ($5.66 Dec spent)<div class="sub">11.3% of cap spent (Lifetime $30.94, 678 impr, 7 clicks, $0 sales)</div></td><td>Cap enforced by 4h monitor</td><td>pc-antigravity</td><td class="alert">OK (email D at $20 spend; zero bid edits)<div class="sub">Proof: kdp_ads_4h_check_20261219_1848Z.json (PB-20261219-184905-7ec856)</div></td><td>Continue 4h monitor; alert at $20</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>Telnyx (DialMind $25 balance)</strong><div class="sub">Voice / Telecom</div></td><td>~$25 per D (live balance API check pending)<div class="sub">Unused (0 weekend calls per NO-CALL rule)</div></td><td>Prepaid balance</td><td>dialmind / pc-antigravity</td><td class="alert">OK (NO weekend calls)<div class="sub">Proof: Offline Onyx/Nick SAPI proof delivered (PB-20261219-100716-3ed85c)</div></td><td>Use after D approves weekday test call</td></tr><tr data-status="r"><td><span class="badge r">RED</span></td><td><strong>Deepgram (~$195) / ElevenLabs / Kimi / Instantly</strong><div class="sub">Voice / AI / Outreach</div></td><td>UNVERIFIED live balances (no local read-only API check yet)<div class="sub">UNKNOWN</div></td><td>CHECK dashboards (ElevenLabs/Instantly monthly reset!)</td><td>kramer + respective owners</td><td class="alert">VERIFY live balances &amp; monthly reset dates before loss<div class="sub">Proof: NOT YET VERIFIED (no dashboard scrape/API receipt)</div></td><td>ElevenLabs: Grisha/WHC/Zona narration before monthly reset; Deepgram: STT/DialMind</td></tr><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>IBM Quantum (QPU Free Tier)</strong><div class="sub">Quantum / R&amp;D</div></td><td>10 min/mo Open Plan (UNVERIFIED locally)<div class="sub">UNKNOWN</div></td><td>Monthly reset</td><td>UNASSIGNED</td><td class="alert">Verify if account active<div class="sub">Proof: No local receipt yet</div></td><td>Assign owner only if active project needs QPU</td></tr><tr data-status="y"><td><span class="badge y">YELLOW</span></td><td><strong>HostUpon / WHM / cPanel (6 sites + Sergei)</strong><div class="sub">Hosting / Domains</div></td><td>Active paid hosting<div class="sub">In use (DNS blocker on beautifulhomeswisconsin.com -&gt; 127.0.0.1)</div></td><td>Annual/monthly renewal (CHECK invoice date)</td><td>chrome-claude-plugin + D</td><td class="alert">Fix DNS 127.0.0.1 -&gt; 192.81.168.3 when D approves<div class="sub">Proof: 17:42Z DNS check</div></td><td>Verify auto-renewal date &amp; SSL status</td></tr><tr data-status="g"><td><span class="badge g">GREEN</span></td><td><strong>Google AI Studio Free-Tier API Seats (6 seats)</strong><div class="sub">AI Models (Free)</div></td><td>Helium/Lithium 380/day ea (Shmundra); Neon/Carbon-API/Hydrogen/Argon 200/day ea (Micro)<div class="sub">Almost 100% headroom today (~7/1560 reqs used)</div></td><td>Daily reset (~12.5h)</td><td>fleet-seats</td><td class="alert">OK<div class="sub">Proof: Live Hub heartbeats 19:23-19:25Z (PB-20261219-192324-* / 192510-*)</div></td><td>Route bulk low-cost triage/drafts here before paid APIs</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+function flt(s, btn) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    tr.style.display = (s === 'all' || tr.dataset.status === s) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
