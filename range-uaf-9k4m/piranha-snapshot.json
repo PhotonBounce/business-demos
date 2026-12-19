@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-19T07:05:02Z",
+  "utc": "2026-12-19T08:05:02Z",
   "summary": {
     "conveyor_totals": {
-      "queued": 46,
+      "queued": 45,
       "claimed": 0,
-      "done": 2315,
+      "done": 2363,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-19T07:05:03Z",
+    "updated_utc": "2026-12-19T08:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261219070503-e0c09d",
+        "piece_id": "PCV-20261219080503-e96cd7",
         "project_id": "game-ok-finalization",
         "status": "queued",
         "claimed_by": "",
@@ -25,7 +25,7 @@
         "title": "[HOURLY AUDIT] game-ok-finalization: Audit Occupant Killer finalization checklist, assets "
       },
       {
-        "piece_id": "PCV-20261219070503-77c7d7",
+        "piece_id": "PCV-20261219080503-49c215",
         "project_id": "game-ru-soldier",
         "status": "queued",
         "claimed_by": "",
@@ -35,7 +35,7 @@
         "title": "[HOURLY AUDIT] game-ru-soldier: Audit Tripo RU Soldier NPC mesh/rig artifacts & next riggi"
       },
       {
-        "piece_id": "PCV-20261219070503-8c65b7",
+        "piece_id": "PCV-20261219080503-4d459a",
         "project_id": "game-t64bv",
         "status": "queued",
         "claimed_by": "",
@@ -45,7 +45,7 @@
         "title": "[HOURLY AUDIT] game-t64bv: Audit T-64BV v3.6/v3.7 render artifacts, SHA-256 inventory & 5/"
       },
       {
-        "piece_id": "PCV-20261219070503-8d831c",
+        "piece_id": "PCV-20261219080503-fa9260",
         "project_id": "game-weapons",
         "status": "queued",
         "claimed_by": "",
@@ -55,24 +55,14 @@
         "title": "[HOURLY AUDIT] game-weapons: Audit AK-47/Fort-12/PKM/SVD/Makarov model & render provenance"
       },
       {
-        "piece_id": "PCV-20261219070503-c7e8c8",
-        "project_id": "learn-babel",
+        "piece_id": "PCV-20261219080502-3ae51b",
+        "project_id": "game-mobile-controls",
         "status": "queued",
         "claimed_by": "",
         "abilities": [
           "code"
         ],
-        "title": "[HOURLY AUDIT] learn-babel: Audit Babel lab isolated hub outputs & next round prompt readi"
-      },
-      {
-        "piece_id": "PCV-20261219070502-0891e1",
-        "project_id": "rev-kdp",
-        "status": "queued",
-        "claimed_by": "",
-        "abilities": [
-          "code"
-        ],
-        "title": "[HOURLY AUDIT] rev-kdp: Audit KDP 2027 planner trim/spine metadata & pre-publish checklist"
+        "title": "[HOURLY AUDIT] game-mobile-controls: Audit Occupant Killer mobile touch-control HUD files "
       }
     ]
   },

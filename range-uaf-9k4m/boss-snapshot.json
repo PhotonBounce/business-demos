@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-19T07:05:02Z",
+  "utc": "2026-12-19T08:05:02Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,39 +287,42 @@
     }
   ],
   "seat_silence_min": {
-    "gcp-cpu-standby-1": 5.5,
-    "project-mover": 4.9,
-    "kalshi-sentinel": 1.0,
-    "fin-sentinels-4": 19.2,
-    "kramer": 4.3,
-    "claude-science": 0.5,
-    "pc-opus": 73.3,
-    "ai-studio-neon": 6.0,
-    "ai-studio-carbon-api": 6.0,
-    "ai-studio-argon": 6.0,
-    "fleet-nudger-micro": 4.8,
-    "ai-studio-helium": 4.9,
-    "pc-antigravity": 1.6,
-    "ai-studio-lithium": 4.9,
-    "sentinel": 6.2,
-    "anti-collaba": 1.7,
-    "laura": 45.2,
-    "qc-guard": 98.6,
-    "laura-key-grader": 44.2,
-    "gcp-cpu-conveyor-checker": 5.3,
-    "fleet-calibrator": 52.2,
-    "ai-studio-hydrogen": 6.0,
-    "fleet-receipts": 117.8,
-    "gemini-app": 89.9
+    "kalshi-sentinel": 1.7,
+    "gcp-cpu-standby-1": 2.0,
+    "fin-sentinels-4": 78.8,
+    "ai-studio-neon": 5.6,
+    "pc-antigravity": 4.3,
+    "ai-studio-carbon-api": 5.6,
+    "project-mover": 7.6,
+    "sentinel": 4.1,
+    "fleet-nudger-micro": 4.5,
+    "kramer": 4.4,
+    "ai-studio-hydrogen": 5.6,
+    "anti-collaba": 1.3,
+    "ai-studio-argon": 5.6,
+    "claude-science": 60.1,
+    "ai-studio-helium": 4.4,
+    "ai-studio-lithium": 4.4,
+    "laura": 13.7,
+    "qc-guard": 158.2,
+    "gemini-app": 149.5,
+    "laura-key-grader": 12.6,
+    "pc-opus": 132.9,
+    "fleet-calibrator": 111.8,
+    "gcp-cpu-conveyor-checker": 29.1,
+    "fleet-receipts": 59.5,
+    "ai-studio-playground": 59.4,
+    "ai-studio-carbon": 56.0,
+    "ai-studio-flash-lite": 15.6
   },
   "sentinel_counts": {
     "total_orders": 80,
     "open": 71,
     "ack": 0,
-    "evidence": 2,
+    "evidence": 3,
     "done": 0,
-    "blocked": 7,
-    "overdue": 1820
+    "blocked": 6,
+    "overdue": 1853
   },
   "vms": {
     "fleet-fastlane-dec26": {
@@ -327,11 +330,11 @@
     },
     "fleet-hub-standby-1": {
       "status": "RUNNING",
-      "uptime_min": 4481.4
+      "uptime_min": 4540.0
     },
     "fleet-nudger-micro": {
       "status": "RUNNING",
-      "uptime_min": 4957.2
+      "uptime_min": 5015.9
     },
     "hopa-l4-z2": {
       "status": "TERMINATED"
