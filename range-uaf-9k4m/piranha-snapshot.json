@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "utc": "2026-12-19T11:05:02Z",
+  "utc": "2026-12-19T12:05:02Z",
   "summary": {
     "conveyor_totals": {
       "queued": 41,
       "claimed": 0,
-      "done": 2507,
+      "done": 2555,
       "failed": 0,
       "flagged_brain": 22,
       "returned_to_cutter": 1,
       "blocked_missing_upstream": 6
     },
-    "updated_utc": "2026-12-19T11:05:03Z",
+    "updated_utc": "2026-12-19T12:05:03Z",
     "lease_minutes": 15,
     "active_pieces": [
       {
-        "piece_id": "PCV-20261219110503-566a53",
+        "piece_id": "PCV-20261219120503-e401e5",
         "project_id": "game-levels-drone",
         "status": "queued",
         "claimed_by": "",
