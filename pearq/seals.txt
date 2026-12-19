@@ -1,0 +1,8 @@
+# PEAR-Q Public Timestamped Seal Log (fingerprints and UTC timestamps only; no names, no chat text)
+# Honesty note: published after the A1 runs; the hub timestamps above are private to the fleet
+
+practice1 | plan_sha256=9ed589af7766b3d5c1a8f0796bca1bbf63f7080270080255e5a4b27175c13b5d | hub_ref=e5612a | sealed_utc=2026-12-19T04:08:05Z | status=cancelled_unrun
+A1        | plan_sha256=13249be3ba7719116c42e3157c41a344a29ec5230f66a7f0a2422a10330ee728 | hub_ref=4309d2 | sealed_utc=2026-12-19T04:26:17Z | amendment_ref=88fed4 | amendment_utc=2026-12-19T04:28:56Z
+A1_ai     | raw_sha256=6802a0d4e821541e077bbd1c4b72c96b331ab1d26353bf0d331da022e4ab1b35
+A1_empty  | raw_sha256=22966c3693ba5c5cdf3d147f2d7a9201640e95d3c048d8c018b0244340d85dcb
+A2        | plan_sha256=08c16dc8481d3588130882aa021f3c9d22341a576579e49660f645d0f7319c42 | hub_ref=bf89f7 | sealed_utc=2026-12-19T04:56:53Z
