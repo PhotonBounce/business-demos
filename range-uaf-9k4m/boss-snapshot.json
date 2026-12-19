@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "utc": "2026-12-19T14:05:02Z",
+  "utc": "2026-12-19T15:05:01Z",
   "boss": {
     "name": "FLEET BOSS (Persistent Multi-Brain Coordinator)",
     "high_brains": [
@@ -287,24 +287,24 @@
     }
   ],
   "seat_silence_min": {
-    "kramer": 0.2,
-    "pc-antigravity": 6.5,
-    "kalshi-sentinel": 5.3,
-    "project-mover": 1.7,
-    "anti-collaba": 1.4,
-    "sentinel": 4.1,
-    "fleet-nudger-micro": 4.7,
-    "gcp-cpu-standby-1": 10.3,
-    "ai-studio-neon": 5.6,
-    "ai-studio-carbon-api": 5.6,
-    "ai-studio-hydrogen": 5.6,
-    "ai-studio-argon": 5.6,
-    "ai-studio-helium": 4.1,
-    "ai-studio-lithium": 4.0,
+    "gcp-cpu-conveyor-checker": 269.0,
+    "pc-antigravity": 3.5,
+    "anti-collaba": 1.1,
+    "kalshi-sentinel": 4.5,
+    "kramer": 3.9,
+    "sentinel": 2.1,
     "laura": 13.3,
-    "laura-key-grader": 12.7,
-    "fleet-receipts": 59.7,
-    "gcp-cpu-conveyor-checker": 209.3
+    "ai-studio-neon": 5.3,
+    "ai-studio-carbon-api": 5.3,
+    "ai-studio-hydrogen": 5.3,
+    "ai-studio-argon": 5.3,
+    "laura-key-grader": 12.5,
+    "ai-studio-helium": 3.7,
+    "ai-studio-lithium": 3.7,
+    "project-mover": 13.4,
+    "gcp-cpu-standby-1": 4.4,
+    "fleet-nudger-micro": 4.4,
+    "fleet-receipts": 59.5
   },
   "sentinel_counts": {
     "total_orders": 80,
@@ -313,7 +313,7 @@
     "evidence": 1,
     "done": 0,
     "blocked": 5,
-    "overdue": 1908
+    "overdue": 1916
   },
   "vms": {
     "fleet-fastlane-dec26": {
@@ -321,11 +321,11 @@
     },
     "fleet-hub-standby-1": {
       "status": "RUNNING",
-      "uptime_min": 4901.1
+      "uptime_min": 4959.8
     },
     "fleet-nudger-micro": {
       "status": "RUNNING",
-      "uptime_min": 5377.0
+      "uptime_min": 5435.7
     },
     "hopa-l4-z2": {
       "status": "TERMINATED"

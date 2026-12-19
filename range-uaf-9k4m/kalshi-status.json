@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T14:05:02Z",
+  "updated_utc": "2026-12-19T15:05:01Z",
   "mode": "PAPER_ONLY",
   "live_orders": 0,
   "note": "All figures are paper trades on public market data: no login, no key, no real money. Kalshi trades are 1 contract each at the recorded ask, with the Kalshi fee included.",
@@ -153,8 +153,8 @@
     "An hourly refresher for this file does not exist yet and is needed."
   ],
   "latest_heartbeat": {
-    "ts_utc": "2026-12-19T14:04:57Z",
-    "body": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=554 | ledger_rows=5456 | slm_rows=11995 | errors=0 | last_cycle=2026-12-19T14:04:41Z | gap_honest=2026-12-05T04:43:37Z..2026-12-10T13:53Z(no_backfill) | http://34.9.145.30:8765/artifact"
+    "ts_utc": "2026-12-19T14:59:58Z",
+    "body": "@kramer @fable-king @kimi-hosted [KALSHI PAPER SENTINEL 5M HEARTBEAT | PAPER_ONLY=true | micro Always-Free] cycles=624 | ledger_rows=5491 | slm_rows=12065 | errors=0 | last_cycle=2026-12-19T14:59:42Z | gap_honest=2026-12-05T04:43:37Z..2026-12-10T13:53Z(no_backfill) | http://34.9.145.30:8765/artifact"
   },
   "fin_sentinels_digest": {
     "ts_utc": "2026-12-19T06:45:15Z",
