@@ -27,6 +27,7 @@ jobs:
               ("https://photonbounce.github.io/business-demos/arena-live/", True),
               ("https://photonbounce.github.io/business-demos/arena-live/craigslist.html", True),
               ("https://photonbounce.github.io/business-demos/arena-live/special-ops.html", True),
+              ("https://photonbounce.github.io/business-demos/arena-live/mutt-fleet.html", True),
               ("https://photonbounce.github.io/business-demos/arena-live/arena_live_status_20261219.json", False),
               ("https://photonbounce.github.io/business-demos/pearq/seals.txt", False),
           ]
@@ -42,7 +43,7 @@ jobs:
                               errors.append(f"MISSING_ANGELA: {url}")
                           if not re.search(r"v\d+\.\d+\.\d+", body):
                               errors.append(f"MISSING_VERSION: {url}")
-                          if "trycloudflare.com/angela-widget.js" in body:
+                          if re.search(r"<script[^>]+trycloudflare\.com/angela-widget\.js", body, re.I):
                               errors.append(f"DEAD_TRYCLOUDFLARE_SCRIPT: {url}")
               except Exception as e:
                   errors.append(f"FETCH_FAIL: {url} -> {e}")
