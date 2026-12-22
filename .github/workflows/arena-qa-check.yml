@@ -18,39 +18,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check live Arena pages, ANGELA dock, version stamp & pearq/seals.txt
+      # Until 19 Dec 2026 this checked that the Arena pages were complete. That day
+      # the owner took the Arena off the public site, so the check now holds that:
+      # the pages stay blank, the status file stays gone, and seals.txt is served.
+      - name: Check the Arena stays off the public site and pearq/seals.txt is served
         run: |
           python3 - <<'PY'
-          import re, sys, urllib.request
+          import sys, urllib.error, urllib.request
 
-          checks = [
-              ("https://photonbounce.github.io/business-demos/arena-live/", True),
-              ("https://photonbounce.github.io/business-demos/arena-live/craigslist.html", True),
-              ("https://photonbounce.github.io/business-demos/arena-live/special-ops.html", True),
-              ("https://photonbounce.github.io/business-demos/arena-live/mutt-fleet.html", True),
-              ("https://photonbounce.github.io/business-demos/arena-live/arena_live_status_20261219.json", False),
-              ("https://photonbounce.github.io/business-demos/pearq/seals.txt", False),
-          ]
-          errors = []
-          for url, is_html in checks:
-              req = urllib.request.Request(url, headers={"User-Agent": "Arena-GH-Actions-QA/1.0"})
+          BASE = "https://photonbounce.github.io/business-demos/"
+          BLANK = "<!doctype html><title>Not available</title>"
+          BLANK_PAGES = ["", "index.html", "allowances.html", "craigslist.html",
+                         "ipad-worker.html", "mutt-fleet.html", "special-ops.html"]
+
+          def fetch(path):
+              req = urllib.request.Request(BASE + path, headers={"User-Agent": "Arena-GH-Actions-QA/1.0"})
               try:
                   with urllib.request.urlopen(req, timeout=20) as r:
-                      body = r.read().decode("utf-8", "replace")
-                      print(f"OK {r.status} {len(body)}B {url}")
-                      if is_html:
-                          if "angela-fab" not in body and "angela-dock" not in body:
-                              errors.append(f"MISSING_ANGELA: {url}")
-                          if not re.search(r"v\d+\.\d+\.\d+", body):
-                              errors.append(f"MISSING_VERSION: {url}")
-                          if re.search(r"<script[^>]+trycloudflare\.com/angela-widget\.js", body, re.I):
-                              errors.append(f"DEAD_TRYCLOUDFLARE_SCRIPT: {url}")
-              except Exception as e:
-                  errors.append(f"FETCH_FAIL: {url} -> {e}")
+                      return r.status, r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, ""
+
+          errors = []
+          for page in BLANK_PAGES:
+              path = "arena-live/" + page
+              status, body = fetch(path)
+              print(status, len(body), path)
+              if status != 404 and not (status == 200 and body.strip() == BLANK):
+                  errors.append(f"ARENA_PAGE_PUBLIC_OR_UNREADABLE: {path} (HTTP {status}, {len(body)} characters)")
+          path = "arena-live/arena_live_status_20261219.json"
+          status, _ = fetch(path)
+          print(status, path)
+          if status != 404:
+              errors.append(f"STATUS_FILE_NOT_GONE: {path} (HTTP {status})")
+          status, body = fetch("pearq/seals.txt")
+          print(status, len(body), "pearq/seals.txt")
+          if status != 200 or not body.strip():
+              errors.append(f"SEALS_MISSING: pearq/seals.txt (HTTP {status})")
           if errors:
               print("FAILURES:")
               for e in errors:
                   print(" -", e)
               sys.exit(1)
-          print("ALL ARENA QA CHECKS PASSED")
+          print("ALL ARENA CHECKS PASSED")
           PY
