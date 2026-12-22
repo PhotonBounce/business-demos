@@ -194,16 +194,14 @@ footer .demo-note{margin-top:16px;font-size:12.5px;color:#5b594f;letter-spacing:
       <span class="chip"><b>No demolition</b></span>
       <span class="chip">Serving <b>all around Boston</b></span>
     </div>
-<div class="narr rv in">
-  <button id="narrBtn" type="button" aria-label="Listen: why refacing wins">▶</button>
-  <div><b>Listen — why refacing wins</b><span id="narrSub">A one-minute welcome from Artcore</span></div>
-  <audio id="narrAudio" src="audio/narration.mp3" preload="none"></audio>
-</div>
-<div class="narr-text" id="narrText" hidden>
+<details class="narr-more">
+  <summary>Why refacing wins — read the intro</summary>
+  <div class="narr-text">
   <p><b>Welcome to Artcore</b> — and welcome to a smarter way to get a new kitchen. If your cabinets are solid but the doors look tired, you have three choices. You could tear everything out and build a brand-new kitchen — but that means weeks of demolition, dust, and a kitchen you can't use. You could simply repaint what you have — but paint can't fix worn-out doors or a style that's twenty years old.</p>
   <p>Refacing is the third way. We keep your cabinet boxes and your layout, and give everything a brand-new face: new doors, new drawer fronts, new hardware, and a fresh, modern finish. Most kitchens are done in just two to six days — no demolition, no weeks without your kitchen.</p>
   <p>Take a look at the before-and-afters, and when you're ready, call or text us at <a href="tel:+16173310849">617-331-0849</a> for a free estimate.</p>
 </div>
+</details>
 
   </div>
 </section>
@@ -491,10 +489,8 @@ document.getElementById('musicBtn').addEventListener('click',function(){
 </div>
 <style>
 /* === smart layer === */
-.narr{display:flex;align-items:center;gap:14px;margin-top:26px;background:rgba(0,0,0,.38);border:1px solid rgba(201,162,75,.35);border-radius:999px;padding:8px 20px 8px 8px;max-width:520px;backdrop-filter:blur(6px)}
-.narr button{width:46px;height:46px;flex:none;border-radius:50%;border:none;background:linear-gradient(135deg,#e8cc7e,#c9a24b);color:#191204;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.narr b{display:block;font-size:15.5px;color:#fff}
-.narr span{font-size:13px;color:#a9a499}
+.narr-more{margin-top:26px;max-width:640px}
+.narr-more summary{display:inline-block;cursor:pointer;min-height:44px;padding:10px 20px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid #c9a24b;color:#fff;font-weight:600;font-size:15px}
 .narr-text{margin-top:14px;max-width:640px;background:rgba(0,0,0,.45);border:1px solid rgba(201,162,75,.35);border-radius:14px;padding:18px 20px;color:#e9e5da;font-size:15px}
 .narr-text p+p{margin-top:10px}
 .cardx{background:#151517;border:1px solid rgba(201,162,75,.35);border-radius:18px;padding:26px 24px}
@@ -571,23 +567,6 @@ function acScope(o){
 function acSummaryText(o,s){
   return 'Scope: '+s.lines.join('; ')+'. Rough timeline: '+s.days+' in your kitchen. Final quote is free from Boris in person.';
 }
-// narration
-(function(){
-  const btn=document.getElementById('narrBtn'), au=document.getElementById('narrAudio'),
-        sub=document.getElementById('narrSub'), txt=document.getElementById('narrText');
-  let failed=false;
-  au.addEventListener('error',()=>{failed=true;sub.textContent='Narration in production — tap to read the intro';btn.textContent='✎';});
-  btn.addEventListener('click',()=>{
-    if(failed){txt.hidden=!txt.hidden;btn.textContent=txt.hidden?'✎':'✕';return}
-    if(au.paused){const mb=document.getElementById('musicBtn');if(mb&&mb.classList.contains('on'))mb.click();
-      const fail=()=>{failed=true;sub.textContent='Narration in production — tap to read the intro';btn.textContent='✎';txt.hidden=false;};
-      try{const p=au.play();btn.textContent='❚❚';sub.textContent='Playing — why refacing wins';if(p&&p.catch)p.catch(fail);}catch(e){fail()}
-    } else {au.pause();btn.textContent='▶';sub.textContent='A one-minute welcome from Artcore';}
-  });
-  au.addEventListener('ended',()=>{btn.textContent='▶';sub.textContent='A one-minute welcome from Artcore';});
-  const mb=document.getElementById('musicBtn');
-  if(mb) mb.addEventListener('click',()=>{if(!au.paused){au.pause();btn.textContent='▶';}});
-})();
 // photo quote helper (in-browser canvas heuristics - no upload, no server)
 (function(){
   const file=document.getElementById('pqFile'), prev=document.getElementById('pqPreview'),
